@@ -1,0 +1,105 @@
+{
+  "format": "civilight-theme/1",
+  "plugin": {
+    "id": "pro.civilight.theme.silver-expressive",
+    "type": "theme",
+    "name": { "ko": "은빛 표현", "en": "Silver Expressive" },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "status": "draft — 시안 C(c-silver-expressive) 제안값. #031C35·흰색·검은색 외에는 제안"
+  },
+  "palette": {
+    "lavenderWhite":   { "$type": "color", "$value": "#F2F1F8", "$description": "보랏빛 하얀색 (기본안 #F3F1FA보다 한 단계 차갑게 — 은색과 어울리도록, 제안)" },
+    "navyBlue":        { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색, 기본안 유지 (제안)" },
+    "deepNavy":        { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (사용자 지정, 확정)" },
+    "periwinkleViolet":{ "$type": "color", "$value": "#5B4FC7", "$description": "3차 강조: 수정 중 · 분기점 · 빛(glow) (제안)" },
+    "white":           { "$type": "color", "$value": "#FFFFFF" },
+    "black":           { "$type": "color", "$value": "#000000" },
+    "ink":             { "$type": "color", "$value": "#0B0D12", "$description": "본문 글자" },
+    "silver":          { "$type": "color", "$value": "#C3C8D2", "$description": "은색 (제안)" },
+    "silverHighlight": { "$type": "color", "$value": "#FDFDFE" },
+    "silverMid":       { "$type": "color", "$value": "#E4E7ED" },
+    "silverShadow":    { "$type": "color", "$value": "#8A92A3" },
+    "steelDark":       { "$type": "color", "$value": "#1C2940", "$description": "다크 모드 금속 표면 중간색" }
+  },
+  "schemes": {
+    "light": {
+      "primary":              { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimary":            { "$type": "color", "$value": "{palette.white}" },
+      "primaryContainer":     { "$type": "color", "$value": "#DCE1FF" },
+      "onPrimaryContainer":   { "$type": "color", "$value": "{palette.deepNavy}" },
+      "secondary":            { "$type": "color", "$value": "{palette.deepNavy}" },
+      "onSecondary":          { "$type": "color", "$value": "{palette.white}" },
+      "tertiary":             { "$type": "color", "$value": "{palette.periwinkleViolet}" },
+      "tertiaryContainer":    { "$type": "color", "$value": "#E6E1FF" },
+      "onTertiaryContainer":  { "$type": "color", "$value": "#211868" },
+      "background":           { "$type": "color", "$value": "{palette.lavenderWhite}" },
+      "onBackground":         { "$type": "color", "$value": "{palette.ink}" },
+      "surface":              { "$type": "color", "$value": "{palette.white}" },
+      "surfaceContainerLow":  { "$type": "color", "$value": "#F8F7FC" },
+      "surfaceContainer":     { "$type": "color", "$value": "#ECEBF4" },
+      "surfaceContainerHigh": { "$type": "color", "$value": "#E4E3EE" },
+      "onSurface":            { "$type": "color", "$value": "{palette.ink}" },
+      "onSurfaceVariant":     { "$type": "color", "$value": "#454B5D" },
+      "outline":              { "$type": "color", "$value": "#A0A7B6" },
+      "outlineVariant":       { "$type": "color", "$value": "#D6D9E2" },
+      "metallic":             { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silverMid}", "{palette.silver}", "#EEF0F4", "#D5D9E1"], "$description": "135°. 이어 쓰기 카드 · 장면 블록 · 인포박스 머리 · 기기 테두리" },
+      "metallicEdge":         { "$type": "gradient", "$value": ["{palette.white}", "#B9BFCB", "{palette.silverShadow}"], "$description": "떠 있는 독바·툴바·입력란의 1dp 은 테두리, 캐릭터 메달 테두리" },
+      "onMetallic":           { "$type": "color", "$value": "{palette.ink}" },
+      "glow":                 { "$type": "color", "$value": "#5B4FC76B", "$description": "화자 전환 · 노드 선택 · 저장 중에만. 일반 혼합" }
+    },
+    "dark": {
+      "primary":              { "$type": "color", "$value": "#AFC0FF" },
+      "onPrimary":            { "$type": "color", "$value": "{palette.deepNavy}" },
+      "primaryContainer":     { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimaryContainer":   { "$type": "color", "$value": "#E6EAFF" },
+      "secondary":            { "$type": "color", "$value": "{palette.silver}" },
+      "onSecondary":          { "$type": "color", "$value": "{palette.deepNavy}" },
+      "tertiary":             { "$type": "color", "$value": "#C9C0FF" },
+      "tertiaryContainer":    { "$type": "color", "$value": "#352C8C" },
+      "onTertiaryContainer":  { "$type": "color", "$value": "#ECE8FF" },
+      "background":           { "$type": "color", "$value": "#020E1C" },
+      "onBackground":         { "$type": "color", "$value": "#EEF0F6" },
+      "surface":              { "$type": "color", "$value": "{palette.deepNavy}" },
+      "surfaceContainerLow":  { "$type": "color", "$value": "#051629" },
+      "surfaceContainer":     { "$type": "color", "$value": "#0A2747" },
+      "surfaceContainerHigh": { "$type": "color", "$value": "#0F2E52" },
+      "onSurface":            { "$type": "color", "$value": "#EEF0F6" },
+      "onSurfaceVariant":     { "$type": "color", "$value": "#A9B1C4" },
+      "outline":              { "$type": "color", "$value": "#5A6A88" },
+      "outlineVariant":       { "$type": "color", "$value": "#1C3352" },
+      "metallic":             { "$type": "gradient", "$value": ["#3B475C", "{palette.steelDark}", "#55617A", "#26334B"], "$description": "135°. 어두운 강철" },
+      "metallicEdge":         { "$type": "gradient", "$value": ["{palette.silver}", "#6B7488", "#2A3448"] },
+      "onMetallic":           { "$type": "color", "$value": "#EEF0F6" },
+      "glow":                 { "$type": "color", "$value": "#AFC0FF8C", "$description": "더하기 겹침(BlendMode.Plus)" }
+    }
+  },
+  "shape": {
+    "cornerSmall":  { "$type": "dimension", "$value": "8dp" },
+    "cornerMedium": { "$type": "dimension", "$value": "16dp" },
+    "cornerLarge":  { "$type": "dimension", "$value": "28dp" },
+    "cornerFull":   { "$type": "dimension", "$value": "999dp" },
+    "$extensions": {
+      "pro.civilight.shapeRoles": {
+        "default": "Circle",
+        "selected": "Cookie9Sided",
+        "term": "Clover4Leaf",
+        "setting": "Square (둥근)",
+        "event": "SoftBurst",
+        "branch": "Gem",
+        "blockDialogue": "카드 8/24/24/24dp + 캐릭터 메달",
+        "blockDirection": "알약 999dp, 1.5dp 테두리, 기울임",
+        "blockScene": "6dp 각진 판 + metallic"
+      }
+    }
+  },
+  "motion": {
+    "$extensions": {
+      "pro.civilight.motionScheme": { "scheme": "expressive", "spatialFast": "800/0.6", "spatialDefault": "380/0.8", "spatialSlow": "200/0.8", "effects": "1600/1.0" }
+    }
+  },
+  "typography": {
+    "family": { "$type": "fontFamily", "$value": ["Pretendard", "Google Sans Flex", "sans-serif"], "$description": "한글 Pretendard(OFL), 라틴·숫자 강조 Google Sans Flex(OFL). 제목은 굵기 800–850 + 자간 -0.02~-0.035em (강조 스타일)" }
+  }
+}
