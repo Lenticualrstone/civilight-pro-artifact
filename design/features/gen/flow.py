@@ -11,6 +11,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib import ic, IC, SANS, SERIF, FONT_LINK, write
 
 IC.setdefault("clip", '<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3l7.5-7.5"/>')
+IC.setdefault("flag", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>')
+IC.setdefault("shield", '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>')
+IC.setdefault("pin", '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>')
 IC.setdefault("image", '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>')
 
 # 단색 팔레트(회색 + 주석 파랑 하나). 띠(반대 색)는 구조라서 그대로 보인다.
@@ -124,7 +127,7 @@ def drawer(active="개요", s=None, query="", results=False):
         body = (dest + '<span style="height: 1px; background: var(--onInv2); opacity: .4; margin: 8px 6px"></span>'
                 + '<span style="font-size: 11px; font-weight: 700; color: var(--onInv2); padding: 0 10px 2px">문서</span>'
                 + rowd("원고", "", 0, True) + it("d-3장", rowd("3장 · 첫 번째 등", "쓰는 중", 1)) + rowd("2장 · 잔향", "", 1) + rowd("1장 · 여름별", "", 1)
-                + rowd("위키", "", 0, True) + rowd("인물 12 · 용어 9 · 설정 7", "", 1))
+                + rowd("위키", "", 0, True) + rowd("인물 12 · 국가 3 · 세력 3", "", 1) + rowd("장소 6 · 용어 9", "", 1))
     panel = (f'<nav aria-label="프로젝트" style="width: 300px; flex: none; height: 100%; box-sizing: border-box; background: var(--inv); color: var(--onInv); padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 4px; border-radius: 0 20px 20px 0">'
              f'<span style="display: flex; align-items: center; gap: 4px; min-height: 36px; font-size: 13px; color: var(--onInv2)">{ic("back", 16)}서재</span>'
              f'<b style="font: 700 19px/1.3 {SERIF}; padding: 0 4px 8px">유리등 항로</b>{search}<div style="height: 6px"></div>{body}'
@@ -232,13 +235,12 @@ def overview_head(title, oneliner=None):
 def scr_overview_empty(s=S(), with_char=False, toast_html="", overlay=""):
     start = card(f"""<span style="font-size: 13px; font-weight: 700">시작하기</span>
 {s.H("firstch", btn("첫 장 쓰기", icon="pen"), 999)}
-<div style="display: flex; gap: 8px">{cell(s.H("addchar", btn("인물 추가", "secondary", "person"), 999))}{cell(btn("용어·설정", "secondary", "wiki"))}</div>""", 16)
+<div style="display: flex; gap: 8px">{cell(s.H("addchar", btn("인물 추가", "secondary", "person"), 999))}{cell(btn("다른 문서", "secondary", "wiki"))}</div>""", 16)
     chars = (f'<div style="display: flex; gap: 10px; align-items: center">{avatar("하늬", 40)}<span style="display: flex; flex-direction: column"><b style="font-size: 15px">하늬</b><span style="font-size: 12px; color: var(--ink2)">견습 항해사</span></span></div>'
              if with_char else '<span style="font-size: 13px; color: var(--ink2)">아직 없어요</span>')
     body = (topbar(menu=True, right=(("more", "프로젝트 메뉴", "more"),), s=s)
             + scroll(overview_head("유리등 항로") + start
-                     + section("원고", '<span style="font-size: 13px; color: var(--ink2)">아직 없어요 · 첫 장을 쓰면 여기에 쌓여요</span>')
-                     + section("주요 인물", chars))
+                     + cat_menu(empty=True, with_char=with_char))
             + toast_html + overlay)
     return screen(body)
 
@@ -250,13 +252,16 @@ WIKI_ALL = {
              ("하늬", "견습 항해사"), ("한결", "무진의 옛 동료")],
     "용어": [("기억등", "기억을 태워 밝히는 등"), ("등심", "유리등의 심지"), ("물길표", "안개해 항로 표식"), ("소금빛", "등이 꺼지기 전 빛"),
              ("안개말", "안개 속에서 쓰는 손짓"), ("유리등", "기억을 태우는 등"), ("잔향", "대답하면 안 되는 목소리"), ("젖은 발자국", "잔향의 흔적"), ("항해일지", "등대선의 기록")],
-    "설정": [("겨울 항구", "얼어붙은 남쪽 항구"), ("등불조합", "등을 지키는 사람들"), ("북항", "이야기가 시작되는 항구"), ("소금등대", "항로의 끝"),
+    "국가": [("북해 연합", "북항이 속한 나라"), ("소금 공국", "소금등대를 다스린다"), ("안개섬 왕국", "지도에서 사라진 나라")],
+    "세력": [("등불조합", "등을 지키는 사람들"), ("밀수선단", "안개 속 항로를 판다"), ("잔향 교단", "목소리에 대답하는 사람들")],
+    "장소": [("겨울 항구", "얼어붙은 남쪽 항구"), ("북항", "이야기가 시작되는 항구"), ("소금등대", "항로의 끝"),
              ("안개해", "지도가 통하지 않는 바다"), ("여름별호", "등대선"), ("유리 공방", "등을 굽는 곳")],
 }
-ARCHIVED = [("옛 1장 · 등대", "원고", "11월 30일 보관"), ("겨울 항로", "설정", "11월 28일 보관")]
-NEW_LABEL = {"원고": "새 장", "인물": "새 인물", "용어": "새 용어", "설정": "새 설정"}
-CATEGORIES = [("원고", "pen", "장 3 · 블록 117"), ("인물", "person", "12명 · 하늬, 무진, 여울…"), ("용어", "wiki", "9개 · 잔향, 유리등…"),
-              ("설정", "folder", "7개 · 안개해, 등불조합…"), ("노드", "nodes", "노드 31 · 연결 18")]
+ARCHIVED = [("옛 1장 · 등대", "원고", "11월 30일 보관"), ("겨울 항로", "장소", "11월 28일 보관")]
+NEW_LABEL = {"원고": "새 장", "인물": "새 인물", "국가": "새 국가", "세력": "새 세력", "장소": "새 장소", "용어": "새 용어"}
+CATEGORIES = [("원고", "pen", "장 3 · 블록 117"), ("인물", "person", "12명 · 하늬, 무진, 여울…"), ("국가", "flag", "3개 · 북해 연합, 소금 공국…"),
+              ("세력", "shield", "3개 · 등불조합, 밀수선단…"), ("장소", "pin", "6곳 · 북항, 안개해…"), ("용어", "wiki", "9개 · 잔향, 유리등…"),
+              ("노드", "nodes", "노드 31 · 연결 18")]
 CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 
 
@@ -283,10 +288,17 @@ def find_box(s=S(), placeholder="이 프로젝트에서 찾기 · 이름·본문
     return s.H(key, f'<div style="min-height: 44px; box-sizing: border-box; border: 1px solid var(--line2); border-radius: 12px; background: var(--surf); padding: 0 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2)">{ic("search", 18)}{placeholder}</div>', 12)
 
 
-def cat_menu(s=S()):
-    rows = "".join(f'<div style="border-bottom: 1px solid var(--line)">{s.H("cat-" + t, row(t, sub, i), 12)}</div>' for t, i, sub in CATEGORIES)
-    arch = f'<div>{s.H("cat-보관", row("보관한 문서", f"{len(ARCHIVED)}개 · 숨긴 장·위키 문서", "arch"), 12)}</div>'
-    return f'<div>{rows}</div>{arch}'
+def cat_menu(s=S(), cols=1, empty=False, with_char=False):
+    def sub_of(t, sub):
+        if not empty:
+            return sub
+        return "1명 · 하늬" if (t == "인물" and with_char) else "아직 없음"
+    cell_ = lambda html: f'<div style="border-bottom: 1px solid var(--line)">{html}</div>'
+    rows = [cell_(s.H("cat-" + t, row(t, sub_of(t, sub), i), 12)) for t, i, sub in CATEGORIES]
+    rows.append(cell_(s.H("cat-add", row("분류 추가", "종족·사건·물건처럼 이 세계에 필요한 분류", "plus", None), 12)))
+    grid = (f'<div style="display: grid; grid-template-columns: repeat({cols}, minmax(0, 1fr)); column-gap: 24px">{"".join(rows)}</div>')
+    arch = "" if empty else f'<div>{s.H("cat-보관", row("보관한 문서", f"{len(ARCHIVED)}개 · 숨긴 장·위키 문서", "arch"), 12)}</div>'
+    return grid + (f'<div style="width: {"calc(50% - 12px)" if cols == 2 else "100%"}">{arch}</div>' if arch else "")
 
 
 def fab(label, s=S(), key="fab"):
@@ -333,7 +345,7 @@ def new_doc_sheet(cat="인물", s=S()):
 
 def scr_char_sheet(s):
     inner = (field("이름", "하늬", focused=True) + field("한 줄 설명 (선택)", placeholder="예: 견습 항해사")
-             + f'<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: var(--ink2)">분류</span>{seg(["인물", "용어", "설정"], "인물", h=40)}</div>'
+             + f'<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: var(--ink2)">분류</span>{seg(["인물", "국가", "세력", "장소", "용어"], "인물", h=40)}</div>'
              + f'<div style="display: flex; gap: 10px">{cell(btn("취소", "ghost"))}{cell(s.H("add", btn("추가"), 999))}</div>')
     return screen(topbar(menu=True, right=(("more", "프로젝트 메뉴", None),)) + scroll(overview_head("유리등 항로"))
                   + sheet("위키에 추가", inner))
@@ -393,12 +405,13 @@ def scr_editor(s=S(), chapter="3장 · 첫 번째 등", blocks=EDITOR_BLOCKS, te
 
 WIKI = [("하늬", "인물", "견습 항해사"), ("무진", "인물", "「여름별」 선장"), ("여울", "인물", "안개 속의 목소리"),
         ("유리등", "용어", "기억을 태우는 등"), ("잔향", "용어", "대답하면 안 되는 목소리"),
-        ("안개해", "설정", "지도가 통하지 않는 바다"), ("등불조합", "설정", "등을 지키는 사람들")]
+        ("북해 연합", "국가", "북항이 속한 나라"), ("등불조합", "세력", "등을 지키는 사람들"), ("안개해", "장소", "지도가 통하지 않는 바다")]
 
 
 def mono(name, kind, size=40):
     shape = {"인물": "border-radius: 8px; width: 32px; height: 40px", "용어": "border-radius: 999px; width: 40px; height: 40px",
-             "설정": "border-radius: 4px; width: 40px; height: 40px"}[kind]
+             "국가": "border-radius: 2px; width: 40px; height: 40px; outline: 1.5px solid var(--ink); outline-offset: -5px",
+             "세력": "border-radius: 4px 4px 16px 16px; width: 36px; height: 40px", "장소": "border-radius: 4px; width: 40px; height: 40px"}[kind]
     return f'<span style="{shape}; flex: none; border: 1.5px solid var(--ink); background: var(--surf); display: inline-flex; align-items: center; justify-content: center; font: 600 16px/1 {SERIF}">{name[0]}</span>'
 
 
@@ -411,11 +424,12 @@ def scr_wiki_list(s=S(), query=""):
     items = [w for w in WIKI if not query or query in w[0]]
     cards = "".join(s.H("card-" + n, wcard(n, k, sub), 16) for n, k, sub in items)
     search = field("찾기", query, "이름이나 본문으로 찾기", focused=bool(query))
-    chips = "".join(f'<span style="min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; {"background: var(--ink); color: var(--surf)" if c == "전체" else "border: 1px solid var(--line2)"}">{c}</span>' for c in ("전체", "인물 3", "용어 2", "설정 2"))
+    chips = "".join(f'<span style="min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; {"background: var(--ink); color: var(--surf)" if c == "전체" else "border: 1px solid var(--line2)"}">{c}</span>' for c in ("전체", "인물 3", "국가 1", "세력 1", "장소 1", "용어 2"))
     extra = '<span style="font-size: 13px; color: var(--ink2)">본문에 「유리등」이 나온 곳 · 원고 3곳, 위키 2곳</span>' if query else ""
-    body = (topbar("위키", menu=True, right=(("plus", "위키 문서 추가", None),), s=s)
+    body = (topbar("위키", menu=True, s=s)
             + scroll(s.H("search", search, 12) + f'<div style="display: flex; gap: 6px; flex-wrap: wrap">{chips}</div>'
-                     + f'<div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 8px">{cards}</div>' + extra))
+                     + f'<div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 8px">{cards}</div>' + extra)
+            + ("" if query else fab("새 문서")))
     return screen(body)
 
 
@@ -435,15 +449,15 @@ def scr_wiki_detail(s=S(), overlay=""):
 
 # 노드: 노드 위치(노드 영역 안 좌표). 화면보다 넓어서 일부가 잘려 보인다.
 NODES = {"ch2": ("2장 · 잔향", "원고", 128, 22), "haneui": ("하늬", "인물", 140, 170), "mujin": ("무진", "인물", 8, 300),
-         "yeoul": ("여울", "인물", 262, 250), "lamp": ("유리등", "용어", 120, 410), "fog": ("안개해", "설정", 300, 470),
-         "guild": ("등불조합", "설정", -40, 470), "b1": ("대답할까?", "분기", 330, 40)}
+         "yeoul": ("여울", "인물", 262, 250), "lamp": ("유리등", "용어", 120, 410), "fog": ("안개해", "장소", 300, 470),
+         "guild": ("등불조합", "세력", -40, 470), "b1": ("대답할까?", "분기", 330, 40)}
 EDGES = [("ch2", "haneui", "등장"), ("haneui", "yeoul", "어머니"), ("haneui", "lamp", "물려받음"), ("lamp", "fog", "길잡이"),
          ("mujin", "guild", "전 조합원"), ("yeoul", "fog", "사라진 곳"), ("ch2", "b1", "")]
 
 
 def node_center(k):
     t, kind, x, y = NODES[k]
-    w = {"원고": 112, "인물": 96, "용어": 92, "설정": 100, "분기": 46}[kind]
+    w = {"원고": 112, "인물": 96, "용어": 92, "국가": 100, "세력": 100, "장소": 100, "분기": 46}[kind]
     h = {"분기": 46}.get(kind, 44)
     return x + w / 2, y + h / 2, w, h
 
@@ -455,7 +469,7 @@ def node_html(k, selected=False, target=False):
     if kind == "분기":
         return (f'<button type="button" aria-label="분기점 {t}" style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; border: 0; background: transparent; padding: 0">'
                 f'<span style="position: absolute; inset: 7px; transform: rotate(45deg); border: {bd}; background: var(--surf)"></span></button>')
-    radius = {"원고": "4px", "인물": "10px", "용어": "999px", "설정": "999px"}[kind]
+    radius = {"원고": "4px", "인물": "10px", "용어": "999px", "국가": "2px", "세력": "6px 6px 18px 18px", "장소": "999px"}[kind]
     inner = (f'{avatar(t, 26)}<span>{t}</span>' if kind == "인물" else f'<span>{t}</span>')
     return (f'<button type="button" style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; box-sizing: border-box; border: {bd}; border-radius: {radius}; background: var(--surf); '
             f'display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 0 8px">{inner}</button>')
@@ -535,14 +549,14 @@ def scr_overview_wide():
              f'<span style="height: 1px; background: var(--onInv2); opacity: .4; margin: 10px 6px"></span>'
              f'<span style="font-size: 11px; font-weight: 700; color: var(--onInv2); padding: 0 10px 4px">문서</span>'
              + tree_item("원고", 0, True) + tree_item("1장 · 여름별", 1) + tree_item("2장 · 잔향", 1) + tree_item("3장 · 첫 번째 등", 1)
-             + tree_item("위키", 0, True) + tree_item("인물 12 · 용어 9 · 설정 7", 1)
+             + tree_item("위키", 0, True) + tree_item("인물 12 · 국가 3 · 세력 3", 1) + tree_item("장소 6 · 용어 9", 1)
              + f'<span style="margin-top: auto; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; font-size: 14px">{ic("set", 18)}설정</span></nav>')
     main = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">{topbar(right=(("more", "프로젝트 메뉴", None),))}'
-            f'<div style="flex: 1; padding: 0 28px 24px; display: flex; flex-direction: column; gap: 16px; max-width: 560px">'
+            f'<div style="flex: 1; padding: 0 28px 24px; display: flex; flex-direction: column; gap: 14px">'
             f'{overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기. 북항에서 소금등대까지, 대답하면 안 되는 목소리를 지나간다.")}'
             + find_box()
             + card(f'<span style="font-size: 12px; font-weight: 700; color: var(--ink2)">이어 쓰기 · 3장 · 첫 번째 등</span><span style="font-size: 14px; line-height: 1.5">하늬 「이건… 제 발자국이 아니에요.」</span>{btn("이어 쓰기", icon="pen", h=44)}', 14)
-            + cat_menu()
+            + cat_menu(cols=2)
             + '</div></div>')
     return screen(panel + main, 880, 800, 24, "row")
 
@@ -627,7 +641,7 @@ def composer_board():
 def screens_board():
     caps = [("서재", "앱 첫 화면 · 독 없음", "하는 일: 이어 쓰거나 프로젝트를 고른다", "주 버튼: 이어 쓰기", scr_library()),
             ("개요 · 새 프로젝트", "프로젝트 홈(비어 있을 때)", "하는 일: 무엇부터 할지 고른다", "주 버튼: 첫 장 쓰기", scr_overview_empty()),
-            ("개요", "프로젝트 홈 · 설정 화면처럼 분류 목록", "하는 일: 무엇이 있는지 보고 분류로 들어간다", "원고·인물·용어·설정·노드 · 보관한 문서", scr_overview(S("cat-인물", 1))),
+            ("개요", "프로젝트 홈 · 설정 화면처럼 분류 목록", "하는 일: 무엇이 있는지 보고 분류로 들어간다", "원고·인물·국가·세력·장소·용어·노드 · 분류 추가 · 보관", scr_overview(S("cat-인물", 1))),
             ("분류 페이지", "개요에서 「인물」을 누르면", "하는 일: 가나다 색인으로 훑고, 분류 안에서 찾는다", "주 버튼: 오른쪽 아래 떠 있는 + 새 인물", scr_category(S("fab", 1))),
             ("새 문서", "떠 있는 + 를 누르면", "하는 일: 이름만 쓰고 만든다", "만들면 그 문서 세부 페이지로", scr_category(overlay=new_doc_sheet("인물", S("make", 2)))),
             ("사이드 패널 · 커버", "왼쪽 위 ≡로 연다 (반대 색 띠)", "하는 일: 프로젝트 안 어디로든 간다", "찾기 · 4곳 · 문서 목록 · 설정", scr_overview(overlay=drawer("개요")))]
@@ -667,11 +681,11 @@ def ia_board():
     arrow = lambda label: (f'<div style="width: 96px; flex: none; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink2); font-size: 12px; text-align: center">'
                            f'{ic("chevr", 30, 2)}<span>{label}</span></div>')
     dests = [
-        (box("개요", "이 프로젝트에 무엇이 있고 어디로 갈지", "이어 쓰기", ["찾기(이름·본문)", "이어 쓰기", "분류 목록(설정 화면처럼): 원고·인물·용어·설정·노드", "보관한 문서"], 240),
+        (box("개요", "이 프로젝트에 무엇이 있고 어디로 갈지", "이어 쓰기", ["찾기(이름·본문)", "이어 쓰기", "분류 목록(설정 화면처럼): 원고·인물·국가·세력·장소·용어·노드 · 분류 추가", "보관한 문서"], 240),
          [sub("분류 페이지", "가나다 색인 · 분류 안 찾기 · 오른쪽 아래 떠 있는 + = 새 문서 · 원고·노드는 그 탭으로", 240), sub("새 문서 시트", "이름만 쓰고 만들기 → 세부 페이지", 240)]),
         (box("원고", "장을 고르고 쓴다", "새 장", ["장 목록(분기 표시)", "장을 누르면 에디터"], 240),
          [sub("에디터", "대사(화자 프로필)·지침(첨부)·장면 / 밀거나 길게 눌러 고치기 · 주 버튼: 보내기", 240)]),
-        (box("노드", "문서 사이 관계를 보고 잇는다", "선 잇기", ["화면보다 큰 캔버스, 끌어 이동 · 오므려 전체", "노드 = 장·인물·용어·설정·분기점·각주", "노드를 누르면 선택 막대"], 240),
+        (box("노드", "문서 사이 관계를 보고 잇는다", "선 잇기", ["화면보다 큰 캔버스, 끌어 이동 · 오므려 전체", "노드 = 장·위키 문서·분기점·각주", "노드를 누르면 선택 막대"], 240),
          [sub("선택 막대", "열기 · 선 잇기 · 각주 · 분기점", 240), sub("관계 이름 시트", "선 위에 보일 이름", 240)]),
         (box("위키", "설정을 찾고 고친다", "찾기", ["찾기(이름·본문) · 분류 칩", "카드 목록"], 240),
          [sub("세부", "인포박스 · 번호 섹션 · 각주 · 관계(행) · 주 버튼: 편집", 240)]),
