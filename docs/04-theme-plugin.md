@@ -15,7 +15,7 @@
 | `icon-pack` | 캐릭터 기본 아이콘·노드 아이콘 (SVG/PNG) | 나중 |
 
 ## 3. 패키지 형식 `.cvlx`
-`.cvl`과 같은 zip 규칙 (첫 엔트리 `mimetype` = `application/vnd.civilight.plugin+zip`).
+`.cvlt`과 같은 zip 규칙 (첫 엔트리 `mimetype` = `application/vnd.civilight.plugin+zip`).
 ```
 mimetype
 plugin.json        # id, type, name, version, minAppSchema

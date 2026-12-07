@@ -13,7 +13,7 @@ build-logic/convention/      # 공통 Gradle 설정 (android-library, compose, f
 
 core/
   model/          # 순수 Kotlin 데이터 타입 (Page, Scenario, Block, MapGraph, ThemeTokens …)
-  format/         # .cvl 읽기/쓰기, manifest, 마이그레이션 (순수 JVM, 테스트 집중)
+  format/         # .cvlt 읽기/쓰기, manifest, 마이그레이션 (순수 JVM, 테스트 집중)
   data/           # 저장소(Repository) — 작업본 폴더 ↔ 모델, SAF 연동
   plugin/         # 플러그인(.cvlx / theme.json) 검증·설치·목록
   designsystem/   # 토큰 → MaterialExpressiveTheme, 공용 컴포넌트(블록, 카드, 인포박스, 캐릭터 아바타)
@@ -57,7 +57,7 @@ feature/
 
 ## 3. 데이터 흐름
 - 단방향: `Repository(Flow) → ViewModel(UiState) → Composable`, 이벤트는 반대로.
-- 프로젝트를 열면 `.cvl`을 앱 내부 작업 폴더로 풀고, 편집은 항목 파일 단위로 즉시 저장, "저장/내보내기" 때 `.cvl`로 묶어 원래 URI에 쓴다.
+- 프로젝트를 열면 `.cvlt`을 앱 내부 작업 폴더로 풀고, 편집은 항목 파일 단위로 즉시 저장, "저장/내보내기" 때 `.cvlt`로 묶어 원래 URI에 쓴다.
 - 테마: `core:plugin` → `ThemeRepository: StateFlow<ThemeTokens>` → `CivilightTheme`. 재시작 없이 반영.
 
 ## 4. 에이전트 작업 단위

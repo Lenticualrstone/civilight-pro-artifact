@@ -1,9 +1,9 @@
-# 03 · 파일 형식 `.cvl` (제안)
+# 03 · 파일 형식 `.cvlt`
 
 Civilight Pro의 프로젝트(세계관) 파일. **zip 컨테이너 + 독자 확장자 + 내부 계층 구조.**
 EPUB(OCF), OpenDocument, OpenRaster(.ora)처럼 "zip 안에 mimetype + manifest + 리소스"를 두는 검증된 방식을 그대로 따른다.
 
-> 확장자 후보: `.cvl` (Civilight) / `.civp`. 짧고 다른 형식과 겹치지 않는 이름을 고른다. 최종 결정은 사용자.
+> 확장자: **`.cvlt`** (사용자 결정, 2026-12-07). 후보였던 `.cvl`·`.civp`는 쓰지 않는다.
 
 ## 1. 컨테이너 규칙 (OCF/ORA 방식 채용)
 
@@ -30,7 +30,7 @@ scenarios/                       # 채팅형 시나리오
     blocks.jsonl                 # 블록 1줄 1개 (대사/지침/장면), 추가·수정에 강함
 maps/                            # 노드 마인드맵
   <map-id>.canvas                # 순수 JSON Canvas 1.0
-  <map-id>.cvl.json              # 사이드카: 노드 id별 Civilight 정보(역할, 연결 페이지 id)
+  <map-id>.cvlt.json              # 사이드카: 노드 id별 Civilight 정보(역할, 연결 페이지 id)
 thumbnail.png                    # ≤256px 미리보기 (OpenRaster 방식)
 media/                           # 이미지·오디오 원본
   <sha256>.<ext>
@@ -63,7 +63,7 @@ trash/                           # 아카이브/휴지통 (선택)
 순서는 `scenario.json`의 `order` 배열이 정한다 (블록 이동 시 파일 전체를 다시 쓰지 않기 위함).
 
 ### 마인드맵 (`maps/<id>.canvas`)
-[JSON Canvas 1.0](https://jsoncanvas.org) 구조(`nodes[]`, `edges[]`, 엣지 `label`)를 **그대로** 쓴다. JSON Canvas에는 확장 규칙이 없으므로 Civilight 전용 정보는 `.canvas` 안에 넣지 않고 **사이드카 `<map-id>.cvl.json`**에 노드/엣지 id로 묶어 둔다.
+[JSON Canvas 1.0](https://jsoncanvas.org) 구조(`nodes[]`, `edges[]`, 엣지 `label`)를 **그대로** 쓴다. JSON Canvas에는 확장 규칙이 없으므로 Civilight 전용 정보는 `.canvas` 안에 넣지 않고 **사이드카 `<map-id>.cvlt.json`**에 노드/엣지 id로 묶어 둔다.
 - 노드 `type: "file"` → `file: "pages/characters/chr_….json"` 로 프로젝트 내부 페이지와 연결
 - 사이드카 `{"nodes": {"<nodeId>": {"role": "footnote" | "branch" | "page", "pageId": "…"}}}`
 - 관계 라벨: 엣지의 `label`
@@ -79,6 +79,6 @@ trash/                           # 아카이브/휴지통 (선택)
 
 ## 5. Android 연동
 - 열기/저장: Storage Access Framework (`ACTION_OPEN_DOCUMENT`, `ACTION_CREATE_DOCUMENT`) — 권한 없이 사용자 선택 파일 접근.
-- 앱 내부 작업본은 압축을 푼 폴더(빠른 편집), 저장/내보내기 때 `.cvl`로 묶는다.
+- 앱 내부 작업본은 압축을 푼 폴더(빠른 편집), 저장/내보내기 때 `.cvlt`로 묶는다.
 - 인텐트 필터: `content://`에서는 확장자 패턴 매칭이 동작하지 않으므로, ACTION_VIEW에 독자 MIME `application/vnd.civilight.project+zip` **와** `application/zip`, `application/octet-stream`을 함께 등록하고, 연 뒤 `mimetype` 엔트리로 판별한다.
 - `ACTION_CREATE_DOCUMENT`는 덮어쓰지 않는다(같은 이름은 "name(1)"). 한 번 연 파일은 `takePersistableUriPermission`으로 기억해 그 URI에 다시 저장.
