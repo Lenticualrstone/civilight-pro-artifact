@@ -16,11 +16,11 @@ FEATS = [
 
 def main_board():
     W, H = 1280, 760
-    tiles = "".join(f"""<a href="{fid}/Components.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf); color: var(--ink); text-decoration: none; min-height: 120px">
+    tiles = "".join(f"""<div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf); color: var(--ink); min-height: 120px">
       <span style="font: 600 12px/1 {SANS}; color: var(--ink2)">페이지 {n}</span>
       <span style="font: 700 18px/1.3 {SERIF}">{t}</span>
       <span style="font-size: 13px; line-height: 1.5; color: var(--ink2)">{d}</span>
-      <span style="margin-top: auto; font-size: 13px; font-weight: 600; color: var(--p)">구성 컴포넌트 보기</span></a>"""
+      <span style="margin-top: auto; font-size: 13px; font-weight: 600; color: var(--ink2)">위 페이지 목록에서 「{n} · {t}」</span></div>"""
                     for fid, n, t, d in FEATS)
     sw = lambda v, label: f'<div style="display: flex; flex-direction: column; gap: 4px; align-items: center; font-size: 11px; color: var(--ink2)"><span style="width: 44px; height: 30px; border-radius: 8px; background: var({v}); border: 1px solid var(--line)"></span>{label}</div>'
     swatches = "".join(sw(v, l) for v, l in (("--bg", "바탕"), ("--surf", "표면"), ("--sc", "컨테이너"), ("--line", "머리카락 선"), ("--ink2", "보조 글자"), ("--ink", "글자"), ("--inv", "반대 색 띠"), ("--p", "주색"), ("--pc", "선택 바탕"), ("--mark", "표식(금)")))
