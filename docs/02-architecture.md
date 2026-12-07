@@ -44,7 +44,7 @@ feature/
 ## 2. 기능별 채용 출처
 | 기능 | 채용 (라이선스) | 직접 만들 것 |
 | --- | --- | --- |
-| 적응형 내비게이션 | `NavigationSuiteScaffold`, `ShortNavigationBar`, `WideNavigationRail` (Apache-2.0) | 독바 ↔ 사이드 패널 목적지 구성 |
+| 적응형 내비게이션 | `ModalNavigationDrawer`, `PermanentNavigationDrawer` (Apache-2.0) | 사이드 패널 하나: 커버는 덮개(≡), 넓은 화면은 고정. 독바 없음 |
 | 목록-상세 | `ListDetailPaneScaffold`, `SupportingPaneScaffold` (Apache-2.0) | — |
 | 폴더블 자세 | `currentWindowAdaptiveInfoV2()`, `collectFoldingFeaturesAsState()` | 테이블탑 분할 레이아웃 |
 | 채팅형 에디터 | Jetchat `Conversation.kt` / `UserInput.kt` (Apache-2.0) 복사·각색 | 3모드 입력, 화자 선택, 스와이프 → 입력란 수정 |

@@ -49,20 +49,28 @@
    "y": 0,
    "w": 1720,
    "h": 860,
-   "title": "화면 구조 · 서재 / 프로젝트 안 독 4칸 · 이동 규칙",
+   "title": "화면 구조 · 서재 / 프로젝트 안 사이드 패널 · 이동 규칙",
    "page": "flow"
   },
   "flow/Screens.dc.html": {
    "x": 0,
    "y": 980,
-   "w": 2284,
+   "w": 2720,
    "h": 1132,
-   "title": "새로 생긴 화면 · 서재 · 개요(빈/채움) · 개요 펼침",
+   "title": "새로 생긴 화면 · 서재 · 개요(빈/채움) · 사이드 패널 · 개요 펼침",
+   "page": "flow"
+  },
+  "flow/Composer.dc.html": {
+   "x": 0,
+   "y": 2232,
+   "w": 1784,
+   "h": 572,
+   "title": "입력란 · 대사=프로필 / 지침=첨부 / 장면=넓게",
    "page": "flow"
   },
   "flow/Task1.dc.html": {
    "x": 0,
-   "y": 2232,
+   "y": 2924,
    "w": 2006,
    "h": 957,
    "title": "과업 1 · 새 세계관 → 인물 추가 → 첫 장면 (6번)",
@@ -70,7 +78,7 @@
   },
   "flow/Task2.dc.html": {
    "x": 0,
-   "y": 3309,
+   "y": 4001,
    "w": 1100,
    "h": 957,
    "title": "과업 2 · 다음 날 이어 쓰기 (1번)",
@@ -78,23 +86,23 @@
   },
   "flow/Task3.dc.html": {
    "x": 0,
-   "y": 4386,
+   "y": 5078,
    "w": 1681,
    "h": 957,
-   "title": "과업 3 · 쓰다가 설정 찾아보기 (4번)",
+   "title": "과업 3 · 쓰다가 설정 찾아보기 (3번 + 뒤로)",
    "page": "flow"
   },
   "flow/Task4.dc.html": {
    "x": 0,
-   "y": 5463,
-   "w": 2006,
+   "y": 6155,
+   "w": 2331,
    "h": 957,
-   "title": "과업 4 · 관계 잇기 (5번)",
+   "title": "과업 4 · 관계 잇기 (6번)",
    "page": "flow"
   },
   "flow/Task5.dc.html": {
    "x": 0,
-   "y": 6540,
+   "y": 7232,
    "w": 1100,
    "h": 957,
    "title": "과업 5 · 테마 바꾸기 (3번)",
@@ -329,6 +337,7 @@
  "order": [
   "flow/Structure.dc.html",
   "flow/Screens.dc.html",
+  "flow/Composer.dc.html",
   "flow/Task1.dc.html",
   "flow/Task2.dc.html",
   "flow/Task3.dc.html",

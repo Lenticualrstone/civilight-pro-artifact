@@ -13,7 +13,7 @@
       "primaryContainer": {
         "$type": "color",
         "$value": "{palette.violet.light.3}",
-        "$description": "선택 표시(모드 칩·독바 선택)"
+        "$description": "선택 표시(모드 칩·사이드 패널 선택)"
       },
       "onPrimaryContainer": {
         "$type": "color",
@@ -46,7 +46,7 @@
       "primaryContainer": {
         "$type": "color",
         "$value": "{palette.violet.dark.3}",
-        "$description": "선택 표시(모드 칩·독바 선택)"
+        "$description": "선택 표시(모드 칩·사이드 패널 선택)"
       },
       "onPrimaryContainer": {
         "$type": "color",

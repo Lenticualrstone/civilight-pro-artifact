@@ -1,6 +1,6 @@
 {
   "surfaceMap": {
-    "$description": "시안 가 확정(2026-12-07): 장면 블록과 navigation(커버 독바 + 넓은 화면 사이드 패널)만 반대 색 띠. 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠",
+    "$description": "시안 가 확정(2026-12-07): 장면 블록과 navigation(사이드 패널. 독 없음)만 반대 색 띠. 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠",
     "light": {
       "topBar": {
         "$type": "surfaceRole",

@@ -63,7 +63,7 @@ def build_canvas(titles):
     if (ROOT / "flow" / "Structure.dc.html").exists():
         pages.insert(0, {"id": "flow", "name": "★ 화면 구조 · 과업 흐름"})
         y = 0
-        for name in ["Structure", "Screens", "Task1", "Task2", "Task3", "Task4", "Task5"]:
+        for name in ["Structure", "Screens", "Composer", "Task1", "Task2", "Task3", "Task4", "Task5"]:
             k = f"flow/{name}.dc.html"
             fw, fh = preview_size(ROOT / k)
             boards[k] = {"x": 0, "y": y, "w": fw, "h": fh, "title": _flow.TITLES[k], "page": "flow"}
