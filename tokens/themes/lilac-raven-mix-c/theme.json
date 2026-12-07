@@ -1,0 +1,22 @@
+{
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.lilac-raven.mix-c",
+    "type": "theme",
+    "name": {
+      "ko": "라일락 레이븐 · 시안 다",
+      "en": "Lilac Raven · Draft C"
+    },
+    "version": "0.1.0",
+    "experimental": true,
+    "description": "배치 시안 다: 원고는 희게, 도구(상단 바·입력란·독바)는 검게",
+    "draft": {
+      "group": "라일락 레이븐 배치 시안",
+      "label": "다 · 흰 원고 + 검은 도구(상단 바·입력란·독바)"
+    }
+  },
+  "extends": "lilac-raven",
+  "modules": {
+    "surfaces": "surfaces.json"
+  }
+}

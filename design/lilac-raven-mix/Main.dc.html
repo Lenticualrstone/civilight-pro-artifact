@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>라일락 레이븐 배치 시안</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&amp;family=Noto+Serif+KR:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{page.page}}; color: {{page.fg}}; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: {{top.fill}}; color: {{top.fg}}; border-bottom: 1px solid {{top.border}}">
+    <h1 style="margin: 0; font: 700 18px/1.3 'Noto Serif KR', serif">유리등 항로</h1>
+    <button type="button" style="border: 0; background: transparent; color: {{top.acc}}; font-size: 14px; font-weight: 600; padding: 10px 4px">편집</button>
+  </header>
+  <main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 12px; min-height: 0">
+    <article style="background: {{card.fill}}; color: {{card.fg}}; border: 1px solid {{card.border}}; border-radius: 16px; padding: 14px 16px">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div style="width: 42px; height: 52px; border-radius: 10px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px {{card.line2}}; font: 700 20px/1 'Noto Serif KR', serif">에</div>
+        <div style="flex: 1">
+          <h2 style="margin: 0; font: 700 18px/1.3 'Noto Serif KR', serif">에델 로웰</h2>
+          <div style="font-size: 12px; color: {{card.fgv}}">인물 · 「밤까마귀」</div>
+        </div>
+        <svg role="img" aria-label="북마크됨" width="22" height="22" viewBox="0 0 24 24" fill="{{card.mark}}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>
+      </div>
+      <div style="height: 1px; background: {{card.line}}; margin: 12px 0"></div>
+      <div style="display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px">
+        <span style="color: {{card.fgv}}">소속</span><b>회색 등불 사무소</b>
+        <span style="color: {{card.fgv}}">나이</span><b>24</b>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.75">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.<sup style="color: {{card.acc}}; font-weight: 700; font-size: 11px; margin-left: 2px">1</sup></p>
+    </article>
+    <div style="display: flex; gap: 10px; align-items: baseline; padding: 10px {{scene.pad}}; background: {{scene.fill}}; color: {{scene.fg}}; border-top: 1px solid {{scene.edge}}; border-bottom: 1px solid {{scene.edge}}; border-radius: {{scene.radius}}">
+      <span style="font-size: 11px; font-weight: 600; color: {{scene.fgv}}">S#3</span>
+      <span style="font: 700 15px/1.5 'Noto Serif KR', serif">비 내리는 밤, 시계탑 아래</span>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <div style="flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px {{page.acc}}; font: 700 14px/1 'Noto Serif KR', serif">에</div>
+      <div style="font-size: 14px; line-height: 1.55"><div style="font-weight: 700; font-size: 13px">에델</div>등불이 꺼지기 전에 이야기를 끝내죠.</div>
+    </div>
+    <div style="margin-left: 46px; padding: 9px 13px; border: 1px dashed {{page.line2}}; border-radius: 14px; color: {{page.fgv}}; font-size: 13px; line-height: 1.5">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
+    <div style="display: flex; gap: 10px">
+      <div style="flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px {{page.line2}}; font: 700 14px/1 'Noto Serif KR', serif">하</div>
+      <div style="font-size: 14px; line-height: 1.55"><div style="font-weight: 700; font-size: 13px">하람</div>시계탑 종이 아직 세 번 남았어요.</div>
+    </div>
+  </main>
+  <div style="padding: 0 16px 10px">
+    <div style="display: flex; align-items: center; gap: 6px; background: {{comp.fill}}; color: {{comp.fg}}; border: 1px solid {{comp.border}}; border-radius: 999px; padding: 5px">
+      <button type="button" aria-label="화자 바꾸기: 에델" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: {{comp.fg}}; box-shadow: inset 0 0 0 1.5px {{comp.acc}}; font: 700 14px/1 'Noto Serif KR', serif">에</button>
+      <div style="display: flex; gap: 2px; flex: 1">
+        <button type="button" style="border: 0; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600; background: {{comp.sel}}; color: {{comp.selOn}}">대사</button>
+        <button type="button" style="border: 0; border-radius: 999px; padding: 8px 12px; font-size: 13px; background: transparent; color: {{comp.fgv}}">지침</button>
+        <button type="button" style="border: 0; border-radius: 999px; padding: 8px 12px; font-size: 13px; background: transparent; color: {{comp.fgv}}">장면</button>
+      </div>
+      <button type="button" aria-label="보내기" style="width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: {{comp.acc}}; color: {{comp.accOn}}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+  <nav aria-label="주 메뉴" style="display: flex; justify-content: space-around; padding: 8px 12px 14px; background: {{dock.fill}}; color: {{dock.fgv}}; border-top: 1px solid {{dock.border}}">
+    <a href="#" style="padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; background: {{dock.sel}}; color: {{dock.selOn}}">홈</a>
+    <a href="#" style="padding: 10px 12px; font-size: 13px; text-decoration: none; color: {{dock.fgv}}">라이브러리</a>
+    <a href="#" style="padding: 10px 12px; font-size: 13px; text-decoration: none; color: {{dock.fgv}}">아카이브</a>
+    <a href="#" style="padding: 10px 12px; font-size: 13px; text-decoration: none; color: {{dock.fgv}}">설정</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"draft":{"editor":"enum","options":["가","나","다"],"default":"가","section":"시안"},"accent":{"editor":"boolean","default":false,"section":"시안"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const draft = this.props.draft ?? '가';
+    const accent = this.props.accent ?? false;
+    const TONE = {
+      w: { page: '#f9f9f9', surf: '#fcfcfc', fill: '#fcfcfc', fg: '#202020', fgv: '#646464', line: '#d9d9d9', line2: '#bbbbbb' },
+      b: { page: '#111111', surf: '#191919', fill: '#111111', fg: '#eeeeee', fgv: '#b4b4b4', line: '#3a3a3a', line2: '#606060' }
+    };
+    const ACC = {
+      w: accent ? { acc: '#4B3AA6', accOn: '#fcfcfc', sel: '#F1EEFB', selOn: '#2E2075', mark: '#B38C5F' }
+                : { acc: '#202020', accOn: '#fcfcfc', sel: '#e8e8e8', selOn: '#202020', mark: '#646464' },
+      b: accent ? { acc: '#C4B8F4', accOn: '#1E1A36', sel: '#251F3D', selOn: '#E6E0FF', mark: '#B38C5F' }
+                : { acc: '#eeeeee', accOn: '#111111', sel: '#2a2a2a', selOn: '#eeeeee', mark: '#b4b4b4' }
+    };
+    const PLACE = {
+      '가': { scene: 1, dock: 1 },
+      '나': { card: 1, comp: 1 },
+      '다': { top: 1, comp: 1, dock: 1 }
+    };
+    const base = draft === '나' ? 'b' : 'w';
+    const other = base === 'w' ? 'b' : 'w';
+    const inv = PLACE[draft] || {};
+    const ctx = (t) => ({ ...TONE[t], ...ACC[t] });
+    const part = (p, normalFill, normalBorder) => {
+      const isInv = !!inv[p];
+      const c = ctx(isInv ? other : base);
+      return { ...c, fill: isInv ? c.fill : normalFill, border: isInv ? c.fill : normalBorder };
+    };
+    const P = ctx(base);
+    const scene = part('scene', 'transparent', P.line2);
+    return {
+      page: P,
+      top: part('top', P.page, P.line),
+      card: part('card', P.surf, P.line),
+      scene: { ...scene, edge: inv.scene ? scene.fill : P.line2, radius: inv.scene ? '4px' : '0', pad: inv.scene ? '14px' : '2px' },
+      comp: part('comp', P.surf, P.line2),
+      dock: part('dock', P.surf, P.line)
+    };
+  }
+}
+</script>
+</body>
+</html>

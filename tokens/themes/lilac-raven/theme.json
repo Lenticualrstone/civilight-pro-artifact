@@ -7,16 +7,26 @@
       "ko": "라일락 레이븐",
       "en": "Lilac Raven"
     },
-    "version": "0.4.0",
+    "version": "0.5.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
-    "description": "탐정 캐릭터 일러스트에서: 먹 흑백(mono-ink) 위에 바이올렛 잉크(주) + 금장(표식) 강조 층"
+    "description": "탐정 캐릭터 일러스트에서: 먹 흑백 + 바이올렛(주)·금장(표식). 시안 작업 중에는 라이트/다크 구분 없이 흑백 동시 사용(혼합 모드)",
+    "experimental": true,
+    "draft": {
+      "group": "라일락 레이븐 배치 시안",
+      "label": "가 · 흰 종이 + 검은 띠(장면·독바)"
+    }
   },
   "extends": "mono-ink",
   "modules": {
     "palette": "accent.json",
     "accentRoles": "accent-roles.json",
+    "mixed": "mixed.json",
+    "surfaces": "surfaces.json",
     "effects": "effects.json",
     "fontPreset": "@fonts/presets/myeongjo-heading.json"
-  }
+  },
+  "modes": [
+    "mixed"
+  ]
 }

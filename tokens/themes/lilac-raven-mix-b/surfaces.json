@@ -1,0 +1,30 @@
+{
+  "surfaceMap": {
+    "mixed": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "card": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "composer": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      }
+    }
+  }
+}

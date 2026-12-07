@@ -18,7 +18,7 @@
 | 선택 표시 `primaryContainer` | N4 | N4 |
 | 반전 면 `inverseSurface` | N12 — 스낵바 같은 작고 일시적인 것에만 | N12 |
 
-반전 블록(검은 앱바·장면 띠)·글래스는 쓰지 않는다. 면 배치는 `_base`의 전부 `surface`.
+이 테마에는 반전 블록·글래스가 없다. 면 배치는 `_base`의 전부 `surface`.
 
 ## 고치는 법
 회색 값은 `neutral.json`, 어느 단계를 어디에 쓸지는 `light.json`/`dark.json`. 고친 뒤 `python3 tools/theme/build.py`.

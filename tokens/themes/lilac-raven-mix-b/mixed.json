@@ -1,0 +1,87 @@
+{
+  "schemes": {
+    "mixed": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.9}",
+        "$description": "버튼·보내기·화자 링·링크·각주 번호"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.on}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.3}",
+        "$description": "선택 표시"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.11}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.12}",
+        "$description": "제목·장면 글자 — 회색"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.1}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.light}",
+        "$description": "표식 전용. 흰 면·검은 면 양쪽에서 읽히는 금색"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.onLight}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.1}"
+      },
+      "onBackground": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.12}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.2}"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.3}"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.12}"
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.11}"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.8}"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "{palette.gray.dark.6}"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}",
+        "$description": "반대편 면: 흰 면"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.violet.light.9}"
+      }
+    }
+  }
+}

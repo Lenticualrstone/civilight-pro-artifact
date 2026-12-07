@@ -1,0 +1,15 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-07T09:30:30Z"},"title":"라일락 레이븐 배치 시안 (흑백 먼저 + 강조)","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"가 · 흰 종이 + 검은 띠 — 흑백만"},
+"b-mono.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"나 · 검은 바탕 + 흰 원고 — 흑백만"},
+"c-mono.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"다 · 흰 원고 + 검은 도구 — 흑백만"},
+"a-accent.dc.html":{"x":0,"y":1220,"w":390,"h":844,"title":"가 · 흰 종이 + 검은 띠 — 강조 추가"},
+"b-accent.dc.html":{"x":470,"y":1220,"w":390,"h":844,"title":"나 · 검은 바탕 + 흰 원고 — 강조 추가"},
+"c-accent.dc.html":{"x":940,"y":1220,"w":390,"h":844,"title":"다 · 흰 원고 + 검은 도구 — 강조 추가"}
+},
+"order":["Main.dc.html","b-mono.dc.html","c-mono.dc.html","a-accent.dc.html","b-accent.dc.html","c-accent.dc.html"],
+"notes":{
+"row1":{"x":0,"y":-300,"text":"1. 흑백만 — 배치 먼저 보기","kind":"title1","maxW":1330},
+"row2":{"x":0,"y":940,"text":"2. 강조 추가 — 바이올렛(동작) + 금색(표식)","kind":"title1","maxW":1330}
+},
+"designSystems":[]}

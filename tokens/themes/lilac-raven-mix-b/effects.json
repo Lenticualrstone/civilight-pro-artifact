@@ -1,0 +1,15 @@
+{
+  "effects": {
+    "mixed": {
+      "glow": {
+        "$type": "gradient",
+        "$value": [
+          "{palette.violet.dark.11}",
+          "{palette.violet.glow}",
+          "{palette.gray.dark.1}"
+        ],
+        "$description": "화자 전환·저장 순간(0.9초)에만"
+      }
+    }
+  }
+}
