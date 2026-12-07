@@ -7,32 +7,36 @@
  "title": "Civilight Pro 기능별 시안 (라일락 레이븐)",
  "launch": {
   "view": "canvas",
-  "page": "overview"
+  "page": "flow"
  },
  "pages": [
+  {
+   "id": "flow",
+   "name": "★ 화면 구조 · 과업 흐름"
+  },
   {
    "id": "overview",
    "name": "0 · 개요"
   },
   {
    "id": "home",
-   "name": "1 · 홈 · 라이브러리 · 아카이브"
+   "name": "1 · 홈 · 라이브러리 · 아카이브 (이전 시안)"
   },
   {
    "id": "editor",
-   "name": "2 · 채팅형 시나리오 에디터"
+   "name": "2 · 채팅형 시나리오 에디터 (이전 시안)"
   },
   {
    "id": "map",
-   "name": "3 · 노드 마인드맵"
+   "name": "3 · 노드 마인드맵 (이전 시안)"
   },
   {
    "id": "wiki",
-   "name": "4 · 위키형 페이지"
+   "name": "4 · 위키형 페이지 (이전 시안)"
   },
   {
    "id": "file",
-   "name": "5 · 파일 구조 .cvl"
+   "name": "5 · 파일 구조 .cvl (이전 시안)"
   },
   {
    "id": "theme",
@@ -40,6 +44,62 @@
   }
  ],
  "boards": {
+  "flow/Structure.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1720,
+   "h": 860,
+   "title": "화면 구조 · 서재 / 프로젝트 안 독 4칸 · 이동 규칙",
+   "page": "flow"
+  },
+  "flow/Screens.dc.html": {
+   "x": 0,
+   "y": 980,
+   "w": 2284,
+   "h": 1132,
+   "title": "새로 생긴 화면 · 서재 · 개요(빈/채움) · 개요 펼침",
+   "page": "flow"
+  },
+  "flow/Task1.dc.html": {
+   "x": 0,
+   "y": 2232,
+   "w": 2006,
+   "h": 957,
+   "title": "과업 1 · 새 세계관 → 인물 추가 → 첫 장면 (6번)",
+   "page": "flow"
+  },
+  "flow/Task2.dc.html": {
+   "x": 0,
+   "y": 3309,
+   "w": 1100,
+   "h": 957,
+   "title": "과업 2 · 다음 날 이어 쓰기 (1번)",
+   "page": "flow"
+  },
+  "flow/Task3.dc.html": {
+   "x": 0,
+   "y": 4386,
+   "w": 1681,
+   "h": 957,
+   "title": "과업 3 · 쓰다가 설정 찾아보기 (4번)",
+   "page": "flow"
+  },
+  "flow/Task4.dc.html": {
+   "x": 0,
+   "y": 5463,
+   "w": 2006,
+   "h": 957,
+   "title": "과업 4 · 관계 잇기 (5번)",
+   "page": "flow"
+  },
+  "flow/Task5.dc.html": {
+   "x": 0,
+   "y": 6540,
+   "w": 1100,
+   "h": 957,
+   "title": "과업 5 · 테마 바꾸기 (3번)",
+   "page": "flow"
+  },
   "Main.dc.html": {
    "x": 0,
    "y": 0,
@@ -267,6 +327,13 @@
   }
  },
  "order": [
+  "flow/Structure.dc.html",
+  "flow/Screens.dc.html",
+  "flow/Task1.dc.html",
+  "flow/Task2.dc.html",
+  "flow/Task3.dc.html",
+  "flow/Task4.dc.html",
+  "flow/Task5.dc.html",
   "Main.dc.html",
   "home/Components.dc.html",
   "home/Cover.dc.html",

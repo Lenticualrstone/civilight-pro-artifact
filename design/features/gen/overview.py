@@ -58,6 +58,20 @@ def build_canvas(titles):
     """titles: {"editor/Cover.dc.html": "커버 · …"}; 있는 파일만 싣는다."""
     pages = [{"id": "overview", "name": "0 · 개요"}] + [{"id": f, "name": f"{n} · {t}"} for f, n, t, _ in FEATS]
     boards, order, notes = {}, [], {}
+    # 화면 구조 · 과업 흐름 (단색, 2026-12-07 사용자 검토 후 새로 둔 페이지)
+    import flow as _flow
+    if (ROOT / "flow" / "Structure.dc.html").exists():
+        pages.insert(0, {"id": "flow", "name": "★ 화면 구조 · 과업 흐름"})
+        y = 0
+        for name in ["Structure", "Screens", "Task1", "Task2", "Task3", "Task4", "Task5"]:
+            k = f"flow/{name}.dc.html"
+            fw, fh = preview_size(ROOT / k)
+            boards[k] = {"x": 0, "y": y, "w": fw, "h": fh, "title": _flow.TITLES[k], "page": "flow"}
+            order.append(k)
+            y += fh + 120
+        for i, pg in enumerate(pages):
+            if pg["id"] in ("home", "editor", "map", "wiki", "file"):
+                pages[i] = {**pg, "name": pg["name"] + " (이전 시안)"}
     mw, mh = preview_size(ROOT / "Main.dc.html")
     boards["Main.dc.html"] = {"x": 0, "y": 0, "w": mw, "h": mh, "title": "개요", "page": "overview", "is_interactive": True}
     order.append("Main.dc.html")
@@ -82,7 +96,7 @@ def build_canvas(titles):
             order.append(k)
             x += w + 80
     canvas = {"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-07T10:15:00Z"}, "title": "Civilight Pro 기능별 시안 (라일락 레이븐)",
-              "launch": {"view": "canvas", "page": "overview"}, "pages": pages, "boards": boards, "order": order, "notes": notes, "designSystems": []}
+              "launch": {"view": "canvas", "page": "flow" if (ROOT / "flow" / "Structure.dc.html").exists() else "overview"}, "pages": pages, "boards": boards, "order": order, "notes": notes, "designSystems": []}
     (ROOT / "canvas.json").write_text(json.dumps(canvas, ensure_ascii=False, indent=1), encoding="utf-8")
     return canvas
 

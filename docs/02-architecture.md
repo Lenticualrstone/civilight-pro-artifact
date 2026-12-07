@@ -22,7 +22,7 @@ core/
   testing/        # 테스트 픽스처
 
 feature/
-  home/       {api, impl}   # 홈 · 라이브러리 · 아카이브
+  home/       {api, impl}   # 서재(이어 쓰기·프로젝트 목록·보관) · 프로젝트 개요
   scenario/   {api, impl}   # 채팅형 시나리오 에디터
   mindmap/    {api, impl}   # 노드 마인드맵 + 노드형 파일 탐색
   wiki/       {api, impl}   # 카드 목록 + 세부 페이지
