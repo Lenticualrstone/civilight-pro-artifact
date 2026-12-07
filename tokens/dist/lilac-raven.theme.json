@@ -119,7 +119,7 @@
     "name": "명조 제목 + 프리텐다드 본문"
   },
   "surfaceMap": {
-    "$description": "화면 부분별 면: surface(일반) | container(옅은 면) | inverse(반전) | glass(흰 서리유리) | glassInverse(검은 서리유리). glass류는 effects.<mode>.backdrop 필요",
+    "$description": "시안 가 확정(2026-12-07): 흰 종이 바탕, 검은 면은 장면 블록·독바 두 곳만",
     "light": {
       "topBar": {
         "$type": "surfaceRole",
@@ -207,15 +207,11 @@
       "ko": "라일락 레이븐",
       "en": "Lilac Raven"
     },
-    "version": "0.5.0",
+    "version": "0.6.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
-    "description": "탐정 캐릭터 일러스트에서: 먹 흑백 + 바이올렛(주)·금장(표식). 시안 작업 중에는 라이트/다크 구분 없이 흑백 동시 사용(혼합 모드)",
-    "experimental": true,
-    "draft": {
-      "group": "라일락 레이븐 배치 시안",
-      "label": "가 · 흰 종이 + 검은 띠(장면·독바)"
-    }
+    "description": "탐정 캐릭터 일러스트에서: 먹 흑백 + 바이올렛(주)·금장(표식). 흰 종이 위 검은 띠(장면 블록·독바) — 배치 시안 가 확정",
+    "experimental": true
   },
   "palette": {
     "$description": "강조 층 — 캐릭터 색 2개(주 바이올렛 + 표식 금색)만. 바탕·선·글자는 mono-ink의 회색을 그대로 쓴다",

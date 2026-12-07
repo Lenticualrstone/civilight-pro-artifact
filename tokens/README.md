@@ -32,14 +32,14 @@ tokens/
 | `palette.json` (흑백 층은 `neutral.json`, 강조 층은 `accent.json`) | 이름 붙은 원색 | **색을 바꿀 때는 보통 여기만** — 참조하는 모든 역할이 따라 바뀜 |
 | `light.json` / `dark.json` | M3 색 역할(primary, surface …) → `{palette.이름}` | 어떤 원색을 어디에 쓸지 바꿀 때 |
 | `effects.json` | 순간 효과(glow, 0.9초), 장식선(ornament) | 발광 색 조정. 금속·광택 효과는 넣지 않는다 ([디자인 원칙](../docs/01-design-brief.md)) |
-| `surfaces.json` | **면 배치**: 상단 바·내비게이션·장면 블록·인포박스 머리·카드·입력란을 `surface`(일반) / `container`(옅은 면) / `inverse`(반전) / `glass` / `glassInverse` 중 무엇으로 칠할지, 모드별. 기본은 전부 `surface`. 글래스는 쓰지 않는다(검증기 지원만 남김). 반전 배치는 [라일락 레이븐 배치 시안](https://claude.ai/artifact/PhHxFTqUzhHVGazSJZHfZM)에서 검토 중 | 흑백 면 배치 바꾸기 |
+| `surfaces.json` | **면 배치**: 상단 바·내비게이션·장면 블록·인포박스 머리·카드·입력란을 `surface`(일반) / `container`(옅은 면) / `inverse`(반전) / `glass` / `glassInverse` 중 무엇으로 칠할지, 모드별. 기본은 전부 `surface`. 글래스는 쓰지 않는다(검증기 지원만 남김). 반전 면은 흰 종이 위 검은 띠 두 곳까지([라일락 레이븐 배치 시안](https://claude.ai/artifact/PhHxFTqUzhHVGazSJZHfZM) 가 확정) | 흑백 면 배치 바꾸기 |
 | `@fonts/presets/<id>.json` | 글꼴 프리셋 연결 | 글꼴 분위기 바꾸기 |
 
 - 필수 색 역할 19개(`outlineVariant` = 머리카락 선, `inverseSurface`·`inverseOnSurface`·`inversePrimary` = 반전 면 포함)가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
 - `extends`: 다른 테마를 물려받고, `modules`에 적은 것만 덮어쓴다. 예) 기본 테마를 물려받아 `palette.json`만 다른 테마.
-- **모드**: 기본은 `light`·`dark` 둘 다. `theme.json`의 `modes`로 바꿀 수 있지만, 둘 다가 아니면 `plugin.experimental: true`일 때만 허용(경고). 예: 라일락 레이븐(시안 작업 중)의 `mixed`. 실험 테마 `lilac-raven-glass`는 기각되어 삭제, 커밋 `ddc6e70`에 기록.
+- **모드**: 기본은 `light`·`dark` 둘 다. `theme.json`의 `modes`로 바꿀 수 있지만, 둘 다가 아니면 `plugin.experimental: true`일 때만 허용(경고). 예: 라일락 레이븐(실험, 시안 작업 중)의 `mixed`. 실험 테마 `lilac-raven-glass`는 기각되어 삭제, 커밋 `ddc6e70`에 기록.
 - **글래스**: `effects.<모드>.glass`/`glassInverse`(`tint` 8자리 hex, `border`, `blur`)와 비쳐 보일 배경 `effects.<모드>.backdrop`(`base`, `art`, `shapes`, `frame`)이 필요. 대비는 배경과 합성한 최악값으로 검사. 광택·반사 효과는 넣지 않는다.
-- **반전 면**: 라이트에서는 검은 면, 다크에서는 흰 면. 넓은 면에 여러 곳 동시에 쓰는 배치는 기각(v0.3.0). 어디에 쓸지는 시안에서 고르는 중.
+- **반전 면**: 라이트에서는 검은 면, 다크에서는 흰 면. 쓸 때는 흰 종이 위 검은 띠 두 곳까지(라일락 레이븐: 장면 블록·독바). 4곳을 한꺼번에 쓴 v0.3.0 배치는 기각.
 - `@`로 시작하는 경로는 `tokens/` 기준 공용 모듈이다.
 
 ## 글꼴
