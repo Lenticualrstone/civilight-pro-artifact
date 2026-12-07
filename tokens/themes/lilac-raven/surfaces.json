@@ -1,0 +1,41 @@
+{
+  "surfaceMap": {
+    "$description": "흑백 동시 사용. 라이트: 회색 종이 위에 검은 상단 바·독바·장면 띠·인포박스 머리 (포스터의 검은 액자, 배너). 다크: 먹색 위에 흰 장면 띠·인포박스 머리, 내비게이션은 눈부심 때문에 일반 면",
+    "light": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      }
+    },
+    "dark": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "container"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      }
+    }
+  }
+}

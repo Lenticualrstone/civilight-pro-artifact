@@ -118,6 +118,45 @@
     "id": "myeongjo-heading",
     "name": "명조 제목 + 프리텐다드 본문"
   },
+  "surfaceMap": {
+    "$description": "흑백 동시 사용. 라이트: 회색 종이 위에 검은 상단 바·독바·장면 띠·인포박스 머리 (포스터의 검은 액자, 배너). 다크: 먹색 위에 흰 장면 띠·인포박스 머리, 내비게이션은 눈부심 때문에 일반 면",
+    "light": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      }
+    },
+    "dark": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "container"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      }
+    }
+  },
   "format": "civilight-theme/2",
   "plugin": {
     "id": "pro.civilight.theme.lilac-raven",
@@ -126,7 +165,7 @@
       "ko": "라일락 레이븐",
       "en": "Lilac Raven"
     },
-    "version": "0.2.0",
+    "version": "0.3.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
     "description": "탐정 캐릭터 일러스트에서: 전역은 포스터의 무채색 종이·먹색, 강조는 바이올렛 잉크·남보라·금장"
@@ -323,6 +362,19 @@
       "outlineVariant": {
         "$type": "color",
         "$value": "#D5D5D5"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "#1A1A1A",
+        "$description": "검은 면 — 외투·검은 배너"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "#EDEDED"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "#C4B8F4"
       }
     },
     "dark": {
@@ -389,6 +441,19 @@
       "outlineVariant": {
         "$type": "color",
         "$value": "#2E2E2E"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "#ECECEC",
+        "$description": "흰 면 — 회색 종이"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "#1A1A1A"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "#4B3AA6"
       }
     }
   },

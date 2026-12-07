@@ -31,10 +31,12 @@ tokens/
 | `palette.json` | 이름 붙은 원색 | **색을 바꿀 때는 보통 여기만** — 참조하는 모든 역할이 따라 바뀜 |
 | `light.json` / `dark.json` | M3 색 역할(primary, surface …) → `{palette.이름}` | 어떤 원색을 어디에 쓸지 바꿀 때 |
 | `effects.json` | 순간 효과(glow, 0.9초), 장식선(ornament) | 발광 색 조정. 금속·광택 효과는 넣지 않는다 ([디자인 원칙](../docs/01-design-brief.md)) |
+| `surfaces.json` | **면 배치**: 상단 바·내비게이션·장면 블록·인포박스 머리를 `surface`(일반) / `container`(옅은 면) / `inverse`(반전) 중 무엇으로 칠할지, 라이트·다크 따로 | 흑백 대비 구성 바꾸기 |
 | `@fonts/presets/<id>.json` | 글꼴 프리셋 연결 | 글꼴 분위기 바꾸기 |
 
-- 필수 색 역할 16개(`outlineVariant` = 머리카락 선 포함)가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
+- 필수 색 역할 19개(`outlineVariant` = 머리카락 선, `inverseSurface`·`inverseOnSurface`·`inversePrimary` = 반전 면 포함)가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
 - `extends`: 다른 테마를 물려받고, `modules`에 적은 것만 덮어쓴다. 예) 기본 테마를 물려받아 `palette.json`만 다른 테마.
+- **반전 면**: 라이트에서는 검은 면, 다크에서는 흰 면. 어디에 쓸지는 `surfaces.json`이 정한다. 기본 테마(시안 A)는 전부 일반 면.
 - `@`로 시작하는 경로는 `tokens/` 기준 공용 모듈이다.
 
 ## 글꼴

@@ -64,6 +64,19 @@
       "outlineVariant": {
         "$type": "color",
         "$value": "{palette.hairlineDark}"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.mist}",
+        "$description": "흰 면 — 회색 종이"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "{palette.raven}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.violetInk}"
       }
     }
   }

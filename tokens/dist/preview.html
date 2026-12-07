@@ -35,81 +35,105 @@ h2{font-size:15px;margin:24px 16px 8px;color:#fff}
 .send{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--onPrimary);font-weight:700}
 .moment{display:flex;align-items:center;gap:8px}.moment small{font-size:11px;color:var(--onSurfaceVariant)}
 .glowbar{width:72px;height:4px;border-radius:999px;background:var(--glow,var(--primary))}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin:-16px -16px 2px;padding:12px 16px;
+  border-radius:20px 20px 0 0;border-bottom:1px solid var(--outlineVariant);font-weight:700;color:var(--secondary)}
+.topbar .acc{font-size:12px;font-weight:600;color:var(--primary)}
+.cardhead.inv,.cardhead.ctr{margin:-12px -14px 0;padding:12px 14px;border-radius:15px 15px 0 0}
+.cardhead.inv .title{color:var(--inverseOnSurface)}.cardhead.inv .sub{color:var(--inverseOnSurface);opacity:.72}
+.cardhead.inv .mono{background:transparent;color:var(--inverseOnSurface);box-shadow:inset 0 0 0 1px var(--inverseOnSurface)}
+.scene.inv{border:0;border-radius:4px;padding:9px 12px;color:var(--inverseOnSurface)}
+.scene.inv .k{color:var(--inverseOnSurface);opacity:.7}
+.dock{display:flex;justify-content:space-around;border-radius:16px;padding:6px;font-size:12px;border:1px solid var(--outlineVariant);color:var(--onSurfaceVariant)}
+.dock span{padding:6px 10px;border-radius:999px}.dock .on{background:var(--primaryContainer);color:var(--onPrimaryContainer);font-weight:600}
+.dock.inv,.topbar.inv{border-color:transparent}
+.dock.inv{color:var(--inverseOnSurface)}.dock.inv .on{background:var(--inversePrimary);color:var(--inverseSurface)}
+.topbar.inv .tt{color:var(--inverseOnSurface)}.topbar.inv .acc{color:var(--inversePrimary)}
+.inv{background:var(--inverseSurface);color:var(--inverseOnSurface)}
+.ctr{background:var(--surfaceContainer)}.srf{background:var(--surface)}
+.topbar.srf{background:transparent}
 .sws{display:flex;gap:4px}.sw{width:28px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.4)}
 </style></head><body><h2>글꼴 카탈로그 (tokens/fonts/catalog.json)</h2><div class='fonts'><div><small>프리텐다드 · OFL-1.1</small><span style="font-family:'Pretendard'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>나눔고딕 · OFL-1.1</small><span style="font-family:'Nanum Gothic'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>본고딕(Noto Sans KR) · OFL-1.1</small><span style="font-family:'Noto Sans KR'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>본명조(Noto Serif KR) · OFL-1.1</small><span style="font-family:'Noto Serif KR'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>나눔명조 · OFL-1.1</small><span style="font-family:'Nanum Myeongjo'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>고운바탕 · OFL-1.1</small><span style="font-family:'Gowun Batang'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div><div><small>Google Sans Flex · OFL-1.1</small><span style="font-family:'Google Sans Flex'">밤까마귀는 등불이 꺼지기 전에 돌아온다. Detective 0123</span></div></div><h2>시빌라이트 기본 <small>(civilight-default)</small></h2><div class='row'>
-<div class="panel" style="--primary:#1C3A94;--onPrimary:#FFFFFF;--primaryContainer:#DFE4F8;--onPrimaryContainer:#031C35;--secondary:#031C35;--onSecondary:#F4F2FA;--tertiary:#5E6678;--onTertiary:#FFFFFF;--background:#F4F2FA;--onBackground:#0B0D12;--surface:#FFFFFF;--surfaceContainer:#ECE9F6;--onSurface:#0B0D12;--onSurfaceVariant:#4A5063;--outline:#C3C8D2;--outlineVariant:#DDE0E8;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Pretendard','Noto Sans KR',sans-serif;--f-body:'Noto Serif KR','Nanum Myeongjo',serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#1C3A94,#5B4FC7,#F4F2FA);--ornament:#DDE0E8">
+<div class="panel" style="--primary:#1C3A94;--onPrimary:#FFFFFF;--primaryContainer:#DFE4F8;--onPrimaryContainer:#031C35;--secondary:#031C35;--onSecondary:#F4F2FA;--tertiary:#5E6678;--onTertiary:#FFFFFF;--background:#F4F2FA;--onBackground:#0B0D12;--surface:#FFFFFF;--surfaceContainer:#ECE9F6;--onSurface:#0B0D12;--onSurfaceVariant:#4A5063;--outline:#C3C8D2;--outlineVariant:#DDE0E8;--inverseSurface:#031C35;--inverseOnSurface:#EEF0F6;--inversePrimary:#AFC0FF;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Pretendard','Noto Sans KR',sans-serif;--f-body:'Noto Serif KR','Nanum Myeongjo',serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#1C3A94,#5B4FC7,#F4F2FA);--ornament:#DDE0E8">
+  <div class="topbar srf"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
   <div class="mode">라이트 · 글꼴: 읽기 명조 (기본)</div>
   <div class="card">
-    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+    <div class="cardhead srf"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
     <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk scene srf"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
   <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
+  <div class="dock srf"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
   <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
-  <div class="sws"><span class="sw" style="background:#1C3A94" title="primary #1C3A94"></span><span class="sw" style="background:#031C35" title="secondary #031C35"></span><span class="sw" style="background:#5E6678" title="tertiary #5E6678"></span><span class="sw" style="background:#F4F2FA" title="background #F4F2FA"></span><span class="sw" style="background:#FFFFFF" title="surface #FFFFFF"></span><span class="sw" style="background:#ECE9F6" title="surfaceContainer #ECE9F6"></span><span class="sw" style="background:#C3C8D2" title="outline #C3C8D2"></span><span class="sw" style="background:#DDE0E8" title="outlineVariant #DDE0E8"></span></div>
+  <div class="sws"><span class="sw" style="background:#1C3A94" title="primary #1C3A94"></span><span class="sw" style="background:#031C35" title="secondary #031C35"></span><span class="sw" style="background:#5E6678" title="tertiary #5E6678"></span><span class="sw" style="background:#F4F2FA" title="background #F4F2FA"></span><span class="sw" style="background:#FFFFFF" title="surface #FFFFFF"></span><span class="sw" style="background:#ECE9F6" title="surfaceContainer #ECE9F6"></span><span class="sw" style="background:#C3C8D2" title="outline #C3C8D2"></span><span class="sw" style="background:#DDE0E8" title="outlineVariant #DDE0E8"></span><span class="sw" style="background:#031C35" title="inverseSurface #031C35"></span></div>
 </div>
-<div class="panel" style="--primary:#AFC0FF;--onPrimary:#031C35;--primaryContainer:#1C3A94;--onPrimaryContainer:#E6EAFF;--secondary:#E4E9FF;--onSecondary:#020E1C;--tertiary:#B1A6FF;--onTertiary:#031C35;--background:#020E1C;--onBackground:#EEF0F6;--surface:#031C35;--surfaceContainer:#0A2747;--onSurface:#EEF0F6;--onSurfaceVariant:#A9B1C4;--outline:#3A4A66;--outlineVariant:#16304F;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Pretendard','Noto Sans KR',sans-serif;--f-body:'Noto Serif KR','Nanum Myeongjo',serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#7F95FF,#B1A6FF,#020E1C);--ornament:#16304F">
+<div class="panel" style="--primary:#AFC0FF;--onPrimary:#031C35;--primaryContainer:#1C3A94;--onPrimaryContainer:#E6EAFF;--secondary:#E4E9FF;--onSecondary:#020E1C;--tertiary:#B1A6FF;--onTertiary:#031C35;--background:#020E1C;--onBackground:#EEF0F6;--surface:#031C35;--surfaceContainer:#0A2747;--onSurface:#EEF0F6;--onSurfaceVariant:#A9B1C4;--outline:#3A4A66;--outlineVariant:#16304F;--inverseSurface:#E4E9FF;--inverseOnSurface:#031C35;--inversePrimary:#1C3A94;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Pretendard','Noto Sans KR',sans-serif;--f-body:'Noto Serif KR','Nanum Myeongjo',serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#7F95FF,#B1A6FF,#020E1C);--ornament:#16304F">
+  <div class="topbar srf"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
   <div class="mode">다크 · 글꼴: 읽기 명조 (기본)</div>
   <div class="card">
-    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+    <div class="cardhead srf"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
     <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk scene srf"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
   <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
+  <div class="dock srf"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
   <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
-  <div class="sws"><span class="sw" style="background:#AFC0FF" title="primary #AFC0FF"></span><span class="sw" style="background:#E4E9FF" title="secondary #E4E9FF"></span><span class="sw" style="background:#B1A6FF" title="tertiary #B1A6FF"></span><span class="sw" style="background:#020E1C" title="background #020E1C"></span><span class="sw" style="background:#031C35" title="surface #031C35"></span><span class="sw" style="background:#0A2747" title="surfaceContainer #0A2747"></span><span class="sw" style="background:#3A4A66" title="outline #3A4A66"></span><span class="sw" style="background:#16304F" title="outlineVariant #16304F"></span></div>
+  <div class="sws"><span class="sw" style="background:#AFC0FF" title="primary #AFC0FF"></span><span class="sw" style="background:#E4E9FF" title="secondary #E4E9FF"></span><span class="sw" style="background:#B1A6FF" title="tertiary #B1A6FF"></span><span class="sw" style="background:#020E1C" title="background #020E1C"></span><span class="sw" style="background:#031C35" title="surface #031C35"></span><span class="sw" style="background:#0A2747" title="surfaceContainer #0A2747"></span><span class="sw" style="background:#3A4A66" title="outline #3A4A66"></span><span class="sw" style="background:#16304F" title="outlineVariant #16304F"></span><span class="sw" style="background:#E4E9FF" title="inverseSurface #E4E9FF"></span></div>
 </div></div><h2>라일락 레이븐 <small>(lilac-raven)</small></h2><div class='row'>
-<div class="panel" style="--primary:#4B3AA6;--onPrimary:#FFFFFF;--primaryContainer:#E3DEF7;--onPrimaryContainer:#1E1A36;--secondary:#293C86;--onSecondary:#FFFFFF;--tertiary:#B38C5F;--onTertiary:#1A1A1A;--background:#ECECEC;--onBackground:#1A1A1A;--surface:#FAFAFA;--surfaceContainer:#E3E3E3;--onSurface:#1A1A1A;--onSurfaceVariant:#5C5C5C;--outline:#9E9E9E;--outlineVariant:#D5D5D5;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Noto Serif KR','Nanum Myeongjo',serif;--f-body:'Pretendard','Noto Sans KR',sans-serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#293C86,#6B64BE,#ECECEC);--ornament:#B38C5F">
+<div class="panel" style="--primary:#4B3AA6;--onPrimary:#FFFFFF;--primaryContainer:#E3DEF7;--onPrimaryContainer:#1E1A36;--secondary:#293C86;--onSecondary:#FFFFFF;--tertiary:#B38C5F;--onTertiary:#1A1A1A;--background:#ECECEC;--onBackground:#1A1A1A;--surface:#FAFAFA;--surfaceContainer:#E3E3E3;--onSurface:#1A1A1A;--onSurfaceVariant:#5C5C5C;--outline:#9E9E9E;--outlineVariant:#D5D5D5;--inverseSurface:#1A1A1A;--inverseOnSurface:#EDEDED;--inversePrimary:#C4B8F4;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Noto Serif KR','Nanum Myeongjo',serif;--f-body:'Pretendard','Noto Sans KR',sans-serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#293C86,#6B64BE,#ECECEC);--ornament:#B38C5F">
+  <div class="topbar inv"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
   <div class="mode">라이트 · 글꼴: 명조 제목 + 프리텐다드 본문</div>
   <div class="card">
-    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+    <div class="cardhead inv"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
     <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk scene inv"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
   <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
+  <div class="dock inv"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
   <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
-  <div class="sws"><span class="sw" style="background:#4B3AA6" title="primary #4B3AA6"></span><span class="sw" style="background:#293C86" title="secondary #293C86"></span><span class="sw" style="background:#B38C5F" title="tertiary #B38C5F"></span><span class="sw" style="background:#ECECEC" title="background #ECECEC"></span><span class="sw" style="background:#FAFAFA" title="surface #FAFAFA"></span><span class="sw" style="background:#E3E3E3" title="surfaceContainer #E3E3E3"></span><span class="sw" style="background:#9E9E9E" title="outline #9E9E9E"></span><span class="sw" style="background:#D5D5D5" title="outlineVariant #D5D5D5"></span></div>
+  <div class="sws"><span class="sw" style="background:#4B3AA6" title="primary #4B3AA6"></span><span class="sw" style="background:#293C86" title="secondary #293C86"></span><span class="sw" style="background:#B38C5F" title="tertiary #B38C5F"></span><span class="sw" style="background:#ECECEC" title="background #ECECEC"></span><span class="sw" style="background:#FAFAFA" title="surface #FAFAFA"></span><span class="sw" style="background:#E3E3E3" title="surfaceContainer #E3E3E3"></span><span class="sw" style="background:#9E9E9E" title="outline #9E9E9E"></span><span class="sw" style="background:#D5D5D5" title="outlineVariant #D5D5D5"></span><span class="sw" style="background:#1A1A1A" title="inverseSurface #1A1A1A"></span></div>
 </div>
-<div class="panel" style="--primary:#C4B8F4;--onPrimary:#1E1A36;--primaryContainer:#3A2D86;--onPrimaryContainer:#E6E0FF;--secondary:#A9B4E8;--onSecondary:#141B3D;--tertiary:#D8BC8E;--onTertiary:#2B200E;--background:#121212;--onBackground:#EDEDED;--surface:#1A1A1A;--surfaceContainer:#242424;--onSurface:#EDEDED;--onSurfaceVariant:#B3B3B3;--outline:#5C5C5C;--outlineVariant:#2E2E2E;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Noto Serif KR','Nanum Myeongjo',serif;--f-body:'Pretendard','Noto Sans KR',sans-serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#2E2075,#6B64BE,#121212);--ornament:#D8BC8E">
+<div class="panel" style="--primary:#C4B8F4;--onPrimary:#1E1A36;--primaryContainer:#3A2D86;--onPrimaryContainer:#E6E0FF;--secondary:#A9B4E8;--onSecondary:#141B3D;--tertiary:#D8BC8E;--onTertiary:#2B200E;--background:#121212;--onBackground:#EDEDED;--surface:#1A1A1A;--surfaceContainer:#242424;--onSurface:#EDEDED;--onSurfaceVariant:#B3B3B3;--outline:#5C5C5C;--outlineVariant:#2E2E2E;--inverseSurface:#ECECEC;--inverseOnSurface:#1A1A1A;--inversePrimary:#4B3AA6;--f-ui:'Pretendard','Noto Sans KR',sans-serif;--f-heading:'Noto Serif KR','Nanum Myeongjo',serif;--f-body:'Pretendard','Noto Sans KR',sans-serif;--f-script:'Pretendard','Noto Sans KR',sans-serif;--f-scene:'Noto Serif KR','Nanum Myeongjo',serif;--glow:linear-gradient(120deg,#2E2075,#6B64BE,#121212);--ornament:#D8BC8E">
+  <div class="topbar srf"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
   <div class="mode">다크 · 글꼴: 명조 제목 + 프리텐다드 본문</div>
   <div class="card">
-    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+    <div class="cardhead inv"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
     <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk scene inv"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
   <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
+  <div class="dock ctr"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
   <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
-  <div class="sws"><span class="sw" style="background:#C4B8F4" title="primary #C4B8F4"></span><span class="sw" style="background:#A9B4E8" title="secondary #A9B4E8"></span><span class="sw" style="background:#D8BC8E" title="tertiary #D8BC8E"></span><span class="sw" style="background:#121212" title="background #121212"></span><span class="sw" style="background:#1A1A1A" title="surface #1A1A1A"></span><span class="sw" style="background:#242424" title="surfaceContainer #242424"></span><span class="sw" style="background:#5C5C5C" title="outline #5C5C5C"></span><span class="sw" style="background:#2E2E2E" title="outlineVariant #2E2E2E"></span></div>
+  <div class="sws"><span class="sw" style="background:#C4B8F4" title="primary #C4B8F4"></span><span class="sw" style="background:#A9B4E8" title="secondary #A9B4E8"></span><span class="sw" style="background:#D8BC8E" title="tertiary #D8BC8E"></span><span class="sw" style="background:#121212" title="background #121212"></span><span class="sw" style="background:#1A1A1A" title="surface #1A1A1A"></span><span class="sw" style="background:#242424" title="surfaceContainer #242424"></span><span class="sw" style="background:#5C5C5C" title="outline #5C5C5C"></span><span class="sw" style="background:#2E2E2E" title="outlineVariant #2E2E2E"></span><span class="sw" style="background:#ECECEC" title="inverseSurface #ECECEC"></span></div>
 </div></div><div style='height:24px'></div></body></html>

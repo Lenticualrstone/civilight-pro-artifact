@@ -3,6 +3,7 @@
 앱 버전이 생기기 전까지는 문서·시안 변경을 기록합니다. 최신이 위.
 
 ## 2026-12-07
+- 반전 면 역할(`inverseSurface`·`inverseOnSurface`·`inversePrimary`)과 면 배치 모듈(`surfaces.json`) 추가. 라일락 레이븐 v0.3.0: 라이트·다크 모두 흑백 동시 사용. 기본 테마는 반전 없음(시안 A 유지)
 - 라일락 레이븐 v0.2.0: 바탕·표면·선·글자를 무채색으로 (원본 배경이 무채색), 캐릭터 색은 강조에만. `tokens/README.md`에 캐릭터 테마 규칙 추가
 - **디자인 방향 확정: 시안 A 조용한 잉크.** B·C는 참고용으로 브랜치에만 둠. 사용자 피드백(억지 은빛·광택, 과한 색)을 디자인 원칙 "하지 말 것"으로 반영, 기본 테마에 A의 색 병합, 금속 그라디언트 제거, 기본 글꼴 프리셋 `reading-myeongjo`
 - 테마를 **모듈 구조**로 재편: `tokens/themes/_base` + 테마별 `palette/light/dark/effects` 모듈, 병합·검증기 `tools/theme/build.py`, 병합본·미리보기 `tokens/dist/`

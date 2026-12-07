@@ -1,0 +1,41 @@
+{
+  "surfaceMap": {
+    "$description": "화면 부분별로 어떤 면을 쓸지: surface(일반) | container(옅은 면) | inverse(반전: 라이트에선 검은 면, 다크에선 흰 면)",
+    "light": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      }
+    },
+    "dark": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      }
+    }
+  }
+}

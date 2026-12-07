@@ -29,7 +29,10 @@ REQUIRED_ROLES = [
     "secondary", "onSecondary", "tertiary", "onTertiary",
     "background", "onBackground", "surface", "surfaceContainer",
     "onSurface", "onSurfaceVariant", "outline", "outlineVariant",
+    "inverseSurface", "inverseOnSurface", "inversePrimary",
 ]
+SURFACE_PARTS = ["topBar", "navigation", "sceneBlock", "infoboxHeader"]
+SURFACE_VALUES = {"surface", "container", "inverse"}
 # (글자, 바탕, 최소 대비). 4.5 = WCAG AA 본문
 CONTRAST_PAIRS = [
     ("onPrimary", "primary", 4.5),
@@ -41,6 +44,8 @@ CONTRAST_PAIRS = [
     ("onSurface", "surfaceContainer", 4.5),
     ("onSurfaceVariant", "surface", 4.5),
     ("primary", "surface", 3.0),  # 아이콘·강조선
+    ("inverseOnSurface", "inverseSurface", 4.5),
+    ("inversePrimary", "inverseSurface", 3.0),
 ]
 FONT_ROLES = ["ui", "heading", "body", "script", "scene"]
 FONT_CATALOG = ROOT / "tokens" / "fonts" / "catalog.json"
@@ -167,6 +172,14 @@ def validate(theme_id: str, t: dict) -> tuple[list, list]:
                 errors.append(msg)
             elif c < need:
                 warnings.append(msg)
+    # 면 배치: 부분마다 surface | container | inverse
+    smap = t.get("surfaceMap", {})
+    for mode in ("light", "dark"):
+        for part in SURFACE_PARTS:
+            v = smap.get(mode, {}).get(part)
+            v = v.get("$value") if isinstance(v, dict) else v
+            if v not in SURFACE_VALUES:
+                errors.append(f"surfaceMap.{mode}.{part} 값이 {sorted(SURFACE_VALUES)} 중 하나가 아님: {v!r}")
     # 글꼴: 역할 5개가 모두 있고, 첫 글꼴은 카탈로그에 있어야 한다
     catalog = load_json(FONT_CATALOG)
     known = {f["family"] for f in catalog["fonts"].values()} | set(catalog["generic"])
@@ -214,31 +227,40 @@ def css_vars(scheme: dict, effects: dict, typo: dict | None = None) -> str:
     return ";".join(out)
 
 
+def part_cls(t: dict, mode: str, part: str) -> str:
+    v = t.get("surfaceMap", {}).get(mode, {}).get(part)
+    v = v.get("$value") if isinstance(v, dict) else v
+    return {"inverse": "inv", "container": "ctr"}.get(v, "srf")
+
+
 def panel(t: dict, mode: str) -> str:
     """확정 시안 A(조용한 잉크)의 모양 언어로 그린다: 색보다 모양으로 블록 구분, 상시 광택 없음."""
     s = t["schemes"][mode]
     fx = t.get("effects", {}).get(mode, {})
     swatches = "".join(
         f'<span class="sw" style="background:{role(s, r)}" title="{r} {role(s, r)}"></span>'
-        for r in ("primary", "secondary", "tertiary", "background", "surface", "surfaceContainer", "outline", "outlineVariant")
+        for r in ("primary", "secondary", "tertiary", "background", "surface", "surfaceContainer", "outline", "outlineVariant", "inverseSurface")
     )
+    pc = lambda part: part_cls(t, mode, part)
     return f"""
 <div class="panel" style="{css_vars(s, fx, t.get('typography'))}">
+  <div class="topbar {pc('topBar')}"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
   <div class="mode">{'라이트' if mode == 'light' else '다크'} · 글꼴: {html.escape(t.get('fontPreset', {}).get('name', '-'))}</div>
   <div class="card">
-    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+    <div class="cardhead {pc('infoboxHeader')}"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
     <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk scene {pc('sceneBlock')}"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
   <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
+  <div class="dock {pc('navigation')}"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
   <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
   <div class="sws">{swatches}</div>
 </div>"""
@@ -281,6 +303,22 @@ h2{font-size:15px;margin:24px 16px 8px;color:#fff}
 .send{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--onPrimary);font-weight:700}
 .moment{display:flex;align-items:center;gap:8px}.moment small{font-size:11px;color:var(--onSurfaceVariant)}
 .glowbar{width:72px;height:4px;border-radius:999px;background:var(--glow,var(--primary))}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin:-16px -16px 2px;padding:12px 16px;
+  border-radius:20px 20px 0 0;border-bottom:1px solid var(--outlineVariant);font-weight:700;color:var(--secondary)}
+.topbar .acc{font-size:12px;font-weight:600;color:var(--primary)}
+.cardhead.inv,.cardhead.ctr{margin:-12px -14px 0;padding:12px 14px;border-radius:15px 15px 0 0}
+.cardhead.inv .title{color:var(--inverseOnSurface)}.cardhead.inv .sub{color:var(--inverseOnSurface);opacity:.72}
+.cardhead.inv .mono{background:transparent;color:var(--inverseOnSurface);box-shadow:inset 0 0 0 1px var(--inverseOnSurface)}
+.scene.inv{border:0;border-radius:4px;padding:9px 12px;color:var(--inverseOnSurface)}
+.scene.inv .k{color:var(--inverseOnSurface);opacity:.7}
+.dock{display:flex;justify-content:space-around;border-radius:16px;padding:6px;font-size:12px;border:1px solid var(--outlineVariant);color:var(--onSurfaceVariant)}
+.dock span{padding:6px 10px;border-radius:999px}.dock .on{background:var(--primaryContainer);color:var(--onPrimaryContainer);font-weight:600}
+.dock.inv,.topbar.inv{border-color:transparent}
+.dock.inv{color:var(--inverseOnSurface)}.dock.inv .on{background:var(--inversePrimary);color:var(--inverseSurface)}
+.topbar.inv .tt{color:var(--inverseOnSurface)}.topbar.inv .acc{color:var(--inversePrimary)}
+.inv{background:var(--inverseSurface);color:var(--inverseOnSurface)}
+.ctr{background:var(--surfaceContainer)}.srf{background:var(--surface)}
+.topbar.srf{background:transparent}
 .sws{display:flex;gap:4px}.sw{width:28px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.4)}
 """
 

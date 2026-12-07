@@ -43,7 +43,8 @@ tokens/themes/
     palette.json         # 원색(이름 붙은 색). 여기만 바꾸면 참조하는 모든 역할이 따라 바뀜
     light.json           # 라이트 스킴: M3 색 역할 → {palette.*} 참조
     dark.json            # 다크 스킴
-    effects.json         # 그라디언트·글로우·장식선 (라이트/다크)
+    effects.json         # 순간 발광·장식선 (라이트/다크)
+    surfaces.json        # 면 배치: 부분별 surface | container | inverse (라이트/다크)
     (shape.json …)       # 필요하면 _base 모듈을 덮어쓰기
 tokens/dist/<id>.theme.json   # 병합·참조 해석·검증 완료본 (앱·.cvlx가 읽는 것)
 ```

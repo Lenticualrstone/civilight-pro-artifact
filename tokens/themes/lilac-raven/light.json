@@ -64,6 +64,19 @@
       "outlineVariant": {
         "$type": "color",
         "$value": "{palette.hairline}"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.raven}",
+        "$description": "검은 면 — 외투·검은 배너"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "{palette.snow}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.lilacLit}"
       }
     }
   }
