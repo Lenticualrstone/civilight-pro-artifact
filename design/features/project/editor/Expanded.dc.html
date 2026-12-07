@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에디터 · 펼친 화면</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@keyframes cvPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cvFade{from{opacity:0}to{opacity:1}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cvSweep{from{transform:translateX(-100%)}to{transform:translateX(110%)}}
+@keyframes cvRingA{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes cvRingB{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="{{ vars }}; width: 880px; height: 848px; display: flex; flex-direction: column; font-family: 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--bg)">
+<div style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--sc); color: var(--toolInk); border-bottom: 1px solid var(--line); font-family: 'Noto Sans KR', sans-serif">
+  <div role="group" aria-label="밝기" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--tool)">
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+  </div>
+  <span style="font-size: 12px; line-height: 1.3; flex: 1; min-width: 0">펼친 화면 (Expanded 880×800) · 장 목록 + 등장인물 패널, 원고 폭 680</span>
+</div>
+<div style="height: 800px; display: flex; min-height: 0">
+  <nav aria-label="원고 목록" style="width: 250px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; gap: 4px; padding: 6px 8px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--line); background: var(--bg)"><div style="flex: 1; min-width: 0; padding-left: 10px"><h1 style="margin: 0; font: 700 17px/1.3 'Noto Serif KR', serif; color: var(--ink)">원고</h1></div><button type="button" aria-label="장 추가" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></button></header>
+    <div style="padding: 10px; display: flex; flex-direction: column; gap: 2px; overflow: auto"><button type="button" style="width: 100%; border: 0; text-align: left; padding: 10px 12px; border-radius: 12px; background: transparent"><div style="font-size: 14px; font-weight: 500; color: var(--ink)">1장 · 출항 전야</div><div style="font-size: 12px; color: var(--ink2)">블록 36</div></button><button type="button" aria-current="true" style="width: 100%; border: 0; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--sc)"><div style="font-size: 14px; font-weight: 600; color: var(--ink)">2장 · 잔향</div><div style="font-size: 12px; color: var(--ink2)">블록 42 · 지금 쓰는 중</div></button><button type="button" style="width: 100%; border: 0; text-align: left; padding: 10px 12px; border-radius: 12px; background: transparent"><div style="font-size: 14px; font-weight: 500; color: var(--ink)">3장 · 첫 번째 등</div><div style="font-size: 12px; color: var(--ink2)">초안 · 블록 9</div></button>
+      <h2 style="margin: 16px 12px 6px; font-size: 12px; font-weight: 600; color: var(--ink2)">등장인물</h2><div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 12px/1 'Noto Serif KR', serif">하</span><div><div style="font-size: 13.5px">하늬</div><div style="font-size: 11.5px; color: var(--ink2)">견습 항해사</div></div></div><div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 12px/1 'Noto Serif KR', serif">무</span><div><div style="font-size: 13.5px">무진</div><div style="font-size: 11.5px; color: var(--ink2)">늙은 등지기</div></div></div><div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 12px/1 'Noto Serif KR', serif">여</span><div><div style="font-size: 13.5px">여울</div><div style="font-size: 11.5px; color: var(--ink2)">안개 속의 목소리</div></div></div></div>
+  </nav>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; gap: 4px; padding: 6px 8px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--line); background: var(--bg)"><div style="flex: 1; min-width: 0; padding-left: 10px"><h1 style="margin: 0; font: 700 17px/1.3 'Noto Serif KR', serif; color: var(--ink)">2장 · 잔향</h1><div style="font-size: 12px; color: var(--ink2); font-weight: 400">유리등 항로</div></div><button type="button" aria-label="관계 지도" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><circle cx="10" cy="18" r="2.5"></circle><path d="M8.3 7l7.4.6M7 8.3l2.2 7.4M16.6 10l-5 6"></path></svg></button><button type="button" aria-label="위키" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v15H4zM13 5h7v15h-7M6.5 9h2M15.5 9h2M15.5 12h2"></path></svg></button><button type="button" aria-label="더보기" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.3"></circle><circle cx="12" cy="12" r="1.3"></circle><circle cx="19" cy="12" r="1.3"></circle></svg></button></header>
+    <main style="flex: 1; overflow: auto; padding: 18px 20px"><div style="max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--inv); color: var(--onInv); border-radius: 4px"><span style="font: 600 11px/1.4 'Noto Sans KR', sans-serif; color: var(--onInv2)">S#1</span><span style="font: 600 15px/1.75 'Noto Serif KR', serif">밤. 등대선 「여름별」의 갑판. 안개가 난간 높이까지 차올라 있다.</span></div>
+<div style="display: flex; gap: 10px; padding: 2px 0"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">하</span><div style="min-width: 0"><div style="font-weight: 700; font-size: 13px; color: var(--ink)">하늬</div><div style="font-size: 14.5px; line-height: 1.6; color: var(--ink)">선장님, 방금… 누가 제 이름을 불렀어요.</div></div></div>
+<div style="display: flex; gap: 10px; padding: 2px 0"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">무</span><div style="min-width: 0"><div style="font-weight: 700; font-size: 13px; color: var(--ink)">무진</div><div style="font-size: 14.5px; line-height: 1.6; color: var(--ink)">안개해에선 대답하지 마라. 저건 사람이 아니라 잔향이야.</div></div></div>
+<div style="margin-left: 44px; padding: 9px 13px; border: 1px dashed var(--line2); border-radius: 14px; color: var(--ink2); font-size: 13px; line-height: 1.55">무진은 하늬 쪽을 보지 않는다. 유리등의 심지만 천천히 돌린다. 목소리는 낮게.</div>
+<div style="display: flex; gap: 10px; padding: 2px 0"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">여</span><div style="min-width: 0"><div style="font-weight: 700; font-size: 13px; color: var(--ink)">여울</div><div style="font-size: 14.5px; line-height: 1.6; color: var(--ink)">하늬야, 거기 있니? 춥지 않니?</div></div></div>
+<div style="display: flex; gap: 10px; padding: 2px 0"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">하</span><div style="min-width: 0"><div style="font-weight: 700; font-size: 13px; color: var(--ink)">하늬</div><div style="font-size: 14.5px; line-height: 1.6; color: var(--ink)">…엄마 목소리예요.</div></div></div>
+<div style="margin-left: 44px; padding: 9px 13px; border: 1px dashed var(--line2); border-radius: 14px; color: var(--ink2); font-size: 13px; line-height: 1.55">잠깐의 정적. 유리등이 한 번 깜박인다.</div>
+<div style="display: flex; gap: 10px; padding: 2px 0"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">무</span><div style="min-width: 0"><div style="font-weight: 700; font-size: 13px; color: var(--ink)">무진</div><div style="font-size: 14.5px; line-height: 1.6; color: var(--ink)">그러니까 더더욱 대답하지 마. 등이 꺼지면 우리도 길을 잃는다.</div></div></div>
+<div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--inv); color: var(--onInv); border-radius: 4px"><span style="font: 600 11px/1.4 'Noto Sans KR', sans-serif; color: var(--onInv2)">S#2</span><span style="font: 600 15px/1.75 'Noto Serif KR', serif">선실 복도. 젖은 발자국이 하늬의 방 앞에서 끊겨 있다.</span></div>
+    </div></main>
+    <div style="padding: 10px 20px 16px; border-top: 1px solid var(--line)"><div style="max-width: 584px; margin: 0 auto"><div style="display: flex; flex-direction: column; gap: 6px">
+  <div role="group" aria-label="입력 모드" style="display: flex; gap: 2px"><button type="button" aria-pressed="true" style="border: 0; border-radius: 999px; padding: 7px 11px; font-size: 13px; font-weight: 600; background: var(--pc); color: var(--onPc)">대사</button><button type="button" aria-pressed="false" style="border: 0; border-radius: 999px; padding: 7px 11px; font-size: 13px; background: transparent; color: var(--ink2)">지침</button><button type="button" aria-pressed="false" style="border: 0; border-radius: 999px; padding: 7px 11px; font-size: 13px; background: transparent; color: var(--ink2)">장면</button></div>
+  <div style="display: flex; align-items: center; gap: 8px; background: var(--surf); padding: 5px; border-radius: 999px; border: 1.5px solid var(--line2)">
+    <button type="button" aria-label="화자 바꾸기: 무진" style="flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--p); color: var(--ink); font: 700 15px/1 'Noto Serif KR', serif; border: 0">무</button>
+    <span style="flex: 1; min-width: 0; font-size: 14px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">무진의 대사</span>
+    <button type="button" aria-label="보내기" style="width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--p); color: var(--onP)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  </div>
+</div></div></div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark": {"editor": "boolean", "default": false, "section": "보기"}, "$preview": {"width": 880, "height": 848}}'>
+const PAL = { light: {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#4B3AA6", "onP": "#fcfcfc", "pc": "#F1EEFB", "onPc": "#2E2075", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#C4B8F4", "onInvP": "#202020", "mark": "#B38C5F", "g1": "#4B3AA6", "g2": "#6B64BE", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, dark: {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#C4B8F4", "onP": "#1E1A36", "pc": "#251F3D", "onPc": "#E6E0FF", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#4B3AA6", "onInvP": "#fcfcfc", "mark": "#D8BC8E", "g1": "#E6E0FF", "g2": "#6B64BE", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"} };
+const VARS = (d) => Object.entries(PAL[d ? 'dark' : 'light']).map(([k, v]) => '--' + k + ':' + v).join(';') + ';';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+
+  renderVals() {
+    const d = this.state.dark ?? (this.props.dark ?? false);
+    const base = {
+      vars: VARS(d), isDark: d, isLight: !d,
+      toggleLight: () => this.setState({ dark: false }),
+      toggleDark: () => this.setState({ dark: true }),
+      lightPressed: d ? 'false' : 'true', darkPressed: d ? 'true' : 'false'
+    };
+    return { ...base };
+  }
+}
+</script>
+</body>
+</html>

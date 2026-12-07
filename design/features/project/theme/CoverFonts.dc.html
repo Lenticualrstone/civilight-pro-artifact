@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설정 › 테마 · 커버 글꼴 프리셋</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@keyframes cvPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cvFade{from{opacity:0}to{opacity:1}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cvSweep{from{transform:translateX(-100%)}to{transform:translateX(110%)}}
+@keyframes cvRingA{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes cvRingB{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+sc-for{display: contents}
+body *{transition: background-color .2s, color .2s, border-color .2s}
+input:focus-visible{outline: 2px solid var(--p); outline-offset: 2px}
+input::placeholder{color: var(--ink2)}
+</style>
+</helmet>
+<div style="{{ vars }} width: 380px; height: 868px; display: flex; flex-direction: column; font-family: 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--bg); transition: background .2s, color .2s">
+<div style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--sc); color: var(--toolInk); border-bottom: 1px solid var(--line); font-family: 'Noto Sans KR', sans-serif">
+  <div role="group" aria-label="밝기" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--tool)">
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+  </div>
+  <span style="font-size: 12px; line-height: 1.3; flex: 1; min-width: 0">글꼴 프리셋을 눌러 위쪽 견본(장면·대사·위키 본문) 글꼴 바꾸기</span>
+</div>
+<div style="height: 820px; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="height: 56px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line)"><button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--ink2); display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin: 0; flex: 1; min-width: 0; font: 600 18px/1.25 'Noto Sans KR', sans-serif; color: var(--ink)">글꼴<small style="display: block; font: 400 12.5px/1.2 'Noto Sans KR', sans-serif; color: var(--ink2)">설정 › 테마</small></h1></header>
+  <section aria-label="미리보기" style="flex: none; margin: 12px 16px 0; background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 12px">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px"><span style="flex: 1; font-size: 12.5px; font-weight: 600; color: var(--ink2)">미리보기 · {{ fontName }}</span><span style="padding: 2px 8px; border-radius: 999px; background: var(--sc); color: var(--ink2); font-size: 11px">미리보기 대체 글꼴</span></div>
+      <sc-if value="{{ fadeA }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px; animation: cvFade .2s ease-out">
+  <div style="display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; background: var(--inv); color: var(--onInv); border-radius: 4px">
+    <span style="font: 600 11px/1.4 'Noto Sans KR', sans-serif; color: var(--onInv2)">S#1</span><span style="font-size: 14.5px; font-weight: 600; line-height: 1.7; font-family: {{ fScene }}">밤. 등대선 「여름별」의 갑판.</span></div>
+  <div style="display: flex; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); font: 700 13px/1 'Noto Serif KR', serif">무</span>
+    <div style="min-width: 0"><div style="font-weight: 700; font-size: 13px">무진</div><div style="font-size: 14.5px; line-height: 1.6; font-family: {{ fScript }}">안개해에선 대답하지 마라. 저건 사람이 아니라 잔향이야.</div></div></div>
+  <div style="border-top: 1px solid var(--line); padding-top: 10px">
+    <div style="font-size: 17px; font-weight: 700; line-height: 1.3; font-family: {{ fHeading }}">유리등</div>
+    <div style="font-size: 12px; color: var(--ink2); margin-top: 2px">용어 · 기억을 태우는 등</div>
+    <p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; font-family: {{ fBody }}">안개해를 건너는 유일한 길잡이. 불이 밝을수록 등지기는 무언가를 하나씩 잊는다.</p></div>
+</div></sc-if>
+      <sc-if value="{{ fadeB }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px; animation: cvFade .2s ease-out">
+  <div style="display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; background: var(--inv); color: var(--onInv); border-radius: 4px">
+    <span style="font: 600 11px/1.4 'Noto Sans KR', sans-serif; color: var(--onInv2)">S#1</span><span style="font-size: 14.5px; font-weight: 600; line-height: 1.7; font-family: {{ fScene }}">밤. 등대선 「여름별」의 갑판.</span></div>
+  <div style="display: flex; gap: 10px"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); font: 700 13px/1 'Noto Serif KR', serif">무</span>
+    <div style="min-width: 0"><div style="font-weight: 700; font-size: 13px">무진</div><div style="font-size: 14.5px; line-height: 1.6; font-family: {{ fScript }}">안개해에선 대답하지 마라. 저건 사람이 아니라 잔향이야.</div></div></div>
+  <div style="border-top: 1px solid var(--line); padding-top: 10px">
+    <div style="font-size: 17px; font-weight: 700; line-height: 1.3; font-family: {{ fHeading }}">유리등</div>
+    <div style="font-size: 12px; color: var(--ink2); margin-top: 2px">용어 · 기억을 태우는 등</div>
+    <p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; font-family: {{ fBody }}">안개해를 건너는 유일한 길잡이. 불이 밝을수록 등지기는 무언가를 하나씩 잊는다.</p></div>
+</div></sc-if>
+  </section>
+  <main style="flex: 1; overflow-y: auto; padding: 0 16px 20px">
+    <h2 style="margin: 16px 0 8px; font: 600 13px/1.3 'Noto Sans KR', sans-serif; color: var(--ink2)">글꼴 프리셋</h2>
+    <div role="group" aria-label="글꼴 프리셋" style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ presets }}" as="f" hint-placeholder-count="6">
+  <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="border: 0; width: 100%; min-height: 48px; text-align: left; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; transition: box-shadow .2s, background-color .2s, color .2s; {{ f.row }}">
+    <span style="flex: 1; min-width: 0">
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink); {{ f.nm }}">{{ f.name }}<sc-if value="{{ f.isThemeDef }}" hint-placeholder-val="{{ false }}"><span style="padding: 1px 7px; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--line2); color: var(--ink2); font-size: 11px; font-weight: 600">테마 기본</span></sc-if></span>
+      <span style="display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: var(--ink); {{ f.bodyFont }}">안개해를 건너는 유일한 길잡이.</span>
+      <span style="display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--ink2)">{{ f.roles }}</span>
+    </span>
+    <sc-if value="{{ f.on }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex: none; color: var(--p)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+  </button>
+</sc-for></div>
+    <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink2)">버튼·탭 같은 UI 글자는 작은 크기에서도 읽히도록 프리텐다드로 둡니다. 미리보기는 프리텐다드·고딕 → Noto Sans KR, 명조·고운바탕 → Noto Serif KR로 대신 보여 줍니다.</p>
+  </main>
+  <nav aria-label="독바" style="flex: none; display: flex; justify-content: space-around; padding: 8px 8px 14px; {{ dockBar }}"><button type="button" style="border: 0; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 4px 0 0; font-size: 12px; "><span style="width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; "><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg></span>홈</button><button type="button" style="border: 0; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 4px 0 0; font-size: 12px; "><span style="width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; "><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.5 1-3.5 14-3-1"></path></svg></span>라이브러리</button><button type="button" style="border: 0; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 4px 0 0; font-size: 12px; "><span style="width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; "><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"></path></svg></span>아카이브</button><button type="button" aria-current="page" style="border: 0; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 4px 0 0; font-size: 12px; {{ dockLbl }}"><span style="width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; {{ dockPill }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>설정</button></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark": {"editor": "boolean", "default": false, "section": "보기"}, "$preview": {"width": 380, "height": 868}}'>
+const PAL = { light: {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#4B3AA6", "onP": "#fcfcfc", "pc": "#F1EEFB", "onPc": "#2E2075", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#C4B8F4", "onInvP": "#202020", "mark": "#B38C5F", "g1": "#4B3AA6", "g2": "#6B64BE", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, dark: {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#C4B8F4", "onP": "#1E1A36", "pc": "#251F3D", "onPc": "#E6E0FF", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#4B3AA6", "onInvP": "#fcfcfc", "mark": "#D8BC8E", "g1": "#E6E0FF", "g2": "#6B64BE", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"} };
+const VARS = (d) => Object.entries(PAL[d ? 'dark' : 'light']).map(([k, v]) => '--' + k + ':' + v).join(';') + ';';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {"theme": "lilac", "sys": false, "font": null, "fk": 0, "dl": false, "url": "https://themes.example/celadon.cvlx", "sheet": null, "installed": false, "done": false}; }
+  componentDidUpdate() {
+    if (this.toEnd && this.sc) { this.sc.scrollTop = this.sc.scrollHeight; this.toEnd = false; }
+  }
+  renderVals() {
+    const d = this.state.dark ?? (this.props.dark ?? false);
+    const base = {
+      vars: VARS(d), isDark: d, isLight: !d,
+      toggleLight: () => this.setState({ dark: false }),
+      toggleDark: () => this.setState({ dark: true }),
+      lightPressed: d ? 'false' : 'true', darkPressed: d ? 'true' : 'false'
+    };
+    const s = this.state;
+    const TH = {"lilac": {"name": "라일락 레이븐", "src": "기본 제공", "ver": "1.0.0", "nav": "inverse", "scene": "inverse", "font": "myeongjo-heading", "def": true, "light": {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#4B3AA6", "onP": "#fcfcfc", "pc": "#F1EEFB", "onPc": "#2E2075", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#C4B8F4", "onInvP": "#202020", "mark": "#B38C5F", "g1": "#4B3AA6", "g2": "#6B64BE", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, "dark": {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#C4B8F4", "onP": "#1E1A36", "pc": "#251F3D", "onPc": "#E6E0FF", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#4B3AA6", "onInvP": "#fcfcfc", "mark": "#D8BC8E", "g1": "#E6E0FF", "g2": "#6B64BE", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"}}, "navy": {"name": "시빌라이트 네이비", "src": "기본 제공", "ver": "0.4.0", "nav": "surface", "scene": "surface", "font": "reading-myeongjo", "def": false, "light": {"bg": "#F4F2FA", "surf": "#FFFFFF", "sc": "#ECE9F6", "sc2": "#e1deeb", "ink": "#0B0D12", "ink2": "#4A5063", "line": "#DDE0E8", "line2": "#C3C8D2", "p": "#1C3A94", "onP": "#FFFFFF", "pc": "#DFE4F8", "onPc": "#031C35", "inv": "#031C35", "onInv": "#EEF0F6", "onInv2": "#C3C8D2", "invP": "#AFC0FF", "onInvP": "#0B0D12", "mark": "#5E6678", "g1": "#1C3A94", "g2": "#5B4FC7", "scrim": "rgba(17,17,17,.32)", "tool": "#e1deeb", "toolInk": "#4A5063"}, "dark": {"bg": "#020E1C", "surf": "#031C35", "sc": "#0A2747", "sc2": "#153150", "ink": "#EEF0F6", "ink2": "#A9B1C4", "line": "#16304F", "line2": "#3A4A66", "p": "#AFC0FF", "onP": "#031C35", "pc": "#1C3A94", "onPc": "#E6EAFF", "inv": "#E4E9FF", "onInv": "#031C35", "onInv2": "#3A4A66", "invP": "#1C3A94", "onInvP": "#FFFFFF", "mark": "#B1A6FF", "g1": "#7F95FF", "g2": "#B1A6FF", "scrim": "rgba(0,0,0,.5)", "tool": "#153150", "toolInk": "#A9B1C4"}}, "mono": {"name": "먹 흑백", "src": "기본 제공", "ver": "0.1.0", "nav": "surface", "scene": "surface", "font": "reading-myeongjo", "def": false, "light": {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#202020", "onP": "#fcfcfc", "pc": "#e8e8e8", "onPc": "#202020", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#cecece", "onInvP": "#202020", "mark": "#646464", "g1": "#202020", "g2": "#8d8d8d", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, "dark": {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#eeeeee", "onP": "#111111", "pc": "#2a2a2a", "onPc": "#eeeeee", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#606060", "onInvP": "#fcfcfc", "mark": "#b4b4b4", "g1": "#eeeeee", "g2": "#6e6e6e", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"}}, "celadon": {"name": "새벽 청자", "src": "테마 팩 · 방금 설치", "ver": "1.0.0", "nav": "surface", "scene": "surface", "font": "reading-myeongjo", "def": false, "light": {"bg": "#F1F5F3", "surf": "#FFFFFF", "sc": "#E3ECE8", "sc2": "#d8e1dd", "ink": "#0C1211", "ink2": "#46524F", "line": "#D9E2DF", "line2": "#B9C7C2", "p": "#1F5E57", "onP": "#FFFFFF", "pc": "#D3E8E2", "onPc": "#0F2E2A", "inv": "#0F2E2A", "onInv": "#F1F5F3", "onInv2": "#B9C7C2", "invP": "#8FD3C4", "onInvP": "#0C1211", "mark": "#3E8C7F", "g1": "#1F5E57", "g2": "#3E8C7F", "scrim": "rgba(17,17,17,.32)", "tool": "#d8e1dd", "toolInk": "#46524F"}, "dark": {"bg": "#07110F", "surf": "#0D1F1C", "sc": "#15302B", "sc2": "#203a35", "ink": "#E9F1EE", "ink2": "#A3B5AF", "line": "#1A322D", "line2": "#355650", "p": "#8FD3C4", "onP": "#06201B", "pc": "#1F5E57", "onPc": "#D7EEE7", "inv": "#D7EEE7", "onInv": "#07110F", "onInv2": "#355650", "invP": "#1F5E57", "onInvP": "#FFFFFF", "mark": "#9BE0D2", "g1": "#5FBFAE", "g2": "#9BE0D2", "scrim": "rgba(0,0,0,.5)", "tool": "#203a35", "toolInk": "#A3B5AF"}}};
+    const PRE = [{"id": "reading-myeongjo", "name": "읽기 명조", "roles": "제목 프리텐다드 · 본문 명조 · 대사 프리텐다드", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Sans KR', sans-serif", "body": "'Noto Serif KR', serif", "script": "'Noto Sans KR', sans-serif", "scene": "'Noto Serif KR', serif"}, {"id": "pretendard", "name": "프리텐다드", "roles": "모두 프리텐다드", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Sans KR', sans-serif", "body": "'Noto Sans KR', sans-serif", "script": "'Noto Sans KR', sans-serif", "scene": "'Noto Sans KR', sans-serif"}, {"id": "gothic", "name": "고딕", "roles": "모두 고딕", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Sans KR', sans-serif", "body": "'Noto Sans KR', sans-serif", "script": "'Noto Sans KR', sans-serif", "scene": "'Noto Sans KR', sans-serif"}, {"id": "myeongjo", "name": "명조", "roles": "제목 명조 · 본문 명조 · 대사 명조", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Serif KR', serif", "body": "'Noto Serif KR', serif", "script": "'Noto Serif KR', serif", "scene": "'Noto Serif KR', serif"}, {"id": "myeongjo-heading", "name": "명조 제목 + 프리텐다드 본문", "roles": "제목 명조 · 본문 프리텐다드 · 대사 프리텐다드", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Serif KR', serif", "body": "'Noto Sans KR', sans-serif", "script": "'Noto Sans KR', sans-serif", "scene": "'Noto Serif KR', serif"}, {"id": "batang-body", "name": "고운바탕 본문", "roles": "제목 명조 · 본문 고운바탕 · 대사 고운바탕", "ui": "'Noto Sans KR', sans-serif", "heading": "'Noto Serif KR', serif", "body": "'Noto Serif KR', serif", "script": "'Noto Serif KR', serif", "scene": "'Noto Serif KR', serif"}];
+    const pref = (s.sys && d) ? 'system' : (d ? 'dark' : 'light');
+    const tk = TH[s.theme] ? s.theme : 'lilac';
+    const md = d ? 'dark' : 'light';
+    const vars = Object.entries(TH[tk][md]).map(([k, v]) => '--' + k + ':' + v).join(';') + ';';
+    const segOn = 'background: var(--pc); color: var(--onPc); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--p);';
+    const segOff = 'background: transparent; color: var(--ink2); font-weight: 500;';
+    const pv = (k) => { const c = TH[k][md]; const inv = TH[k].scene === 'inverse';
+      return '--tbg:' + c.bg + ';--tsurf:' + c.surf + ';--tink:' + c.ink + ';--tline:' + c.line + ';--tline2:' + c.line2 + ';--tp:' + c.p +
+        ';--tscBg:' + (inv ? c.inv : 'transparent') + ';--tscInk:' + (inv ? c.onInv : c.ink) + ';--tscLine:' + (inv ? c.inv : c.line2) + ';'; };
+    const order = s.installed ? ['lilac', 'navy', 'mono', 'celadon'] : ['lilac', 'navy', 'mono'];
+    const themes = order.map(k => ({ k, name: TH[k].name, src: TH[k].src, pv: pv(k), on: k === tk, pressed: String(k === tk), isDef: !!TH[k].def,
+      card: k === tk ? 'box-shadow: inset 0 0 0 2px var(--p);' : 'box-shadow: inset 0 0 0 1px var(--line);',
+      nm: k === tk ? 'font-weight: 700;' : 'font-weight: 600;', enter: k === 'celadon' ? 'animation: cvPop .16s ease-out;' : '',
+      pick: () => this.setState({ theme: k }) }));
+    const navInv = TH[tk].nav === 'inverse';
+    const fk = PRE.find(p => p.id === s.font) ? s.font : TH[tk].font;
+    const fp = PRE.find(p => p.id === fk);
+    const presets = PRE.map(p => ({ ...p, on: p.id === fk, pressed: String(p.id === fk), isThemeDef: p.id === TH[tk].font,
+      row: p.id === fk ? 'background: var(--sc); box-shadow: inset 0 0 0 1.5px var(--p);' : 'background: transparent; box-shadow: inset 0 0 0 1px var(--line);',
+      nm: p.id === fk ? 'font-weight: 700;' : 'font-weight: 600;',
+      bodyFont: 'font-family: ' + p.body + ';',
+      pick: () => this.setState({ font: p.id, fk: (s.fk || 0) + 1 }) }));
+    const common = { ...base, vars, themes, presets, themeName: TH[tk].name,
+      toggleLight: () => this.setState({ dark: false, sys: false }),
+      toggleDark: () => this.setState({ dark: true, sys: false }),
+      setLight: () => this.setState({ dark: false, sys: false }),
+      setDark: () => this.setState({ dark: true, sys: false }),
+      setSys: () => this.setState({ dark: true, sys: true }),
+      segLight: pref === 'light' ? segOn : segOff, segDark: pref === 'dark' ? segOn : segOff, segSys: pref === 'system' ? segOn : segOff,
+      pLight: String(pref === 'light'), pDark: String(pref === 'dark'), pSys: String(pref === 'system'),
+      sysOn: pref === 'system', prefLabel: { light: '라이트', dark: '다크', system: '시스템' }[pref],
+      prefNote: pref === 'system' ? '기기 설정을 따름 · 지금 다크' : (d ? '어두운 곳에서 쓰기 좋게' : '밝은 곳에서 쓰기 좋게'),
+      dockBar: navInv ? 'background: var(--inv); color: var(--onInv2);' : 'background: var(--surf); color: var(--ink2); box-shadow: inset 0 1px 0 var(--line);',
+      dockPill: navInv ? 'background: var(--invP); color: var(--onInvP);' : 'background: var(--pc); color: var(--onPc);',
+      dockLbl: navInv ? 'color: var(--onInv); font-weight: 600;' : 'color: var(--ink); font-weight: 600;',
+      dockNote: navInv ? '독바 = 반대 색 띠' : '독바 = 일반 면 (이 테마의 면 배치)',
+      fontName: fp.name, fUi: fp.ui, fHeading: fp.heading, fBody: fp.body, fScript: fp.script, fScene: fp.scene, fRoles: fp.roles,
+      fadeA: !((s.fk || 0) % 2), fadeB: !!((s.fk || 0) % 2),
+      cePv: pv('celadon'), installLabel: s.installed ? '다시 설치' : '설치',
+      sheetOn: !!s.sheet, sheetSrc: s.sheet === 'file' ? '파일 · celadon.cvlx' : (s.url || ''),
+      openFile: () => this.setState({ sheet: 'file' }),
+      toggleDl: () => { this.toEnd = !s.dl; this.setState({ dl: !s.dl }); },
+      dlOn: !!s.dl, dlExpanded: String(!!s.dl), url: s.url || '',
+      onUrl: (e) => this.setState({ url: e.target.value }),
+      fetchUrl: () => { if ((s.url || '').trim()) this.setState({ sheet: 'url' }); },
+      urlKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); if ((s.url || '').trim()) this.setState({ sheet: 'url' }); } },
+      closeSheet: () => this.setState({ sheet: null }),
+      install: () => { this.toEnd = true; this.setState({ installed: true, sheet: null, dl: false, done: true }); },
+      sheetKey: (e) => { if (e.key === 'Escape') this.setState({ sheet: null }); },
+      doneOn: !!s.done, packCount: s.installed ? '테마 4개 · 팩 1개 설치' : '테마 3개 · 기본 제공' };
+    return common;
+  }
+}
+</script>
+</body>
+</html>

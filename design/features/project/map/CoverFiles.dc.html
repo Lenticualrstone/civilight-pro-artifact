@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지도 · 커버 · 파일 탐색기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@keyframes cvPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cvFade{from{opacity:0}to{opacity:1}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cvSweep{from{transform:translateX(-100%)}to{transform:translateX(110%)}}
+@keyframes cvRingA{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes cvRingB{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="{{ vars }}; width: 380px; height: 868px; display: flex; flex-direction: column; font-family: 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--bg)">
+<div style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--sc); color: var(--toolInk); border-bottom: 1px solid var(--line); font-family: 'Noto Sans KR', sans-serif">
+  <div role="group" aria-label="밝기" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--tool)">
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+  </div>
+  <span style="font-size: 12px; line-height: 1.3; flex: 1; min-width: 0">목록 ↔ 노드 보기 전환 · 폴더를 눌러 접고 펴기</span>
+</div>
+<div style="height: 820px; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 8px; height: 56px; box-sizing: border-box; background: var(--bg)"><button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><div style="flex: 1; min-width: 0; padding-left: 0px"><h1 style="margin: 0; font: 700 17px/1.3 'Noto Serif KR', serif; color: var(--ink)">파일 탐색기</h1><div style="font-size: 12px; color: var(--ink2)">유리등 항로.cvl</div></div></header>
+  <div style="flex: none; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 12px 10px; border-bottom: 1px solid var(--line); background: var(--bg)"><div role="group" aria-label="지도 종류" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:999px"><button type="button" aria-pressed="false" style="border:0;height:34px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s; background: transparent; color: var(--ink2)">관계 지도</button><button type="button" aria-pressed="true" style="border:0;height:34px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s; background: var(--pc); color: var(--onPc); font-weight: 600">파일 탐색기</button></div><span style="flex: 1"></span><div role="group" aria-label="보기 방식" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:999px"><button type="button" aria-pressed="{{ listPressed }}" onClick="{{ showList }}" style="border:0;height:34px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s; {{ listBtn }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>목록</button><button type="button" aria-pressed="{{ nodePressed }}" onClick="{{ showNode }}" style="border:0;height:34px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s; {{ nodeBtn }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.3 11l7.4-4M8.3 13l7.4 4"></path></svg>노드</button></div></div>
+  <main style="height: 640px; position: relative; overflow: hidden; background: var(--bg)">
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <div role="tree" aria-label="파일 목록" style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 6px 12px 20px; animation: cvFade .2s ease-out">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+        <sc-if value="{{ r.f }}" hint-placeholder-val="{{ true }}">
+          <button type="button" role="treeitem" aria-expanded="{{ r.expanded }}" onClick="{{ r.toggle }}" style="width:100%;height:42px;box-sizing:border-box;border:0;background:transparent;display:flex;align-items:center;gap:8px;border-radius:10px;padding-right:10px;text-align:left;font-size:14.5px;color:var(--ink); font-weight: 600; {{ r.pad }}">
+            <span style="flex:none;color:var(--ink2);display:inline-grid;transition:transform .2s; {{ r.chev }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span style="color:var(--ink2);display:inline-grid;flex:none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h6l2 2h10V19H3z"></path></svg></span>
+            <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.n }}</span><span style="font-size: 12.5px; font-weight: 400; color: var(--ink2)">{{ r.count }}</span>
+          </button>
+        </sc-if>
+        <sc-if value="{{ r.isFile }}" hint-placeholder-val="{{ false }}">
+          <div role="treeitem" style="width:100%;height:42px;box-sizing:border-box;border:0;background:transparent;display:flex;align-items:center;gap:8px;border-radius:10px;padding-right:10px;text-align:left;font-size:14.5px;color:var(--ink); {{ r.pad }}"><span style="color:var(--ink2);display:inline-grid;flex:none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg></span><span style="flex: 1">{{ r.n }}</span></div>
+        </sc-if>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isNode }}" hint-placeholder-val="{{ false }}">
+    <div role="group" aria-label="파일 탐색기 노드 보기" style="height: 100%; overflow: auto; animation: cvFade .2s ease-out">
+      <div style="position: relative; {{ treeSize }}">
+        <svg aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; {{ treeSize }}"><path d="{{ treeD }}" style="fill: none; stroke: var(--line2); stroke-width: 1.4"></path></svg>
+        <sc-for list="{{ tnodes }}" as="t" hint-placeholder-count="10">
+          <div style="height:34px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:13px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line2); position: absolute; {{ t.style }}">
+            <sc-if value="{{ t.f }}" hint-placeholder-val="{{ true }}"><span style="color:var(--ink2);display:inline-grid;flex:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h6l2 2h10V19H3z"></path></svg></span></sc-if>
+            <sc-if value="{{ t.isFile }}" hint-placeholder-val="{{ false }}"><span style="color:var(--ink2);display:inline-grid;flex:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg></span></sc-if>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.n }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+  </main>
+  <nav aria-label="독바" style="flex: none; height: 72px; box-sizing: border-box; display: flex; justify-content: space-around; align-items: flex-start; padding: 8px 8px 0; background: var(--inv); color: var(--onInv)"><button type="button" style="border:0;background:transparent;min-width:72px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--onInv2)"><span style="width:56px;height:30px;border-radius:999px;display:grid;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg></span>원고</button><button type="button" aria-current="page" style="border:0;background:transparent;min-width:72px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--onInv2);font-weight:600;color:var(--onInv)"><span style="width:56px;height:30px;border-radius:999px;display:grid;place-items:center;background:var(--invP);color:var(--onInvP)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><circle cx="10" cy="18" r="2.5"></circle><path d="M8.3 7l7.4.6M7 8.3l2.2 7.4M16.6 10l-5 6"></path></svg></span>지도</button><button type="button" style="border:0;background:transparent;min-width:72px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--onInv2)"><span style="width:56px;height:30px;border-radius:999px;display:grid;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v15H4zM13 5h7v15h-7M6.5 9h2M15.5 9h2M15.5 12h2"></path></svg></span>위키</button></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark": {"editor": "boolean", "default": false, "section": "보기"}, "$preview": {"width": 380, "height": 868}}'>
+const PAL = { light: {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#4B3AA6", "onP": "#fcfcfc", "pc": "#F1EEFB", "onPc": "#2E2075", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#C4B8F4", "onInvP": "#202020", "mark": "#B38C5F", "g1": "#4B3AA6", "g2": "#6B64BE", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, dark: {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#C4B8F4", "onP": "#1E1A36", "pc": "#251F3D", "onPc": "#E6E0FF", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#4B3AA6", "onInvP": "#fcfcfc", "mark": "#D8BC8E", "g1": "#E6E0FF", "g2": "#6B64BE", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"} };
+const VARS = (d) => Object.entries(PAL[d ? 'dark' : 'light']).map(([k, v]) => '--' + k + ':' + v).join(';') + ';';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {"view": "list", "closed": ["r/2", "r/3"]}; }
+
+  renderVals() {
+    const d = this.state.dark ?? (this.props.dark ?? false);
+    const base = {
+      vars: VARS(d), isDark: d, isLight: !d,
+      toggleLight: () => this.setState({ dark: false }),
+      toggleDark: () => this.setState({ dark: true }),
+      lightPressed: d ? 'false' : 'true', darkPressed: d ? 'true' : 'false'
+    };
+    const s = this.state;
+    const FILES = {"n": "유리등 항로.cvl", "c": [{"n": "원고", "c": [{"n": "1장 · 출항 전야"}, {"n": "2장 · 잔향"}, {"n": "3장 · 첫 번째 등"}]}, {"n": "위키", "c": [{"n": "인물", "c": [{"n": "하늬"}, {"n": "무진"}, {"n": "여울"}]}, {"n": "용어", "c": [{"n": "유리등"}, {"n": "잔향"}]}, {"n": "설정", "c": [{"n": "안개해"}, {"n": "등불조합"}]}]}, {"n": "지도", "c": [{"n": "관계 지도"}]}, {"n": "자료", "c": [{"n": "항로도.png"}]}]};
+    const rows = [], tn = [], links = []; let leaf = 0;
+    const toggle = (key) => () => this.setState({ closed: s.closed.includes(key) ? s.closed.filter(k => k !== key) : [...s.closed, key] });
+    (function walk(n, d, key, pid) {
+      const f = !!n.c; const open = f && !s.closed.includes(key);
+      rows.push({ key, n: n.n, f, isFile: !f, count: f ? String(n.c.length) : '', expanded: String(open),
+        pad: 'padding-left: ' + (8 + d * 20 + (f ? 0 : 24)) + 'px;', chev: 'transform: rotate(' + (open ? 0 : -90) + 'deg);', toggle: toggle(key) });
+      const o = { key, n: n.n, d, f, isFile: !f }; tn.push(o); if (pid) links.push([pid, o]);
+      if (open) { const ys = n.c.map((c, i) => walk(c, d + 1, key + '/' + i, o)); o.y = (ys[0] + ys[ys.length - 1]) / 2; }
+      else { o.y = 24 + leaf * 46; leaf++; }
+      return o.y;
+    })(FILES, 0, 'r', null);
+    const X = [74, 222, 370, 518], NW = (o) => o.d === 0 ? 132 : 116;
+    let treeD = '';
+    for (const [A, B] of links) {
+      const x1 = X[A.d] + NW(A) / 2, x2 = X[B.d] - NW(B) / 2;
+      treeD += 'M' + x1 + ' ' + A.y + ' C ' + (x1 + 18) + ' ' + A.y + ', ' + (x2 - 18) + ' ' + B.y + ', ' + x2 + ' ' + B.y + ' ';
+    }
+    const tnodes = tn.map(o => ({ ...o, style: 'left: ' + (X[o.d] - NW(o) / 2) + 'px; top: ' + (o.y - 17) + 'px; width: ' + NW(o) + 'px; border-radius: ' + (o.f ? 10 : 4) + 'px; '
+      + (o.d === 0 ? 'background: var(--sc); border-color: transparent; ' : '') + 'font-weight: ' + (o.f ? 600 : 400) + ';' }));
+    const isList = s.view === 'list';
+    const btn = (on) => on ? 'background: var(--pc); color: var(--onPc); font-weight: 600;' : 'background: transparent; color: var(--ink2);';
+    return { ...base, rows, tnodes, treeD: treeD || 'M0 0', treeSize: 'width: ' + (X[3] + 74) + 'px; height: ' + (leaf * 46 + 24) + 'px;',
+      isList, isNode: !isList, listPressed: String(isList), nodePressed: String(!isList), listBtn: btn(isList), nodeBtn: btn(!isList),
+      showList: () => this.setState({ view: 'list' }), showNode: () => this.setState({ view: 'node' }) };
+  }
+}
+</script>
+</body>
+</html>

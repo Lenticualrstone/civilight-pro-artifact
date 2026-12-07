@@ -1,0 +1,20 @@
+{
+ "home/Cover.dc.html": "커버 · 독바로 홈·라이브러리·아카이브 전환 · 복원",
+ "home/Expanded.dc.html": "펼침 · ≡로 패널 접기·펴기 · 라이브러리 행 눌러 상세",
+ "home/ExpandedBand.dc.html": "비교안 · 사이드 패널도 반대 색 띠로? (결정 필요)",
+ "editor/Cover.dc.html": "커버 · 밀기/길게 눌러 수정, 모드·화자 바꾸기, 보내기(저장 빛)",
+ "editor/Expanded.dc.html": "펼침 · 장 목록 + 등장인물 + 원고",
+ "editor/Tabletop.dc.html": "테이블탑 · 아래쪽 화자 줄 눌러 바꾸기(링)",
+ "map/CoverMap.dc.html": "커버 · 노드 눌러 선택 · 각주·분기점 버튼으로 노드 추가",
+ "map/CoverFiles.dc.html": "커버 · 목록 ↔ 노드 보기 전환 · 폴더 접고 펴기",
+ "map/Expanded.dc.html": "펼침 · 노드를 누르면 오른쪽 검사 패널이 바뀜 · 노드 추가",
+ "wiki/CoverList.dc.html": "커버 · 분류 칩 거르기 · 카드 눌러 세부 열기 · 별표 · 뒤로",
+ "wiki/CoverDetail.dc.html": "커버 · 하늬 세부 · 섹션 접기 · 목차 이동 · 각주 강조",
+ "wiki/Expanded.dc.html": "펼침 · 왼쪽 카드를 골라 오른쪽 세부 바꾸기",
+ "theme/Cover.dc.html": "커버 · 밝기·테마 카드로 화면 전체 바꾸기 · 다운로드 → 설치",
+ "theme/CoverFonts.dc.html": "커버 · 글꼴 프리셋 눌러 견본 글꼴 바꾸기",
+ "theme/Expanded.dc.html": "펼침 · 밝기·테마 카드·글꼴 프리셋",
+ "file/CoverOpen.dc.html": "커버 · 파일 눌러 열기(형식 판별) · 「은빛 기록관」은 읽기 전용",
+ "file/CoverTree.dc.html": "커버 · 폴더 접고 펴기 · 파일 눌러 엔트리 정보 · 「저장」",
+ "file/Expanded.dc.html": "펼침 · 왼쪽 트리에서 파일을 고르면 오른쪽 미리보기"
+}

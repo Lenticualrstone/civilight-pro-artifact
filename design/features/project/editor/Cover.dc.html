@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에디터 · 커버 화면</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@keyframes cvPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cvFade{from{opacity:0}to{opacity:1}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cvSweep{from{transform:translateX(-100%)}to{transform:translateX(110%)}}
+@keyframes cvRingA{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes cvRingB{0%{box-shadow:0 0 0 0 var(--g2)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="{{ vars }}; width: 380px; height: 868px; display: flex; flex-direction: column; font-family: 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--bg)">
+<div style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--sc); color: var(--toolInk); border-bottom: 1px solid var(--line); font-family: 'Noto Sans KR', sans-serif">
+  <div role="group" aria-label="밝기" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--tool)">
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{ toggleLight }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>라이트</button></sc-if>
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: var(--surf); color: var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ toggleDark }}" style="border: 0; border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 32px; background: transparent; color: var(--ink2)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg>다크</button></sc-if>
+  </div>
+  <span style="font-size: 12px; line-height: 1.3; flex: 1; min-width: 0">블록을 오른쪽으로 밀거나 길게 눌러 수정 · 모드·화자 바꾸기 · 보내기</span>
+</div>
+<div style="height: 820px; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; padding: 6px 8px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--line); background: var(--bg)"><button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><div style="flex: 1; min-width: 0; padding-left: 0px"><h1 style="margin: 0; font: 700 17px/1.3 'Noto Serif KR', serif; color: var(--ink)">2장 · 잔향</h1><div style="font-size: 12px; color: var(--ink2); font-weight: 400">유리등 항로</div></div><button type="button" aria-label="관계 지도" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><circle cx="10" cy="18" r="2.5"></circle><path d="M8.3 7l7.4.6M7 8.3l2.2 7.4M16.6 10l-5 6"></path></svg></button><button type="button" aria-label="위키" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink2); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v15H4zM13 5h7v15h-7M6.5 9h2M15.5 9h2M15.5 12h2"></path></svg></button></header>
+  <main ref="{{ scrollRef }}" style="flex: 1; overflow-y: auto; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ items }}" as="b" hint-placeholder-count="6">
+  <div style="position: relative; border-radius: 12px; overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; padding-left: 14px; gap: 6px; color: var(--p); font-size: 12px; font-weight: 600; background: var(--sc); opacity: {{ b.hintOpacity }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg>수정</div>
+    <article tabIndex="0" aria-label="{{ b.aria }}" onPointerDown="{{ b.down }}" onPointerMove="{{ b.drag }}" onPointerUp="{{ b.up }}" onPointerCancel="{{ b.up }}" onKeyDown="{{ b.key }}" style="position: relative; touch-action: pan-y; user-select: none; background: var(--bg); padding: 4px 2px; {{ b.moveStyle }}">
+      <sc-if value="{{ b.isScene }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--inv); color: var(--onInv); border-radius: 4px; {{ b.editStyle }}">
+          <span style="font: 600 11px/1.4 'Noto Sans KR', sans-serif; color: var(--onInv2)">{{ b.sno }}</span><span style="font: 600 15px/1.75 'Noto Serif KR', serif">{{ b.t }}</span></div>
+      </sc-if>
+      <sc-if value="{{ b.isLine }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 10px; border-radius: 12px; {{ b.editStyle }}">
+          <span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 14px/1 'Noto Serif KR', serif">{{ b.mono }}</span>
+          <div style="min-width: 0"><div style="font-weight: 700; font-size: 13px">{{ b.name }}</div><div style="font-size: 14.5px; line-height: 1.6">{{ b.t }}</div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ b.isNote }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-left: 44px; padding: 9px 13px; border: 1px dashed var(--line2); border-radius: 14px; color: var(--ink2); font-size: 13px; line-height: 1.55; {{ b.editStyle }}">{{ b.t }}</div>
+      </sc-if>
+      <sc-if value="{{ b.glowOn }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 0%, var(--g2) 60%, var(--g1) 72%, transparent 74%); opacity: .35; animation: cvSweep .9s cubic-bezier(.2,.8,.2,1) forwards"></div></sc-if>
+    </article>
+  </div>
+</sc-for>
+    <p style="margin: 6px 0 0; text-align: center; font-size: 11.5px; color: var(--ink2)">블록을 옆으로 밀거나 길게 누르면 입력란으로 옮겨 고칩니다</p>
+  </main>
+  <div style="padding: 8px 12px 14px; border-top: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; gap: 8px; position: relative">
+    <sc-if value="{{ editingOn }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 12px; background: var(--pc); color: var(--onPc); font-size: 13px; animation: cvUp .2s ease-out">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg><span style="flex: 1">{{ editLabel }}</span>
+        <button type="button" onClick="{{ cancel }}" style="border: 0; background: transparent; color: var(--onPc); font-weight: 600; padding: 8px 10px; min-height: 40px">취소</button>
+      </div>
+    </sc-if>
+    <div role="group" aria-label="입력 모드" style="display: flex; gap: 2px"><button type="button" aria-pressed="{{ linePressed }}" onClick="{{ set_line }}" style="border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13px; min-height: 34px; transition: background .2s, color .2s; {{ lineChip }}">대사</button><button type="button" aria-pressed="{{ notePressed }}" onClick="{{ set_note }}" style="border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13px; min-height: 34px; transition: background .2s, color .2s; {{ noteChip }}">지침</button><button type="button" aria-pressed="{{ scenePressed }}" onClick="{{ set_scene }}" style="border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13px; min-height: 34px; transition: background .2s, color .2s; {{ sceneChip }}">장면</button></div>
+    <div style="display: flex; align-items: center; gap: 8px; background: var(--surf); padding: 5px; transition: border-radius .2s ease; {{ compShape }}">
+      <button type="button" aria-label="{{ speakerLabel }}" aria-expanded="{{ pickerExpanded }}" onClick="{{ togglePicker }}" style="flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--p); color: var(--ink); font: 700 15px/1 'Noto Serif KR', serif; border: 0; animation: {{ ringAnim }}; {{ speakerDim }}">{{ speakerMono }}</button>
+      <textarea aria-label="{{ placeholder }}" rows="1" placeholder="{{ placeholder }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" style="flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; font-size: 14px; line-height: 1.5; padding: 9px 2px; max-height: 96px"></textarea>
+      <button type="button" aria-label="{{ sendLabel }}" onClick="{{ send }}" style="width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--p); color: var(--onP)">
+        <sc-if value="{{ editingOn }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+        <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></sc-if>
+      </button>
+    </div>
+    <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="화자 선택" style="position: absolute; left: 12px; bottom: 76px; width: 230px; background: var(--surf); border: 1px solid var(--line); border-radius: 18px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.16); transform-origin: 20px 100%; animation: cvPop .16s ease-out">
+        <div style="font-size: 12px; color: var(--ink2); padding: 4px 10px 6px">누가 말하나요?</div>
+        <button type="button" onClick="{{ pick_haneui }}" style="width: 100%; border: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; text-align: left; {{ pickRow_haneui }}">
+      <span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 13px/1 'Noto Serif KR', serif">하</span>
+      <span style="flex: 1; font-size: 14px; color: var(--ink)">하늬<span style="display: block; font-size: 11.5px; color: var(--ink2)">견습 항해사</span></span></button><button type="button" onClick="{{ pick_mujin }}" style="width: 100%; border: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; text-align: left; {{ pickRow_mujin }}">
+      <span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 13px/1 'Noto Serif KR', serif">무</span>
+      <span style="flex: 1; font-size: 14px; color: var(--ink)">무진<span style="display: block; font-size: 11.5px; color: var(--ink2)">늙은 등지기</span></span></button><button type="button" onClick="{{ pick_yeoul }}" style="width: 100%; border: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; text-align: left; {{ pickRow_yeoul }}">
+      <span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surf); box-shadow: inset 0 0 0 1.5px var(--line2); color: var(--ink); font: 700 13px/1 'Noto Serif KR', serif">여</span>
+      <span style="flex: 1; font-size: 14px; color: var(--ink)">여울<span style="display: block; font-size: 11.5px; color: var(--ink2)">안개 속의 목소리</span></span></button>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; top: 66px; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; background: var(--inv); color: var(--onInv); font-size: 13px; animation: cvFade .2s ease-out"><span style="color: var(--invP)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>저장됨</div>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark": {"editor": "boolean", "default": false, "section": "보기"}, "$preview": {"width": 380, "height": 868}}'>
+const PAL = { light: {"bg": "#f9f9f9", "surf": "#fcfcfc", "sc": "#f0f0f0", "sc2": "#e8e8e8", "ink": "#202020", "ink2": "#646464", "line": "#d9d9d9", "line2": "#bbbbbb", "p": "#4B3AA6", "onP": "#fcfcfc", "pc": "#F1EEFB", "onPc": "#2E2075", "inv": "#202020", "onInv": "#fcfcfc", "onInv2": "#bbbbbb", "invP": "#C4B8F4", "onInvP": "#202020", "mark": "#B38C5F", "g1": "#4B3AA6", "g2": "#6B64BE", "scrim": "rgba(17,17,17,.32)", "tool": "#e8e8e8", "toolInk": "#646464"}, dark: {"bg": "#111111", "surf": "#191919", "sc": "#222222", "sc2": "#2a2a2a", "ink": "#eeeeee", "ink2": "#b4b4b4", "line": "#3a3a3a", "line2": "#606060", "p": "#C4B8F4", "onP": "#1E1A36", "pc": "#251F3D", "onPc": "#E6E0FF", "inv": "#eeeeee", "onInv": "#111111", "onInv2": "#606060", "invP": "#4B3AA6", "onInvP": "#fcfcfc", "mark": "#D8BC8E", "g1": "#E6E0FF", "g2": "#6B64BE", "scrim": "rgba(0,0,0,.5)", "tool": "#2a2a2a", "toolInk": "#b4b4b4"} };
+const VARS = (d) => Object.entries(PAL[d ? 'dark' : 'light']).map(([k, v]) => '--' + k + ':' + v).join(';') + ';';
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {"blocks": [{"id": 1, "k": "scene", "w": null, "t": "밤. 등대선 「여름별」의 갑판. 안개가 난간 높이까지 차올라 있다."}, {"id": 2, "k": "line", "w": "haneui", "t": "선장님, 방금… 누가 제 이름을 불렀어요."}, {"id": 3, "k": "line", "w": "mujin", "t": "안개해에선 대답하지 마라. 저건 사람이 아니라 잔향이야."}, {"id": 4, "k": "note", "w": null, "t": "무진은 하늬 쪽을 보지 않는다. 유리등의 심지만 천천히 돌린다. 목소리는 낮게."}, {"id": 5, "k": "line", "w": "yeoul", "t": "하늬야, 거기 있니? 춥지 않니?"}, {"id": 6, "k": "line", "w": "haneui", "t": "…엄마 목소리예요."}, {"id": 7, "k": "note", "w": null, "t": "잠깐의 정적. 유리등이 한 번 깜박인다."}, {"id": 8, "k": "line", "w": "mujin", "t": "그러니까 더더욱 대답하지 마. 등이 꺼지면 우리도 길을 잃는다."}, {"id": 9, "k": "scene", "w": null, "t": "선실 복도. 젖은 발자국이 하늬의 방 앞에서 끊겨 있다."}, {"id": 10, "k": "line", "w": "haneui", "t": "이건… 제 발자국이 아니에요."}], "mode": "line", "speaker": "haneui", "picker": false, "editing": null, "draft": "", "glow": null, "toast": false, "ring": 0, "dragId": null, "dragX": 0, "nextId": 100}; }
+  componentDidUpdate() {
+    if (this.toBottom && this.sc) { this.sc.scrollTop = this.sc.scrollHeight; this.toBottom = false; }
+  }
+  startEdit(id) {
+    const b = this.state.blocks.find(x => x.id === id); if (!b) return;
+    clearTimeout(this.lp);
+    this.setState({ editing: id, draft: b.t, mode: b.k, speaker: b.w || this.state.speaker, picker: false, dragId: null, dragX: 0 });
+  }
+  flash(id) {
+    this.setState({ glow: id });
+    clearTimeout(this.gt); this.gt = setTimeout(() => this.setState({ glow: null }), 950);
+  }
+  doSend() {
+    const s = this.state; const t = (s.draft || '').trim(); if (!t) return;
+    if (s.editing) {
+      const blocks = s.blocks.map(b => b.id === s.editing ? { ...b, t, k: s.mode, w: s.mode === 'line' ? s.speaker : null } : b);
+      const id = s.editing;
+      this.setState({ blocks, editing: null, draft: '', toast: true }); this.flash(id);
+      clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 1400);
+    } else {
+      const id = s.nextId;
+      this.toBottom = true;
+      this.setState({ blocks: [...s.blocks, { id, k: s.mode, w: s.mode === 'line' ? s.speaker : null, t }], draft: '', nextId: id + 1 });
+      this.flash(id);
+    }
+  }
+  renderVals() {
+    const d = this.state.dark ?? (this.props.dark ?? false);
+    const base = {
+      vars: VARS(d), isDark: d, isLight: !d,
+      toggleLight: () => this.setState({ dark: false }),
+      toggleDark: () => this.setState({ dark: true }),
+      lightPressed: d ? 'false' : 'true', darkPressed: d ? 'true' : 'false'
+    };
+    const s = this.state;
+    const CH = {"haneui": ["하늬", "하", "견습 항해사"], "mujin": ["무진", "무", "늙은 등지기"], "yeoul": ["여울", "여", "안개 속의 목소리"]};
+    let sno = 0;
+    const items = s.blocks.map(b => {
+      if (b.k === 'scene') sno++;
+      const dragging = s.dragId === b.id; const dx = dragging ? s.dragX : 0;
+      const kind = b.k === 'scene' ? '장면' : b.k === 'note' ? '지침' : (CH[b.w] ? CH[b.w][0] + '의 대사' : '대사');
+      return { ...b, isScene: b.k === 'scene', isLine: b.k === 'line', isNote: b.k === 'note', sno: 'S#' + sno,
+        name: b.w ? CH[b.w][0] : '', mono: b.w ? CH[b.w][1] : '', aria: kind + ': ' + b.t + ' (Enter로 수정)',
+        hintOpacity: String(Math.min(1, dx / 56)),
+        moveStyle: 'transform: translateX(' + dx + 'px);' + (dragging ? '' : ' transition: transform .22s ease-out;'),
+        editStyle: s.editing === b.id ? 'outline: 2px solid var(--p); outline-offset: 3px;' : '',
+        glowOn: s.glow === b.id,
+        down: (e) => { this.px = e.clientX; this.moved = false; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+          clearTimeout(this.lp); this.lp = setTimeout(() => { if (!this.moved) this.startEdit(b.id); }, 480);
+          this.setState({ dragId: b.id, dragX: 0 }); },
+        drag: (e) => { if (this.state.dragId !== b.id) return; const d = Math.max(0, e.clientX - this.px);
+          if (Math.abs(e.clientX - this.px) > 8) { this.moved = true; clearTimeout(this.lp); }
+          this.setState({ dragX: Math.min(d, 96) }); },
+        up: () => { clearTimeout(this.lp); const go = this.state.dragId === b.id && this.state.dragX >= 56;
+          this.setState({ dragId: null, dragX: 0 }); if (go) this.startEdit(b.id); },
+        key: (e) => { if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); this.startEdit(b.id); } }
+      };
+    });
+    const sp = CH[s.speaker];
+    const chip = (m) => s.mode === m ? 'font-weight: 600; background: var(--pc); color: var(--onPc);' : 'background: transparent; color: var(--ink2);';
+    const shape = { line: 'border-radius: 999px; border: 1.5px solid var(--line2);', note: 'border-radius: 14px; border: 1.5px dashed var(--line2);', scene: 'border-radius: 2px; border: 1.5px solid var(--ink);' }[s.mode];
+    const ph = { line: sp[0] + '의 대사', note: '지침 (행동·연기 지시)', scene: '장면 (때·곳)' }[s.mode];
+    const eb = s.editing ? s.blocks.find(b => b.id === s.editing) : null;
+    const pick = (k) => () => this.setState({ speaker: k, picker: false, mode: 'line', ring: s.ring + 1 });
+    const out = { ...base, items, draft: s.draft, placeholder: ph,
+      scrollRef: (el) => { this.sc = el; },
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.doSend(); } if (e.key === 'Escape' && s.editing) this.setState({ editing: null, draft: '' }); },
+      send: () => this.doSend(),
+      cancel: () => this.setState({ editing: null, draft: '' }),
+      editingOn: !!s.editing, notEditing: !s.editing,
+      editLabel: eb ? '수정 중 · ' + (eb.k === 'line' ? CH[eb.w][0] + '의 대사' : eb.k === 'note' ? '지침' : '장면') : '',
+      sendLabel: s.editing ? '저장' : '보내기',
+      compShape: shape,
+      linePressed: String(s.mode === 'line'), notePressed: String(s.mode === 'note'), scenePressed: String(s.mode === 'scene'),
+      lineChip: chip('line'), noteChip: chip('note'), sceneChip: chip('scene'),
+      set_line: () => this.setState({ mode: 'line' }), set_note: () => this.setState({ mode: 'note' }), set_scene: () => this.setState({ mode: 'scene' }),
+      speakerMono: sp[1], speakerLabel: '화자 바꾸기: ' + sp[0],
+      speakerDim: s.mode === 'line' ? '' : 'opacity: .45;',
+      ringAnim: s.ring ? (s.ring % 2 ? 'cvRingA' : 'cvRingB') + ' .9s ease-out' : 'none',
+      pickerOpen: s.picker, pickerExpanded: String(!!s.picker),
+      togglePicker: () => this.setState({ picker: !s.picker }),
+      toastOn: s.toast };
+    for (const k of Object.keys(CH)) { out['pick_' + k] = pick(k); out['pickRow_' + k] = s.speaker === k ? 'background: var(--sc);' : 'background: transparent;'; }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

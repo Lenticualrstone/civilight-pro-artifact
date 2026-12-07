@@ -596,7 +596,7 @@
       "glow": {
         "$type": "gradient",
         "$value": [
-          "#2E2075",
+          "#E6E0FF",
           "#6B64BE",
           "#111111"
         ]
