@@ -398,8 +398,9 @@ def composer(s, text="", who="하늬", mode="대사", placeholder=None, bare=Fal
     else:
         left = ""
     font = f"font-family: {SERIF}; " if mode == "장면" else ""
-    return (f'<div style="flex: none; padding: 8px 12px 16px; {"" if bare else "border-top: 1px solid var(--line); "}background: var(--surf); display: flex; flex-direction: column; gap: 8px">'
-            f'{seg(["대사", "지침", "장면"], mode, s, "mode-", h=32)}'
+    return (f'<div style="flex: none; padding: 8px 12px 16px; {"" if bare else "border-top: 1px solid var(--line); "}background: var(--surf); display: flex; flex-direction: column; gap: 12px">'
+            f'<div style="display: flex; align-items: center; gap: 10px"><div style="width: 184px; flex: none">{seg(["대사", "지침", "장면"], mode, s, "mode-", h=32)}</div>'
+            f'<span aria-hidden="true" style="flex: 1"></span></div>'
             f'<div style="display: flex; gap: 8px; align-items: center">{left}'
             f'<div style="flex: 1; min-height: 44px; {COMPOSER_SHAPE[mode]}; padding: 0 14px; display: flex; align-items: center; background: var(--bg); {font}">{t}</div>'
             f'{s.H("send", send, 999, False)}</div></div>')
@@ -644,7 +645,7 @@ def composer_board():
     body = f"""<div style="padding: 40px 48px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div><h1 style="margin: 0; font: 700 30px/1.25 {SERIF}">입력란 · 모드마다 왼쪽 버튼</h1>
-<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink2)">대사는 화자 프로필, 지침은 첨부, 장면은 버튼 없이 넓게. 입력란 모양도 블록 모양을 따른다(대사 둥근 알약 · 지침 점선 · 장면 각진 띠).</p></div>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink2)">대사는 화자 프로필, 지침은 첨부, 장면은 버튼 없이 넓게. 모드 막대는 왼쪽에 짧게 두고 보내기 바로 위는 비워 둔다(장면을 누르려다 보내기, 보내려다 장면을 누르는 일 방지). 입력란 모양도 블록 모양을 따른다(대사 둥근 알약 · 지침 점선 · 장면 각진 띠).</p></div>
 {legend()}</div>
 <div style="display: flex; gap: 56px; align-items: flex-start">{cols}</div>
 </div>"""
