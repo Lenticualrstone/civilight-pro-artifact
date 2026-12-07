@@ -1,0 +1,71 @@
+{
+  "schemes": {
+    "light": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.violet.light.9}",
+        "$description": "버튼·보내기·화자 링·켜진 상태·링크·각주 번호"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.light.3}",
+        "$description": "선택 표시(모드 칩·독바 선택)"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.light.11}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.9}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.light}",
+        "$description": "표식 전용: 북마크·별표·고정"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.onLight}"
+      }
+    },
+    "dark": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.9}",
+        "$description": "버튼·보내기·화자 링·켜진 상태·링크·각주 번호"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.on}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.3}",
+        "$description": "선택 표시(모드 칩·독바 선택)"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.11}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.violet.light.9}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.dark}",
+        "$description": "표식 전용: 북마크·별표·고정"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.gold.onDark}"
+      }
+    }
+  },
+  "$description": "mono-ink 위에 덮어쓰는 역할은 이 7개뿐. secondary(제목·장면 글자)·면·선은 회색 그대로"
+}

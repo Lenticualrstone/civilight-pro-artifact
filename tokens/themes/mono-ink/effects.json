@@ -1,0 +1,32 @@
+{
+  "effects": {
+    "moment": {
+      "duration": {
+        "$type": "duration",
+        "$value": "900ms",
+        "$description": "화자 전환·저장 두 순간에만. reduced-motion이면 끔"
+      }
+    },
+    "light": {
+      "glow": {
+        "$type": "gradient",
+        "$value": [
+          "{palette.gray.light.12}",
+          "{palette.gray.light.9}",
+          "{palette.gray.light.3}"
+        ],
+        "$description": "무채색 순간 효과"
+      }
+    },
+    "dark": {
+      "glow": {
+        "$type": "gradient",
+        "$value": [
+          "{palette.gray.dark.12}",
+          "{palette.gray.dark.9}",
+          "{palette.gray.dark.1}"
+        ]
+      }
+    }
+  }
+}

@@ -7,18 +7,16 @@
       "ko": "라일락 레이븐",
       "en": "Lilac Raven"
     },
-    "version": "0.3.0",
+    "version": "0.4.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
-    "description": "탐정 캐릭터 일러스트에서: 전역은 포스터의 무채색 종이·먹색, 강조는 바이올렛 잉크·남보라·금장"
+    "description": "탐정 캐릭터 일러스트에서: 먹 흑백(mono-ink) 위에 바이올렛 잉크(주) + 금장(표식) 강조 층"
   },
-  "extends": "_base",
+  "extends": "mono-ink",
   "modules": {
-    "palette": "palette.json",
-    "light": "light.json",
-    "dark": "dark.json",
+    "palette": "accent.json",
+    "accentRoles": "accent-roles.json",
     "effects": "effects.json",
-    "fontPreset": "@fonts/presets/myeongjo-heading.json",
-    "surfaces": "surfaces.json"
+    "fontPreset": "@fonts/presets/myeongjo-heading.json"
   }
 }

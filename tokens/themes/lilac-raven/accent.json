@@ -1,0 +1,88 @@
+{
+  "palette": {
+    "$description": "강조 층 — 캐릭터 색 2개(주 바이올렛 + 표식 금색)만. 바탕·선·글자는 mono-ink의 회색을 그대로 쓴다",
+    "violet": {
+      "light": {
+        "3": {
+          "$type": "color",
+          "$value": "#F1EEFB",
+          "$description": "선택 표시 옅은 바탕"
+        },
+        "9": {
+          "$type": "color",
+          "$value": "#4B3AA6",
+          "$description": "조끼 안감·붓질의 바이올렛 — 주색"
+        },
+        "11": {
+          "$type": "color",
+          "$value": "#2E2075",
+          "$description": "옅은 바탕 위 바이올렛 글자"
+        }
+      },
+      "dark": {
+        "3": {
+          "$type": "color",
+          "$value": "#251F3D",
+          "$description": "선택 표시 옅은 바탕"
+        },
+        "9": {
+          "$type": "color",
+          "$value": "#C4B8F4",
+          "$description": "어두운 바탕 위 주색(라일락)"
+        },
+        "11": {
+          "$type": "color",
+          "$value": "#E6E0FF",
+          "$description": "옅은 바탕 위 글자"
+        },
+        "on": {
+          "$type": "color",
+          "$value": "#1E1A36",
+          "$description": "주색 위 글자"
+        }
+      },
+      "glow": {
+        "$type": "color",
+        "$value": "#6B64BE",
+        "$description": "빛나는 구슬 — 순간 발광에만"
+      }
+    },
+    "gold": {
+      "light": {
+        "$type": "color",
+        "$value": "#B38C5F",
+        "$description": "금장 액자 — 표식(북마크·별표) 전용"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#D8BC8E"
+      },
+      "onLight": {
+        "$type": "color",
+        "$value": "#1A1A1A"
+      },
+      "onDark": {
+        "$type": "color",
+        "$value": "#2B200E"
+      }
+    },
+    "reserve": {
+      "$description": "원본에서 뽑았지만 쓰지 않는 색 (강조 최대 2개 규칙)",
+      "indigoNight": {
+        "$type": "color",
+        "$value": "#293C86",
+        "$description": "배경 꽃잎의 남보라"
+      },
+      "hairLight": {
+        "$type": "color",
+        "$value": "#CDC3D8",
+        "$description": "라일락 머리칼"
+      },
+      "hairShade": {
+        "$type": "color",
+        "$value": "#9F98B3",
+        "$description": "머리칼 그늘"
+      }
+    }
+  }
+}

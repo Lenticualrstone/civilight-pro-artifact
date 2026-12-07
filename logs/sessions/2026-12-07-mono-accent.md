@@ -1,0 +1,21 @@
+# 세션 기록 · 흑백 층 + 강조 층 (2026-12-07)
+
+## 요청
+글래스·반전 블록 구성이 어색함 → 흑백으로 먼저 만들고 강조색을 첨가. 관련 GitHub/Figma 프로젝트를 조사해서.
+
+## 한 일
+- 조사(서브에이전트): Radix Colors, Vercel Geist, shadcn/ui, IBM Carbon, Material `SchemeMonochrome`, Nothing. Figma Community는 403. → `research/monochrome-accent.md`
+- `tokens/themes/mono-ink/` 신설: Radix gray 12단계(MIT 표시), 역할 배치, 무채색 순간 효과.
+- `tokens/themes/lilac-raven/` v0.4.0: `extends: mono-ink` + `accent.json`·`accent-roles.json`(역할 7개)·`effects.json`. 예전 `palette/light/dark/surfaces.json` 삭제.
+- `tokens/themes/lilac-raven-glass/` 삭제.
+- 미리보기: 카드 머리 표식(★, `tertiary`), 본문 각주 번호(`primary`) 추가. 브라우저로 라이트·다크 확인.
+- 문서: 디자인 브리프 0절 5·6번, `tokens/README.md`(흑백 층 + 강조 층), 두 테마 README, 패치 노트, 대화 기록.
+
+## 결정
+- 강조색 최대 2개(주 + 표식), 면적 약 5–10% 이하. 제목(`secondary`)은 중립.
+- 반전 블록·글래스는 쓰지 않는다. 검증기의 지원 코드는 남김.
+- 원본 배경이 무채색이고 강조 hue가 서로 멀면 순수 gray.
+
+## 남은 일
+- 기본 테마(`civilight-default`)도 흑백 층 + 강조 층으로 옮길지 사용자 확인.
+- 앱 저장소 모듈 스캐폴드(시안 A 기준) — 사용자 확인 전 시작하지 않음.

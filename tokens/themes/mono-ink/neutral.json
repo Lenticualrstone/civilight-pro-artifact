@@ -1,0 +1,131 @@
+{
+  "palette": {
+    "$description": "Radix Colors gray 12단계 — Copyright (c) 2022 WorkOS, MIT License (https://github.com/radix-ui/colors). 단계 의미는 research/monochrome-accent.md",
+    "gray": {
+      "light": {
+        "1": {
+          "$type": "color",
+          "$value": "#fcfcfc",
+          "$description": "앱 바탕"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "#f9f9f9",
+          "$description": "은은한 바탕"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "#f0f0f0",
+          "$description": "컴포넌트 바탕"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "#e8e8e8",
+          "$description": "hover"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "#e0e0e0",
+          "$description": "선택·눌림"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "#d9d9d9",
+          "$description": "비대화형 선"
+        },
+        "7": {
+          "$type": "color",
+          "$value": "#cecece",
+          "$description": "대화형 선"
+        },
+        "8": {
+          "$type": "color",
+          "$value": "#bbbbbb",
+          "$description": "강한 선·포커스"
+        },
+        "9": {
+          "$type": "color",
+          "$value": "#8d8d8d",
+          "$description": "순색"
+        },
+        "10": {
+          "$type": "color",
+          "$value": "#838383",
+          "$description": "9의 hover"
+        },
+        "11": {
+          "$type": "color",
+          "$value": "#646464",
+          "$description": "낮은 대비 글자"
+        },
+        "12": {
+          "$type": "color",
+          "$value": "#202020",
+          "$description": "높은 대비 글자"
+        }
+      },
+      "dark": {
+        "1": {
+          "$type": "color",
+          "$value": "#111111",
+          "$description": "앱 바탕"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "#191919",
+          "$description": "은은한 바탕"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "#222222",
+          "$description": "컴포넌트 바탕"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "#2a2a2a",
+          "$description": "hover"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "#313131",
+          "$description": "선택·눌림"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "#3a3a3a",
+          "$description": "비대화형 선"
+        },
+        "7": {
+          "$type": "color",
+          "$value": "#484848",
+          "$description": "대화형 선"
+        },
+        "8": {
+          "$type": "color",
+          "$value": "#606060",
+          "$description": "강한 선·포커스"
+        },
+        "9": {
+          "$type": "color",
+          "$value": "#6e6e6e",
+          "$description": "순색"
+        },
+        "10": {
+          "$type": "color",
+          "$value": "#7b7b7b",
+          "$description": "9의 hover"
+        },
+        "11": {
+          "$type": "color",
+          "$value": "#b4b4b4",
+          "$description": "낮은 대비 글자"
+        },
+        "12": {
+          "$type": "color",
+          "$value": "#eeeeee",
+          "$description": "높은 대비 글자"
+        }
+      }
+    }
+  }
+}

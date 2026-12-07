@@ -1,0 +1,22 @@
+{
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.mono-ink",
+    "type": "theme",
+    "name": {
+      "ko": "먹 흑백",
+      "en": "Mono Ink"
+    },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "description": "순수 흑백(Radix gray 12단계). 강조 테마의 바탕 층 — 다른 테마가 extends로 이어받고 강조 역할만 덮어쓴다"
+  },
+  "extends": "_base",
+  "modules": {
+    "palette": "neutral.json",
+    "light": "light.json",
+    "dark": "dark.json",
+    "effects": "effects.json"
+  }
+}

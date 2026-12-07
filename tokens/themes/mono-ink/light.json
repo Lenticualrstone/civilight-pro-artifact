@@ -1,0 +1,90 @@
+{
+  "schemes": {
+    "light": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}",
+        "$description": "흑백 테마의 주색 = 가장 진한 글자색. 보내기 버튼·화자 링 같은 작은 요소에만 (넓은 면 금지)"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "{palette.gray.light.4}",
+        "$description": "선택 표시(옅은 4단계)"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}",
+        "$description": "제목·장면 글자 — 중립"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.11}",
+        "$description": "표식 자리 — 흑백 테마에서는 회색"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{palette.gray.light.2}",
+        "$description": "라이트: 은은한 바탕 / 다크: 순검정 아닌 #111111"
+      },
+      "onBackground": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}",
+        "$description": "카드·시트. 다크는 올라갈수록 한 단계 밝게"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "{palette.gray.light.3}"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}"
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "{palette.gray.light.11}"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{palette.gray.light.8}"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "{palette.gray.light.6}",
+        "$description": "머리카락 선"
+      },
+      "inverseSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.12}",
+        "$description": "스낵바처럼 작고 일시적인 것에만. 반전 블록 금지"
+      },
+      "inverseOnSurface": {
+        "$type": "color",
+        "$value": "{palette.gray.light.1}"
+      },
+      "inversePrimary": {
+        "$type": "color",
+        "$value": "{palette.gray.light.7}"
+      }
+    }
+  }
+}

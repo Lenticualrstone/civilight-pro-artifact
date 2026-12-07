@@ -299,10 +299,10 @@ def panel(t: dict, mode: str) -> str:
   <div class="mode{' gls chip' if backdrop else ''}">{MODE_LABEL.get(mode, mode)} · 글꼴: {html.escape(t.get('fontPreset', {}).get('name', '-'))}</div>
   <div class="card {pc('card')}">
     <div class="cardhead {pc('infoboxHeader')}"><div class="mono">에</div><div><div class="title">에델 로웰</div>
-      <div class="sub">인물 · 「밤까마귀」</div></div></div>
+      <div class="sub">인물 · 「밤까마귀」</div></div><span class="mark" title="tertiary: 표식">★</span></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
-    <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
+    <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.<sup class="fn" title="primary: 각주 링크">1</sup></p>
   </div>
   <div class="blk scene {pc('sceneBlock')}"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
@@ -332,6 +332,8 @@ h2{font-size:15px;margin:24px 16px 8px;color:#fff}
 .mono{width:40px;height:50px;border-radius:10px;display:grid;place-items:center;background:var(--surfaceContainer);
   color:var(--secondary);font:600 20px/1 var(--f-scene)}
 .title{font:700 17px/1.2 var(--f-heading);color:var(--secondary)}.sub{font-size:12px;color:var(--onSurfaceVariant)}
+.cardhead .mark{margin-left:auto;color:var(--tertiary);font-size:18px}
+.fn{color:var(--primary);font:700 11px/1 var(--f-ui);margin-left:2px}
 .orn{height:1px;background:var(--ornament);margin:10px 0}
 .info{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
 .info span{color:var(--onSurfaceVariant)}

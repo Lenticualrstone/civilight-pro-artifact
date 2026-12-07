@@ -4,30 +4,21 @@
       "glow": {
         "$type": "gradient",
         "$value": [
-          "{palette.indigoNight}",
-          "{palette.violetGlow}",
-          "{palette.mist}"
+          "{palette.violet.light.9}",
+          "{palette.violet.glow}",
+          "{palette.gray.light.2}"
         ],
-        "$description": "남보라 → 바이올렛. 화자 전환·저장 순간(0.9초)에만"
-      },
-      "ornament": {
-        "$type": "color",
-        "$value": "{palette.gold}",
-        "$description": "금장 장식선. 머리글 밑줄·인포박스 테두리 등 가늘게만"
+        "$description": "화자 전환·저장 순간(0.9초)에만"
       }
     },
     "dark": {
       "glow": {
         "$type": "gradient",
         "$value": [
-          "{palette.violetDeep}",
-          "{palette.violetGlow}",
-          "{palette.ravenDeep}"
+          "{palette.violet.light.11}",
+          "{palette.violet.glow}",
+          "{palette.gray.dark.1}"
         ]
-      },
-      "ornament": {
-        "$type": "color",
-        "$value": "{palette.goldLight}"
       }
     }
   }
