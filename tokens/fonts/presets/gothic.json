@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "gothic", "name": "고딕" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.gothic}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.gothic}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.gothic}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.gothic}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.gothic}" }
+  } }
+}

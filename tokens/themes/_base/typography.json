@@ -1,0 +1,12 @@
+{
+  "typography": {
+    "stacks": {
+      "pretendard":   { "$type": "fontFamily", "$value": ["Pretendard", "Noto Sans KR", "sans-serif"] },
+      "gothic":       { "$type": "fontFamily", "$value": ["Nanum Gothic", "Noto Sans KR", "sans-serif"] },
+      "myeongjo":     { "$type": "fontFamily", "$value": ["Noto Serif KR", "Nanum Myeongjo", "serif"] },
+      "myeongjoSoft": { "$type": "fontFamily", "$value": ["Gowun Batang", "Noto Serif KR", "serif"] },
+      "latinDisplay": { "$type": "fontFamily", "$value": ["Google Sans Flex", "Pretendard", "sans-serif"] }
+    },
+    "$description": "stacks = 글꼴 묶음(카탈로그: tokens/fonts/catalog.json). roles = 화면 역할별 글꼴. roles는 글꼴 프리셋(tokens/fonts/presets)이 채운다"
+  }
+}

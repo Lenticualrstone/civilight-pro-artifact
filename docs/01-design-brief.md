@@ -24,10 +24,13 @@ Google AI 시대 비주얼 아이덴티티를 Material 3 Expressive 위에서 �
 | 선·금속 | 은색 `#C3C8D2`*, 금속 그라디언트 | 같은 계열 어둡게 |
 
 \* 제안값. `#031C35`, 흰색, 검은색만 확정. 시안마다 hex를 조정해 제안해도 된다 (단 "네이비 블루"는 **쨍한 파랑이 아닌 채도 높은 남색**).
-기준 토큰 파일: [`tokens/themes/civilight-default.json`](../tokens/themes/civilight-default.json). 시안이 색을 바꾸면 같은 형식으로 `tokens/themes/<draft-id>.json`을 함께 낸다.
+기준 토큰: 모듈 [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/), 병합본 [`tokens/dist/civilight-default.theme.json`](../tokens/dist/civilight-default.theme.json). 시안이 색을 바꾸면 `tokens/themes/<draft-id>.json`(단일 파일) 또는 `tokens/themes/<draft-id>/`(모듈형)로 함께 낸다. 형식은 [`tokens/README.md`](../tokens/README.md).
 
 ## 3. 글꼴
-- 한글: Pretendard (OFL) 제안. 라틴 제목: Google Sans Flex (OFL, 가변) 제안 — 앱 이름·브랜딩에 "Google" 명칭 사용 금지.
+- 사용자 요청으로 **명조·프리텐다드·고딕**을 모두 채택. 카탈로그·프리셋은 [`tokens/README.md`](../tokens/README.md).
+  - 프리텐다드(기본), 고딕(나눔고딕·본고딕), 명조(본명조·나눔명조·고운바탕) — 모두 OFL.
+  - 화면 역할(ui·heading·body·script·scene)별로 프리셋이 글꼴을 정한다. 시안에서 명조 제목/명조 본문 조합을 보여주면 좋다.
+- 라틴 제목: Google Sans Flex (OFL, 가변) 제안 — 앱 이름·브랜딩에 "Google" 명칭 사용 금지.
 - 시안에서는 웹폰트로 불러와도 되고, 없으면 system-ui로 대체하되 README에 명시.
 
 ## 4. 폴더블 자세 (세 가지 모두 그린다)

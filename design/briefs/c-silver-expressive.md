@@ -2,7 +2,7 @@
 
 Build design draft **`c-silver-expressive` (은빛 표현)** for Civilight Pro.
 
-Read first, all in this repo: `AGENTS.md`, `docs/00-scope.md`, `docs/01-design-brief.md` (your spec — sections 4–7 define postures, the 5 screens, your direction and the deliverable), `research/google-ai-era-identity-m3-expressive.md`, `research/oc-wiki-and-namu.md`, `tokens/themes/civilight-default.json`.
+Read first, all in this repo: `AGENTS.md`, `docs/00-scope.md`, `docs/01-design-brief.md` (your spec — sections 4–7 define postures, the 5 screens, your direction and the deliverable), `research/google-ai-era-identity-m3-expressive.md`, `research/oc-wiki-and-namu.md`, `tokens/dist/civilight-default.theme.json` (merged default theme; the editable modules live in `tokens/themes/civilight-default/`, see `tokens/README.md`).
 
 **Direction:** Material 3 Expressive at full strength. Character avatars framed in MaterialShapes (cookie, clover, circle) that morph on selection and mode switch; floating toolbar; emphasized type; metallic silver surfaces. The most expressive of the three, but key actions keep labels and familiar patterns. Provide both light and dark.
 

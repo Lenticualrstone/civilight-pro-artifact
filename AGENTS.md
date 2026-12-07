@@ -24,7 +24,7 @@
 | 산출물 | 위치 | 이름 규칙 |
 | --- | --- | --- |
 | 디자인 시안 | `design/<draft-id>/` | `index.html` + `README.md`(의도·화면 목록·남은 문제) |
-| 테마 토큰 | `tokens/themes/<theme-id>.json` | [`docs/04-theme-plugin.md`](docs/04-theme-plugin.md) 형식 |
+| 테마 토큰 | `tokens/themes/<theme-id>/` (모듈형) 또는 `tokens/themes/<theme-id>.json` (단일 파일) | [`tokens/README.md`](tokens/README.md). 고친 뒤 `python3 tools/theme/build.py`로 검증 |
 | 리서치 | `research/<주제>.md` | 출처 URL·라이선스 필수 |
 | 세션 기록 | `logs/sessions/YYYY-MM-DD-<요약>.md` | 개인정보·로컬 경로·토큰 제거 |
 | 개선 아이디어 | `notes/improvement-notes.md` | 날짜 + 한 줄 |

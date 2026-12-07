@@ -9,7 +9,8 @@
 ## 2. 플러그인 종류 (처음에는 1~2개만)
 | type | 내용 | 시작 시점 |
 | --- | --- | --- |
-| `theme` | 색(라이트/다크), 모양(코너), 글꼴 지정, 그라디언트 | v1 |
+| `theme` | 색(라이트/다크), 모양(코너), 글꼴 프리셋, 그라디언트 | v1 |
+| `font-preset` | 화면 역할별 글꼴 (명조·프리텐다드·고딕 등, `tokens/fonts/presets`) | v1 |
 | `page-template` | 위키 페이지 섹션 구성(인물/용어/설정 등) | v1 |
 | `icon-pack` | 캐릭터 기본 아이콘·노드 아이콘 (SVG/PNG) | 나중 |
 
@@ -18,7 +19,7 @@
 ```
 mimetype
 plugin.json        # id, type, name, version, minAppSchema
-theme.json         # type=theme 일 때 (형식: tokens/themes/civilight-default.json)
+theme.json         # type=theme 일 때: tools/theme/build.py가 만든 병합본 (tokens/dist/<id>.theme.json)
 fonts/…            # 선택, OFL 등 재배포 가능한 폰트만
 ```
 단일 테마는 zip 없이 `theme.json` 파일 하나만 불러와도 된다.
@@ -29,7 +30,26 @@ fonts/…            # 선택, OFL 등 재배포 가능한 폰트만
 - 의미 이름은 **Material 3 색 역할**(primary, onPrimary, surface, surfaceContainer, outline …)과 1:1 → Compose `ColorScheme`에 바로 매핑.
 - `light`와 `dark` 두 스킴이 **둘 다 있어야** 설치된다 (모든 테마 다크 모드 대응 요구사항).
 - 빠진 역할은 [MaterialKolor](https://github.com/jordond/MaterialKolor)(MIT, material-color-utilities 기반)로 시드 색(primary)에서 계산해 채운다 → 최소 테마 팩 = 시드 색 + 몇 개 덮어쓰기.
-- 기준 파일: [`tokens/themes/civilight-default.json`](../tokens/themes/civilight-default.json)
+- 기준: 모듈 [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/) → 병합본 [`tokens/dist/civilight-default.theme.json`](../tokens/dist/civilight-default.theme.json)
+
+## 4-1. 모듈 구조 (편집용)
+테마는 **편집할 때는 여러 모듈 파일, 앱에 넣을 때는 병합본 하나**다. 자세한 편집법은 [`tokens/README.md`](../tokens/README.md).
+```
+tokens/themes/
+  _base/                 # 모든 테마가 물려받는 공통 모듈 (abstract)
+    theme.json  shape.json  typography.json
+  <theme-id>/
+    theme.json           # 매니페스트: plugin 정보, extends, modules 목록
+    palette.json         # 원색(이름 붙은 색). 여기만 바꾸면 참조하는 모든 역할이 따라 바뀜
+    light.json           # 라이트 스킴: M3 색 역할 → {palette.*} 참조
+    dark.json            # 다크 스킴
+    effects.json         # 그라디언트·글로우·장식선 (라이트/다크)
+    (shape.json …)       # 필요하면 _base 모듈을 덮어쓰기
+tokens/dist/<id>.theme.json   # 병합·참조 해석·검증 완료본 (앱·.cvlx가 읽는 것)
+```
+- `extends`로 다른 테마를 물려받고, `modules`에 적은 파일만 덮어쓴다 (깊은 병합, 뒤가 이김).
+- `tools/theme/build.py`: 병합 → 참조 해석 → 검증(라이트·다크 필수 역할, hex, WCAG 대비) → `tokens/dist/`에 병합본과 `preview.html` 생성. 오류가 있으면 실패.
+- 앱의 `core:plugin` 로더도 같은 규칙(병합본만 읽음)을 쓴다. 모듈형 폴더를 그대로 넣고 싶으면 나중에 로더에 병합 단계를 추가한다.
 
 ## 5. 앱 쪽 구조
 - `core:designsystem` — 토큰 → `ColorScheme`/`Shapes`/`Typography` 변환, `CivilightTheme { }` 컴포저블

@@ -1,0 +1,390 @@
+{
+  "shape": {
+    "cornerSmall": {
+      "$type": "dimension",
+      "$value": "8dp"
+    },
+    "cornerMedium": {
+      "$type": "dimension",
+      "$value": "16dp"
+    },
+    "cornerLarge": {
+      "$type": "dimension",
+      "$value": "28dp"
+    },
+    "cornerFull": {
+      "$type": "dimension",
+      "$value": "999dp"
+    }
+  },
+  "typography": {
+    "stacks": {
+      "pretendard": {
+        "$type": "fontFamily",
+        "$value": [
+          "Pretendard",
+          "Noto Sans KR",
+          "sans-serif"
+        ]
+      },
+      "gothic": {
+        "$type": "fontFamily",
+        "$value": [
+          "Nanum Gothic",
+          "Noto Sans KR",
+          "sans-serif"
+        ]
+      },
+      "myeongjo": {
+        "$type": "fontFamily",
+        "$value": [
+          "Noto Serif KR",
+          "Nanum Myeongjo",
+          "serif"
+        ]
+      },
+      "myeongjoSoft": {
+        "$type": "fontFamily",
+        "$value": [
+          "Gowun Batang",
+          "Noto Serif KR",
+          "serif"
+        ]
+      },
+      "latinDisplay": {
+        "$type": "fontFamily",
+        "$value": [
+          "Google Sans Flex",
+          "Pretendard",
+          "sans-serif"
+        ]
+      }
+    },
+    "$description": "stacks = 글꼴 묶음(카탈로그: tokens/fonts/catalog.json). roles = 화면 역할별 글꼴. roles는 글꼴 프리셋(tokens/fonts/presets)이 채운다",
+    "roles": {
+      "ui": {
+        "$type": "fontFamily",
+        "$value": [
+          "Pretendard",
+          "Noto Sans KR",
+          "sans-serif"
+        ]
+      },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": [
+          "Noto Serif KR",
+          "Nanum Myeongjo",
+          "serif"
+        ]
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Pretendard",
+          "Noto Sans KR",
+          "sans-serif"
+        ]
+      },
+      "script": {
+        "$type": "fontFamily",
+        "$value": [
+          "Pretendard",
+          "Noto Sans KR",
+          "sans-serif"
+        ]
+      },
+      "scene": {
+        "$type": "fontFamily",
+        "$value": [
+          "Noto Serif KR",
+          "Nanum Myeongjo",
+          "serif"
+        ]
+      }
+    }
+  },
+  "fontPreset": {
+    "id": "myeongjo-heading",
+    "name": "명조 제목 + 프리텐다드 본문"
+  },
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.lilac-raven",
+    "type": "theme",
+    "name": {
+      "ko": "라일락 레이븐",
+      "en": "Lilac Raven"
+    },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "description": "탐정 캐릭터 일러스트의 라일락 머리칼·바이올렛 잉크·남보라 밤·먹색·금장 장식에서 뽑은 색"
+  },
+  "palette": {
+    "mist": {
+      "$type": "color",
+      "$value": "#ECEAF1",
+      "$description": "포스터 바탕의 회라일락 종이 (#DEDDDD 계열을 밝힘)"
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "#F8F7FA",
+      "$description": "카드 표면"
+    },
+    "hairLight": {
+      "$type": "color",
+      "$value": "#CDC3D8",
+      "$description": "라일락 머리칼 밝은 쪽"
+    },
+    "hairShade": {
+      "$type": "color",
+      "$value": "#9F98B3",
+      "$description": "라일락 머리칼 그늘"
+    },
+    "smoke": {
+      "$type": "color",
+      "$value": "#5E586B",
+      "$description": "회보라 (모자·그림자)"
+    },
+    "violetInk": {
+      "$type": "color",
+      "$value": "#4B3AA6",
+      "$description": "조끼 안감·붓질의 바이올렛 (#2E2075~#5C4A94 사이)"
+    },
+    "violetDeep": {
+      "$type": "color",
+      "$value": "#2E2075",
+      "$description": "가장 짙은 바이올렛"
+    },
+    "violetGlow": {
+      "$type": "color",
+      "$value": "#6B64BE",
+      "$description": "빛나는 구슬·붓질 밝은 쪽"
+    },
+    "lilacLit": {
+      "$type": "color",
+      "$value": "#C4B8F4",
+      "$description": "다크 모드 주색"
+    },
+    "indigoNight": {
+      "$type": "color",
+      "$value": "#293C86",
+      "$description": "배경 꽃잎의 남보라 밤"
+    },
+    "periwinkle": {
+      "$type": "color",
+      "$value": "#A9B4E8",
+      "$description": "다크 모드 보조색"
+    },
+    "midnight": {
+      "$type": "color",
+      "$value": "#1E1A36",
+      "$description": "보랏빛 한밤"
+    },
+    "raven": {
+      "$type": "color",
+      "$value": "#19191E",
+      "$description": "먹색 (외투·장갑)"
+    },
+    "ravenDeep": {
+      "$type": "color",
+      "$value": "#121117",
+      "$description": "다크 모드 바탕"
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "#B38C5F",
+      "$description": "금장 액자·장식선"
+    },
+    "goldDeep": {
+      "$type": "color",
+      "$value": "#7A5A2E",
+      "$description": "밝은 바탕 위 글자용 금색"
+    },
+    "goldLight": {
+      "$type": "color",
+      "$value": "#D8BC8E",
+      "$description": "어두운 바탕 위 금색"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    }
+  },
+  "schemes": {
+    "light": {
+      "primary": {
+        "$type": "color",
+        "$value": "#4B3AA6"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "#E3DEF7"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "#1E1A36"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#293C86"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "#B38C5F"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "#19191E"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "#ECEAF1"
+      },
+      "onBackground": {
+        "$type": "color",
+        "$value": "#19191E"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#F8F7FA"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "#E2DFEA"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "#19191E"
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "#5E586B"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "#9F98B3"
+      }
+    },
+    "dark": {
+      "primary": {
+        "$type": "color",
+        "$value": "#C4B8F4"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "#1E1A36"
+      },
+      "primaryContainer": {
+        "$type": "color",
+        "$value": "#3A2D86"
+      },
+      "onPrimaryContainer": {
+        "$type": "color",
+        "$value": "#E6E0FF"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#A9B4E8"
+      },
+      "onSecondary": {
+        "$type": "color",
+        "$value": "#141B3D"
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "#D8BC8E"
+      },
+      "onTertiary": {
+        "$type": "color",
+        "$value": "#2B200E"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "#121117"
+      },
+      "onBackground": {
+        "$type": "color",
+        "$value": "#ECEAF1"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#19191E"
+      },
+      "surfaceContainer": {
+        "$type": "color",
+        "$value": "#25232D"
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "#ECEAF1"
+      },
+      "onSurfaceVariant": {
+        "$type": "color",
+        "$value": "#B5AFC4"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "#5A5566"
+      }
+    }
+  },
+  "effects": {
+    "light": {
+      "metallic": {
+        "$type": "gradient",
+        "$value": [
+          "#F4F2F8",
+          "#CDC3D8",
+          "#9F98B3"
+        ],
+        "$description": "라일락빛 은 테두리"
+      },
+      "glow": {
+        "$type": "gradient",
+        "$value": [
+          "#293C86",
+          "#6B64BE",
+          "#ECEAF1"
+        ],
+        "$description": "남보라 → 바이올렛 발광. 화자 전환·저장 순간에만"
+      },
+      "ornament": {
+        "$type": "color",
+        "$value": "#B38C5F",
+        "$description": "금장 장식선. 머리글 밑줄·인포박스 테두리 등 가늘게만"
+      }
+    },
+    "dark": {
+      "metallic": {
+        "$type": "gradient",
+        "$value": [
+          "#E9E5F2",
+          "#9F98B3",
+          "#5E586B"
+        ]
+      },
+      "glow": {
+        "$type": "gradient",
+        "$value": [
+          "#2E2075",
+          "#6B64BE",
+          "#121117"
+        ]
+      },
+      "ornament": {
+        "$type": "color",
+        "$value": "#D8BC8E"
+      }
+    }
+  }
+}

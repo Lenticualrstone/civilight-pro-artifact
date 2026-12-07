@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "batang-body", "name": "고운바탕 본문" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjoSoft}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjoSoft}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" }
+  } }
+}

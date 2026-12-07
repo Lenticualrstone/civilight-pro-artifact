@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "myeongjo-heading", "name": "명조 제목 + 프리텐다드 본문" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" }
+  } }
+}

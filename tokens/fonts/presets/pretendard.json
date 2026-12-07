@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "pretendard", "name": "프리텐다드 (기본)" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" }
+  } }
+}

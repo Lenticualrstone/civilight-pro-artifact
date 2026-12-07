@@ -1,0 +1,19 @@
+{
+  "schemes": { "dark": {
+    "primary":            { "$type": "color", "$value": "{palette.lilacLit}" },
+    "onPrimary":          { "$type": "color", "$value": "{palette.midnight}" },
+    "primaryContainer":   { "$type": "color", "$value": "#3A2D86" },
+    "onPrimaryContainer": { "$type": "color", "$value": "#E6E0FF" },
+    "secondary":          { "$type": "color", "$value": "{palette.periwinkle}" },
+    "onSecondary":        { "$type": "color", "$value": "#141B3D" },
+    "tertiary":           { "$type": "color", "$value": "{palette.goldLight}" },
+    "onTertiary":         { "$type": "color", "$value": "#2B200E" },
+    "background":         { "$type": "color", "$value": "{palette.ravenDeep}" },
+    "onBackground":       { "$type": "color", "$value": "{palette.mist}" },
+    "surface":            { "$type": "color", "$value": "{palette.raven}" },
+    "surfaceContainer":   { "$type": "color", "$value": "#25232D" },
+    "onSurface":          { "$type": "color", "$value": "{palette.mist}" },
+    "onSurfaceVariant":   { "$type": "color", "$value": "#B5AFC4" },
+    "outline":            { "$type": "color", "$value": "#5A5566" }
+  } }
+}

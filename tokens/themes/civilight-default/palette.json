@@ -1,0 +1,17 @@
+{
+  "palette": {
+    "lavenderWhite":   { "$type": "color", "$value": "#F3F1FA", "$description": "보랏빛 하얀색 (제안)" },
+    "navyBlue":        { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색, 쨍한 파랑 아님 (제안)" },
+    "deepNavy":        { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (사용자 지정, 확정)" },
+    "white":           { "$type": "color", "$value": "#FFFFFF" },
+    "black":           { "$type": "color", "$value": "#000000" },
+    "ink":             { "$type": "color", "$value": "#0B0D12", "$description": "본문 글자용 검은색" },
+    "silver":          { "$type": "color", "$value": "#C3C8D2", "$description": "은색 (제안)" },
+    "silverHighlight": { "$type": "color", "$value": "#EEF0F4" },
+    "silverShadow":    { "$type": "color", "$value": "#5E6678" },
+    "periwinkle":      { "$type": "color", "$value": "#5B4FC7" },
+    "nightBase":       { "$type": "color", "$value": "#020E1C" },
+    "nightContainer":  { "$type": "color", "$value": "#0A2747" },
+    "litNavy":         { "$type": "color", "$value": "#AFC0FF" }
+  }
+}

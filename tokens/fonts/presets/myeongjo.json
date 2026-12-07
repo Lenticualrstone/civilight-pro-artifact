@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "myeongjo", "name": "명조" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" }
+  } }
+}

@@ -1,0 +1,8 @@
+{
+  "shape": {
+    "cornerSmall":  { "$type": "dimension", "$value": "8dp" },
+    "cornerMedium": { "$type": "dimension", "$value": "16dp" },
+    "cornerLarge":  { "$type": "dimension", "$value": "28dp" },
+    "cornerFull":   { "$type": "dimension", "$value": "999dp" }
+  }
+}

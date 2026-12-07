@@ -1,0 +1,18 @@
+{
+  "format": "civilight-theme/2",
+  "abstract": true,
+  "plugin": {
+    "id": "pro.civilight.theme._base",
+    "type": "theme",
+    "name": {
+      "ko": "공통 기반",
+      "en": "Base"
+    },
+    "version": "0.1.0"
+  },
+  "modules": {
+    "shape": "shape.json",
+    "typography": "typography.json",
+    "fontPreset": "@fonts/presets/pretendard.json"
+  }
+}

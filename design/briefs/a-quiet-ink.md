@@ -2,7 +2,7 @@
 
 Build design draft **`a-quiet-ink` (조용한 잉크)** for Civilight Pro.
 
-Read first, all in this repo: `AGENTS.md`, `docs/00-scope.md`, `docs/01-design-brief.md` (your spec — sections 4–7 define postures, the 5 screens, your direction and the deliverable), `research/google-ai-era-identity-m3-expressive.md`, `research/oc-wiki-and-namu.md`, `tokens/themes/civilight-default.json`.
+Read first, all in this repo: `AGENTS.md`, `docs/00-scope.md`, `docs/01-design-brief.md` (your spec — sections 4–7 define postures, the 5 screens, your direction and the deliverable), `research/google-ai-era-identity-m3-expressive.md`, `research/oc-wiki-and-namu.md`, `tokens/dist/civilight-default.theme.json` (merged default theme; the editable modules live in `tokens/themes/civilight-default/`, see `tokens/README.md`).
 
 **Direction:** light-first. Lavender-white paper, deep navy (#031C35) ink, silver hairlines. Readability of wiki pages and script blocks comes first; the AI-era "energy" glow appears only briefly at the moment of speaker switch and save. The most restrained of the three drafts. Still provide a full dark mode.
 

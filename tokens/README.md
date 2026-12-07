@@ -1,0 +1,79 @@
+# tokens · 테마와 글꼴
+
+테마는 **편집할 때는 작은 모듈 여러 개**, **앱에 넣을 때는 병합본 하나**다.
+고친 뒤에는 항상 아래 명령으로 병합·검증한다.
+
+```bash
+python3 tools/theme/build.py
+```
+→ `tokens/dist/<id>.theme.json`(병합본)과 `tokens/dist/preview.html`(모든 테마의 라이트/다크 + 글꼴 미리보기)이 생긴다. 오류가 있으면 실패하고 이유를 한국어로 알려준다.
+
+## 폴더
+
+```
+tokens/
+  fonts/
+    catalog.json            # 쓸 수 있는 글꼴 목록 (이름·분류·라이선스·배포처)
+    presets/*.json          # 글꼴 프리셋: 화면 역할 → 글꼴 묶음
+  themes/
+    _base/                  # 모든 테마가 물려받는 공통 (모양, 글꼴 묶음, 기본 글꼴 프리셋)
+    civilight-default/      # 기본 테마
+    lilac-raven/            # 라일락 레이븐
+    <id>.json               # (선택) 단일 파일 테마 — _base를 자동으로 물려받음
+  dist/                     # 생성물. 직접 고치지 않는다
+```
+
+## 테마 하나의 모듈
+
+| 파일 | 내용 | 언제 고치나 |
+| --- | --- | --- |
+| `theme.json` | 이름·버전·`extends`·`modules` 목록 | 이름 바꾸기, 모듈 추가/교체 |
+| `palette.json` | 이름 붙은 원색 | **색을 바꿀 때는 보통 여기만** — 참조하는 모든 역할이 따라 바뀜 |
+| `light.json` / `dark.json` | M3 색 역할(primary, surface …) → `{palette.이름}` | 어떤 원색을 어디에 쓸지 바꿀 때 |
+| `effects.json` | 그라디언트(glow, metallic), 장식선(ornament) | 발광·금속 느낌 조정 |
+| `@fonts/presets/<id>.json` | 글꼴 프리셋 연결 | 글꼴 분위기 바꾸기 |
+
+- 필수 색 역할 15개가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
+- `extends`: 다른 테마를 물려받고, `modules`에 적은 것만 덮어쓴다. 예) 기본 테마를 물려받아 `palette.json`만 다른 테마.
+- `@`로 시작하는 경로는 `tokens/` 기준 공용 모듈이다.
+
+## 글꼴
+
+화면 역할 5개에 글꼴 묶음(stack)을 하나씩 정한다.
+
+| 역할 | 쓰이는 곳 |
+| --- | --- |
+| `ui` | 버튼·탭·내비게이션·설정 |
+| `heading` | 페이지 제목, 카드 제목 |
+| `body` | 위키 본문, 인포박스 |
+| `script` | 시나리오의 대사·지침 블록 |
+| `scene` | 장면 블록, 장 제목 |
+
+글꼴 묶음 (`_base/typography.json`):
+| 묶음 | 글꼴 (앞에서부터 시도) |
+| --- | --- |
+| `pretendard` | 프리텐다드 → 본고딕 → sans-serif |
+| `gothic` | 나눔고딕 → 본고딕 → sans-serif |
+| `myeongjo` | 본명조 → 나눔명조 → serif |
+| `myeongjoSoft` | 고운바탕 → 본명조 → serif |
+| `latinDisplay` | Google Sans Flex → 프리텐다드 → sans-serif |
+
+프리셋 (`fonts/presets/`):
+| id | 이름 | ui | heading | body | script | scene |
+| --- | --- | --- | --- | --- | --- | --- |
+| `pretendard` | 프리텐다드 (기본) | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 |
+| `gothic` | 고딕 | 고딕 | 고딕 | 고딕 | 고딕 | 고딕 |
+| `myeongjo` | 명조 | 프리텐다드 | 명조 | 명조 | 명조 | 명조 |
+| `myeongjo-heading` | 명조 제목 + 프리텐다드 본문 | 프리텐다드 | 명조 | 프리텐다드 | 프리텐다드 | 명조 |
+| `batang-body` | 고운바탕 본문 | 프리텐다드 | 명조 | 고운바탕 | 고운바탕 | 명조 |
+
+- UI는 작은 크기에서 읽히도록 명조 프리셋에서도 프리텐다드를 유지한다.
+- 앱 설정에서 테마와 별개로 글꼴 프리셋을 고를 수 있게 한다 (테마의 프리셋은 기본값).
+- 새 글꼴은 **라이선스를 확인한 뒤** `catalog.json`에 먼저 추가한다. 재배포 가능한 글꼴(OFL 등)만. 카탈로그에 없는 글꼴을 묶음 맨 앞에 쓰면 검증이 실패한다.
+- 앱 배포: 프리텐다드는 앱에 포함(`bundle`), Google Fonts에 있는 글꼴은 Android 내려받기 글꼴(`google-fonts`)로 필요할 때 받는다.
+
+## 새 테마 만들기 (가장 쉬운 방법)
+1. `themes/lilac-raven/`을 복사해 `themes/<새-id>/`로 이름을 바꾼다.
+2. `theme.json`의 `plugin.id`·`name`을 바꾼다.
+3. `palette.json`의 색만 바꾼다. 필요하면 `light.json`/`dark.json`의 연결을 손본다.
+4. `python3 tools/theme/build.py` → `tokens/dist/preview.html`로 확인.

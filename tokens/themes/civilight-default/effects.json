@@ -1,0 +1,12 @@
+{
+  "effects": {
+    "light": {
+      "metallic": { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}"], "$description": "은색 금속 테두리" },
+      "glow":     { "$type": "gradient", "$value": ["{palette.navyBlue}", "{palette.periwinkle}", "{palette.lavenderWhite}"], "$description": "AI 시대 발광 강조. 화자 전환·저장 등 순간에만" }
+    },
+    "dark": {
+      "metallic": { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}"] },
+      "glow":     { "$type": "gradient", "$value": ["{palette.navyBlue}", "{palette.periwinkle}", "{palette.deepNavy}"] }
+    }
+  }
+}

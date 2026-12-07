@@ -1,0 +1,23 @@
+{
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.lilac-raven",
+    "type": "theme",
+    "name": {
+      "ko": "라일락 레이븐",
+      "en": "Lilac Raven"
+    },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "description": "탐정 캐릭터 일러스트의 라일락 머리칼·바이올렛 잉크·남보라 밤·먹색·금장 장식에서 뽑은 색"
+  },
+  "extends": "_base",
+  "modules": {
+    "palette": "palette.json",
+    "light": "light.json",
+    "dark": "dark.json",
+    "effects": "effects.json",
+    "fontPreset": "@fonts/presets/myeongjo-heading.json"
+  }
+}

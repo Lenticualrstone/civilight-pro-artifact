@@ -7,3 +7,5 @@
 - 은색은 단색보다 금속 그라디언트가 어울릴 수 있음 → 시안에서 비교.
 - 마인드맵 저장 형식으로 JSON Canvas(오픈 스펙) 채택 검토 — 외부 도구(Obsidian)와 호환 가능.
 - 대본 내보내기로 Fountain(.fountain) 검토 — 범위 밖, 플러그인 후보.
+- 글꼴 후보 마루 부리: 배포처 라이선스 확인 후 `tokens/fonts/catalog.json`에 추가.
+- 테마 미리보기 HTML의 장면 블록은 다크에서 `secondary`(밝은 페리윙클)로 칠해져 튄다 → 앱에서는 `secondaryContainer` 역할 추가 검토.

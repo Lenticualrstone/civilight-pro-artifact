@@ -1,0 +1,16 @@
+{
+  "format": "civilight-fonts/1",
+  "fonts": {
+    "pretendard":     { "family": "Pretendard",       "nameKo": "프리텐다드", "category": "sans",     "license": "OFL-1.1 (Reserved Font Name 'Pretendard')", "source": "https://github.com/orioncactus/pretendard", "delivery": "bundle", "note": "기본 UI·본문. 수정본은 이 이름을 쓰지 않는다" },
+    "nanumGothic":    { "family": "Nanum Gothic",     "nameKo": "나눔고딕",   "category": "gothic",   "license": "OFL-1.1", "source": "https://fonts.google.com/specimen/Nanum+Gothic", "delivery": "google-fonts" },
+    "notoSansKr":     { "family": "Noto Sans KR",     "nameKo": "본고딕(Noto Sans KR)", "category": "gothic", "license": "OFL-1.1", "source": "https://fonts.google.com/noto/specimen/Noto+Sans+KR", "delivery": "google-fonts" },
+    "notoSerifKr":    { "family": "Noto Serif KR",    "nameKo": "본명조(Noto Serif KR)", "category": "myeongjo", "license": "OFL-1.1", "source": "https://fonts.google.com/noto/specimen/Noto+Serif+KR", "delivery": "google-fonts" },
+    "nanumMyeongjo":  { "family": "Nanum Myeongjo",   "nameKo": "나눔명조",   "category": "myeongjo", "license": "OFL-1.1", "source": "https://fonts.google.com/specimen/Nanum+Myeongjo", "delivery": "google-fonts" },
+    "gowunBatang":    { "family": "Gowun Batang",     "nameKo": "고운바탕",   "category": "myeongjo", "license": "OFL-1.1", "source": "https://fonts.google.com/specimen/Gowun+Batang", "delivery": "google-fonts", "note": "부드러운 바탕체. 긴 본문용" },
+    "googleSansFlex": { "family": "Google Sans Flex", "nameKo": "Google Sans Flex", "category": "latin-display", "license": "OFL-1.1", "source": "https://fonts.google.com/specimen/Google+Sans+Flex", "delivery": "google-fonts", "note": "라틴 제목용. 'Google' 명칭을 앱 브랜딩에 쓰지 않는다(상표)" }
+  },
+  "generic": ["sans-serif", "serif", "monospace"],
+  "candidates": {
+    "maruBuri": "마루 부리 — 배포처 라이선스 확인 후 추가 (2026-12-07 미확인)"
+  }
+}
