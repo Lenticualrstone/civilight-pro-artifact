@@ -411,9 +411,11 @@ def font_specimen() -> str:
 
 def preview(themes: dict) -> str:
     body = [font_specimen()]
-    for tid, t in themes.items():
+    for tid, t in sorted(themes.items(), key=lambda kv: not kv[1].get("plugin", {}).get("default")):
         name = t["plugin"]["name"]
         label = name.get("ko", tid) if isinstance(name, dict) else str(name)
+        if t.get("plugin", {}).get("default"):
+            label += " · 기본"
         body.append(f"<h2>{html.escape(label)} <small>({tid})</small></h2><div class='row'>"
                     + "".join(panel(t, m) for m in t.get("modes", ["light", "dark"])) + "</div>")
     return ("<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'>"
@@ -447,6 +449,15 @@ def main(argv: list[str]) -> int:
         built[tid] = t
         print(f"✓ {tid} → tokens/dist/{tid}.theme.json")
     if built and not argv:
+        defaults = [tid for tid, t in built.items() if t.get("plugin", {}).get("default")]
+        if len(defaults) != 1:
+            print(f"  오류 기본 테마(plugin.default=true)는 정확히 하나여야 함: {defaults}")
+            return 1
+        index = {"default": defaults[0], "themes": [
+            {"id": tid, "pluginId": t["plugin"]["id"], "name": t["plugin"]["name"], "modes": t.get("modes", ["light", "dark"])}
+            for tid, t in built.items()]}
+        (DIST / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"✓ 목록 → tokens/dist/index.json (기본: {defaults[0]})")
         (DIST / "preview.html").write_text(preview(built), encoding="utf-8")
         print("✓ 미리보기 → tokens/dist/preview.html")
     return 1 if failed else 0

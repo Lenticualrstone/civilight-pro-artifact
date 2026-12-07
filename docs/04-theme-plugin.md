@@ -30,7 +30,7 @@ fonts/…            # 선택, OFL 등 재배포 가능한 폰트만
 - 의미 이름은 **Material 3 색 역할**(primary, onPrimary, surface, surfaceContainer, outline …)과 1:1 → Compose `ColorScheme`에 바로 매핑.
 - `light`와 `dark` 두 스킴이 **둘 다 있어야** 설치된다 (모든 테마 다크 모드 대응 요구사항).
 - 빠진 역할은 [MaterialKolor](https://github.com/jordond/MaterialKolor)(MIT, material-color-utilities 기반)로 시드 색(primary)에서 계산해 채운다 → 최소 테마 팩 = 시드 색 + 몇 개 덮어쓰기.
-- 기준: 모듈 [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/) → 병합본 [`tokens/dist/civilight-default.theme.json`](../tokens/dist/civilight-default.theme.json)
+- 기본 테마: [`tokens/themes/lilac-raven/`](../tokens/themes/lilac-raven/) → 병합본 [`tokens/dist/lilac-raven.theme.json`](../tokens/dist/lilac-raven.theme.json). 기본 테마는 `plugin.default: true`로 표시하고 정확히 하나여야 한다. 빌드가 테마 목록 [`tokens/dist/index.json`](../tokens/dist/index.json)(`default`, `themes`)을 만든다 — 앱은 이 목록으로 내장 테마와 기본값을 읽는다.
 
 ## 4-1. 모듈 구조 (편집용)
 테마는 **편집할 때는 여러 모듈 파일, 앱에 넣을 때는 병합본 하나**다. 자세한 편집법은 [`tokens/README.md`](../tokens/README.md).

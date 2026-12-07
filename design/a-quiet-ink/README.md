@@ -44,7 +44,7 @@ artifact: https://claude.ai/artifact/8RP7fdNFxAFYPctmU2nBND (인터랙티브 시
 
 ## 색 제안 (hex)
 
-시안 당시 토큰은 `design/a-quiet-ink/tokens-draft.json`(기록용). 확정 후 값은 기본 테마 `tokens/themes/civilight-default/`에 병합됨. 기본(`civilight-default.json`)과 다른 점만 굵게.
+시안 당시 토큰은 `design/a-quiet-ink/tokens-draft.json`(기록용). 확정 후 값은 `tokens/themes/civilight-navy/`(당시 이름 `civilight-default`, 2026-12-07에 기본 테마가 라일락 레이븐으로 바뀌며 이름 변경)에 병합됨. 기본(`civilight-default.json`)과 다른 점만 굵게.
 
 | 역할 | 라이트 | 다크 |
 | --- | --- | --- |

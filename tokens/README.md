@@ -6,7 +6,7 @@
 ```bash
 python3 tools/theme/build.py
 ```
-→ `tokens/dist/<id>.theme.json`(병합본)과 `tokens/dist/preview.html`(모든 테마의 라이트/다크 + 글꼴 미리보기)이 생긴다. 오류가 있으면 실패하고 이유를 한국어로 알려준다.
+→ `tokens/dist/<id>.theme.json`(병합본), `tokens/dist/index.json`(테마 목록 + 기본 테마 id)과 `tokens/dist/preview.html`(모든 테마의 라이트/다크 + 글꼴 미리보기)이 생긴다. 오류가 있으면 실패하고 이유를 한국어로 알려준다.
 
 ## 폴더
 
@@ -17,9 +17,9 @@ tokens/
     presets/*.json          # 글꼴 프리셋: 화면 역할 → 글꼴 묶음
   themes/
     _base/                  # 모든 테마가 물려받는 공통 (모양, 글꼴 묶음, 기본 글꼴 프리셋)
-    civilight-default/      # 기본 테마
+    lilac-raven/            # 라일락 레이븐 = mono-ink + 강조 층 — **앱 기본 테마**
     mono-ink/               # 먹 흑백 — 강조 테마의 바탕 층 (Radix gray)
-    lilac-raven/            # 라일락 레이븐 = mono-ink + 강조 층
+    civilight-navy/         # 시빌라이트 네이비 (시안 A 색, 사용자 지정 #031C35 계열)
     <id>.json               # (선택) 단일 파일 테마 — _base를 자동으로 물려받음
   dist/                     # 생성물. 직접 고치지 않는다
 ```
@@ -37,7 +37,7 @@ tokens/
 
 - 필수 색 역할 19개(`outlineVariant` = 머리카락 선, `inverseSurface`·`inverseOnSurface`·`inversePrimary` = 반전 면 포함)가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
 - `extends`: 다른 테마를 물려받고, `modules`에 적은 것만 덮어쓴다. 예) 기본 테마를 물려받아 `palette.json`만 다른 테마.
-- **모드**: 기본은 `light`·`dark` 둘 다. `theme.json`의 `modes`로 바꿀 수 있지만, 둘 다가 아니면 `plugin.experimental: true`일 때만 허용(경고). 예: 라일락 레이븐(실험, 시안 작업 중)의 `mixed`. 실험 테마 `lilac-raven-glass`는 기각되어 삭제, 커밋 `ddc6e70`에 기록.
+- **모드**: 기본은 `light`·`dark` 둘 다. `theme.json`의 `modes`로 바꿀 수 있지만, 둘 다가 아니면 `plugin.experimental: true`일 때만 허용(경고). 실험 테마 `lilac-raven-glass`는 기각되어 삭제, 커밋 `ddc6e70`에 기록.
 - **글래스**: `effects.<모드>.glass`/`glassInverse`(`tint` 8자리 hex, `border`, `blur`)와 비쳐 보일 배경 `effects.<모드>.backdrop`(`base`, `art`, `shapes`, `frame`)이 필요. 대비는 배경과 합성한 최악값으로 검사. 광택·반사 효과는 넣지 않는다.
 - **반전 면**: 라이트에서는 검은 면, 다크에서는 흰 면. 쓸 때는 흰 종이 위 검은 띠 두 곳까지(라일락 레이븐: 장면 블록·독바). 4곳을 한꺼번에 쓴 v0.3.0 배치는 기각.
 - `@`로 시작하는 경로는 `tokens/` 기준 공용 모듈이다.
@@ -94,7 +94,7 @@ tokens/
 - 금속·광택·글래스는 넣지 않는다.
 
 ## 새 테마 만들기 (가장 쉬운 방법)
-1. `themes/lilac-raven/`을 복사해 (※ 라일락 레이븐은 지금 시안 작업 중이라 **혼합 모드 하나뿐인 실험 테마**다. 새 정식 테마는 `theme.json`에서 `modes`·`experimental`·`mixed` 모듈을 빼서 라이트·다크 둘 다로 만든다) `themes/<새-id>/`로 이름을 바꾼다.
-2. `theme.json`의 `plugin.id`·`name`을 바꾼다.
+1. `themes/lilac-raven/`을 복사해 `themes/<새-id>/`로 이름을 바꾼다.
+2. `theme.json`의 `plugin.id`·`name`을 바꾸고 `plugin.default`를 지운다 (기본 테마는 하나뿐).
 3. `accent.json`의 색만 바꾼다 (주색 3·9·11단계 + 표식 색). 흑백 층은 건드리지 않는다.
 4. `python3 tools/theme/build.py` → `tokens/dist/preview.html`로 확인.

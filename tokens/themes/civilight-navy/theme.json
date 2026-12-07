@@ -1,0 +1,22 @@
+{
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.navy",
+    "type": "theme",
+    "name": {
+      "ko": "시빌라이트 네이비",
+      "en": "Civilight Navy"
+    },
+    "version": "0.4.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "status": "시안 A(조용한 잉크) 색. 2026-12-07까지 기본 테마였고, 기본은 라일락 레이븐으로 바뀜. 사용자 지정값: #031C35·흰색·검은색"
+  },
+  "extends": "_base",
+  "modules": {
+    "palette": "palette.json",
+    "light": "light.json",
+    "dark": "dark.json",
+    "effects": "effects.json"
+  }
+}

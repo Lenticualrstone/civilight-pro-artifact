@@ -1,0 +1,41 @@
+{
+  "default": "lilac-raven",
+  "themes": [
+    {
+      "id": "civilight-navy",
+      "pluginId": "pro.civilight.theme.navy",
+      "name": {
+        "ko": "시빌라이트 네이비",
+        "en": "Civilight Navy"
+      },
+      "modes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "id": "lilac-raven",
+      "pluginId": "pro.civilight.theme.lilac-raven",
+      "name": {
+        "ko": "라일락 레이븐",
+        "en": "Lilac Raven"
+      },
+      "modes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "id": "mono-ink",
+      "pluginId": "pro.civilight.theme.mono-ink",
+      "name": {
+        "ko": "먹 흑백",
+        "en": "Mono Ink"
+      },
+      "modes": [
+        "light",
+        "dark"
+      ]
+    }
+  ]
+}

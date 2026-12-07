@@ -1,6 +1,7 @@
 {
   "surfaceMap": {
-    "mixed": {
+    "$description": "시안 가 확정(2026-12-07): 장면 블록·독바 두 곳만 반대 색 띠. 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠",
+    "light": {
       "topBar": {
         "$type": "surfaceRole",
         "$value": "surface"
@@ -26,6 +27,31 @@
         "$value": "surface"
       }
     },
-    "$description": "시안 가 확정(2026-12-07): 흰 종이 바탕, 검은 면은 장면 블록·독바 두 곳만"
+    "dark": {
+      "topBar": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "navigation": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "sceneBlock": {
+        "$type": "surfaceRole",
+        "$value": "inverse"
+      },
+      "infoboxHeader": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "card": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "composer": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      }
+    }
   }
 }

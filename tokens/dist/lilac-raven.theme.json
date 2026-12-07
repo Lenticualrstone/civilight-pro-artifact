@@ -119,7 +119,7 @@
     "name": "명조 제목 + 프리텐다드 본문"
   },
   "surfaceMap": {
-    "$description": "시안 가 확정(2026-12-07): 흰 종이 바탕, 검은 면은 장면 블록·독바 두 곳만",
+    "$description": "시안 가 확정(2026-12-07): 장면 블록·독바 두 곳만 반대 색 띠. 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠",
     "light": {
       "topBar": {
         "$type": "surfaceRole",
@@ -127,11 +127,11 @@
       },
       "navigation": {
         "$type": "surfaceRole",
-        "$value": "surface"
+        "$value": "inverse"
       },
       "sceneBlock": {
         "$type": "surfaceRole",
-        "$value": "surface"
+        "$value": "inverse"
       },
       "infoboxHeader": {
         "$type": "surfaceRole",
@@ -147,32 +147,6 @@
       }
     },
     "dark": {
-      "topBar": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      },
-      "navigation": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      },
-      "sceneBlock": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      },
-      "infoboxHeader": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      },
-      "card": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      },
-      "composer": {
-        "$type": "surfaceRole",
-        "$value": "surface"
-      }
-    },
-    "mixed": {
       "topBar": {
         "$type": "surfaceRole",
         "$value": "surface"
@@ -207,11 +181,11 @@
       "ko": "라일락 레이븐",
       "en": "Lilac Raven"
     },
-    "version": "0.6.0",
+    "version": "1.0.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
-    "description": "탐정 캐릭터 일러스트에서: 먹 흑백 + 바이올렛(주)·금장(표식). 흰 종이 위 검은 띠(장면 블록·독바) — 배치 시안 가 확정",
-    "experimental": true
+    "description": "앱 기본 테마. 탐정 캐릭터 일러스트에서: 먹 흑백 + 바이올렛(주)·금장(표식). 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠 (장면 블록·독바)",
+    "default": true
   },
   "palette": {
     "$description": "강조 층 — 캐릭터 색 2개(주 바이올렛 + 표식 금색)만. 바탕·선·글자는 mono-ink의 회색을 그대로 쓴다",
@@ -597,89 +571,6 @@
         "$type": "color",
         "$value": "#4B3AA6"
       }
-    },
-    "mixed": {
-      "primary": {
-        "$type": "color",
-        "$value": "#4B3AA6",
-        "$description": "버튼·보내기·화자 링·링크·각주 번호"
-      },
-      "onPrimary": {
-        "$type": "color",
-        "$value": "#fcfcfc"
-      },
-      "primaryContainer": {
-        "$type": "color",
-        "$value": "#F1EEFB",
-        "$description": "선택 표시"
-      },
-      "onPrimaryContainer": {
-        "$type": "color",
-        "$value": "#2E2075"
-      },
-      "secondary": {
-        "$type": "color",
-        "$value": "#202020",
-        "$description": "제목·장면 글자 — 회색"
-      },
-      "onSecondary": {
-        "$type": "color",
-        "$value": "#fcfcfc"
-      },
-      "tertiary": {
-        "$type": "color",
-        "$value": "#B38C5F",
-        "$description": "표식 전용. 흰 면·검은 면 양쪽에서 읽히는 금색"
-      },
-      "onTertiary": {
-        "$type": "color",
-        "$value": "#1A1A1A"
-      },
-      "background": {
-        "$type": "color",
-        "$value": "#f9f9f9"
-      },
-      "onBackground": {
-        "$type": "color",
-        "$value": "#202020"
-      },
-      "surface": {
-        "$type": "color",
-        "$value": "#fcfcfc"
-      },
-      "surfaceContainer": {
-        "$type": "color",
-        "$value": "#f0f0f0"
-      },
-      "onSurface": {
-        "$type": "color",
-        "$value": "#202020"
-      },
-      "onSurfaceVariant": {
-        "$type": "color",
-        "$value": "#646464"
-      },
-      "outline": {
-        "$type": "color",
-        "$value": "#bbbbbb"
-      },
-      "outlineVariant": {
-        "$type": "color",
-        "$value": "#d9d9d9"
-      },
-      "inverseSurface": {
-        "$type": "color",
-        "$value": "#111111",
-        "$description": "반대편 면: 검은 면"
-      },
-      "inverseOnSurface": {
-        "$type": "color",
-        "$value": "#eeeeee"
-      },
-      "inversePrimary": {
-        "$type": "color",
-        "$value": "#C4B8F4"
-      }
     }
   },
   "effects": {
@@ -710,21 +601,7 @@
           "#111111"
         ]
       }
-    },
-    "mixed": {
-      "glow": {
-        "$type": "gradient",
-        "$value": [
-          "#4B3AA6",
-          "#6B64BE",
-          "#f9f9f9"
-        ],
-        "$description": "화자 전환·저장 순간(0.9초)에만"
-      }
     }
   },
-  "$description": "mono-ink 위에 덮어쓰는 역할은 이 7개뿐. secondary(제목·장면 글자)·면·선은 회색 그대로",
-  "modes": [
-    "mixed"
-  ]
+  "$description": "mono-ink 위에 덮어쓰는 역할은 이 7개뿐. secondary(제목·장면 글자)·면·선은 회색 그대로"
 }

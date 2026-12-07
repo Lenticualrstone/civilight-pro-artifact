@@ -8,7 +8,8 @@
 
 사용자가 세 시안 중 **A**를 골랐다. 이후 모든 화면·컴포넌트·테마는 A를 기준으로 한다.
 - 시안: [`design/a-quiet-ink/`](../design/a-quiet-ink/) (README에 화면·모양 언어·M3 대응표)
-- 기본 테마: [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/)에 A의 색을 병합했다.
+- A의 색은 [`tokens/themes/civilight-navy/`](../tokens/themes/civilight-navy/)(시빌라이트 네이비, 선택 테마)에 있다. 모양 언어·효과 절제는 모든 테마에 그대로 적용된다.
+- **기본 테마 = 라일락 레이븐** (2026-12-07 사용자 결정): [`tokens/themes/lilac-raven/`](../tokens/themes/lilac-raven/), 배치 시안 가.
 - 기본 글꼴 프리셋: `reading-myeongjo` (UI·제목·대사 프리텐다드, 위키 본문·장면 명조)
 - B(밤의 빛)·C(은빛 표현)는 채택하지 않았다. 참고용으로 브랜치 `design/b-night-lumen`, `design/c-silver-expressive`에만 남긴다.
 
@@ -18,7 +19,7 @@
 3. **상시 글로우 금지.** 발광은 화자 전환·저장 두 순간, 0.9초만. reduced-motion이면 끈다.
 4. 바탕은 종이처럼 조용하게: 그림자·컨테이너 최소, 콘텐츠가 주인공.
 5. **흑백 먼저, 강조색은 나중에.** 테마는 무채색 층(`mono-ink`, Radix gray 12단계) 위에 강조 역할만 덮어쓴다. 강조색은 최대 2개(주 1 + 표식 1), 화면 면적 약 5–10% 이하. ([리서치](../research/monochrome-accent.md))
-6. **글래스 금지.** 서리유리·반투명 면은 쓰지 않는다 (사용자 피드백 2026-12-07). 흑백 면을 함께 쓸 때는 **흰 종이 위 검은 띠, 두 곳까지**(라일락 레이븐 배치 시안 가 확정, 2026-12-07: 장면 블록·독바). 검은 면 4곳을 한꺼번에 쓴 v0.3.0 배치, 검은 바탕 위 흰 원고(나), 검은 도구 3곳(다)은 채택하지 않음. 기본 테마(시안 A)는 반전 면 없음.
+6. **글래스 금지.** 서리유리·반투명 면은 쓰지 않는다 (사용자 피드백 2026-12-07). 흑백 면을 함께 쓸 때는 **흰 종이 위 검은 띠, 두 곳까지**(라일락 레이븐 배치 시안 가 확정, 2026-12-07: 장면 블록·독바). 검은 면 4곳을 한꺼번에 쓴 v0.3.0 배치, 검은 바탕 위 흰 원고(나), 검은 도구 3곳(다)은 채택하지 않음. 라일락 레이븐(기본 테마): 라이트 = 흰 종이 위 검은 띠, 다크 = 먹색 위 흰 띠. 시빌라이트 네이비·먹 흑백은 반전 면 없음.
 
 새 테마(예: 라일락 레이븐)도 이 규칙을 따른다 — 색은 바꿔도 효과·면 사용량은 A 수준으로.
 
@@ -42,7 +43,7 @@ Google AI 시대 비주얼 아이덴티티를 Material 3 Expressive 위에서 �
 | 선 | 은색 `#C3C8D2`, 머리카락 선 `#DDE0E8` (선으로만, 금속 효과 없음) | `#3A4A66`, `#16304F` |
 
 \* 제안값. `#031C35`, 흰색, 검은색만 확정. 시안마다 hex를 조정해 제안해도 된다 (단 "네이비 블루"는 **쨍한 파랑이 아닌 채도 높은 남색**).
-기준 토큰: 모듈 [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/), 병합본 [`tokens/dist/civilight-default.theme.json`](../tokens/dist/civilight-default.theme.json). 시안이 색을 바꾸면 `tokens/themes/<draft-id>.json`(단일 파일) 또는 `tokens/themes/<draft-id>/`(모듈형)로 함께 낸다. 형식은 [`tokens/README.md`](../tokens/README.md).
+기준 토큰(기본 테마): 모듈 [`tokens/themes/lilac-raven/`](../tokens/themes/lilac-raven/), 병합본 [`tokens/dist/lilac-raven.theme.json`](../tokens/dist/lilac-raven.theme.json). 시안이 색을 바꾸면 `tokens/themes/<draft-id>.json`(단일 파일) 또는 `tokens/themes/<draft-id>/`(모듈형)로 함께 낸다. 형식은 [`tokens/README.md`](../tokens/README.md).
 
 ## 3. 글꼴
 - 사용자 요청으로 **명조·프리텐다드·고딕**을 모두 채택. 카탈로그·프리셋은 [`tokens/README.md`](../tokens/README.md).

@@ -20,17 +20,6 @@
           "{palette.gray.dark.1}"
         ]
       }
-    },
-    "mixed": {
-      "glow": {
-        "$type": "gradient",
-        "$value": [
-          "{palette.violet.light.9}",
-          "{palette.violet.glow}",
-          "{palette.gray.light.2}"
-        ],
-        "$description": "화자 전환·저장 순간(0.9초)에만"
-      }
     }
   }
 }
