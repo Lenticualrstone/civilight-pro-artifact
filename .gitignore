@@ -1,2 +1,5 @@
 .claude/launch.json
 .DS_Store
+
+# 로컬 미리보기 스냅샷
+design/features/.preview/

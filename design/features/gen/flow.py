@@ -19,7 +19,8 @@ IC.setdefault("image", '<rect x="3" y="5" width="18" height="14" rx="2"/><circle
 # 단색 팔레트(회색 + 주석 파랑 하나). 띠(반대 색)는 구조라서 그대로 보인다.
 MONO = dict(bg="#f7f7f7", surf="#ffffff", sc="#efefef", sc2="#e2e2e2", ink="#202020", ink2="#5f5f5f",
             line="#d9d9d9", line2="#b4b4b4", inv="#202020", onInv="#fafafa", onInv2="#a8a8a8",
-            invSel="#fafafa", onInvSel="#202020", ann="#0B63C4", scrim="rgba(17,17,17,.34)")
+            invSel="#fafafa", onInvSel="#202020", ann="#0B63C4", scrim="rgba(17,17,17,.34)",
+            act="#202020", onAct="#ffffff", sel="#202020", onSel="#ffffff", tst="#202020", onTst="#fafafa", tstAct="#fafafa", mark="#202020", focus="#202020")
 VARS = "; ".join(f"--{k}: {v}" for k, v in MONO.items())
 
 CH = {"하늬": "하", "무진": "무", "여울": "여"}
@@ -80,7 +81,7 @@ def btn(label, kind="primary", icon=None, full=True, h=48):
     base = f"min-height: {h}px; border-radius: 999px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; box-sizing: border-box"
     if full:
         base += "; width: 100%"
-    sty = {"primary": "border: 0; background: var(--ink); color: var(--surf)",
+    sty = {"primary": "border: 0; background: var(--act); color: var(--onAct)",
            "secondary": "border: 1px solid var(--line2); background: var(--surf); color: var(--ink)",
            "ghost": "border: 0; background: transparent; color: var(--ink)"}[kind]
     return f'<button type="button" style="{base}; {sty}">{ic(icon, 18) if icon else ""}{label}</button>'
@@ -167,13 +168,13 @@ def row(title, sub="", lead=None, trail="chevr", h=56):
 
 
 def avatar(name, size=36):
-    return f'<span style="width: {size}px; height: {size}px; flex: none; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surf); display: inline-flex; align-items: center; justify-content: center; font: 600 {int(size*.42)}px/1 {SERIF}">{CH[name]}</span>'
+    return f'<span style="width: {size}px; height: {size}px; flex: none; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surf); display: inline-flex; align-items: center; justify-content: center; font: 600 {int(size*.42)}px/1 {SERIF}">{CH.get(name, name[0])}</span>'
 
 
 def field(label, value="", placeholder="", focused=False):
     caret = '<span style="display: inline-block; width: 2px; height: 20px; background: var(--ink); vertical-align: middle; margin-left: 1px"></span>' if focused else ""
     txt = f'<span>{value}</span>{caret}' if value else f'{caret}<span style="color: var(--ink2)">{placeholder}</span>'
-    bd = "2px solid var(--ink)" if focused else "1px solid var(--line2)"
+    bd = "2px solid var(--focus)" if focused else "1px solid var(--line2)"
     return (f'<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: var(--ink2)">{label}</span>'
             f'<span style="min-height: 48px; box-sizing: border-box; border: {bd}; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; background: var(--surf)">{txt}</span></label>')
 
@@ -186,8 +187,8 @@ def sheet(title, inner, top=None):
 
 
 def toast(text, action):
-    return (f'<div style="position: absolute; left: 16px; right: 16px; bottom: 98px; background: var(--ink); color: var(--surf); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px">'
-            f'<span style="flex: 1">{text}</span><span style="font-weight: 700; text-decoration: underline">{action}</span></div>')
+    return (f'<div style="position: absolute; left: 16px; right: 16px; bottom: 98px; background: var(--tst); color: var(--onTst); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px">'
+            f'<span style="flex: 1">{text}</span><span style="font-weight: 700; color: var(--tstAct)">{action}</span></div>')
 
 
 def seg(options, sel, s=None, key_prefix=None, h=36):
@@ -214,8 +215,8 @@ def scr_library(s=S(), sheet_html=""):
 {s.H("continue", btn("이어 쓰기", icon="pen"), 999)}""", 16)
     projs = "".join(f'<div style="border-bottom: 1px solid var(--line)">{row(t, f"{d}<br>{m}", "file")}</div>' for t, d, m in PROJECTS)
     body = (topbar("서재", right=(("down", "파일 열기", "open"), ("set", "설정", "settings")), s=s)
-            + scroll(cont + seg(["진행 중 3", "보관 1"], "진행 중 3") + f'<div>{projs}</div>')
-            + f'<div style="flex: none; padding: 10px 16px 18px; border-top: 1px solid var(--line); background: var(--bg)">{s.H("newproj", btn("새 프로젝트", "secondary", "plus"), 999)}</div>'
+            + scroll(cont + seg(["진행 중 3", "보관 1"], "진행 중 3") + f'<div>{projs}</div><div style="height: 64px"></div>')
+            + fab("새 프로젝트", s, "newproj")
             + sheet_html)
     return screen(body)
 
@@ -294,7 +295,7 @@ def cat_menu(s=S(), cols=1, empty=False, with_char=False):
 
 
 def fab(label, s=S(), key="fab"):
-    b = (f'<button type="button" style="min-height: 56px; border: 0; border-radius: 18px; padding: 0 20px 0 16px; background: var(--ink); color: var(--surf); display: inline-flex; align-items: center; gap: 8px; '
+    b = (f'<button type="button" style="min-height: 56px; border: 0; border-radius: 18px; padding: 0 20px 0 16px; background: var(--act); color: var(--onAct); display: inline-flex; align-items: center; gap: 8px; '
          f'font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.18)">{ic("plus", 22)}{label}</button>')
     return f'<div style="position: absolute; right: 16px; bottom: 20px; z-index: 3">{s.H(key, b, 18, block=False)}</div>'
 
@@ -390,7 +391,7 @@ def composer(s, text="", who="하늬", mode="대사", placeholder=None, bare=Fal
     ph = placeholder or {"대사": f"{who}의 대사", "지침": "지침 (행동·연기 지시)", "장면": "장면 (때·곳)"}[mode]
     t = (f'<span style="font-size: 15px">{text}</span><span style="display: inline-block; width: 2px; height: 18px; background: var(--ink); margin-left: 1px"></span>'
          if text else f'<span style="display: inline-block; width: 2px; height: 18px; background: var(--ink)"></span><span style="font-size: 15px; color: var(--ink2)">{ph}</span>')
-    send = '<button type="button" aria-label="보내기" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 999px; background: var(--ink); color: var(--surf); display: inline-flex; align-items: center; justify-content: center">' + ic("send", 20) + '</button>'
+    send = '<button type="button" aria-label="보내기" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 999px; background: var(--act); color: var(--onAct); display: inline-flex; align-items: center; justify-content: center">' + ic("send", 20) + '</button>'
     if mode == "대사":
         left = s.H("speaker", f'<button type="button" aria-label="화자 바꾸기 (지금 {who})" style="width: 44px; height: 44px; flex: none; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center">{avatar(who, 38)}</button>', 999, False)
     elif mode == "지침":
@@ -438,7 +439,7 @@ def scr_wiki_list(s=S(), query=""):
     items = [w for w in WIKI if not query or query in w[0]]
     cards = "".join(s.H("card-" + n, wcard(n, k, sub), 16) for n, k, sub in items)
     search = field("찾기", query, "이름이나 본문으로 찾기", focused=bool(query))
-    chips = "".join(f'<span style="min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; {"background: var(--ink); color: var(--surf)" if c == "전체" else "border: 1px solid var(--line2)"}">{c}</span>' for c in ("전체", "인물 3", "국가 1", "세력 1", "장소 1", "용어 2"))
+    chips = "".join(f'<span style="min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; {"background: var(--sel); color: var(--onSel)" if c == "전체" else "border: 1px solid var(--line2)"}">{c}</span>' for c in ("전체", "인물 3", "국가 1", "세력 1", "장소 1", "용어 2"))
     extra = '<span style="font-size: 13px; color: var(--ink2)">본문에 「유리등」이 나온 곳 · 원고 3곳, 위키 2곳</span>' if query else ""
     body = (topbar("위키", menu=True, s=s)
             + scroll(s.H("search", search, 12) + f'<div style="display: flex; gap: 6px; flex-wrap: wrap">{chips}</div>'
@@ -479,7 +480,7 @@ def node_center(k):
 def node_html(k, selected=False, target=False):
     t, kind, x, y = NODES[k]
     cx, cy, w, h = node_center(k)
-    bd = "2.5px solid var(--ink)" if selected else ("2px dashed var(--ink)" if target else "1.5px solid var(--line2)")
+    bd = "2.5px solid var(--focus)" if selected else ("2px dashed var(--focus)" if target else "1.5px solid var(--line2)")
     if kind == "분기":
         return (f'<button type="button" aria-label="분기점 {t}" style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; border: 0; background: transparent; padding: 0">'
                 f'<span style="position: absolute; inset: 7px; transform: rotate(45deg); border: {bd}; background: var(--surf)"></span></button>')
@@ -501,7 +502,7 @@ def scr_map(s=S(), selected=None, linking=False, new_edge=None, sheet_html=""):
         if lab:
             mx, my = (ax + bx) / 2, (ay + by) / 2
             strong = new_edge and (a, b, lab) == new_edge
-            labels += (f'<span style="position: absolute; left: {mx:.0f}px; top: {my:.0f}px; transform: translate(-50%, -50%); background: var(--surf); border: 1px solid {"var(--ink)" if strong else "var(--line2)"}; '
+            labels += (f'<span style="position: absolute; left: {mx:.0f}px; top: {my:.0f}px; transform: translate(-50%, -50%); background: var(--surf); border: 1px solid {"var(--focus)" if strong else "var(--line2)"}; '
                        f'border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: {"700" if strong else "500"}; color: var(--ink2); white-space: nowrap">{lab}</span>')
     nodes = ""
     for k in NODES:
@@ -515,11 +516,11 @@ def scr_map(s=S(), selected=None, linking=False, new_edge=None, sheet_html=""):
     canvas = (f'<div style="flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--bg)">'
               f'<svg aria-hidden="true" width="420" height="560" style="position: absolute; left: 0; top: 0">{lines}</svg>{labels}{nodes}'
               f'<span style="position: absolute; right: 12px; top: 10px; font-size: 11px; color: var(--ink2); background: var(--surf); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px">끌어서 이동 · 오므려 전체</span>'
-              + (f'<div style="position: absolute; left: 12px; right: 12px; top: 10px; background: var(--ink); color: var(--surf); border-radius: 12px; padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between"><span>하늬와 이을 문서를 누르세요</span><b>취소</b></div>' if linking else "")
+              + (f'<div style="position: absolute; left: 12px; right: 12px; top: 10px; background: var(--tst); color: var(--onTst); border-radius: 12px; padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between"><span>하늬와 이을 문서를 누르세요</span><b>취소</b></div>' if linking else "")
               + '</div>')
     bar = ""
     if selected and not linking:
-        acts = "".join(cell(s.H("act-" + a, f'<button type="button" style="width: 100%; min-height: 40px; border: 0; border-radius: 999px; padding: 0 6px; background: {"var(--ink)" if a == "선 잇기" else "var(--sc)"}; color: {"var(--surf)" if a == "선 잇기" else "var(--ink)"}; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap">{ic(i, 16)}{a}</button>', 999))
+        acts = "".join(cell(s.H("act-" + a, f'<button type="button" style="width: 100%; min-height: 40px; border: 0; border-radius: 999px; padding: 0 6px; background: {"var(--act)" if a == "선 잇기" else "var(--sc)"}; color: {"var(--onAct)" if a == "선 잇기" else "var(--ink)"}; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap">{ic(i, 16)}{a}</button>', 999))
                        for a, i in (("열기", "file"), ("선 잇기", "link"), ("각주", "fnote"), ("분기점", "branch")))
         bar = f'<div style="flex: none; margin: 0 12px; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--surf); display: flex; flex-direction: column; gap: 6px"><b style="font-size: 13px; padding-left: 4px">하늬 · 인물</b><div style="display: flex; gap: 4px">{acts}</div></div>'
     body = topbar("노드", menu=True, right=(("search", "노드에서 찾기", None),), s=s) + canvas + bar + '<div style="height: 14px; flex: none"></div>' + sheet_html
@@ -540,10 +541,13 @@ def scr_settings(s=S()):
 
 
 def scr_theme(s=S()):
-    tcard = lambda n, sub, on: (f'<button type="button" aria-pressed="{"true" if on else "false"}" style="border: {"2px solid var(--ink)" if on else "1px solid var(--line)"}; border-radius: 16px; background: var(--surf); padding: 10px; display: flex; flex-direction: column; gap: 8px; text-align: left">'
-                                f'<span style="height: 64px; border-radius: 10px; background: var(--sc); display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box"><span style="height: 12px; flex: 1; border-radius: 4px; background: var(--inv)"></span></span>'
-                                f'<b style="font-size: 14px">{n}</b><span style="font-size: 12px; color: var(--ink2)">{sub}</span></button>')
-    cards = tcard("라일락 레이븐", "기본", True) + tcard("시빌라이트 네이비", "", False) + tcard("먹 흑백", "", False)
+    # 견본 색은 테마마다 --sw<키>* 변수(컬러 보드에서 채움). 없으면 단색 보드처럼 회색.
+    tcard = lambda n, sub, on, k: (f'<button type="button" aria-pressed="{"true" if on else "false"}" style="border: {"2px solid var(--focus)" if on else "1px solid var(--line)"}; border-radius: 16px; background: var(--surf); padding: 10px; display: flex; flex-direction: column; gap: 8px; text-align: left">'
+                                   f'<span style="height: 64px; border-radius: 10px; background: var(--sw{k}Bg, var(--sc)); border: 1px solid var(--line); display: flex; align-items: flex-end; gap: 6px; padding: 6px; box-sizing: border-box">'
+                                   f'<span style="height: 12px; flex: 1; border-radius: 4px; background: var(--sw{k}Band, var(--inv))"></span>'
+                                   f'<span style="width: 12px; height: 12px; flex: none; border-radius: 999px; background: var(--sw{k}Act, var(--ink2))"></span></span>'
+                                   f'<b style="font-size: 14px">{n}</b><span style="font-size: 12px; color: var(--ink2)">{sub}</span></button>')
+    cards = tcard("라일락 레이븐", "기본", True, "Lr") + tcard("시빌라이트 네이비", "", False, "Nv") + tcard("먹 흑백", "", False, "Mi")
     body = (topbar("테마", back="설정")
             + scroll(section("밝기", seg(["라이트", "다크", "시스템"], "시스템", s, "mode-", h=40))
                      + section("테마", f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">{cards}</div>')
@@ -745,7 +749,7 @@ def tasks():
     out.append(task_board("flow/Task1.dc.html", 1, "새 세계관 시작 → 인물 추가 → 첫 장면 쓰기",
                           "처음 쓰는 사람이 프로젝트를 만들고, 주인공을 하나 등록하고, 첫 블록을 보내기까지.",
                           ("누르기 6번", "입력 3번 · 화면 이동 2번"),
-                          [("서재에서 「새 프로젝트」", scr_library(S("newproj", 1))),
+                          [("서재 오른쪽 아래 「+ 새 프로젝트」", scr_library(S("newproj", 1))),
                            ("제목만 쓰고 「만들기」 — 소개는 나중에", scr_new_sheet(S("create", 2))),
                            ("새 프로젝트의 개요. 오른쪽 아래 「+ 새 문서」", scr_overview_empty(S("fab", 3))),
                            ("맨 위 분류 막대는 인물(기본). 이름 「하늬」 → 「만들기」", scr_char_sheet(S("make", 4))),

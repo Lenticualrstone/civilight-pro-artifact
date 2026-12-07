@@ -3,7 +3,7 @@
 규칙 요약 (모든 페이지 공통)
 - 색: 라일락 레이븐(기본 테마) 토큰. 모든 색은 CSS 변수 var(--x)로만 쓴다. 루트에 style="{{vars}}".
 - 라이트/다크: 보드 맨 위 '시안 도구' 띠(기기 밖)의 라이트/다크 버튼 + data-props 'dark' 트윅.
-- 반대 색 띠: 장면 블록·독바 두 곳만 var(--inv)/var(--onInv), 그 위 강조는 var(--invP). 금색 표식(--mark)은 띠 위에 두지 않는다.
+- 반대 색 띠: 장면 블록·사이드 패널 두 곳만 var(--inv)/var(--onInv), 그 위 강조는 var(--invP). 금색 표식(--mark)은 띠 위에 두지 않는다.
 - 모션: 정의된 것만, 반복 애니메이션 금지, prefers-reduced-motion이면 끔.
 """
 import json, re
@@ -12,11 +12,18 @@ from pathlib import Path
 LIGHT = dict(bg="#f9f9f9", surf="#fcfcfc", sc="#f0f0f0", sc2="#e8e8e8", ink="#202020", ink2="#646464",
              line="#d9d9d9", line2="#bbbbbb", p="#4B3AA6", onP="#fcfcfc", pc="#F1EEFB", onPc="#2E2075",
              inv="#202020", onInv="#fcfcfc", onInv2="#bbbbbb", invP="#C4B8F4", onInvP="#202020", mark="#B38C5F",
-             g1="#4B3AA6", g2="#6B64BE", scrim="rgba(17,17,17,.32)", tool="#e8e8e8", toolInk="#646464")
+             g1="#4B3AA6", g2="#6B64BE", scrim="rgba(17,17,17,.32)", tool="#e8e8e8", toolInk="#646464",
+             act="#4B3AA6", onAct="#fcfcfc", sel="#F1EEFB", onSel="#2E2075", tst="#e8e8e8", onTst="#202020", tstAct="#4B3AA6",
+             invSel="#C4B8F4", onInvSel="#202020", ann="#4B3AA6", focus="#4B3AA6",
+             # 테마 카드 견본(tokens/dist 각 테마의 background · inverseSurface · primary)
+             swLrBg="#f9f9f9", swLrBand="#202020", swLrAct="#4B3AA6", swNvBg="#F4F2FA", swNvBand="#031C35", swNvAct="#1C3A94", swMiBg="#f9f9f9", swMiBand="#202020", swMiAct="#202020")
 DARK = dict(bg="#111111", surf="#191919", sc="#222222", sc2="#2a2a2a", ink="#eeeeee", ink2="#b4b4b4",
             line="#3a3a3a", line2="#606060", p="#C4B8F4", onP="#1E1A36", pc="#251F3D", onPc="#E6E0FF",
             inv="#eeeeee", onInv="#111111", onInv2="#606060", invP="#4B3AA6", onInvP="#fcfcfc", mark="#D8BC8E",
-            g1="#E6E0FF", g2="#6B64BE", scrim="rgba(0,0,0,.5)", tool="#2a2a2a", toolInk="#b4b4b4")
+            g1="#E6E0FF", g2="#6B64BE", scrim="rgba(0,0,0,.5)", tool="#2a2a2a", toolInk="#b4b4b4",
+            act="#C4B8F4", onAct="#1E1A36", sel="#251F3D", onSel="#E6E0FF", tst="#2a2a2a", onTst="#eeeeee", tstAct="#C4B8F4",
+            invSel="#4B3AA6", onInvSel="#fcfcfc", ann="#C4B8F4", focus="#C4B8F4",
+            swLrBg="#111111", swLrBand="#eeeeee", swLrAct="#C4B8F4", swNvBg="#020E1C", swNvBand="#E4E9FF", swNvAct="#AFC0FF", swMiBg="#111111", swMiBand="#eeeeee", swMiAct="#eeeeee")
 
 FONT_LINK = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700'
              '&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">')
