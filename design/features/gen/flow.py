@@ -179,7 +179,7 @@ def field(label, value="", placeholder="", focused=False):
 
 
 def sheet(title, inner, top=None):
-    return (f'<div style="position: absolute; inset: 0; background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end">'
+    return (f'<div style="position: absolute; inset: 0; z-index: 4; background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end">'
             f'<div style="background: var(--surf); border-radius: 24px 24px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 16px">'
             f'<span style="align-self: center; width: 36px; height: 4px; border-radius: 4px; background: var(--line2)"></span>'
             f'<h2 style="margin: 0; font-size: 18px">{title}</h2>{inner}</div></div>')
@@ -235,13 +235,13 @@ def overview_head(title, oneliner=None):
 def scr_overview_empty(s=S(), with_char=False, toast_html="", overlay=""):
     start = card(f"""<span style="font-size: 13px; font-weight: 700">시작하기</span>
 {s.H("firstch", btn("첫 장 쓰기", icon="pen"), 999)}
-<div style="display: flex; gap: 8px">{cell(s.H("addchar", btn("인물 추가", "secondary", "person"), 999))}{cell(btn("다른 문서", "secondary", "wiki"))}</div>""", 16)
+<span style="font-size: 12px; color: var(--ink2)">인물·국가·세력·장소·용어는 오른쪽 아래 「+ 새 문서」</span>""", 16)
     chars = (f'<div style="display: flex; gap: 10px; align-items: center">{avatar("하늬", 40)}<span style="display: flex; flex-direction: column"><b style="font-size: 15px">하늬</b><span style="font-size: 12px; color: var(--ink2)">견습 항해사</span></span></div>'
              if with_char else '<span style="font-size: 13px; color: var(--ink2)">아직 없어요</span>')
     body = (topbar(menu=True, right=(("more", "프로젝트 메뉴", "more"),), s=s)
             + scroll(overview_head("유리등 항로") + start
                      + cat_menu(empty=True, with_char=with_char))
-            + toast_html + overlay)
+            + fab("새 문서", s) + toast_html + overlay)
     return screen(body)
 
 
@@ -262,14 +262,6 @@ NEW_LABEL = {"원고": "새 장", "인물": "새 인물", "국가": "새 국가"
 CATEGORIES = [("원고", "pen", "장 3 · 블록 117"), ("인물", "person", "12명 · 하늬, 무진, 여울…"), ("국가", "flag", "3개 · 북해 연합, 소금 공국…"),
               ("세력", "shield", "3개 · 등불조합, 밀수선단…"), ("장소", "pin", "6곳 · 북항, 안개해…"), ("용어", "wiki", "9개 · 잔향, 유리등…"),
               ("노드", "nodes", "노드 31 · 연결 18")]
-CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
-
-
-def cho(name):
-    c = ord(name[0]) - 0xAC00
-    return CHO[c // 588] if 0 <= c < 11172 else name[0]
-
-
 def doc_lead(name, kind):
     if kind == "원고":
         return (f'<span style="width: 32px; height: 40px; flex: none; border: 1px solid var(--line2); border-radius: 3px; background: var(--surf); '
@@ -312,43 +304,64 @@ def scr_overview(s=S(), overlay=""):
 <span style="font-size: 14px; line-height: 1.5">하늬 「이건… 제 발자국이 아니에요.」</span>
 {s.H("continue", btn("이어 쓰기", icon="pen", h=44), 999)}""", 14)
     inner = (overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기.") + find_box(s) + cont + cat_menu(s))
-    body = topbar(menu=True, right=(("more", "프로젝트 메뉴", "more"),), s=s) + scroll(inner, gap=16) + overlay
+    body = (topbar(menu=True, right=(("more", "프로젝트 메뉴", "more"),), s=s) + scroll(inner + '<div style="height: 64px"></div>', gap=16)
+            + fab("새 문서", s) + overlay)
     return screen(body)
+
+
+# 소속 위계: 1단 = 국가(또는 국가와 같은 역할의 세력·출신지만 있는 경우), 2단 = 그 국가에 속한 세력
+AFFIL = {"인물": [("북해 연합", "국가", [("", ["가람", "무진", "이랑"]), ("등불조합", ["나루", "단비", "보라", "소리", "하늬"])]),
+                  ("소금 공국", "국가", [("", ["미르"])]),
+                  ("밀수선단", "세력", [("", ["라온", "한결"])]),
+                  ("잔향 교단", "세력", [("", ["여울"])])]}
 
 
 def scr_category(s=S(), cat="인물", overlay=""):
-    items = sorted(WIKI_ALL[cat])
-    groups, cur = "", None
-    for n, sub in items:
-        c = cho(n)
-        if c != cur:
-            groups += f'<div style="font: 700 13px/1 {SERIF}; color: var(--ink2); padding: 12px 2px 4px; border-bottom: 1px solid var(--line2)">{c}</div>'
-            cur = c
-        groups += doc_row(n, cat, sub, h=48)
-    present = {cho(n) for n, _ in items}
-    rail = "".join(f'<span style="font-size: 10px; line-height: 1; {"color: var(--ink); font-weight: 700" if c in present else "color: var(--line2)"}">{c}</span>'
-                   for c in "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ")
-    rail = ('<div style="position: absolute; right: 4px; top: 150px">'
-            + s.H("index", f'<div style="display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 6px 4px">{rail}</div>', 8, block=False) + '</div>')
-    body = (topbar(f"{cat} {len(items)}", back="개요", s=s, serif=True)
-            + scroll(find_box(s, f"{cat} 안에서 찾기", "cfind") + f'<div style="margin-top: -8px; padding-right: 18px">{groups}</div>', gap=12)
-            + rail + fab(NEW_LABEL[cat], s) + overlay)
+    subs = dict(WIKI_ALL[cat])
+    out = ""
+    for top, kind, groups in AFFIL[cat]:
+        n = sum(len(m) for _, m in groups)
+        tag = '<span style="font-size: 11px; color: var(--ink2); border: 1px solid var(--line2); border-radius: 999px; padding: 1px 7px">세력</span>' if kind == "세력" else ""
+        h1 = (f'<div style="display: flex; align-items: center; gap: 8px; padding: 14px 2px 6px; border-bottom: 1.5px solid var(--ink)">'
+              f'<span style="color: var(--ink2)">{ic("flag" if kind == "국가" else "shield", 16)}</span><b style="font: 700 15px/1.3 {SERIF}">{top}</b>{tag}'
+              f'<span style="margin-left: auto; font-size: 12px; color: var(--ink2)">{n}</span></div>')
+        body = ""
+        for sub_, members in groups:
+            rows = "".join(doc_row(m, cat, subs[m], h=48) for m in members)
+            if sub_:
+                h2 = (f'<div style="display: flex; align-items: center; gap: 6px; padding: 10px 2px 4px 14px; border-bottom: 1px solid var(--line2); font-size: 13px; font-weight: 700">'
+                      f'<span style="color: var(--ink2)">{ic("shield", 14)}</span>{sub_}<span style="margin-left: auto; font-size: 12px; font-weight: 400; color: var(--ink2)">{len(members)}</span></div>')
+                body += h2 + f'<div style="padding-left: 14px">{rows}</div>'
+            else:
+                body += rows
+        out += h1 + body
+    out = s.H("affil", f'<div>{out}</div>', 8)
+    body = (topbar(f"{cat} {len(subs)}", back="개요", s=s, serif=True)
+            + scroll(find_box(s, f"{cat} 안에서 찾기", "cfind") + f'<div style="margin-top: -10px; padding-bottom: 72px">{out}</div>', gap=12)
+            + fab(NEW_LABEL[cat], s) + overlay)
     return screen(body)
 
 
+ADD_KINDS = ["장", "인물", "국가", "세력", "장소", "용어"]
+
+
+def add_sheet(s=S(), cat=None, name="하늬", desc="", kind="인물"):
+    """새 문서 시트. 개요(cat=None)에서는 맨 위 분류 막대로 고르고, 분류 페이지에서는 그 분류로 바로 만든다."""
+    k = cat or kind
+    top = "" if cat else f'<div>{seg(ADD_KINDS, kind, s, "kind-", h=38)}</div>'
+    affil = field("소속 (선택)", placeholder="예: 북해 연합 › 등불조합") if k == "인물" else ""
+    inner = (top + field("이름", name, focused=True) + field("한 줄 설명 (선택)", desc, placeholder="예: 견습 항해사") + affil
+             + f'<div style="display: flex; gap: 10px">{cell(btn("취소", "ghost"))}{cell(s.H("make", btn("만들기"), 999))}</div>')
+    return sheet("새 문서" if not cat else NEW_LABEL[cat], inner)
+
+
 def new_doc_sheet(cat="인물", s=S()):
-    inner = (field("이름", "단비", focused=True) + field("한 줄 설명 (선택)", placeholder="예: 하늬의 동기")
-             + f'<div style="display: flex; gap: 10px">{cell(btn("취소", "ghost"))}{cell(s.H("make", btn("만들기"), 999))}</div>'
-             + '<span style="font-size: 12px; color: var(--ink2)">만들면 바로 그 문서의 세부 페이지가 열린다. 나머지는 거기서 채운다.</span>')
-    return sheet(NEW_LABEL[cat], inner)
+    return add_sheet(s, cat=cat, name="단비", desc="")
 
 
 def scr_char_sheet(s):
-    inner = (field("이름", "하늬", focused=True) + field("한 줄 설명 (선택)", placeholder="예: 견습 항해사")
-             + f'<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: var(--ink2)">분류</span>{seg(["인물", "국가", "세력", "장소", "용어"], "인물", h=40)}</div>'
-             + f'<div style="display: flex; gap: 10px">{cell(btn("취소", "ghost"))}{cell(s.H("add", btn("추가"), 999))}</div>')
-    return screen(topbar(menu=True, right=(("more", "프로젝트 메뉴", None),)) + scroll(overview_head("유리등 항로"))
-                  + sheet("위키에 추가", inner))
+    return scr_overview_empty(overlay=add_sheet(s))
+
 
 
 EDITOR_BLOCKS = [("scene", None, "선실 복도. 젖은 발자국이 하늬의 방 앞에서 끊겨 있다."),
@@ -641,15 +654,16 @@ def composer_board():
 def screens_board():
     caps = [("서재", "앱 첫 화면 · 독 없음", "하는 일: 이어 쓰거나 프로젝트를 고른다", "주 버튼: 이어 쓰기", scr_library()),
             ("개요 · 새 프로젝트", "프로젝트 홈(비어 있을 때)", "하는 일: 무엇부터 할지 고른다", "주 버튼: 첫 장 쓰기", scr_overview_empty()),
-            ("개요", "프로젝트 홈 · 설정 화면처럼 분류 목록", "하는 일: 무엇이 있는지 보고 분류로 들어간다", "원고·인물·국가·세력·장소·용어·노드 · 분류 추가 · 보관", scr_overview(S("cat-인물", 1))),
-            ("분류 페이지", "개요에서 「인물」을 누르면", "하는 일: 가나다 색인으로 훑고, 분류 안에서 찾는다", "주 버튼: 오른쪽 아래 떠 있는 + 새 인물", scr_category(S("fab", 1))),
-            ("새 문서", "떠 있는 + 를 누르면", "하는 일: 이름만 쓰고 만든다", "만들면 그 문서 세부 페이지로", scr_category(overlay=new_doc_sheet("인물", S("make", 2)))),
+            ("개요", "프로젝트 홈 · 설정 화면처럼 분류 목록", "하는 일: 무엇이 있는지 보고 분류로 들어간다", "오른쪽 아래 떠 있는 + = 새 문서", scr_overview(S("cat-인물", 1))),
+            ("새 문서 · 개요에서", "개요의 + 를 누르면", "맨 위 분류 막대로 장·인물·국가·세력·장소·용어를 고른다", "이름만 쓰면 끝 · 인물은 소속(선택)", scr_overview(overlay=add_sheet(S("kind-인물", 1)))),
+            ("분류 페이지", "개요에서 「인물」을 누르면", "소속으로 묶는다: 국가(또는 국가급 세력) › 그 나라의 세력", "주 버튼: 오른쪽 아래 + 새 인물", scr_category(S("affil", 1))),
+            ("새 문서 · 분류 페이지에서", "분류 페이지의 + 를 누르면", "분류를 고르지 않는다 — 그 분류(인물)로 만든다", "분류 막대 없음 · 나머지는 같은 시트", scr_category(overlay=new_doc_sheet("인물", S("make", 1)))),
             ("사이드 패널 · 커버", "왼쪽 위 ≡로 연다 (반대 색 띠)", "하는 일: 프로젝트 안 어디로든 간다", "찾기 · 4곳 · 문서 목록 · 설정", scr_overview(overlay=drawer("개요")))]
     cols = "".join(f"""<div style="display: flex; flex-direction: column; gap: 12px; width: 380px; flex: none">
 <div style="display: flex; flex-direction: column; gap: 3px; min-height: 92px"><b style="font: 700 20px/1.3 {SERIF}">{a}</b><span style="font-size: 13px; color: var(--ink2)">{b}</span><span style="font-size: 13px">{c}</span><span style="font-size: 13px; font-weight: 700">{d}</span></div>{html}</div>""" for a, b, c, d, html in caps)
     wide = f"""<div style="display: flex; flex-direction: column; gap: 12px; width: 880px; flex: none">
 <div style="display: flex; flex-direction: column; gap: 3px; min-height: 92px"><b style="font: 700 20px/1.3 {SERIF}">개요 · 펼친 화면</b><span style="font-size: 13px; color: var(--ink2)">사이드 패널(반대 색 띠) = 커버에서 ≡로 여는 것과 같은 내용, 항상 보임</span><span style="font-size: 13px">개요의 분류 목록이 「파일 탐색기」를 대신한다 — 파일 내부가 아니라 장·위키 문서</span><span style="font-size: 13px; font-weight: 700">노드 탭 = 같은 문서를 관계도로 본 것</span></div>{scr_overview_wide()}</div>"""
-    W = 48 * 2 + 380 * 6 + 880 + 56 * 6
+    W = 48 * 2 + 380 * 7 + 880 + 56 * 7
     H = 40 + 120 + 104 + 820 + 48
     body = f"""<div style="padding: 40px 48px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
@@ -681,8 +695,8 @@ def ia_board():
     arrow = lambda label: (f'<div style="width: 96px; flex: none; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink2); font-size: 12px; text-align: center">'
                            f'{ic("chevr", 30, 2)}<span>{label}</span></div>')
     dests = [
-        (box("개요", "이 프로젝트에 무엇이 있고 어디로 갈지", "이어 쓰기", ["찾기(이름·본문)", "이어 쓰기", "분류 목록(설정 화면처럼): 원고·인물·국가·세력·장소·용어·노드 · 분류 추가", "보관한 문서"], 240),
-         [sub("분류 페이지", "가나다 색인 · 분류 안 찾기 · 오른쪽 아래 떠 있는 + = 새 문서 · 원고·노드는 그 탭으로", 240), sub("새 문서 시트", "이름만 쓰고 만들기 → 세부 페이지", 240)]),
+        (box("개요", "이 프로젝트에 무엇이 있고 어디로 갈지", "이어 쓰기", ["찾기(이름·본문)", "이어 쓰기", "분류 목록(설정 화면처럼): 원고·인물·국가·세력·장소·용어·노드 · 분류 추가", "오른쪽 아래 + = 새 문서", "보관한 문서"], 240),
+         [sub("분류 페이지", "소속별 묶음(국가 › 세력) · 분류 안 찾기 · 오른쪽 아래 + = 그 분류로 새 문서 · 원고·노드는 그 탭으로", 240), sub("새 문서 시트", "개요의 + = 맨 위 분류 막대로 고르기 · 분류 페이지의 + = 바로 그 분류", 240)]),
         (box("원고", "장을 고르고 쓴다", "새 장", ["장 목록(분기 표시)", "장을 누르면 에디터"], 240),
          [sub("에디터", "대사(화자 프로필)·지침(첨부)·장면 / 밀거나 길게 눌러 고치기 · 주 버튼: 보내기", 240)]),
         (box("노드", "문서 사이 관계를 보고 잇는다", "선 잇기", ["화면보다 큰 캔버스, 끌어 이동 · 오므려 전체", "노드 = 장·위키 문서·분기점·각주", "노드를 누르면 선택 막대"], 240),
@@ -732,12 +746,12 @@ def tasks():
                           ("누르기 6번", "입력 3번 · 화면 이동 2번"),
                           [("서재에서 「새 프로젝트」", scr_library(S("newproj", 1))),
                            ("제목만 쓰고 「만들기」 — 소개는 나중에", scr_new_sheet(S("create", 2))),
-                           ("새 프로젝트의 개요. 「인물 추가」", scr_overview_empty(S("addchar", 3))),
-                           ("이름 「하늬」, 분류는 인물(기본) → 「추가」", scr_char_sheet(S("add", 4))),
-                           ("개요로 돌아옴(하늬가 보임). 「첫 장 쓰기」", scr_overview_empty(S("firstch", 5), True, toast("하늬를 위키에 추가했어요", "세부 쓰기"))),
+                           ("새 프로젝트의 개요. 오른쪽 아래 「+ 새 문서」", scr_overview_empty(S("fab", 3))),
+                           ("맨 위 분류 막대는 인물(기본). 이름 「하늬」 → 「만들기」", scr_char_sheet(S("make", 4))),
+                           ("개요로 돌아옴(하늬가 보임). 「첫 장 쓰기」", scr_overview_empty(S("firstch", 5), True, toast("하늬를 만들었어요", "열기"))),
                            ("1장 에디터. 화자는 하늬로 정해져 있다. 쓰고 「보내기」",
                             scr_editor(S("send", 6), "1장", text="선장님, 방금… 누가 제 이름을", empty_msg="첫 블록을 써 보세요.<br>인물이 하늬 한 명이라 화자는 하늬로 정해져 있어요.<br>장면으로 시작하려면 위의 「장면」을 누르세요."))],
-                          ["인물 추가는 이름 한 칸이면 끝난다. 인포박스·섹션은 위키에서 나중에 채운다(토스트의 「세부 쓰기」).",
+                          ["새 문서는 어디서든 오른쪽 아래 떠 있는 + — 개요에서는 맨 위 막대로 분류를 고르고, 분류 페이지에서는 그 분류로 바로 만든다. 이름 한 칸이면 끝(토스트 「열기」로 세부 페이지).",
                            "첫 장은 제목 없이 「1장」으로 바로 열린다. 장 제목은 원고 목록에서 언제든 바꾼다.",
                            "인물이 한 명뿐이면 화자를 고를 필요가 없다. 둘 이상이면 마지막 화자가 기본."]))
     out.append(task_board("flow/Task2.dc.html", 2, "다음 날 이어 쓰기",
@@ -786,7 +800,7 @@ def tasks():
 
 TITLES = {
     "flow/Structure.dc.html": "화면 구조 · 서재 / 프로젝트 안 사이드 패널 · 이동 규칙",
-    "flow/Screens.dc.html": "새로 생긴 화면 · 서재 · 개요(빈/채움) · 분류 페이지 · 새 문서 · 사이드 패널 · 개요 펼침",
+    "flow/Screens.dc.html": "새로 생긴 화면 · 서재 · 개요(빈/채움) · 새 문서(개요/분류) · 분류 페이지(소속) · 사이드 패널 · 개요 펼침",
     "flow/Composer.dc.html": "입력란 · 대사=프로필 / 지침=첨부 / 장면=넓게",
     "flow/Task1.dc.html": "과업 1 · 새 세계관 → 인물 추가 → 첫 장면 (6번)",
     "flow/Task2.dc.html": "과업 2 · 다음 날 이어 쓰기 (1번)",
