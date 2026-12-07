@@ -1,0 +1,86 @@
+{
+  "format": "civilight-theme/1",
+  "plugin": {
+    "id": "pro.civilight.theme.night-lumen",
+    "type": "theme",
+    "name": { "ko": "밤의 빛", "en": "Night Lumen" },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "status": "draft — 시안 b-night-lumen 제안값. #031C35·흰색·검은색 외에는 확정 전"
+  },
+  "palette": {
+    "lavenderWhite": { "$type": "color", "$value": "#F3F1FA", "$description": "보랏빛 하얀색 (라이트 바탕)" },
+    "navyBlue":      { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색. 라이트 주색, 다크 primaryContainer" },
+    "deepNavy":      { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (확정). 이 시안에서는 다크 바탕 자체" },
+    "periwinkle":    { "$type": "color", "$value": "#8C9BFF", "$description": "빛 그라디언트의 중간 정지점" },
+    "periwinkleLight": { "$type": "color", "$value": "#B4C3FF", "$description": "다크 주색" },
+    "lumenHigh":     { "$type": "color", "$value": "#D4D9FF", "$description": "빛 그라디언트 앞 가장자리" },
+    "white":         { "$type": "color", "$value": "#FFFFFF" },
+    "black":         { "$type": "color", "$value": "#000000" },
+    "ink":           { "$type": "color", "$value": "#0B0D12", "$description": "라이트 본문 글자" },
+    "silver":        { "$type": "color", "$value": "#C3C8D2" },
+    "silverHighlight": { "$type": "color", "$value": "#F2F4F8" },
+    "silverShadow":  { "$type": "color", "$value": "#5F687B" }
+  },
+  "schemes": {
+    "light": {
+      "primary":              { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimary":            { "$type": "color", "$value": "{palette.white}" },
+      "primaryContainer":     { "$type": "color", "$value": "#DCE2FF" },
+      "onPrimaryContainer":   { "$type": "color", "$value": "{palette.deepNavy}" },
+      "secondary":            { "$type": "color", "$value": "{palette.deepNavy}" },
+      "onSecondary":          { "$type": "color", "$value": "{palette.white}" },
+      "tertiary":             { "$type": "color", "$value": "#4C40B0", "$description": "각주 노드·각주 선" },
+      "background":           { "$type": "color", "$value": "{palette.lavenderWhite}" },
+      "onBackground":         { "$type": "color", "$value": "{palette.ink}" },
+      "surface":              { "$type": "color", "$value": "{palette.white}" },
+      "surfaceContainerLow":  { "$type": "color", "$value": "#ECEAF6" },
+      "surfaceContainer":     { "$type": "color", "$value": "#E6E3F3" },
+      "surfaceContainerHighest": { "$type": "color", "$value": "#DCD9EE" },
+      "onSurface":            { "$type": "color", "$value": "{palette.ink}" },
+      "onSurfaceVariant":     { "$type": "color", "$value": "#454B5F" },
+      "outline":              { "$type": "color", "$value": "#8C92A6" },
+      "outlineVariant":       { "$type": "color", "$value": "#D2D4E2" },
+      "metallic":             { "$type": "gradient", "$value": ["#FFFFFF", "{palette.silver}", "#8A92A3", "#E9ECF2", "#B4BAC6"] },
+      "glow":                 { "$type": "gradient", "$value": ["{palette.navyBlue}", "#3E5BD6", "{palette.periwinkle}"], "$description": "활성 상태에만. 라이트에서는 일반 겹침" }
+    },
+    "dark": {
+      "primary":              { "$type": "color", "$value": "{palette.periwinkleLight}" },
+      "onPrimary":            { "$type": "color", "$value": "#0A1D57" },
+      "primaryContainer":     { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimaryContainer":   { "$type": "color", "$value": "#DDE4FF" },
+      "secondary":            { "$type": "color", "$value": "{palette.silver}" },
+      "onSecondary":          { "$type": "color", "$value": "{palette.deepNavy}" },
+      "tertiary":             { "$type": "color", "$value": "#D2C8FF", "$description": "각주 노드·각주 선" },
+      "background":           { "$type": "color", "$value": "{palette.deepNavy}" },
+      "onBackground":         { "$type": "color", "$value": "#ECEFF8" },
+      "surface":              { "$type": "color", "$value": "#0A2949" },
+      "surfaceContainerLow":  { "$type": "color", "$value": "#062240" },
+      "surfaceContainer":     { "$type": "color", "$value": "#0F3156" },
+      "surfaceContainerHighest": { "$type": "color", "$value": "#163B63" },
+      "onSurface":            { "$type": "color", "$value": "#ECEFF8" },
+      "onSurfaceVariant":     { "$type": "color", "$value": "#A9B4CA" },
+      "outline":              { "$type": "color", "$value": "#5A6C8E" },
+      "outlineVariant":       { "$type": "color", "$value": "#1F4068" },
+      "metallic":             { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}", "#D5D9E2", "#8A92A3"] },
+      "glow":                 { "$type": "gradient", "$value": ["{palette.navyBlue}", "#3E5BD6", "{palette.periwinkle}", "{palette.lumenHigh}"], "$description": "활성 상태에만. 더하기 겹침(Compose BlendMode.Plus)" }
+    }
+  },
+  "effects": {
+    "glowBlend":      { "$type": "string", "$value": "plus", "$description": "다크: 더하기 겹침 / 라이트: normal" },
+    "glowColorDark":  { "$type": "color", "$value": "#8C9BFF73", "$description": "그림자형 발광, 알파 0.45" },
+    "glowColorLight": { "$type": "color", "$value": "#3E5BD64D", "$description": "알파 0.30" },
+    "stageSpotDark":  { "$type": "color", "$value": "#8C9BFF1A", "$description": "에디터·지도 상단의 아주 옅은 무대 조명, 알파 0.10" }
+  },
+  "shape": {
+    "cornerSmall":  { "$type": "dimension", "$value": "8dp" },
+    "cornerMedium": { "$type": "dimension", "$value": "16dp" },
+    "cornerLarge":  { "$type": "dimension", "$value": "28dp" },
+    "cornerFull":   { "$type": "dimension", "$value": "999dp" },
+    "sceneChamfer": { "$type": "dimension", "$value": "14dp", "$description": "장면 블록의 깎인 모서리" }
+  },
+  "typography": {
+    "family": { "$type": "fontFamily", "$value": ["Pretendard", "Google Sans Flex", "sans-serif"], "$description": "한글 Pretendard(OFL), 라틴 숫자·로고 Google Sans Flex(OFL)" }
+  }
+}
