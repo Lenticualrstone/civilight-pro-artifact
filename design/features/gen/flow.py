@@ -243,21 +243,63 @@ def scr_overview_empty(s=S(), with_char=False, toast_html="", overlay=""):
     return screen(body)
 
 
-def scr_overview(s=S(), overlay=""):
+DOCS = [("3장 · 첫 번째 등", "원고", "쓰는 중 · 오늘"), ("잔향", "용어", "대답하면 안 되는 목소리 · 어제"),
+        ("등불조합", "설정", "등을 지키는 사람들 · 어제"), ("2장 · 잔향", "원고", "분기 1 · 3일 전"),
+        ("하늬", "인물", "견습 항해사 · 3일 전"), ("무진", "인물", "「여름별」 선장 · 5일 전"),
+        ("유리등", "용어", "기억을 태우는 등 · 1주 전"), ("1장 · 여름별", "원고", "블록 42 · 2주 전"),
+        ("여울", "인물", "안개 속의 목소리 · 2주 전"), ("안개해", "설정", "지도가 통하지 않는 바다 · 3주 전")]
+ARCHIVED = [("옛 1장 · 등대", "원고", "보관 · 11월 30일"), ("겨울 항로", "설정", "보관 · 11월 28일")]
+DOC_CATS = ["전체", "원고", "인물", "용어", "설정", "보관"]
+
+
+def doc_lead(name, kind):
+    if kind == "원고":
+        return (f'<span style="width: 32px; height: 40px; flex: none; border: 1px solid var(--line2); border-radius: 3px; background: var(--surf); '
+                f'display: inline-flex; align-items: center; justify-content: center; font: 600 13px/1 {SERIF}; color: var(--ink2)">{name[0]}</span>')
+    return mono(name, kind)
+
+
+def doc_row(name, kind, sub, dim=False):
+    return (f'<div style="border-bottom: 1px solid var(--line); {"opacity: .62" if dim else ""}"><button type="button" style="width: 100%; min-height: 56px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; padding: 6px 2px; text-align: left; box-sizing: border-box">'
+            f'{doc_lead(name, kind)}<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{name}</span>'
+            f'<span style="font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{sub}</span></span>'
+            f'<span style="flex: none; font-size: 11px; color: var(--ink2); border: 1px solid var(--line2); border-radius: 999px; padding: 2px 8px">{kind}</span></button></div>')
+
+
+def doc_chips(cat, s=S()):
+    def n(c):
+        return len(ARCHIVED) if c == "보관" else len(DOCS) if c == "전체" else sum(1 for d in DOCS if d[1] == c)
+    out = ""
+    for c in DOC_CATS:
+        on = c == cat
+        b = (f'<button type="button" aria-pressed="{"true" if on else "false"}" style="flex: none; white-space: nowrap; min-height: 36px; border-radius: 999px; padding: 0 12px; font-size: 13px; font-weight: 600; '
+             f'{"background: var(--ink); color: var(--bg); border: 1px solid var(--ink)" if on else "background: transparent; color: var(--ink); border: 1px solid var(--line2)"}'
+             f'{"; border-style: dashed" if c == "보관" and not on else ""}">{c} <span style="font-weight: 400; opacity: .7">{n(c)}</span></button>')
+        out += f'<div style="flex: none; display: flex">{s.H("cat-" + c, b, 999, block=False)}</div>' if s.hl == "cat-" + c else b
+    return f'<div style="display: flex; gap: 6px; overflow: hidden; margin: -12px -16px 0 -14px; padding: 14px 16px 2px 14px">{out}</div>'
+
+
+def doc_list(cat, limit=6):
+    if cat == "보관":
+        rows = [doc_row(*d, dim=True) for d in ARCHIVED]
+        rows.append('<span style="font-size: 12px; line-height: 1.5; color: var(--ink2); padding-top: 6px">보관한 문서는 원고·노드·찾기에 나오지 않는다. 길게 눌러 되돌리기.</span>')
+        return "".join(rows)
+    ds = DOCS if cat == "전체" else [d for d in DOCS if d[1] == cat]
+    if cat == "원고":
+        ds = sorted(ds, key=lambda d: d[0])
+    return "".join(doc_row(*d) for d in ds[:limit])
+
+
+def scr_overview(s=S(), overlay="", cat="전체"):
     cont = card(f"""<span style="font-size: 12px; font-weight: 700; color: var(--ink2)">이어 쓰기 · 3장 · 첫 번째 등</span>
 <span style="font-size: 14px; line-height: 1.5">하늬 「이건… 제 발자국이 아니에요.」</span>
 {s.H("continue", btn("이어 쓰기", icon="pen", h=44), 999)}""", 14)
-    chs = "".join(f'<div style="border-bottom: 1px solid var(--line)">{row(t, sub, None, "chevr", 48)}</div>'
-                  for t, sub in (("1장 · 여름별", "블록 42"), ("2장 · 잔향", "블록 57 · 분기 1"), ("3장 · 첫 번째 등", "블록 18 · 쓰는 중")))
-    chars = "".join(f'<span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px">{avatar(n, 44)}{n}</span>' for n in ("하늬", "무진", "여울"))
-    recent = (f'<div style="display: flex; gap: 8px; flex-wrap: wrap">'
-              + "".join(f'<span style="border: 1px solid var(--line2); border-radius: 999px; padding: 6px 12px; font-size: 13px">{t}</span>' for t in ("잔향 · 용어", "등불조합 · 설정", "2장 · 잔향"))
-              + '</div>')
+    order = "장 순서" if cat == "원고" else "최근 고친 순"
+    docs = (f'<section style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: baseline">'
+            f'<h3 style="margin: 0; font-size: 14px; font-weight: 700">문서</h3><span style="font-size: 12px; color: var(--ink2); display: inline-flex; align-items: center; gap: 2px">{order}{ic("chev", 14)}</span></div>'
+            f'{doc_chips(cat, s)}<div>{doc_list(cat)}</div></section>')
     body = (topbar(menu=True, right=(("more", "프로젝트 메뉴", "more"),), s=s)
-            + scroll(overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기.") + cont
-                     + section("원고", f"<div>{chs}</div>", "3장")
-                     + section("주요 인물", f'<div style="display: flex; gap: 18px">{chars}</div>', "위키 7")
-                     + section("최근 고친 문서", recent), gap=16)
+            + scroll(overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기.") + cont + docs, gap=16)
             + overlay)
     return screen(body)
 
@@ -467,16 +509,15 @@ def scr_overview_wide():
              f'<span style="font-size: 11px; font-weight: 700; color: var(--onInv2); padding: 0 10px 4px">문서</span>'
              + tree_item("원고", 0, True) + tree_item("1장 · 여름별", 1) + tree_item("2장 · 잔향", 1) + tree_item("3장 · 첫 번째 등", 1)
              + tree_item("위키", 0, True) + tree_item("인물 3 · 용어 2 · 설정 2", 1)
-             + f'<span style="margin-top: auto; font-size: 12px; color: var(--onInv2); padding: 6px 10px">보관한 문서 2</span>'
-             + f'<span style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; font-size: 14px">{ic("set", 18)}설정</span></nav>')
-    chs = "".join(f'<div style="border-bottom: 1px solid var(--line)">{row(t, sub, None, "chevr", 48)}</div>' for t, sub in (("1장 · 여름별", "블록 42"), ("2장 · 잔향", "블록 57 · 분기 1"), ("3장 · 첫 번째 등", "블록 18 · 쓰는 중")))
-    chars = "".join(f'<span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px">{avatar(n, 44)}{n}</span>' for n in ("하늬", "무진", "여울"))
+             + f'<span style="margin-top: auto; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; font-size: 14px">{ic("set", 18)}설정</span></nav>')
+    rows = "".join(doc_row(*d) for d in DOCS)
     main = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">{topbar(right=(("more", "프로젝트 메뉴", None),))}'
-            f'<div style="flex: 1; padding: 0 28px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start">'
-            f'<div style="grid-column: 1 / -1">{overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기. 북항에서 소금등대까지, 대답하면 안 되는 목소리를 지나간다.")}</div>'
-            + card(f'<span style="font-size: 12px; font-weight: 700; color: var(--ink2)">이어 쓰기 · 3장 · 첫 번째 등</span><span style="font-size: 14px; line-height: 1.5">하늬 「이건… 제 발자국이 아니에요.」</span>{btn("이어 쓰기", icon="pen", h=44)}', 16)
-            + f'<div style="grid-row: span 2">{section("원고", f"<div>{chs}</div>", "3장")}</div>'
-            + section("주요 인물", f'<div style="display: flex; gap: 18px">{chars}</div>', "위키 7")
+            f'<div style="flex: 1; padding: 0 28px 24px; display: flex; flex-direction: column; gap: 16px">'
+            f'<div style="display: flex; gap: 20px; align-items: flex-end"><div style="flex: 1; min-width: 0">{overview_head("유리등 항로", "안개 바다를 건너는 등대선의 견습 항해사 이야기. 북항에서 소금등대까지, 대답하면 안 되는 목소리를 지나간다.")}</div>'
+            f'<div style="width: 250px; flex: none">' + card(f'<span style="font-size: 12px; font-weight: 700; color: var(--ink2)">이어 쓰기 · 3장 · 첫 번째 등</span>{btn("이어 쓰기", icon="pen", h=44)}', 14) + '</div></div>'
+            + f'<section style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: baseline"><h3 style="margin: 0; font-size: 14px; font-weight: 700">문서</h3>'
+            f'<span style="font-size: 12px; color: var(--ink2); display: inline-flex; align-items: center; gap: 2px">최근 고친 순{ic("chev", 14)}</span></div>{doc_chips("전체")}'
+            f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px">{rows}</div></section>'
             + '</div></div>')
     return screen(panel + main, 880, 800, 24, "row")
 
@@ -561,13 +602,14 @@ def composer_board():
 def screens_board():
     caps = [("서재", "앱 첫 화면 · 독 없음", "하는 일: 이어 쓰거나 프로젝트를 고른다", "주 버튼: 이어 쓰기", scr_library()),
             ("개요 · 새 프로젝트", "프로젝트 홈(비어 있을 때)", "하는 일: 무엇부터 할지 고른다", "주 버튼: 첫 장 쓰기", scr_overview_empty()),
-            ("개요", "프로젝트 홈", "하는 일: 이 프로젝트가 무엇이고 어디로 갈지 본다", "주 버튼: 이어 쓰기", scr_overview()),
+            ("개요", "프로젝트 홈 = 프로젝트의 문서 보관소", "하는 일: 무엇이 있는지 보고 어디로 갈지 고른다", "주 버튼: 이어 쓰기", scr_overview()),
+            ("개요 · 분류로 보기", "칩으로 분류를 고른다 (한 화면 안에서)", "전체·원고·인물·용어·설정 + 보관한 문서", "원고는 장 순서, 나머지는 최근 고친 순", scr_overview(S("cat-인물", 1), cat="인물")),
             ("사이드 패널 · 커버", "왼쪽 위 ≡로 연다 (반대 색 띠)", "하는 일: 프로젝트 안 어디로든 간다", "찾기 · 4곳 · 문서 목록 · 설정", scr_overview(overlay=drawer("개요")))]
     cols = "".join(f"""<div style="display: flex; flex-direction: column; gap: 12px; width: 380px; flex: none">
 <div style="display: flex; flex-direction: column; gap: 3px; min-height: 92px"><b style="font: 700 20px/1.3 {SERIF}">{a}</b><span style="font-size: 13px; color: var(--ink2)">{b}</span><span style="font-size: 13px">{c}</span><span style="font-size: 13px; font-weight: 700">{d}</span></div>{html}</div>""" for a, b, c, d, html in caps)
     wide = f"""<div style="display: flex; flex-direction: column; gap: 12px; width: 880px; flex: none">
 <div style="display: flex; flex-direction: column; gap: 3px; min-height: 92px"><b style="font: 700 20px/1.3 {SERIF}">개요 · 펼친 화면</b><span style="font-size: 13px; color: var(--ink2)">사이드 패널(반대 색 띠) = 커버에서 ≡로 여는 것과 같은 내용, 항상 보임</span><span style="font-size: 13px">문서 목록은 「파일 탐색기」를 대신한다 — 파일 내부가 아니라 장·위키 문서를 보여 준다</span><span style="font-size: 13px; font-weight: 700">노드 탭 = 같은 문서를 관계도로 본 것</span></div>{scr_overview_wide()}</div>"""
-    W = 48 * 2 + 380 * 4 + 880 + 56 * 4
+    W = 48 * 2 + 380 * 5 + 880 + 56 * 5
     H = 40 + 120 + 104 + 820 + 48
     body = f"""<div style="padding: 40px 48px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
@@ -599,9 +641,9 @@ def ia_board():
     arrow = lambda label: (f'<div style="width: 96px; flex: none; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink2); font-size: 12px; text-align: center">'
                            f'{ic("chevr", 30, 2)}<span>{label}</span></div>')
     dests = [
-        (box("개요", "이 프로젝트가 무엇이고 어디로 갈지", "이어 쓰기", ["제목 · 한 줄 소개 · 줄거리", "이어 쓰기", "장 목록 · 주요 인물", "최근 고친 문서 · 보관한 문서", "⋯ 메뉴: 프로젝트 정보·보관"], 240), []),
+        (box("개요", "이 프로젝트가 무엇이고 어디로 갈지", "이어 쓰기", ["제목 · 한 줄 소개", "이어 쓰기", "문서: 분류 칩(전체·원고·인물·용어·설정·보관)", "최근 고친 순 / 장 순서", "⋯ 메뉴: 프로젝트 정보·보관"], 240), []),
         (box("원고", "장을 고르고 쓴다", "새 장", ["장 목록(분기 표시)", "장을 누르면 에디터"], 240),
-         [sub("에디터", "대사·지침·장면 / 캐릭터 아이콘으로 화자 / 밀거나 길게 눌러 고치기 · 주 버튼: 보내기", 240)]),
+         [sub("에디터", "대사(화자 프로필)·지침(첨부)·장면 / 밀거나 길게 눌러 고치기 · 주 버튼: 보내기", 240)]),
         (box("노드", "문서 사이 관계를 보고 잇는다", "선 잇기", ["화면보다 큰 캔버스, 끌어 이동 · 오므려 전체", "노드 = 장·인물·용어·설정·분기점·각주", "노드를 누르면 선택 막대"], 240),
          [sub("선택 막대", "열기 · 선 잇기 · 각주 · 분기점", 240), sub("관계 이름 시트", "선 위에 보일 이름", 240)]),
         (box("위키", "설정을 찾고 고친다", "찾기", ["찾기(이름·본문) · 분류 칩", "카드 목록"], 240),
@@ -613,7 +655,7 @@ def ia_board():
              "<b>뒤로</b>: 사이드 패널·링크로 연 화면에서 시스템 뒤로 = 연 곳으로. 개요에서 뒤로 = 서재.",
              "<b>사이드 패널</b>(반대 색 띠): 프로젝트 찾기(이름·본문) · 개요·원고·노드·위키 · 문서 목록(장·위키) · 설정.",
              "<b>파일 형식은 숨긴다</b>: .cvlt 내부는 보이지 않는다. 보이는 것은 서재의 「파일 열기」, 작은 저장 상태, 새 형식 파일의 읽기 전용 안내.",
-             "<b>보관</b>: 프로젝트는 서재 「보관」 탭, 장·위키 문서는 개요의 「보관한 문서」. 지우지 않고 숨긴다."]
+             "<b>보관</b>: 프로젝트는 서재 「보관」 탭, 장·위키 문서는 개요 문서의 「보관」 칩. 지우지 않고 숨긴다."]
     W, H = 1720, 860
     body = f"""<div style="padding: 40px 48px; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px">
