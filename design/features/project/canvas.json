@@ -37,6 +37,18 @@
   {
    "id": "theme",
    "name": "5 · 설정 › 테마"
+  },
+  {
+   "id": "motion",
+   "name": "6 · 화면 전환 · 모션"
+  },
+  {
+   "id": "splash",
+   "name": "7 · 스플래시 · 앱 시작"
+  },
+  {
+   "id": "icon",
+   "name": "8 · 앱 아이콘"
   }
  ],
  "boards": {
@@ -157,6 +169,33 @@
    "title": "5 · 설정 › 테마 (컬러)",
    "page": "theme",
    "is_interactive": true
+  },
+  "motion/Transitions.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2572,
+   "h": 3800,
+   "title": "전환 · 모션 · 기본 8가지 + 디더 디졸브 · 기준점 확장/축소 · 카드→세부 · 부드러운 크기 변화",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "motion/Splash.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2184,
+   "h": 1300,
+   "title": "스플래시 · 앱 런치 네 안 · 보랏빛 등불(디더) / 등 켜기 / 잇기 / 펼치기 → 서재",
+   "page": "splash",
+   "is_interactive": true
+  },
+  "motion/Icon.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1616,
+   "h": 1800,
+   "title": "앱 아이콘 시안 다섯 안 · 보랏빛 등불 / 유리등 / 이음 / 대본 / 펼침",
+   "page": "icon",
+   "is_interactive": true
   }
  },
  "order": [
@@ -173,7 +212,10 @@
   "pages/Editor.dc.html",
   "pages/Nodes.dc.html",
   "pages/Wiki.dc.html",
-  "pages/Theme.dc.html"
+  "pages/Theme.dc.html",
+  "motion/Transitions.dc.html",
+  "motion/Splash.dc.html",
+  "motion/Icon.dc.html"
  ],
  "notes": {},
  "designSystems": []
