@@ -3,10 +3,12 @@
 앱 버전이 생기기 전까지는 문서·시안 변경을 기록합니다. 최신이 위.
 
 ## 2026-12-07
+- **디자인 방향 확정: 시안 A 조용한 잉크.** B·C는 참고용으로 브랜치에만 둠. 사용자 피드백(억지 은빛·광택, 과한 색)을 디자인 원칙 "하지 말 것"으로 반영, 기본 테마에 A의 색 병합, 금속 그라디언트 제거, 기본 글꼴 프리셋 `reading-myeongjo`
 - 테마를 **모듈 구조**로 재편: `tokens/themes/_base` + 테마별 `palette/light/dark/effects` 모듈, 병합·검증기 `tools/theme/build.py`, 병합본·미리보기 `tokens/dist/`
 - 글꼴 채택: **명조·프리텐다드·고딕** — 카탈로그 `tokens/fonts/catalog.json`(전부 OFL), 프리셋 5종 `tokens/fonts/presets/`, 역할 5개(ui·heading·body·script·scene) 검증
 - 새 테마 **라일락 레이븐**(`lilac-raven`): 사용자가 준 탐정 캐릭터 일러스트의 색에서 추출
 - `AGENTS.md`: 모든 답변·문서는 한국어 (최우선 규칙)
+- 시안 A `a-quiet-ink`(조용한 잉크) 추가: `design/a-quiet-ink/`(index.html + README), 테마 토큰 `tokens/themes/a-quiet-ink.json`, 디자인 아티팩트 게시 (브랜치 `design/a-quiet-ink`)
 - 저장소 생성: `civilight-pro`, `civilight-pro-artifact`
 - 문서 초안: 범위(00), 디자인 브리프(01), 아키텍처(02), 파일 형식(03), 테마·플러그인(04)
 - 기본 테마 토큰 초안 (라이트/다크) — 이후 `tokens/themes/civilight-default/` 모듈로 이동

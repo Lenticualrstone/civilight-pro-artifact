@@ -1,12 +1,13 @@
 {
   "effects": {
+    "moment": {
+      "duration": { "$type": "duration", "$value": "900ms", "$description": "순간 효과 길이. 화자 전환(프로필 링)·저장(블록 위로 빛이 한 번 지나감) 두 순간에만. 상시 글로우·광택 없음. reduced-motion이면 끔" }
+    },
     "light": {
-      "metallic": { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}"], "$description": "은색 금속 테두리" },
-      "glow":     { "$type": "gradient", "$value": ["{palette.navyBlue}", "{palette.periwinkle}", "{palette.lavenderWhite}"], "$description": "AI 시대 발광 강조. 화자 전환·저장 등 순간에만" }
+      "glow": { "$type": "gradient", "$value": ["{palette.navyBlue}", "{palette.violet}", "{palette.lavenderWhite}"], "$description": "앞은 선명, 꼬리는 부드럽게" }
     },
     "dark": {
-      "metallic": { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}"] },
-      "glow":     { "$type": "gradient", "$value": ["{palette.navyBlue}", "{palette.periwinkle}", "{palette.deepNavy}"] }
+      "glow": { "$type": "gradient", "$value": ["#7F95FF", "{palette.lilac}", "{palette.nightBase}"] }
     }
   }
 }

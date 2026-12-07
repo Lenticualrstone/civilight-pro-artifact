@@ -13,6 +13,6 @@
   "modules": {
     "shape": "shape.json",
     "typography": "typography.json",
-    "fontPreset": "@fonts/presets/pretendard.json"
+    "fontPreset": "@fonts/presets/reading-myeongjo.json"
   }
 }

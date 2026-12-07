@@ -10,11 +10,21 @@
     },
     "cornerLarge": {
       "$type": "dimension",
-      "$value": "28dp"
+      "$value": "24dp"
     },
     "cornerFull": {
       "$type": "dimension",
       "$value": "999dp"
+    },
+    "blockScene": {
+      "$type": "dimension",
+      "$value": "0dp",
+      "$description": "장면 블록: 모서리 없음, 위아래 은색 선 (시안 A)"
+    },
+    "blockNote": {
+      "$type": "dimension",
+      "$value": "14dp",
+      "$description": "지침 블록: 점선 테두리 둥근 상자 (시안 A)"
     }
   },
   "typography": {
@@ -81,9 +91,9 @@
       "body": {
         "$type": "fontFamily",
         "$value": [
-          "Pretendard",
-          "Noto Sans KR",
-          "sans-serif"
+          "Noto Serif KR",
+          "Nanum Myeongjo",
+          "serif"
         ]
       },
       "script": {
@@ -97,16 +107,16 @@
       "scene": {
         "$type": "fontFamily",
         "$value": [
-          "Pretendard",
-          "Noto Sans KR",
-          "sans-serif"
+          "Noto Serif KR",
+          "Nanum Myeongjo",
+          "serif"
         ]
       }
     }
   },
   "fontPreset": {
-    "id": "pretendard",
-    "name": "프리텐다드 (기본)"
+    "id": "reading-myeongjo",
+    "name": "읽기 명조 (기본)"
   },
   "format": "civilight-theme/2",
   "plugin": {
@@ -116,26 +126,26 @@
       "ko": "시빌라이트 기본",
       "en": "Civilight Default"
     },
-    "version": "0.2.0",
+    "version": "0.3.0",
     "minAppSchema": 1,
     "author": "Civilight Pro",
-    "status": "draft — #031C35·흰색·검은색 외 hex는 시안 확정 전 제안값"
+    "status": "시안 A(조용한 잉크) 확정 반영, 2026-12-07. 사용자 지정값: #031C35·흰색·검은색"
   },
   "palette": {
     "lavenderWhite": {
       "$type": "color",
-      "$value": "#F3F1FA",
-      "$description": "보랏빛 하얀색 (제안)"
+      "$value": "#F4F2FA",
+      "$description": "보랏빛 종이 (시안 A 확정값). 긴 원고에서 눈부심이 덜하도록 덜 붉게"
     },
     "navyBlue": {
       "$type": "color",
       "$value": "#1C3A94",
-      "$description": "채도 높은 남색, 쨍한 파랑 아님 (제안)"
+      "$description": "채도 높은 남색. 버튼·선택 등 동작에만"
     },
     "deepNavy": {
       "$type": "color",
       "$value": "#031C35",
-      "$description": "짙은 남색 (사용자 지정, 확정)"
+      "$description": "짙은 남색 (사용자 지정). 제목·장면 블록·인포박스 머리 = 잉크"
     },
     "white": {
       "$type": "color",
@@ -148,24 +158,27 @@
     "ink": {
       "$type": "color",
       "$value": "#0B0D12",
-      "$description": "본문 글자용 검은색"
+      "$description": "본문 글자"
     },
     "silver": {
       "$type": "color",
       "$value": "#C3C8D2",
-      "$description": "은색 (제안)"
+      "$description": "은색 — 장면 블록 위아래 선, 입력란 테두리. 선으로만 쓴다"
     },
-    "silverHighlight": {
+    "silverHairline": {
       "$type": "color",
-      "$value": "#EEF0F4"
+      "$value": "#DDE0E8",
+      "$description": "머리카락 선 — 카드·목록 구분선"
     },
-    "silverShadow": {
+    "slate": {
       "$type": "color",
-      "$value": "#5E6678"
+      "$value": "#5E6678",
+      "$description": "제3색(보조 동작)"
     },
-    "periwinkle": {
+    "violet": {
       "$type": "color",
-      "$value": "#5B4FC7"
+      "$value": "#5B4FC7",
+      "$description": "글로우 꼬리. 0.9초 순간 효과에만"
     },
     "nightBase": {
       "$type": "color",
@@ -175,9 +188,22 @@
       "$type": "color",
       "$value": "#0A2747"
     },
+    "nightHairline": {
+      "$type": "color",
+      "$value": "#16304F"
+    },
     "litNavy": {
       "$type": "color",
       "$value": "#AFC0FF"
+    },
+    "nightInk": {
+      "$type": "color",
+      "$value": "#E4E9FF",
+      "$description": "다크에서의 '잉크' — 밝은 남백색"
+    },
+    "lilac": {
+      "$type": "color",
+      "$value": "#B1A6FF"
     }
   },
   "schemes": {
@@ -192,7 +218,7 @@
       },
       "primaryContainer": {
         "$type": "color",
-        "$value": "#DCE2FA"
+        "$value": "#DFE4F8"
       },
       "onPrimaryContainer": {
         "$type": "color",
@@ -204,7 +230,7 @@
       },
       "onSecondary": {
         "$type": "color",
-        "$value": "#FFFFFF"
+        "$value": "#F4F2FA"
       },
       "tertiary": {
         "$type": "color",
@@ -216,7 +242,7 @@
       },
       "background": {
         "$type": "color",
-        "$value": "#F3F1FA"
+        "$value": "#F4F2FA"
       },
       "onBackground": {
         "$type": "color",
@@ -241,6 +267,10 @@
       "outline": {
         "$type": "color",
         "$value": "#C3C8D2"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "#DDE0E8"
       }
     },
     "dark": {
@@ -262,15 +292,15 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "#C3C8D2"
+        "$value": "#E4E9FF"
       },
       "onSecondary": {
         "$type": "color",
-        "$value": "#031C35"
+        "$value": "#020E1C"
       },
       "tertiary": {
         "$type": "color",
-        "$value": "#D9D4F2"
+        "$value": "#B1A6FF"
       },
       "onTertiary": {
         "$type": "color",
@@ -303,45 +333,40 @@
       "outline": {
         "$type": "color",
         "$value": "#3A4A66"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "#16304F",
+        "$description": "OLED에서 약할 수 있음 — 실기기 확인 필요"
       }
     }
   },
   "effects": {
+    "moment": {
+      "duration": {
+        "$type": "duration",
+        "$value": "900ms",
+        "$description": "순간 효과 길이. 화자 전환(프로필 링)·저장(블록 위로 빛이 한 번 지나감) 두 순간에만. 상시 글로우·광택 없음. reduced-motion이면 끔"
+      }
+    },
     "light": {
-      "metallic": {
-        "$type": "gradient",
-        "$value": [
-          "#EEF0F4",
-          "#C3C8D2",
-          "#5E6678"
-        ],
-        "$description": "은색 금속 테두리"
-      },
       "glow": {
         "$type": "gradient",
         "$value": [
           "#1C3A94",
           "#5B4FC7",
-          "#F3F1FA"
+          "#F4F2FA"
         ],
-        "$description": "AI 시대 발광 강조. 화자 전환·저장 등 순간에만"
+        "$description": "앞은 선명, 꼬리는 부드럽게"
       }
     },
     "dark": {
-      "metallic": {
-        "$type": "gradient",
-        "$value": [
-          "#EEF0F4",
-          "#C3C8D2",
-          "#5E6678"
-        ]
-      },
       "glow": {
         "$type": "gradient",
         "$value": [
-          "#1C3A94",
-          "#5B4FC7",
-          "#031C35"
+          "#7F95FF",
+          "#B1A6FF",
+          "#020E1C"
         ]
       }
     }

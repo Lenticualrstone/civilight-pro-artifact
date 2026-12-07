@@ -4,9 +4,9 @@
     "onPrimary":          { "$type": "color", "$value": "{palette.deepNavy}" },
     "primaryContainer":   { "$type": "color", "$value": "{palette.navyBlue}" },
     "onPrimaryContainer": { "$type": "color", "$value": "#E6EAFF" },
-    "secondary":          { "$type": "color", "$value": "{palette.silver}" },
-    "onSecondary":        { "$type": "color", "$value": "{palette.deepNavy}" },
-    "tertiary":           { "$type": "color", "$value": "#D9D4F2" },
+    "secondary":          { "$type": "color", "$value": "{palette.nightInk}" },
+    "onSecondary":        { "$type": "color", "$value": "{palette.nightBase}" },
+    "tertiary":           { "$type": "color", "$value": "{palette.lilac}" },
     "onTertiary":         { "$type": "color", "$value": "{palette.deepNavy}" },
     "background":         { "$type": "color", "$value": "{palette.nightBase}" },
     "onBackground":       { "$type": "color", "$value": "#EEF0F6" },
@@ -14,6 +14,7 @@
     "surfaceContainer":   { "$type": "color", "$value": "{palette.nightContainer}" },
     "onSurface":          { "$type": "color", "$value": "#EEF0F6" },
     "onSurfaceVariant":   { "$type": "color", "$value": "#A9B1C4" },
-    "outline":            { "$type": "color", "$value": "#3A4A66" }
+    "outline":            { "$type": "color", "$value": "#3A4A66" },
+    "outlineVariant":     { "$type": "color", "$value": "{palette.nightHairline}", "$description": "OLED에서 약할 수 있음 — 실기기 확인 필요" }
   } }
 }

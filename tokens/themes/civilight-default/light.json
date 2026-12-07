@@ -2,11 +2,11 @@
   "schemes": { "light": {
     "primary":            { "$type": "color", "$value": "{palette.navyBlue}" },
     "onPrimary":          { "$type": "color", "$value": "{palette.white}" },
-    "primaryContainer":   { "$type": "color", "$value": "#DCE2FA" },
+    "primaryContainer":   { "$type": "color", "$value": "#DFE4F8" },
     "onPrimaryContainer": { "$type": "color", "$value": "{palette.deepNavy}" },
     "secondary":          { "$type": "color", "$value": "{palette.deepNavy}" },
-    "onSecondary":        { "$type": "color", "$value": "{palette.white}" },
-    "tertiary":           { "$type": "color", "$value": "{palette.silverShadow}" },
+    "onSecondary":        { "$type": "color", "$value": "{palette.lavenderWhite}" },
+    "tertiary":           { "$type": "color", "$value": "{palette.slate}" },
     "onTertiary":         { "$type": "color", "$value": "{palette.white}" },
     "background":         { "$type": "color", "$value": "{palette.lavenderWhite}" },
     "onBackground":       { "$type": "color", "$value": "{palette.ink}" },
@@ -14,6 +14,7 @@
     "surfaceContainer":   { "$type": "color", "$value": "#ECE9F6" },
     "onSurface":          { "$type": "color", "$value": "{palette.ink}" },
     "onSurfaceVariant":   { "$type": "color", "$value": "#4A5063" },
-    "outline":            { "$type": "color", "$value": "{palette.silver}" }
+    "outline":            { "$type": "color", "$value": "{palette.silver}" },
+    "outlineVariant":     { "$type": "color", "$value": "{palette.silverHairline}" }
   } }
 }

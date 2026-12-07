@@ -10,11 +10,21 @@
     },
     "cornerLarge": {
       "$type": "dimension",
-      "$value": "28dp"
+      "$value": "24dp"
     },
     "cornerFull": {
       "$type": "dimension",
       "$value": "999dp"
+    },
+    "blockScene": {
+      "$type": "dimension",
+      "$value": "0dp",
+      "$description": "장면 블록: 모서리 없음, 위아래 은색 선 (시안 A)"
+    },
+    "blockNote": {
+      "$type": "dimension",
+      "$value": "14dp",
+      "$description": "지침 블록: 점선 테두리 둥근 상자 (시안 A)"
     }
   },
   "typography": {
@@ -273,6 +283,10 @@
       "outline": {
         "$type": "color",
         "$value": "#9F98B3"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "#CDC3D8"
       }
     },
     "dark": {
@@ -335,20 +349,15 @@
       "outline": {
         "$type": "color",
         "$value": "#5A5566"
+      },
+      "outlineVariant": {
+        "$type": "color",
+        "$value": "#2E2C36"
       }
     }
   },
   "effects": {
     "light": {
-      "metallic": {
-        "$type": "gradient",
-        "$value": [
-          "#F4F2F8",
-          "#CDC3D8",
-          "#9F98B3"
-        ],
-        "$description": "라일락빛 은 테두리"
-      },
       "glow": {
         "$type": "gradient",
         "$value": [
@@ -356,7 +365,7 @@
           "#6B64BE",
           "#ECEAF1"
         ],
-        "$description": "남보라 → 바이올렛 발광. 화자 전환·저장 순간에만"
+        "$description": "남보라 → 바이올렛. 화자 전환·저장 순간(0.9초)에만"
       },
       "ornament": {
         "$type": "color",
@@ -365,14 +374,6 @@
       }
     },
     "dark": {
-      "metallic": {
-        "$type": "gradient",
-        "$value": [
-          "#E9E5F2",
-          "#9F98B3",
-          "#5E586B"
-        ]
-      },
       "glow": {
         "$type": "gradient",
         "$value": [

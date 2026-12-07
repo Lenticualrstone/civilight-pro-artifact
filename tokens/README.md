@@ -30,10 +30,10 @@ tokens/
 | `theme.json` | 이름·버전·`extends`·`modules` 목록 | 이름 바꾸기, 모듈 추가/교체 |
 | `palette.json` | 이름 붙은 원색 | **색을 바꿀 때는 보통 여기만** — 참조하는 모든 역할이 따라 바뀜 |
 | `light.json` / `dark.json` | M3 색 역할(primary, surface …) → `{palette.이름}` | 어떤 원색을 어디에 쓸지 바꿀 때 |
-| `effects.json` | 그라디언트(glow, metallic), 장식선(ornament) | 발광·금속 느낌 조정 |
+| `effects.json` | 순간 효과(glow, 0.9초), 장식선(ornament) | 발광 색 조정. 금속·광택 효과는 넣지 않는다 ([디자인 원칙](../docs/01-design-brief.md)) |
 | `@fonts/presets/<id>.json` | 글꼴 프리셋 연결 | 글꼴 분위기 바꾸기 |
 
-- 필수 색 역할 15개가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
+- 필수 색 역할 16개(`outlineVariant` = 머리카락 선 포함)가 라이트·다크 **둘 다** 있어야 한다. 대비는 WCAG AA(본문 4.5:1)를 검사한다.
 - `extends`: 다른 테마를 물려받고, `modules`에 적은 것만 덮어쓴다. 예) 기본 테마를 물려받아 `palette.json`만 다른 테마.
 - `@`로 시작하는 경로는 `tokens/` 기준 공용 모듈이다.
 
@@ -61,7 +61,8 @@ tokens/
 프리셋 (`fonts/presets/`):
 | id | 이름 | ui | heading | body | script | scene |
 | --- | --- | --- | --- | --- | --- | --- |
-| `pretendard` | 프리텐다드 (기본) | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 |
+| `reading-myeongjo` | **읽기 명조 (기본, 시안 A)** | 프리텐다드 | 프리텐다드 | 명조 | 프리텐다드 | 명조 |
+| `pretendard` | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 | 프리텐다드 |
 | `gothic` | 고딕 | 고딕 | 고딕 | 고딕 | 고딕 | 고딕 |
 | `myeongjo` | 명조 | 프리텐다드 | 명조 | 명조 | 명조 | 명조 |
 | `myeongjo-heading` | 명조 제목 + 프리텐다드 본문 | 프리텐다드 | 명조 | 프리텐다드 | 프리텐다드 | 명조 |

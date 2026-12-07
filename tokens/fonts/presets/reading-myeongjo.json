@@ -1,0 +1,10 @@
+{
+  "fontPreset": { "id": "reading-myeongjo", "name": "읽기 명조 (기본)" },
+  "typography": { "roles": {
+    "ui": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "heading": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "body": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" },
+    "script": { "$type": "fontFamily", "$value": "{typography.stacks.pretendard}" },
+    "scene": { "$type": "fontFamily", "$value": "{typography.stacks.myeongjo}" }
+  } }
+}

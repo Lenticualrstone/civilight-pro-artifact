@@ -1,17 +1,20 @@
 {
   "palette": {
-    "lavenderWhite":   { "$type": "color", "$value": "#F3F1FA", "$description": "보랏빛 하얀색 (제안)" },
-    "navyBlue":        { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색, 쨍한 파랑 아님 (제안)" },
-    "deepNavy":        { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (사용자 지정, 확정)" },
-    "white":           { "$type": "color", "$value": "#FFFFFF" },
-    "black":           { "$type": "color", "$value": "#000000" },
-    "ink":             { "$type": "color", "$value": "#0B0D12", "$description": "본문 글자용 검은색" },
-    "silver":          { "$type": "color", "$value": "#C3C8D2", "$description": "은색 (제안)" },
-    "silverHighlight": { "$type": "color", "$value": "#EEF0F4" },
-    "silverShadow":    { "$type": "color", "$value": "#5E6678" },
-    "periwinkle":      { "$type": "color", "$value": "#5B4FC7" },
-    "nightBase":       { "$type": "color", "$value": "#020E1C" },
-    "nightContainer":  { "$type": "color", "$value": "#0A2747" },
-    "litNavy":         { "$type": "color", "$value": "#AFC0FF" }
+    "lavenderWhite":  { "$type": "color", "$value": "#F4F2FA", "$description": "보랏빛 종이 (시안 A 확정값). 긴 원고에서 눈부심이 덜하도록 덜 붉게" },
+    "navyBlue":       { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색. 버튼·선택 등 동작에만" },
+    "deepNavy":       { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (사용자 지정). 제목·장면 블록·인포박스 머리 = 잉크" },
+    "white":          { "$type": "color", "$value": "#FFFFFF" },
+    "black":          { "$type": "color", "$value": "#000000" },
+    "ink":            { "$type": "color", "$value": "#0B0D12", "$description": "본문 글자" },
+    "silver":         { "$type": "color", "$value": "#C3C8D2", "$description": "은색 — 장면 블록 위아래 선, 입력란 테두리. 선으로만 쓴다" },
+    "silverHairline": { "$type": "color", "$value": "#DDE0E8", "$description": "머리카락 선 — 카드·목록 구분선" },
+    "slate":          { "$type": "color", "$value": "#5E6678", "$description": "제3색(보조 동작)" },
+    "violet":         { "$type": "color", "$value": "#5B4FC7", "$description": "글로우 꼬리. 0.9초 순간 효과에만" },
+    "nightBase":      { "$type": "color", "$value": "#020E1C" },
+    "nightContainer": { "$type": "color", "$value": "#0A2747" },
+    "nightHairline":  { "$type": "color", "$value": "#16304F" },
+    "litNavy":        { "$type": "color", "$value": "#AFC0FF" },
+    "nightInk":       { "$type": "color", "$value": "#E4E9FF", "$description": "다크에서의 '잉크' — 밝은 남백색" },
+    "lilac":          { "$type": "color", "$value": "#B1A6FF" }
   }
 }

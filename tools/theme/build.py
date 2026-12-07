@@ -28,7 +28,7 @@ REQUIRED_ROLES = [
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
     "secondary", "onSecondary", "tertiary", "onTertiary",
     "background", "onBackground", "surface", "surfaceContainer",
-    "onSurface", "onSurfaceVariant", "outline",
+    "onSurface", "onSurfaceVariant", "outline", "outlineVariant",
 ]
 # (글자, 바탕, 최소 대비). 4.5 = WCAG AA 본문
 CONTRAST_PAIRS = [
@@ -207,76 +207,80 @@ def css_vars(scheme: dict, effects: dict, typo: dict | None = None) -> str:
     for r, v in (typo or {}).get("roles", {}).items():
         out.append(f"--f-{r}:{font_css(v['$value'] if isinstance(v, dict) else v)}")
     glow = (effects.get("glow") or {}).get("$value")
-    metal = (effects.get("metallic") or {}).get("$value")
     orn = (effects.get("ornament") or {}).get("$value")
     if isinstance(glow, list):
         out.append(f"--glow:linear-gradient(120deg,{','.join(glow)})")
-    if isinstance(metal, list):
-        out.append(f"--metal:linear-gradient(135deg,{','.join(metal)})")
-    out.append(f"--ornament:{orn if isinstance(orn, str) else role(scheme, 'outline')}")
+    out.append(f"--ornament:{orn if isinstance(orn, str) else role(scheme, 'outlineVariant')}")
     return ";".join(out)
 
 
 def panel(t: dict, mode: str) -> str:
+    """확정 시안 A(조용한 잉크)의 모양 언어로 그린다: 색보다 모양으로 블록 구분, 상시 광택 없음."""
     s = t["schemes"][mode]
     fx = t.get("effects", {}).get(mode, {})
     swatches = "".join(
         f'<span class="sw" style="background:{role(s, r)}" title="{r} {role(s, r)}"></span>'
-        for r in ("primary", "secondary", "tertiary", "background", "surface", "surfaceContainer", "outline")
+        for r in ("primary", "secondary", "tertiary", "background", "surface", "surfaceContainer", "outline", "outlineVariant")
     )
     return f"""
 <div class="panel" style="{css_vars(s, fx, t.get('typography'))}">
   <div class="mode">{'라이트' if mode == 'light' else '다크'} · 글꼴: {html.escape(t.get('fontPreset', {}).get('name', '-'))}</div>
   <div class="card">
-    <div class="cardhead"><div class="thumb"></div><div><div class="title">에델 로웰</div>
-      <div class="sub">탐정 · 「밤까마귀」</div></div></div>
+    <div class="cardhead"><div class="mono">에</div><div><div class="title">에델 로웰</div>
+      <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
     <div class="info"><span>소속</span><b>회색 등불 사무소</b><span>나이</span><b>24</b></div>
+    <p class="body">비가 그치지 않는 항구 도시의 탐정. 등불이 꺼지기 전에 사건을 끝내는 것을 원칙으로 삼는다.</p>
   </div>
-  <div class="blk scene">#3 비 내리는 밤, 시계탑 아래</div>
-  <div class="blk dlg"><div class="av"></div><div><div class="nm">에델</div>
+  <div class="blk scene"><span class="k">S#3</span>비 내리는 밤, 시계탑 아래</div>
+  <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
-  <div class="composer"><div class="speaker"></div>
+  <div class="composer"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
-    <div class="send"></div></div>
-  <div class="glowbar"></div>
+    <div class="send">↑</div></div>
+  <div class="moment"><span class="glowbar"></span><small>순간 효과(화자 전환·저장, 0.9초)</small></div>
   <div class="sws">{swatches}</div>
 </div>"""
 
 
 PREVIEW_CSS = """
-body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:#888;color:#111}
-.panel{font-family:var(--f-ui)}.title{font-family:var(--f-heading)}.info{font-family:var(--f-body)}
-.dlg,.dir{font-family:var(--f-script)}.scene{font-family:var(--f-scene)}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:#8a8a90;color:#111}
 .fonts{background:#fff;margin:0 16px;border-radius:16px;padding:12px 16px}
 .fonts div{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #eee;align-items:baseline}
 .fonts small{color:#666}
 h2{font-size:15px;margin:24px 16px 8px;color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;padding:0 16px}
 .panel{width:340px;background:var(--background);color:var(--onBackground);border-radius:20px;padding:16px;
-  display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+  display:flex;flex-direction:column;gap:8px;box-sizing:border-box;font-family:var(--f-ui)}
 .mode{font-size:12px;color:var(--onSurfaceVariant)}
-.card{background:var(--surface);color:var(--onSurface);border-radius:16px;padding:12px;border:1px solid var(--outline)}
-.cardhead{display:flex;gap:10px;align-items:center}
-.thumb{width:44px;height:44px;border-radius:14px;background:var(--metal,var(--surfaceContainer))}
-.title{font-weight:700}.sub{font-size:12px;color:var(--onSurfaceVariant)}
+.card{background:var(--surface);color:var(--onSurface);border-radius:16px;padding:12px 14px;border:1px solid var(--outlineVariant)}
+.cardhead{display:flex;gap:12px;align-items:center}
+.mono{width:40px;height:50px;border-radius:10px;display:grid;place-items:center;background:var(--surfaceContainer);
+  color:var(--secondary);font:600 20px/1 var(--f-scene)}
+.title{font:700 17px/1.2 var(--f-heading);color:var(--secondary)}.sub{font-size:12px;color:var(--onSurfaceVariant)}
 .orn{height:1px;background:var(--ornament);margin:10px 0}
 .info{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
 .info span{color:var(--onSurfaceVariant)}
-.blk{border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
-.dlg{display:flex;gap:10px;background:var(--surface);color:var(--onSurface)}
-.av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);
-  box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--ornament)}
-.nm{font-weight:700;font-size:13px;color:var(--primary)}
-.dir{color:var(--onSurfaceVariant);border-left:3px solid var(--outline);border-radius:4px;font-style:italic}
-.scene{background:var(--secondary);color:var(--onSecondary);font-weight:600;font-size:13px}
-.composer{display:flex;align-items:center;gap:8px;background:var(--surfaceContainer);border-radius:999px;padding:6px}
-.speaker{width:32px;height:32px;border-radius:50%;background:var(--primaryContainer);border:2px solid var(--primary)}
-.modes{display:flex;gap:4px;flex:1}.modes span{font-size:12px;padding:5px 10px;border-radius:999px;color:var(--onSurfaceVariant)}
-.modes .on{background:var(--primary);color:var(--onPrimary)}
-.send{width:32px;height:32px;border-radius:50%;background:var(--tertiary)}
-.glowbar{height:6px;border-radius:999px;background:var(--glow,var(--primary))}
+.body{font:400 14px/1.8 var(--f-body);margin:8px 0 0}
+.blk{font-size:14px;line-height:1.55}
+.scene{display:flex;gap:10px;padding:9px 2px;border-top:1px solid var(--outline);border-bottom:1px solid var(--outline);
+  font:600 14px/1.6 var(--f-scene);color:var(--secondary)}
+.scene .k{font:600 11px/2 var(--f-ui);color:var(--onSurfaceVariant)}
+.dlg{display:flex;gap:10px;padding:4px 0;font-family:var(--f-script)}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);
+  box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--secondary);font:600 14px/1 var(--f-scene)}
+.nm{font-weight:700;font-size:13px;color:var(--onSurface)}
+.dir{margin-left:44px;padding:8px 12px;border:1px dashed var(--outline);border-radius:14px;
+  color:var(--onSurfaceVariant);font:13px/1.5 var(--f-script)}
+.composer{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--outline);border-radius:999px;padding:5px}
+.speaker{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface);
+  box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--secondary);font:600 13px/1 var(--f-scene)}
+.modes{display:flex;gap:2px;flex:1}.modes span{font-size:12px;padding:5px 10px;border-radius:999px;color:var(--onSurfaceVariant)}
+.modes .on{background:var(--primaryContainer);color:var(--onPrimaryContainer);font-weight:600}
+.send{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--onPrimary);font-weight:700}
+.moment{display:flex;align-items:center;gap:8px}.moment small{font-size:11px;color:var(--onSurfaceVariant)}
+.glowbar{width:72px;height:4px;border-radius:999px;background:var(--glow,var(--primary))}
 .sws{display:flex;gap:4px}.sw{width:28px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.4)}
 """
 

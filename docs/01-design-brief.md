@@ -4,6 +4,22 @@
 - [`research/google-ai-era-identity-m3-expressive.md`](../research/google-ai-era-identity-m3-expressive.md)
 - [`research/oc-wiki-and-namu.md`](../research/oc-wiki-and-namu.md)
 
+## 0. 확정 방향 (2026-12-07) — 시안 A 「조용한 잉크」
+
+사용자가 세 시안 중 **A**를 골랐다. 이후 모든 화면·컴포넌트·테마는 A를 기준으로 한다.
+- 시안: [`design/a-quiet-ink/`](../design/a-quiet-ink/) (README에 화면·모양 언어·M3 대응표)
+- 기본 테마: [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/)에 A의 색을 병합했다.
+- 기본 글꼴 프리셋: `reading-myeongjo` (UI·제목·대사 프리텐다드, 위키 본문·장면 명조)
+- B(밤의 빛)·C(은빛 표현)는 채택하지 않았다. 참고용으로 브랜치 `design/b-night-lumen`, `design/c-silver-expressive`에만 남긴다.
+
+### 하지 말 것 (B·C에 대한 사용자 피드백)
+1. **억지 은빛·광택 효과 금지.** 금속 그라디언트, 광택 하이라이트, 반사 표면을 장식으로 넣지 않는다. 은색은 **머리카락 선·구분선**으로만 쓴다.
+2. **색을 과하게 쓰지 않는다.** 강조색(primary)은 동작(버튼·선택·현재 상태)에만. 블록·카드·노드의 종류는 색 면(面)이 아니라 **모양**으로 구분한다.
+3. **상시 글로우 금지.** 발광은 화자 전환·저장 두 순간, 0.9초만. reduced-motion이면 끈다.
+4. 바탕은 종이처럼 조용하게: 그림자·컨테이너 최소, 콘텐츠가 주인공.
+
+새 테마(예: 라일락 레이븐)도 이 규칙을 따른다 — 색은 바꿔도 효과·면 사용량은 A 수준으로.
+
 ## 1. 디자인 기조
 Google AI 시대 비주얼 아이덴티티를 Material 3 Expressive 위에서 해석한다.
 1. **조용한 바탕 + 필요한 순간의 에너지.** 기본 화면은 차분하게(콘텐츠 중심, 컨테이너 최소). 빛나는 그라디언트·글로우는 "지금 일어나는 일"(화자 전환, 저장 중, 연결 중, 선택됨)에만.
@@ -21,7 +37,7 @@ Google AI 시대 비주얼 아이덴티티를 Material 3 Expressive 위에서 �
 | 주색 (primary) | 네이비 블루 `#1C3A94`* | 밝힌 남색 `#AFC0FF`* |
 | 보조 | 짙은 남색 `#031C35` | 은색 `#C3C8D2`* |
 | 글자 | 검은색 계열 `#0B0D12` | `#EEF0F6` |
-| 선·금속 | 은색 `#C3C8D2`*, 금속 그라디언트 | 같은 계열 어둡게 |
+| 선 | 은색 `#C3C8D2`, 머리카락 선 `#DDE0E8` (선으로만, 금속 효과 없음) | `#3A4A66`, `#16304F` |
 
 \* 제안값. `#031C35`, 흰색, 검은색만 확정. 시안마다 hex를 조정해 제안해도 된다 (단 "네이비 블루"는 **쨍한 파랑이 아닌 채도 높은 남색**).
 기준 토큰: 모듈 [`tokens/themes/civilight-default/`](../tokens/themes/civilight-default/), 병합본 [`tokens/dist/civilight-default.theme.json`](../tokens/dist/civilight-default.theme.json). 시안이 색을 바꾸면 `tokens/themes/<draft-id>.json`(단일 파일) 또는 `tokens/themes/<draft-id>/`(모듈형)로 함께 낸다. 형식은 [`tokens/README.md`](../tokens/README.md).
@@ -58,7 +74,7 @@ Google AI 시대 비주얼 아이덴티티를 Material 3 Expressive 위에서 �
 
 예시 콘텐츠는 **창작한 가상의 세계관**으로 채운다 (실존 작품·인물·나무위키 본문·OC Wiki 데모 내용 사용 금지).
 
-## 6. 시안 방향 3가지 (세션 하나당 하나)
+## 6. 시안 방향 3가지 (기록 — A 채택)
 | id | 이름 | 방향 |
 | --- | --- | --- |
 | `a-quiet-ink` | 조용한 잉크 | 라이트 우선. 보랏빛 종이 + 짙은 남색 잉크 + 은색 머리카락 선. 에너지 효과는 화자 전환·저장 순간에만 아주 짧게. 위키·원고의 "읽기 좋음"이 최우선. 가장 절제된 안. |
