@@ -47,7 +47,7 @@
       },
       "surfaceContainer": {
         "$type": "color",
-        "$value": "#E2DFEA"
+        "$value": "{palette.ashLight}"
       },
       "onSurface": {
         "$type": "color",
@@ -59,11 +59,11 @@
       },
       "outline": {
         "$type": "color",
-        "$value": "{palette.hairShade}"
+        "$value": "{palette.ash}"
       },
       "outlineVariant": {
         "$type": "color",
-        "$value": "{palette.hairLight}"
+        "$value": "{palette.hairline}"
       }
     }
   }

@@ -1,22 +1,129 @@
 {
   "palette": {
-    "mist":        { "$type": "color", "$value": "#ECEAF1", "$description": "포스터 바탕의 회라일락 종이 (#DEDDDD 계열을 밝힘)" },
-    "paper":       { "$type": "color", "$value": "#F8F7FA", "$description": "카드 표면" },
-    "hairLight":   { "$type": "color", "$value": "#CDC3D8", "$description": "라일락 머리칼 밝은 쪽" },
-    "hairShade":   { "$type": "color", "$value": "#9F98B3", "$description": "라일락 머리칼 그늘" },
-    "smoke":       { "$type": "color", "$value": "#5E586B", "$description": "회보라 (모자·그림자)" },
-    "violetInk":   { "$type": "color", "$value": "#4B3AA6", "$description": "조끼 안감·붓질의 바이올렛 (#2E2075~#5C4A94 사이)" },
-    "violetDeep":  { "$type": "color", "$value": "#2E2075", "$description": "가장 짙은 바이올렛" },
-    "violetGlow":  { "$type": "color", "$value": "#6B64BE", "$description": "빛나는 구슬·붓질 밝은 쪽" },
-    "lilacLit":    { "$type": "color", "$value": "#C4B8F4", "$description": "다크 모드 주색" },
-    "indigoNight": { "$type": "color", "$value": "#293C86", "$description": "배경 꽃잎의 남보라 밤" },
-    "periwinkle":  { "$type": "color", "$value": "#A9B4E8", "$description": "다크 모드 보조색" },
-    "midnight":    { "$type": "color", "$value": "#1E1A36", "$description": "보랏빛 한밤" },
-    "raven":       { "$type": "color", "$value": "#19191E", "$description": "먹색 (외투·장갑)" },
-    "ravenDeep":   { "$type": "color", "$value": "#121117", "$description": "다크 모드 바탕" },
-    "gold":        { "$type": "color", "$value": "#B38C5F", "$description": "금장 액자·장식선" },
-    "goldDeep":    { "$type": "color", "$value": "#7A5A2E", "$description": "밝은 바탕 위 글자용 금색" },
-    "goldLight":   { "$type": "color", "$value": "#D8BC8E", "$description": "어두운 바탕 위 금색" },
-    "white":       { "$type": "color", "$value": "#FFFFFF" }
+    "$description": "중립 = 전역(바탕·표면·선·글자), 순수 무채색. 강조 = 캐릭터 색, 동작·상태에만",
+    "paper": {
+      "$type": "color",
+      "$value": "#FAFAFA",
+      "$description": "라이트 표면(카드)"
+    },
+    "mist": {
+      "$type": "color",
+      "$value": "#ECECEC",
+      "$description": "라이트 바탕 — 포스터의 회색 종이 #DEDDDD를 밝힌 무채색"
+    },
+    "ashLight": {
+      "$type": "color",
+      "$value": "#E3E3E3",
+      "$description": "라이트 표면 컨테이너"
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "#D5D5D5",
+      "$description": "라이트 머리카락 선"
+    },
+    "ash": {
+      "$type": "color",
+      "$value": "#9E9E9E",
+      "$description": "라이트 선"
+    },
+    "smoke": {
+      "$type": "color",
+      "$value": "#5C5C5C",
+      "$description": "라이트 보조 글자"
+    },
+    "raven": {
+      "$type": "color",
+      "$value": "#1A1A1A",
+      "$description": "먹색 — 외투·장갑(#19191A). 라이트 글자, 다크 표면"
+    },
+    "ravenDeep": {
+      "$type": "color",
+      "$value": "#121212",
+      "$description": "다크 바탕"
+    },
+    "coal": {
+      "$type": "color",
+      "$value": "#242424",
+      "$description": "다크 표면 컨테이너 (#201F23 계열)"
+    },
+    "ashDark": {
+      "$type": "color",
+      "$value": "#5C5C5C",
+      "$description": "다크 선"
+    },
+    "hairlineDark": {
+      "$type": "color",
+      "$value": "#2E2E2E",
+      "$description": "다크 머리카락 선"
+    },
+    "fog": {
+      "$type": "color",
+      "$value": "#B3B3B3",
+      "$description": "다크 보조 글자"
+    },
+    "snow": {
+      "$type": "color",
+      "$value": "#EDEDED",
+      "$description": "다크 글자"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "violetInk": {
+      "$type": "color",
+      "$value": "#4B3AA6",
+      "$description": "조끼 안감·붓질의 바이올렛 — 라이트 주색"
+    },
+    "violetDeep": {
+      "$type": "color",
+      "$value": "#2E2075",
+      "$description": "가장 짙은 바이올렛"
+    },
+    "violetGlow": {
+      "$type": "color",
+      "$value": "#6B64BE",
+      "$description": "빛나는 구슬 — 순간 발광"
+    },
+    "lilacLit": {
+      "$type": "color",
+      "$value": "#C4B8F4",
+      "$description": "다크 주색"
+    },
+    "indigoNight": {
+      "$type": "color",
+      "$value": "#293C86",
+      "$description": "배경 꽃잎의 남보라 — 라이트 보조색"
+    },
+    "periwinkle": {
+      "$type": "color",
+      "$value": "#A9B4E8",
+      "$description": "다크 보조색"
+    },
+    "midnight": {
+      "$type": "color",
+      "$value": "#1E1A36",
+      "$description": "주색 위 글자(다크)·주색 컨테이너 글자(라이트)"
+    },
+    "hairLight": {
+      "$type": "color",
+      "$value": "#CDC3D8",
+      "$description": "라일락 머리칼 (캐릭터 색, 전역 미사용)"
+    },
+    "hairShade": {
+      "$type": "color",
+      "$value": "#9F98B3",
+      "$description": "라일락 머리칼 그늘 (캐릭터 색, 전역 미사용)"
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "#B38C5F",
+      "$description": "금장 액자 — 장식선·제3색"
+    },
+    "goldLight": {
+      "$type": "color",
+      "$value": "#D8BC8E",
+      "$description": "어두운 바탕 위 금색"
+    }
   }
 }

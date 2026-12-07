@@ -39,7 +39,7 @@
       },
       "onBackground": {
         "$type": "color",
-        "$value": "{palette.mist}"
+        "$value": "{palette.snow}"
       },
       "surface": {
         "$type": "color",
@@ -47,23 +47,23 @@
       },
       "surfaceContainer": {
         "$type": "color",
-        "$value": "#25232D"
+        "$value": "{palette.coal}"
       },
       "onSurface": {
         "$type": "color",
-        "$value": "{palette.mist}"
+        "$value": "{palette.snow}"
       },
       "onSurfaceVariant": {
         "$type": "color",
-        "$value": "#B5AFC4"
+        "$value": "{palette.fog}"
       },
       "outline": {
         "$type": "color",
-        "$value": "#5A5566"
+        "$value": "{palette.ashDark}"
       },
       "outlineVariant": {
         "$type": "color",
-        "$value": "#2E2C36"
+        "$value": "{palette.hairlineDark}"
       }
     }
   }
