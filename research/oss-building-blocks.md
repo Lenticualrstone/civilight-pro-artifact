@@ -53,6 +53,9 @@
 - **compose-material3-adaptive** 1.3.0 stable (1.4.0-alpha03): `ListDetailPaneScaffold`(엔티티 목록), `SupportingPaneScaffold`(에디터 + 맵), `PaneExpansionState`(드래그 핸들), `adaptive-navigation3`.
 - 폴더블 자세: `currentWindowAdaptiveInfoV2()`(windowSizeClass, `windowPosture.isTabletop`), `collectFoldingFeaturesAsState()`(FoldingFeature: state, orientation, isSeparating, bounds). 북 자세 = HALF_OPENED + 세로 힌지. 힌지 각도는 제공 안 됨.
 
+## 8. 글래스(배경 블러) — 2026-12-07 추가
+- **Haze** (chrisbanes/haze, Apache-2.0, v2.2.0 2026-12-02, 별 2.7k): Compose 배경 블러. `haze-blur`(블러·틴트)만 채용, `haze-glass`(굴절·하이라이트)는 광택 금지 원칙으로 제외. 저사양 대체: 불투명 틴트.
+
 ## 주요 위험
 - 성숙한 Compose 노드 에디터·JVM Fountain 파서 없음 → 둘 다 직접 소유 계획.
 - JSON Canvas 확장 규칙 없음, GPL·Commons Clause 코드 복사 불가, 독자 확장자 인텐트 매칭 불안정, DTCG 스펙 변동, 런타임 스크립트는 Play 정책 위험.

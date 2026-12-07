@@ -31,8 +31,9 @@ REQUIRED_ROLES = [
     "onSurface", "onSurfaceVariant", "outline", "outlineVariant",
     "inverseSurface", "inverseOnSurface", "inversePrimary",
 ]
-SURFACE_PARTS = ["topBar", "navigation", "sceneBlock", "infoboxHeader"]
-SURFACE_VALUES = {"surface", "container", "inverse"}
+SURFACE_PARTS = ["topBar", "navigation", "sceneBlock", "infoboxHeader", "card", "composer"]
+SURFACE_VALUES = {"surface", "container", "inverse", "glass", "glassInverse"}
+MODE_LABEL = {"light": "라이트", "dark": "다크", "mixed": "혼합"}
 # (글자, 바탕, 최소 대비). 4.5 = WCAG AA 본문
 CONTRAST_PAIRS = [
     ("onPrimary", "primary", 4.5),
@@ -133,6 +134,19 @@ def luminance(hex_: str) -> float:
     return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
 
 
+def rgba(hex_: str) -> tuple:
+    a = int(hex_[7:9], 16) / 255 if len(hex_) == 9 else 1.0
+    return tuple(int(hex_[i:i + 2], 16) for i in (1, 3, 5)) + (a,)
+
+
+def over(top: str, bottom: str) -> str:
+    """반투명 색(top)을 불투명 색(bottom) 위에 얹은 결과."""
+    r1, g1, b1, a = rgba(top)
+    r2, g2, b2, _ = rgba(bottom)
+    mix = lambda x, y: round(x * a + y * (1 - a))
+    return "#%02X%02X%02X" % (mix(r1, r2), mix(g1, g2), mix(b1, b2))
+
+
 def contrast(a: str, b: str) -> float:
     la, lb = sorted((luminance(a), luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
@@ -151,10 +165,16 @@ def validate(theme_id: str, t: dict) -> tuple[list, list]:
     if not plugin.get("name"):
         errors.append("plugin.name 없음")
     schemes = t.get("schemes", {})
-    for mode in ("light", "dark"):
+    modes = t.get("modes", ["light", "dark"])
+    if sorted(modes) != ["dark", "light"]:
+        if t.get("plugin", {}).get("experimental"):
+            warnings.append(f"실험 테마: 모드 {modes} — 라이트·다크 대응 없음")
+        else:
+            errors.append(f"모드 {modes}: 라이트·다크 둘 다 필요 (실험 테마는 plugin.experimental=true)")
+    for mode in modes:
         s = schemes.get(mode)
         if not s:
-            errors.append(f"schemes.{mode} 없음 (모든 테마는 라이트·다크 둘 다 필요)")
+            errors.append(f"schemes.{mode} 없음")
             continue
         for r in REQUIRED_ROLES:
             v = role(s, r)
@@ -174,12 +194,31 @@ def validate(theme_id: str, t: dict) -> tuple[list, list]:
                 warnings.append(msg)
     # 면 배치: 부분마다 surface | container | inverse
     smap = t.get("surfaceMap", {})
-    for mode in ("light", "dark"):
+    for mode in modes:
+        fx = t.get("effects", {}).get(mode, {})
+        sc = schemes.get(mode, {})
         for part in SURFACE_PARTS:
             v = smap.get(mode, {}).get(part)
             v = v.get("$value") if isinstance(v, dict) else v
             if v not in SURFACE_VALUES:
                 errors.append(f"surfaceMap.{mode}.{part} 값이 {sorted(SURFACE_VALUES)} 중 하나가 아님: {v!r}")
+                continue
+            if v in ("glass", "glassInverse"):
+                g = (fx.get(v) or {}).get("$value")
+                bd = (fx.get("backdrop") or {}).get("$value")
+                if not isinstance(g, dict) or not all(k in g for k in ("tint", "border", "blur")):
+                    errors.append(f"{mode}.{part}={v}: effects.{mode}.{v}에 tint·border·blur 필요")
+                    continue
+                if not isinstance(bd, dict) or "base" not in bd or "art" not in bd:
+                    errors.append(f"{mode}.{part}={v}: effects.{mode}.backdrop(base, art) 필요")
+                    continue
+                text = role(sc, "onSurface" if v == "glass" else "inverseOnSurface")
+                worst = min(contrast(text[:7], over(g["tint"], bd[k])) for k in ("base", "art"))
+                msg = f"{mode}: {part} 글래스 위 글자 대비 {worst:.2f} (배경 최악 기준, 4.5)"
+                if worst < 3.0:
+                    errors.append(msg)
+                elif worst < 4.5:
+                    warnings.append(msg)
     # 글꼴: 역할 5개가 모두 있고, 첫 글꼴은 카탈로그에 있어야 한다
     catalog = load_json(FONT_CATALOG)
     known = {f["family"] for f in catalog["fonts"].values()} | set(catalog["generic"])
@@ -219,6 +258,10 @@ def css_vars(scheme: dict, effects: dict, typo: dict | None = None) -> str:
     out = [f"--{k}:{role(scheme, k)}" for k in REQUIRED_ROLES]
     for r, v in (typo or {}).get("roles", {}).items():
         out.append(f"--f-{r}:{font_css(v['$value'] if isinstance(v, dict) else v)}")
+    for key, pre in (("glass", "g"), ("glassInverse", "gi")):
+        g = (effects.get(key) or {}).get("$value")
+        if isinstance(g, dict):
+            out += [f"--{pre}-tint:{g['tint']}", f"--{pre}-border:{g['border']}", f"--{pre}-blur:{g['blur']}"]
     glow = (effects.get("glow") or {}).get("$value")
     orn = (effects.get("ornament") or {}).get("$value")
     if isinstance(glow, list):
@@ -230,7 +273,7 @@ def css_vars(scheme: dict, effects: dict, typo: dict | None = None) -> str:
 def part_cls(t: dict, mode: str, part: str) -> str:
     v = t.get("surfaceMap", {}).get(mode, {}).get(part)
     v = v.get("$value") if isinstance(v, dict) else v
-    return {"inverse": "inv", "container": "ctr"}.get(v, "srf")
+    return {"inverse": "inv", "container": "ctr", "glass": "gls", "glassInverse": "inv glsi"}.get(v, "srf")
 
 
 def panel(t: dict, mode: str) -> str:
@@ -242,11 +285,19 @@ def panel(t: dict, mode: str) -> str:
         for r in ("primary", "secondary", "tertiary", "background", "surface", "surfaceContainer", "outline", "outlineVariant", "inverseSurface")
     )
     pc = lambda part: part_cls(t, mode, part)
+    bd = (fx.get("backdrop") or {}).get("$value")
+    backdrop = ""
+    if isinstance(bd, dict):
+        sh = bd.get("shapes", [])
+        pos = ["18% 22%", "78% 30%", "45% 78%", "88% 85%"]
+        grads = ",".join(f"radial-gradient(circle at {pos[i % 4]},{c} 0,transparent 48%)" for i, c in enumerate(sh))
+        backdrop = (f'<div class="bd" style="background:{bd["base"]}"><div class="art" style="height:{bd.get("artHeight", "55%")};'
+                    f'background:{grads + "," if grads else ""}{bd["art"]};border-color:{bd.get("frame", "transparent")}"></div></div>')
     return f"""
-<div class="panel" style="{css_vars(s, fx, t.get('typography'))}">
+<div class="panel" style="{css_vars(s, fx, t.get('typography'))}">{backdrop}
   <div class="topbar {pc('topBar')}"><span class="tt">유리등 항로</span><span class="acc">편집</span></div>
-  <div class="mode">{'라이트' if mode == 'light' else '다크'} · 글꼴: {html.escape(t.get('fontPreset', {}).get('name', '-'))}</div>
-  <div class="card">
+  <div class="mode{' gls chip' if backdrop else ''}">{MODE_LABEL.get(mode, mode)} · 글꼴: {html.escape(t.get('fontPreset', {}).get('name', '-'))}</div>
+  <div class="card {pc('card')}">
     <div class="cardhead {pc('infoboxHeader')}"><div class="mono">에</div><div><div class="title">에델 로웰</div>
       <div class="sub">인물 · 「밤까마귀」</div></div></div>
     <div class="orn"></div>
@@ -257,7 +308,7 @@ def panel(t: dict, mode: str) -> str:
   <div class="blk dlg"><div class="av">에</div><div><div class="nm">에델</div>
     <div>등불이 꺼지기 전에 이야기를 끝내죠.</div></div></div>
   <div class="blk dir">낮게, 지팡이 끝으로 바닥을 두 번 두드린다.</div>
-  <div class="composer"><div class="speaker">에</div>
+  <div class="composer {pc('composer')}"><div class="speaker">에</div>
     <div class="modes"><span class="on">대사</span><span>지침</span><span>장면</span></div>
     <div class="send">↑</div></div>
   <div class="dock {pc('navigation')}"><span class="on">홈</span><span>라이브러리</span><span>아카이브</span><span>설정</span></div>
@@ -319,6 +370,21 @@ h2{font-size:15px;margin:24px 16px 8px;color:#fff}
 .inv{background:var(--inverseSurface);color:var(--inverseOnSurface)}
 .ctr{background:var(--surfaceContainer)}.srf{background:var(--surface)}
 .topbar.srf{background:transparent}
+.panel{position:relative;overflow:hidden}.panel>*:not(.bd){position:relative;z-index:1}
+.bd{position:absolute;inset:0;z-index:0}
+.bd .art{position:absolute;left:10px;right:10px;top:10px;border:1px solid;border-radius:6px}
+.gls,.glsi{backdrop-filter:blur(var(--g-blur)) saturate(1.15);-webkit-backdrop-filter:blur(var(--g-blur)) saturate(1.15)}
+.gls{background:var(--g-tint)!important;border:1px solid var(--g-border)!important;color:var(--onSurface)}
+.glsi{background:var(--gi-tint)!important;border:1px solid var(--gi-border)!important;
+  backdrop-filter:blur(var(--gi-blur)) saturate(1.15);-webkit-backdrop-filter:blur(var(--gi-blur)) saturate(1.15)}
+.card.gls .cardhead.inv{background:var(--inverseSurface)}
+.composer.inv{color:var(--inverseOnSurface)}.composer.inv .modes span{color:var(--inverseOnSurface);opacity:.75}
+.composer.inv .modes .on{background:var(--inversePrimary);color:var(--inverseSurface);opacity:1}
+.composer.inv .speaker{background:transparent;color:var(--inverseOnSurface);box-shadow:inset 0 0 0 1.5px var(--inversePrimary)}
+.composer.inv .send{background:var(--inversePrimary);color:var(--inverseSurface)}
+.card.inv .title,.card.inv b,.card.inv .body{color:var(--inverseOnSurface)}
+.card.inv .info span,.card.inv .sub{color:var(--inverseOnSurface);opacity:.7}
+.mode.chip{align-self:flex-start;padding:3px 10px;border-radius:999px;color:var(--onSurface)}
 .sws{display:flex;gap:4px}.sw{width:28px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.4)}
 """
 
@@ -347,7 +413,7 @@ def preview(themes: dict) -> str:
         name = t["plugin"]["name"]
         label = name.get("ko", tid) if isinstance(name, dict) else str(name)
         body.append(f"<h2>{html.escape(label)} <small>({tid})</small></h2><div class='row'>"
-                    + panel(t, "light") + panel(t, "dark") + "</div>")
+                    + "".join(panel(t, m) for m in t.get("modes", ["light", "dark"])) + "</div>")
     return ("<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<title>Civilight Pro 테마 미리보기</title>" + FONT_LINKS +

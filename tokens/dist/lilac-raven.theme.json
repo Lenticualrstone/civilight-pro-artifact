@@ -136,6 +136,14 @@
       "infoboxHeader": {
         "$type": "surfaceRole",
         "$value": "inverse"
+      },
+      "card": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "composer": {
+        "$type": "surfaceRole",
+        "$value": "surface"
       }
     },
     "dark": {
@@ -154,6 +162,14 @@
       "infoboxHeader": {
         "$type": "surfaceRole",
         "$value": "inverse"
+      },
+      "card": {
+        "$type": "surfaceRole",
+        "$value": "surface"
+      },
+      "composer": {
+        "$type": "surfaceRole",
+        "$value": "surface"
       }
     }
   },

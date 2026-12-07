@@ -1,0 +1,25 @@
+{
+  "format": "civilight-theme/2",
+  "plugin": {
+    "id": "pro.civilight.theme.lilac-raven-glass",
+    "type": "theme",
+    "name": {
+      "ko": "라일락 레이븐 · 글래스 (실험)",
+      "en": "Lilac Raven · Glass (experimental)"
+    },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "experimental": true,
+    "description": "라일락 레이븐을 물려받아, 라이트/다크 구분 없이 흑백을 한 화면에 섞고 프로스트 블러·반투명 글래스를 얹은 실험 테마"
+  },
+  "extends": "lilac-raven",
+  "modes": [
+    "mixed"
+  ],
+  "modules": {
+    "mixed": "mixed.json",
+    "effects": "effects.json",
+    "surfaces": "surfaces.json"
+  }
+}
