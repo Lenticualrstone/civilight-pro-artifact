@@ -20,10 +20,14 @@ Read first, all in this repo: `AGENTS.md`, `docs/00-scope.md`, `docs/01-design-b
 
 Use original fictional sample content only. Do not look at or borrow from the older `Lenticualrstone/civilight` repo. UI text in Korean.
 
+**First:** the user must be able to *see* the draft, and cloud sessions cannot report back. If a Claude artifacts server is available in your session (tools named like `publish_version` / `guide`), call its `guide` with intent `design` before writing, and publish `index.html` as a design artifact as soon as a first full version exists; republish after major changes.
+
+Also handle both width classes of the unfolded screen (Medium 600–839dp and Expanded ≥840dp), see brief section 4.
+
 **Deliverable** (done = all pushed):
 - `design/a-quiet-ink/index.html` — one self-contained HTML file (inline CSS/SVG/JS; web fonts allowed), with controls for posture, screen and light/dark; interactions working where feasible
 - `design/a-quiet-ink/README.md` — intent, proposed hex values, M3 components used, how it differs from the other two directions, open issues
 - `tokens/themes/a-quiet-ink.json` if your colours differ from the default (same format)
 - `logs/sessions/2026-12-07-design-a-quiet-ink.md` — session log (request / done / decisions / open)
-- if a Claude artifacts publishing tool is available, also publish `index.html` as a design artifact and link it in the README
+- the README's first line states the design artifact link, or `artifact: not available` if no artifacts tool existed
 - commit on branch `design/a-quiet-ink` and push it; never push to `main`; no personal data

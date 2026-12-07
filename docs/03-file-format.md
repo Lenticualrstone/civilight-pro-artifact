@@ -3,7 +3,7 @@
 Civilight Pro의 프로젝트(세계관) 파일. **zip 컨테이너 + 독자 확장자 + 내부 계층 구조.**
 EPUB(OCF), OpenDocument, OpenRaster(.ora)처럼 "zip 안에 mimetype + manifest + 리소스"를 두는 검증된 방식을 그대로 따른다.
 
-> 확장자 후보: `.cvl` (Civilight) / `.civp`. 이전 앱과 섞이지 않도록 새 확장자를 쓴다. 최종 결정은 사용자.
+> 확장자 후보: `.cvl` (Civilight) / `.civp`. 짧고 다른 형식과 겹치지 않는 이름을 고른다. 최종 결정은 사용자.
 
 ## 1. 컨테이너 규칙 (OCF/ORA 방식 채용)
 

@@ -24,7 +24,7 @@ fonts/…            # 선택, OFL 등 재배포 가능한 폰트만
 단일 테마는 zip 없이 `theme.json` 파일 하나만 불러와도 된다.
 
 ## 4. 테마 토큰 형식
-- [W3C Design Tokens Community Group 형식](https://www.designtokens.org/) **2025.10판**의 `$type`/`$value`/참조(`{palette.navyBlue}`)/`$extensions`를 따른다 → Style Dictionary 등 기존 도구로 변환 가능. (2026-09 편집 초안은 "구현 금지" 표시이므로 따르지 않음)
+- **DTCG 스타일**: [W3C Design Tokens Community Group 형식](https://www.designtokens.org/) 2025.10판의 `$type`/`$value`/참조(`{palette.navyBlue}`)/`$extensions` 구조를 빌리되, 손으로 쓰기 쉽게 **단순화**했다 — 색은 hex 문자열, 크기는 `"8dp"` 문자열, 그라디언트는 색 배열. 정식 DTCG(색 객체 `{colorSpace, components}`, 크기 `{value, unit}`)와의 변환은 `core:plugin` 로더(가져오기)와 Style Dictionary(내보내기)에서 처리한다. (2026-09 편집 초안은 "구현 금지" 표시이므로 따르지 않음)
 - Material Theme Builder JSON(도구는 보관 상태)은 **가져오기 형식으로만** 지원.
 - 의미 이름은 **Material 3 색 역할**(primary, onPrimary, surface, surfaceContainer, outline …)과 1:1 → Compose `ColorScheme`에 바로 매핑.
 - `light`와 `dark` 두 스킴이 **둘 다 있어야** 설치된다 (모든 테마 다크 모드 대응 요구사항).
