@@ -1,0 +1,69 @@
+{
+  "format": "civilight-theme/1",
+  "plugin": {
+    "id": "pro.civilight.theme.default",
+    "type": "theme",
+    "name": { "ko": "시빌라이트 기본", "en": "Civilight Default" },
+    "version": "0.1.0",
+    "minAppSchema": 1,
+    "author": "Civilight Pro",
+    "status": "draft — hex values except #031C35 are proposals pending design selection"
+  },
+  "palette": {
+    "lavenderWhite": { "$type": "color", "$value": "#F3F1FA", "$description": "보랏빛 하얀색 (제안)" },
+    "navyBlue":      { "$type": "color", "$value": "#1C3A94", "$description": "채도 높은 남색, 쨍한 파랑 아님 (제안)" },
+    "deepNavy":      { "$type": "color", "$value": "#031C35", "$description": "짙은 남색 (사용자 지정, 확정)" },
+    "white":         { "$type": "color", "$value": "#FFFFFF" },
+    "black":         { "$type": "color", "$value": "#000000" },
+    "silver":        { "$type": "color", "$value": "#C3C8D2", "$description": "은색 (제안)" },
+    "silverHighlight": { "$type": "color", "$value": "#EEF0F4" },
+    "silverShadow":  { "$type": "color", "$value": "#8A92A3" }
+  },
+  "schemes": {
+    "light": {
+      "primary":            { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimary":          { "$type": "color", "$value": "{palette.white}" },
+      "primaryContainer":   { "$type": "color", "$value": "#DCE2FA" },
+      "onPrimaryContainer": { "$type": "color", "$value": "{palette.deepNavy}" },
+      "secondary":          { "$type": "color", "$value": "{palette.deepNavy}" },
+      "onSecondary":        { "$type": "color", "$value": "{palette.white}" },
+      "tertiary":           { "$type": "color", "$value": "{palette.silverShadow}" },
+      "background":         { "$type": "color", "$value": "{palette.lavenderWhite}" },
+      "onBackground":       { "$type": "color", "$value": "#0B0D12" },
+      "surface":            { "$type": "color", "$value": "{palette.white}" },
+      "surfaceContainer":   { "$type": "color", "$value": "#ECE9F6" },
+      "onSurface":          { "$type": "color", "$value": "#0B0D12" },
+      "onSurfaceVariant":   { "$type": "color", "$value": "#4A5063" },
+      "outline":            { "$type": "color", "$value": "{palette.silver}" },
+      "metallic":           { "$type": "gradient", "$value": ["{palette.silverHighlight}", "{palette.silver}", "{palette.silverShadow}"] },
+      "glow":               { "$type": "gradient", "$value": ["#1C3A94", "#5B4FC7", "#F3F1FA"], "$description": "AI-era soft gradient accent, used sparingly" }
+    },
+    "dark": {
+      "primary":            { "$type": "color", "$value": "#AFC0FF" },
+      "onPrimary":          { "$type": "color", "$value": "{palette.deepNavy}" },
+      "primaryContainer":   { "$type": "color", "$value": "{palette.navyBlue}" },
+      "onPrimaryContainer": { "$type": "color", "$value": "#E6EAFF" },
+      "secondary":          { "$type": "color", "$value": "{palette.silver}" },
+      "onSecondary":        { "$type": "color", "$value": "{palette.deepNavy}" },
+      "tertiary":           { "$type": "color", "$value": "#D9D4F2" },
+      "background":         { "$type": "color", "$value": "#020E1C" },
+      "onBackground":       { "$type": "color", "$value": "#EEF0F6" },
+      "surface":            { "$type": "color", "$value": "{palette.deepNavy}" },
+      "surfaceContainer":   { "$type": "color", "$value": "#0A2747" },
+      "onSurface":          { "$type": "color", "$value": "#EEF0F6" },
+      "onSurfaceVariant":   { "$type": "color", "$value": "#A9B1C4" },
+      "outline":            { "$type": "color", "$value": "#3A4A66" },
+      "metallic":           { "$type": "gradient", "$value": ["#EEF0F4", "#C3C8D2", "#5E6678"] },
+      "glow":               { "$type": "gradient", "$value": ["#1C3A94", "#5B4FC7", "#031C35"] }
+    }
+  },
+  "shape": {
+    "cornerSmall":  { "$type": "dimension", "$value": "8dp" },
+    "cornerMedium": { "$type": "dimension", "$value": "16dp" },
+    "cornerLarge":  { "$type": "dimension", "$value": "28dp" },
+    "cornerFull":   { "$type": "dimension", "$value": "999dp" }
+  },
+  "typography": {
+    "family": { "$type": "fontFamily", "$value": ["Pretendard", "Google Sans Flex", "sans-serif"], "$description": "제안: 한글 본문은 Pretendard(OFL), 라틴 디스플레이는 Google Sans Flex(OFL) — 확정 시안에서 결정" }
+  }
+}

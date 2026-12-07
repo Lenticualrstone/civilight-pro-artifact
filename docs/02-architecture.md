@@ -1,0 +1,66 @@
+# 02 · 아키텍처 (제안)
+
+목표: **기능을 고치거나 추가할 때 해당 모듈만 읽으면 되는 구조.** 디자인 시스템 교체·버그 수정이 다른 모듈을 건드리지 않게 한다.
+기준: [Now in Android](https://github.com/android/nowinandroid)(Apache-2.0)의 `core/*` + `feature/<x>/{api,impl}` + `build-logic` 컨벤션 플러그인 구조를 채용하고, Civilight Pro의 5개 기능에 맞게 줄인다.
+
+> 상태: **제안.** 디자인 시안 확정 후 스캐폴딩 시작. 기술 스택(Kotlin · Jetpack Compose · Material 3 Expressive)은 폴더블 지원과 최신 M3 컴포넌트 때문에 고른 제안이며, 확정 전에 바꿀 수 있다.
+
+## 1. 모듈 지도
+
+```
+app/                         # 진입점: 내비게이션 조립, DI 연결만. 기능 코드 없음
+build-logic/convention/      # 공통 Gradle 설정 (android-library, compose, feature-api/impl, jvm)
+
+core/
+  model/          # 순수 Kotlin 데이터 타입 (Page, Scenario, Block, MapGraph, ThemeTokens …)
+  format/         # .cvl 읽기/쓰기, manifest, 마이그레이션 (순수 JVM, 테스트 집중)
+  data/           # 저장소(Repository) — 작업본 폴더 ↔ 모델, SAF 연동
+  plugin/         # 플러그인(.cvlx / theme.json) 검증·설치·목록
+  designsystem/   # 토큰 → MaterialExpressiveTheme, 공용 컴포넌트(블록, 카드, 인포박스, 캐릭터 아바타)
+  ui/             # 화면 프레임, 폴더블 자세 감지(WindowInfo), 적응형 스캐폴드 래퍼
+  navigation/     # 목적지 키 (Navigation 3)
+  testing/        # 테스트 픽스처
+
+feature/
+  home/       {api, impl}   # 홈 · 라이브러리 · 아카이브
+  scenario/   {api, impl}   # 채팅형 시나리오 에디터
+  mindmap/    {api, impl}   # 노드 마인드맵 + 노드형 파일 탐색
+  wiki/       {api, impl}   # 카드 목록 + 세부 페이지
+  settings/   {api, impl}   # 설정 · 테마
+```
+
+### 의존 규칙
+| 모듈 | 의존해도 되는 것 | 금지 |
+| --- | --- | --- |
+| `feature:*:impl` | 자기 `api`, `core:*`, **다른 기능의 `api`만** | 다른 기능의 `impl` |
+| `feature:*:api` | `core:model`, `core:navigation` | UI 구현 |
+| `core:designsystem` | `core:model`(ThemeTokens) | `feature:*`, `core:data` |
+| `core:format` | `core:model` | Android 프레임워크 (순수 JVM) |
+| `app` | 전부 (조립만) | 비즈니스 로직 |
+
+→ 예) "마인드맵에 새 노드 종류 추가" = `core:model`(타입) + `core:format`(저장) + `feature:mindmap:impl`(UI). 다른 기능은 열지 않는다.
+→ 예) "디자인 시스템 교체" = `core:designsystem`만. 기능 모듈은 `CivilightTheme`·공용 컴포넌트만 쓰고 색·모양을 직접 지정하지 않는다.
+
+## 2. 기능별 채용 출처
+| 기능 | 채용 (라이선스) | 직접 만들 것 |
+| --- | --- | --- |
+| 적응형 내비게이션 | `NavigationSuiteScaffold`, `ShortNavigationBar`, `WideNavigationRail` (Apache-2.0) | 독바 ↔ 사이드 패널 목적지 구성 |
+| 목록-상세 | `ListDetailPaneScaffold`, `SupportingPaneScaffold` (Apache-2.0) | — |
+| 폴더블 자세 | `currentWindowAdaptiveInfoV2()`, `collectFoldingFeaturesAsState()` | 테이블탑 분할 레이아웃 |
+| 채팅형 에디터 | Jetchat `Conversation.kt` / `UserInput.kt` (Apache-2.0) 복사·각색 | 3모드 입력, 화자 선택, 스와이프 → 입력란 수정 |
+| 블록 모델 | Fountain 요소 모델 (MIT 도구 참고) | Kotlin 모델 |
+| 마인드맵 | KotlinFlow (MIT) 포크/벤더링, 패턴은 React Flow | 각주·분기 노드, 페이지 연결 |
+| 맵 저장 | JSON Canvas 1.0 (MIT) + 사이드카 | — |
+| 위키 페이지 | OC Wiki·나무위키 **구조만** 참고 | 카드·인포박스·섹션·각주 컴포넌트 |
+| 테마 | DTCG 2025.10 형식, MaterialKolor (MIT) | 토큰 로더 |
+| 모양·모션 | `MaterialShapes`, `graphics-shapes`, `MotionScheme.expressive()` | 글로우 브러시 |
+
+## 3. 데이터 흐름
+- 단방향: `Repository(Flow) → ViewModel(UiState) → Composable`, 이벤트는 반대로.
+- 프로젝트를 열면 `.cvl`을 앱 내부 작업 폴더로 풀고, 편집은 항목 파일 단위로 즉시 저장, "저장/내보내기" 때 `.cvl`로 묶어 원래 URI에 쓴다.
+- 테마: `core:plugin` → `ThemeRepository: StateFlow<ThemeTokens>` → `CivilightTheme`. 재시작 없이 반영.
+
+## 4. 에이전트 작업 단위
+- 작업 하나 = 모듈 하나(필요하면 `core:model` 포함). 브랜치 이름 `feat/<module>-<요약>`.
+- 각 모듈 루트에 `MODULE.md`(역할, 공개 API, 의존, 테스트 방법)를 둔다 → 에이전트는 이 파일과 해당 모듈만 읽고 작업.
+- `core:format`·`core:plugin`은 순수 JVM 단위 테스트 필수 (파일 손상 방지).
