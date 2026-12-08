@@ -714,65 +714,20 @@ def icon_board():
 
 
 # ───────────────────────── 3. 스플래시 ─────────────────────────
-# 아이콘마다 스플래시(2026-12-08 사용자 결정). 근거: research/app-icon-picker.md · research/splash-motion.md
-# 0프레임 = 시스템 스플래시의 정지 아이콘(별칭 아이콘, 원 안 아이콘 바탕). 앱이 같은 자리(iconView)에서 이어받아
-# 부분만 움직이고(통째로 다시 그리지 않음), 밝기 깜빡임 대신 모양 · 흔들림(WCAG 2.3.1), 합 0.85초, 반복 없음.
-SPLASH_CSS = """@keyframes mvAntic{0%{transform:none}14%{transform:scale(.97)}70%{transform:none}100%{transform:none}}
-@keyframes mvSway{0%{transform:none}30%{transform:rotate(-3deg)}65%{transform:rotate(2deg)}100%{transform:none}}
-@keyframes mvRedrawY{0%{transform:none}22%{transform:scaleY(0)}100%{transform:none}}
-@keyframes mvCoreBreath{0%{transform:none}40%{transform:scale(.78)}100%{transform:none}}
-@keyframes mvRiseAgain{0%{transform:none}28%{transform:translateY(3px) scaleY(.9)}100%{transform:none}}
-@keyframes mvPageL{0%{transform:none}35%{transform:rotate(-2.5deg)}100%{transform:none}}
-@keyframes mvPageR{0%{transform:none}35%{transform:rotate(2.5deg)}100%{transform:none}}
-@keyframes mvInk{0%{transform:none}30%{transform:scale(.97)}100%{transform:none}}
-@keyframes mvTap{0%{transform:none}30%{transform:translateY(2px)}100%{transform:none}}
-@keyframes mvIconOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.9)}}
-@keyframes mvLibIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}"""
+# 아이콘마다 시작 장면(2026-12-08 사용자 결정). 채택: 「다 · 먹 한 방울」 모션그래픽, 1~2초 강제 재생.
+# 근거: research/splash-motion-graphics.md · research/app-icon-picker.md. 앞선 짧은 안(0.85초)과 가 · 나 안은 git 기록.
+# 0프레임 = 빈 바탕(시스템 스플래시 아이콘을 투명으로 — 실기기 확인 전). 기법은 변형 · 크기 드러내기만(경로 morph 없음),
+# 밝기 깜빡임 · 글로우 · 파티클 없음(WCAG 2.3.1), 반복 없음.
+from icon_more import NIB_FLAME, V_DEEP, V_OUT, PALE as I_PALE, INK as I_INK, NIGHT as I_NIGHT  # noqa: E402
 
-# 고유 동작 (요소, 키프레임, 시간, 곡선, 지연). 요소: icon(전체 · 예비 동작) · disc(아이콘 바탕 원) · 글리프 부분(icon_more.G 키)
-ANTIC = ("icon", "mvAntic", .56, "std", 0)
-INK = ("disc", "mvInk", .32, "std", 0)
-SWAY = lambda d=.08, t=.4: ("flick", "mvSway", t, "std", d)
-SPLASH = [  # 첫 카드 = 기본 아이콘
-    dict(id="s-nib-flame-mono", motion="펜이 종이에 닿듯 한 번 눌렸다가, 불꽃이 흔들리고 틈이 그어진다",
-         intent="한 색 실루엣 전체가 2dp 내려앉았다 돌아오고(펜을 대는 순간), 위쪽 불꽃이 흔들린 뒤 틈이 한 획.",
-         anim=[("glyph", "mvTap", .28, "std", 0), SWAY(.12), ("slit", "mvRedrawY", .3, "std", .2)]),
-    dict(id="s-nib", motion="불꽃이 한 번 흔들리고, 펜촉 틈이 위에서 아래로 다시 그어진다",
-         intent="펜촉(빈자리)은 제자리에 두고 둘레 불꽃만 아래를 축으로 ±3° 한 번 흔들린다. 그 사이 숨구멍 아래 틈이 한 획으로 다시 그어진다 — 빛 속에서 쓰기 시작.",
-         anim=[ANTIC, SWAY(), ("slit", "mvRedrawY", .3, "std", .14)]),
-    dict(id="s-nib-flame", motion="펜촉은 붙잡고 불꽃 · 속불이 엇갈려 흔들린 뒤 틈이 그어진다",
-         intent="아래 펜촉이 닻. 위 불꽃이 흔들리고 파란 속불은 0.06초 늦게 따라 흔들린다(색은 그대로, 시간만 엇갈림). 마지막에 펜촉 틈이 한 획.",
-         anim=[ANTIC, SWAY(), ("core", "mvSway", .4, "std", .14), ("slit", "mvRedrawY", .3, "std", .18)]),
-    dict(id="s-book", motion="책장이 살짝 벌어졌다 자리 잡고, 불꽃이 책등에서 한 번 더 오른다",
-         intent="휜 책장 두 쪽이 책등을 축으로 2.5° 벌어졌다 닫히며 안착. 불꽃은 살짝 낮아졌다 다시 오르고, 속불이 뒤따라 흔들린다.",
-         anim=[ANTIC, ("pageL", "mvPageL", .32, "std", .08), ("pageR", "mvPageR", .32, "std", .08), ("flame", "mvRiseAgain", .36, "std", .16), ("core", "mvSway", .36, "std", .22)]),
-    dict(id="s-flame2", motion="불꽃이 흔들리고, 심지 구멍이 한 번 오므렸다 펴진다",
-         intent="실루엣 하나라 움직임도 둘뿐: 불꽃이 아래를 축으로 한 번 흔들리고, 0.06초 뒤 심지 구멍이 0.78배로 오므렸다 펴진다(숨 한 번).",
-         anim=[ANTIC, SWAY(), ("core", "mvCoreBreath", .38, "std", .14)]),
-    dict(id="s-flame-ink", motion="먹 바탕이 살짝 번지고, 불꽃 · 심지가 숨 쉬듯 한 번",
-         intent="먹 바탕 원이 0.97배에서 퍼지듯 자리 잡고(먹 번짐), 그 위 옅은 불꽃이 흔들리고 심지 구멍이 한 번 오므렸다 펴진다.",
-         anim=[INK, SWAY(.1), ("core", "mvCoreBreath", .38, "std", .16)]),
-    dict(id="s-nib-ink", motion="먹 바탕이 번지고, 불꽃이 흔들리며 펜촉 틈이 그어진다",
-         intent="먹 바탕 원이 퍼지듯 자리 잡고, 옅은 불꽃이 흔들리는 사이 펜촉 틈이 한 획으로 다시 그어진다.",
-         anim=[INK, SWAY(.1), ("slit", "mvRedrawY", .3, "std", .16)]),
-    dict(id="s-book-ink", motion="먹 바탕이 번지고, 책장이 자리 잡으며 불꽃이 다시 오른다",
-         intent="먹 바탕 원이 퍼지듯 자리 잡고, 옅은 책장 두 쪽이 벌어졌다 닫히며 불꽃이 한 번 더 오른다.",
-         anim=[INK, ("pageL", "mvPageL", .32, "std", .08), ("pageR", "mvPageR", .32, "std", .08), ("flame", "mvRiseAgain", .36, "std", .16)]),
-]
-for i, sp in enumerate(SPLASH):
-    sp["k"] = f"s{i}"
-    sp["ico"] = next(x for x in SHORTLIST if x["id"] == sp["id"])
+SPLASH_CSS = """@keyframes mvIconOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.9)}}
+@keyframes mvLibIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}"""
 OUT_ANIM = [("icon", "mvIconOut", .2, "emAcc", 0), ("splash", "mvOut", .25, "std", 0)]
 LIB_IN = ("mvLibIn", .25, "emDec")
 HOLD = .05
-DISC = 160  # 아이콘 배경 있음: 240dp 중 지름 160dp 원 — 기기 틀 380px ≈ 폭 380dp로 그림
-
-
-# ── 모션그래픽 안 (사용자 2026-12-08): 1~2초 강제 재생, 기본 아이콘 「한 색 펜촉 불꽃」으로 세 안 시제작 ──
-# 근거: research/splash-motion-graphics.md. 기법은 변형(transform) · 잘라 드러내기(clip-path) · 크기 드러내기만 —
-# 경로 모양 바꾸기(path morph)는 쓰지 않는다(브라우저 · Android 이식이 불안). 밝기 깜빡임 · 글로우 없음(WCAG 2.3.1).
-# 0프레임: 「빈 바탕」 안은 시스템 스플래시 아이콘을 투명으로 두어야 한다(미확인 → 실기기 확인), 「아이콘」 안은 지금 제약 그대로.
-from icon_more import NIB_FLAME, V_DEEP, PALE as I_PALE  # noqa: E402
+DISC = 160  # 아이콘 바탕 있음: 240dp 중 지름 160dp 원 — 기기 틀 380px ≈ 폭 380dp로 그림
+EZ.setdefault("drop", "cubic-bezier(.5,0,1,1)")  # 떨어짐(가속)
+T_SP = 1.6
 
 
 def KF(name, T, stops):
@@ -784,136 +739,115 @@ def KF(name, T, stops):
     return f"@keyframes {name}{{{''.join(out)}}}"
 
 
-def _write_stops(x0=-90, x1=90, t0=.14, t1=.92, n=18, rot=30, sc=.5):
-    st = []
-    for i in range(1, n + 1):
-        x = x0 + (x1 - x0) * i / n
-        y = -7 if i % 2 else 0
-        r = rot + (4 if i % 2 else -2)
-        st.append((t0 + (t1 - t0) * i / n, f"opacity:1;transform:translate({x:.1f}px,{y}px) rotate({r}deg) scale({sc})", "inOut"))
-    return st
+# 공통 시간표(초). 방울: 떨어지며 늘어남 → 닿아 납작 → 바탕 원이 번짐 → 불꽃이 솟음 → 펜촉 · 책장 · 심지가 뒤따름.
+DROP = [(0, "opacity:0;transform:translateY(-70px) scale(.8,1.3)", None), (.04, "opacity:1;transform:translateY(-70px) scale(.8,1.3)", "drop"),
+        (.38, "opacity:1;transform:translateY(0) scale(.8,1.3)", "emDec"), (.46, "opacity:1;transform:scale(1.5,.6)", "std"),
+        (.6, "opacity:1;transform:none", "std"), (.72, "opacity:0;transform:scale(.6)", None), (T_SP, "opacity:0;transform:scale(.6)", None)]
+DISC_KF = [(0, "transform:scale(0)", None), (.4, "transform:scale(0)", "emDec"), (.84, "transform:scale(1.03)", "std"),
+           (1.0, "transform:none", None), (T_SP, "transform:none", None)]
 
 
-EZ.setdefault("inOut", "cubic-bezier(.45,0,.55,1)")
-EZ.setdefault("drop", "cubic-bezier(.5,0,1,1)")
-MG = [
-    dict(k="m0", title="가 · 쓰다가 타오름", f0="빈 바탕", T=1.8, text=True, drop=False, body=True,
-         motion="펜이 「Civilight」를 쓰고, 펜을 들어 올리는 순간 펜대가 타들어 가며 불꽃이 되어 아이콘이 된다",
-         intent="기울어진 펜이 들어와 글자를 따라 오르내리며 쓴다(글자는 펜 끝을 따라 드러남). 다 쓰면 살짝 들어 올렸다가(예비 동작) 가운데로 날아와 곧게 서고, "
-                "그 사이 펜대가 아래로 타들어 가며 그 자리에서 불꽃이 자라 아이콘 모양이 되고 바탕 원이 뒤에서 펴진다. 글자는 가라앉으며 사라진다.",
-         kf={"icon": [(0, "opacity:0;transform:translate(-125px,18px) rotate(30deg) scale(.5)", "emDec"),
-                      (.14, "opacity:1;transform:translate(-90px,0) rotate(30deg) scale(.5)", "inOut")] + _write_stops()[:-1]
-                     + [(.92, "opacity:1;transform:translate(90px,0) rotate(30deg) scale(.5)", "std"),
-                        (1.06, "opacity:1;transform:translate(106px,-28px) rotate(14deg) scale(.56)", "emDec"),
-                        (1.46, "opacity:1;transform:translate(0,0) rotate(-3deg) scale(1.03)", "std"),
-                        (1.6, "opacity:1;transform:none", None), (1.8, "opacity:1;transform:none", None)],
-             "body": [(0, "transform:none", None), (.96, "transform:none", "emAcc"), (1.22, "transform:scaleY(0)", None), (1.8, "transform:scaleY(0)", None)],
-             "flame": [(0, "transform:scale(0)", None), (.98, "transform:scale(0)", "emDec"), (1.12, "transform:scale(.5) rotate(8deg)", "std"),
-                       (1.44, "transform:scale(1.1,1.12) rotate(-2deg)", "std"), (1.58, "transform:scale(.98) rotate(2deg)", "std"),
-                       (1.72, "transform:rotate(-1deg)", "std"), (1.8, "transform:none", None)],
-             "disc": [(0, "transform:scale(0)", None), (1.14, "transform:scale(0)", "emDec"), (1.46, "transform:scale(1.04)", "std"),
-                      (1.62, "transform:none", None), (1.8, "transform:none", None)],
-             "text": [(0, "clip-path:inset(0 280px 0 0);opacity:1;transform:none", None), (.14, "clip-path:inset(0 280px 0 0);opacity:1;transform:none", "linear"),
-                      (.92, "clip-path:inset(0 98px 0 0);opacity:1;transform:none", None), (1.08, "clip-path:inset(0 98px 0 0);opacity:1;transform:none", "emAcc"),
-                      (1.3, "clip-path:inset(0 98px 0 0);opacity:0;transform:translateY(10px)", None), (1.8, "clip-path:inset(0 98px 0 0);opacity:0;transform:translateY(10px)", None)]},
-         pre={"icon": "opacity: 0;", "text": "clip-path: inset(0 280px 0 0);"}, post={"text": "opacity: 0;", "body": "transform: scaleY(0);"}),
-    dict(k="m1", title="나 · 펜이 깡충", f0="정지 아이콘", T=1.35, text=False, drop=False, body=False,
-         motion="아이콘이 몸을 움츠렸다 한 번 뛰어오르고, 내려앉으며 불꽃이 늦게 따라와 흔들린다",
-         intent="애니메이션 원리 그대로 — 움츠림(예비 동작) → 늘어나며 뜀 → 납작하게 착지 → 되튐 → 제자리. 불꽃은 몸보다 한 박자 늦게 기울고(겹친 동작), "
-                "착지 때 바탕 원이 한 번 살짝 커진다. 지금 제약(0프레임 = 정지 아이콘) 안에서 되는 안.",
-         kf={"glyph": [(0, "transform:none", "emDec"), (.16, "transform:scale(1.1,.84)", "cubic-bezier(.2,.6,.4,1)"),
-                       (.4, "transform:translateY(-16px) scale(.93,1.1)", "cubic-bezier(.6,0,1,1)"), (.6, "transform:scale(1.13,.82)", "emDec"),
-                       (.78, "transform:scale(.96,1.05)", "std"), (.95, "transform:none", None), (1.35, "transform:none", None)],
-             "flame": [(0, "transform:none", "std"), (.28, "transform:rotate(-5deg)", "std"), (.48, "transform:rotate(4deg) scaleY(.92)", "std"),
-                       (.66, "transform:scaleY(1.14) rotate(-2deg)", "std"), (.86, "transform:scaleY(.97) rotate(2.5deg)", "std"),
-                       (1.06, "transform:rotate(-1deg)", "std"), (1.25, "transform:none", None), (1.35, "transform:none", None)],
-             "disc": [(0, "transform:none", None), (.6, "transform:none", "emDec"), (.74, "transform:scale(1.035)", "std"),
-                      (1.0, "transform:none", None), (1.35, "transform:none", None)]},
-         pre={}, post={}),
-    dict(k="m2", title="다 · 먹 한 방울", f0="빈 바탕", T=1.6, text=False, drop=True, body=False,
+def flame_kf(d=0):
+    return [(0, "transform:scale(0)", None), (.56 + d, "transform:scale(0)", "emDec"), (.98 + d, "transform:scale(1.05,1.12)", "std"),
+            (1.14 + d, "transform:scale(.98) rotate(2deg)", "std"), (1.34 + d * .5, "transform:rotate(-1.5deg)", "std"), (1.5, "transform:none", None), (T_SP, "transform:none", None)]
+
+
+RISE = [(0, "opacity:0;transform:translateY(14px)", None), (.8, "opacity:0;transform:translateY(14px)", "emDec"),
+        (1.12, "opacity:1;transform:none", None), (T_SP, "opacity:1;transform:none", None)]
+SLIT = [(0, "transform:scaleY(0)", None), (1.1, "transform:scaleY(0)", "std"), (1.36, "transform:none", None), (T_SP, "transform:none", None)]
+HOLE = [(0, "transform:scale(0)", None), (1.0, "transform:scale(0)", "emDec"), (1.2, "transform:none", None), (T_SP, "transform:none", None)]
+CORE = [(0, "transform:scale(0)", None), (.76, "transform:scale(0)", "emDec"), (1.08, "transform:scale(1.1)", "std"), (1.24, "transform:none", None), (T_SP, "transform:none", None)]
+
+
+def page_kf(d=0):
+    return [(0, "transform:scaleX(0)", None), (.48 + d, "transform:scaleX(0)", "emDec"), (.88 + d, "transform:scaleX(1.04)", "std"),
+            (1.02 + d, "transform:none", None), (T_SP, "transform:none", None)]
+
+
+PRE = {"drop": "opacity: 0;", "disc": "transform: scale(0);", "flame": "transform: scale(0);", "core": "transform: scale(0);",
+       "nib": "opacity: 0;", "cut": "opacity: 0;", "slit": "transform: scaleY(0);", "hole": "transform: scale(0);",
+       "pageL": "transform: scaleX(0);", "pageR": "transform: scaleX(0);"}
+GLYPH_KEYS = ["flame", "flick", "core", "nib", "cut", "slit", "hole", "pageL", "pageR"]
+
+SPLASH = [  # 첫 카드 = 기본 아이콘(펜촉과 불꽃을 나눠 그린 맞춤 장면 — 시제작에서 고른 것)
+    dict(id="s-nib-flame-mono", custom=True, drop=V_DEEP,
          motion="먹 한 방울이 떨어져 번지고, 방울이 그대로 불꽃으로 솟은 뒤 펜촉이 받친다",
-         intent="위에서 방울이 떨어지며 길쭉해지고(늘어남), 닿는 순간 납작해지며 옅은 바탕 원이 번진다. 방울은 불꽃으로 자라 오르고, 펜촉이 아래에서 올라와 받친 뒤 틈이 그어진다. 「조용한 잉크」와 가장 가까운 안.",
-         kf={"drop": [(0, "opacity:0;transform:translateY(-70px) scale(.8,1.3)", None), (.04, "opacity:1;transform:translateY(-70px) scale(.8,1.3)", "drop"),
-                      (.38, "opacity:1;transform:translateY(0) scale(.8,1.3)", "emDec"), (.46, "opacity:1;transform:scale(1.5,.6)", "std"),
-                      (.6, "opacity:1;transform:none", "std"), (.72, "opacity:0;transform:scale(.6)", None), (1.6, "opacity:0;transform:scale(.6)", None)],
-             "disc": [(0, "transform:scale(0)", None), (.4, "transform:scale(0)", "emDec"), (.84, "transform:scale(1.03)", "std"),
-                      (1.0, "transform:none", None), (1.6, "transform:none", None)],
-             "flame": [(0, "transform:scale(0)", None), (.56, "transform:scale(0)", "emDec"), (.98, "transform:scale(1.05,1.12)", "std"),
-                       (1.14, "transform:scale(.98) rotate(2deg)", "std"), (1.34, "transform:rotate(-1.5deg)", "std"), (1.5, "transform:none", None), (1.6, "transform:none", None)],
-             "nib": [(0, "opacity:0;transform:translateY(14px)", None), (.8, "opacity:0;transform:translateY(14px)", "emDec"),
-                     (1.12, "opacity:1;transform:none", None), (1.6, "opacity:1;transform:none", None)],
-             "slit": [(0, "transform:scaleY(0)", None), (1.1, "transform:scaleY(0)", "std"), (1.36, "transform:none", None), (1.6, "transform:none", None)]},
-         pre={"drop": "opacity: 0;", "disc": "transform: scale(0);", "flame": "transform: scale(0);", "nib": "opacity: 0;", "slit": "transform: scaleY(0);"}, post={}),
+         intent="위에서 방울이 떨어지며 길쭉해지고, 닿는 순간 납작해지며 옅은 바탕 원이 번진다. 방울은 불꽃으로 자라 오르고, 펜촉이 아래에서 올라와 받친 뒤 틈이 그어진다.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "nib": RISE, "slit": SLIT}),
+    dict(id="s-nib", drop=I_NIGHT,
+         motion="먹 방울이 밤 먹색 바탕으로 번지고, 보라 불꽃이 솟으며 펜촉 빈자리가 새겨진다",
+         intent="방울이 닿아 그대로 어두운 바탕 원이 되고, 그 위로 보라 불꽃이 솟는다. 불꽃 안쪽 펜촉 모양 빈자리가 아래에서 올라와 새겨지고, 숨구멍이 열린 뒤 틈이 그어진다.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "cut": RISE, "hole": HOLE, "slit": SLIT}),
+    dict(id="s-nib-flame", drop=V_OUT,
+         motion="보라 방울이 흰 바탕을 번지게 하고, 불꽃으로 솟으며 파란 속불이 한 박자 늦게 차오른다",
+         intent="방울이 닿으며 흰 바탕 원이 번지고, 방울은 불꽃으로 자란다. 파란 속불은 불꽃 안에서 한 박자 늦게 차오르고(겹친 동작), 짙은 펜촉이 아래에서 받친 뒤 틈이 그어진다.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "core": CORE, "nib": RISE, "slit": SLIT}),
+    dict(id="s-book", drop=V_OUT, book=True,
+         motion="방울이 책등 자리에 떨어지자 책장 두 쪽이 펼쳐지고, 그 사이로 불꽃이 솟는다",
+         intent="방울이 닿으며 흰 바탕 원이 번지고, 먹 책장 두 쪽이 책등에서 양쪽으로 펼쳐진다(오른쪽이 조금 늦게). 펼쳐진 책 사이로 불꽃이 솟고 파란 심지가 뒤따라 차오른다.",
+         kf={"drop": DROP, "disc": DISC_KF, "pageL": page_kf(), "pageR": page_kf(.06), "flame": flame_kf(.1), "core": CORE}),
+    dict(id="s-flame2", drop=V_DEEP,
+         motion="방울이 옅은 바탕을 번지게 하고, 그대로 불꽃으로 솟은 뒤 심지 구멍이 열린다",
+         intent="실루엣 하나라 장면도 단순하다: 떨어짐 → 번짐 → 불꽃으로 솟음 → 심지 구멍이 열림.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "core": CORE}),
+    dict(id="s-flame-ink", drop=I_INK,
+         motion="먹 한 방울이 먹색 바탕으로 번지고, 그 가운데서 옅은 불꽃이 솟는다",
+         intent="먹 방울이 닿아 그대로 먹색 바탕 원이 되고(먹 번짐), 그 가운데서 옅은 바이올렛 불꽃이 솟아 심지 구멍이 열린다.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "core": CORE}),
+    dict(id="s-nib-ink", drop=I_INK,
+         motion="먹 방울이 먹 바탕으로 번지고, 옅은 불꽃이 솟은 뒤 펜촉 빈자리 · 틈이 새겨진다",
+         intent="먹 방울이 먹색 바탕 원으로 번지고, 옅은 불꽃이 솟는다. 펜촉 빈자리가 아래에서 올라와 새겨지고, 숨구멍 · 틈이 차례로 열린다.",
+         kf={"drop": DROP, "disc": DISC_KF, "flame": flame_kf(), "cut": RISE, "hole": HOLE, "slit": SLIT}),
+    dict(id="s-book-ink", drop=I_INK, book=True,
+         motion="먹 방울이 먹 바탕으로 번지고, 옅은 책장이 펼쳐지며 그 사이로 불꽃이 솟는다",
+         intent="먹 방울이 먹색 바탕 원으로 번지고, 옅은 책장 두 쪽이 책등에서 펼쳐진다. 그 사이로 옅은 불꽃이 솟고 심지 구멍이 열린다.",
+         kf={"drop": DROP, "disc": DISC_KF, "pageL": page_kf(), "pageR": page_kf(.06), "flame": flame_kf(.1), "core": CORE}),
 ]
-MG_CSS = "\n".join(KF(f"mg{sp['k']}{e}", sp["T"], st) for sp in MG for e, st in sp["kf"].items())
+for i, sp in enumerate(SPLASH):
+    sp["k"] = f"s{i}"
+    sp["ico"] = next(x for x in SHORTLIST if x["id"] == sp["id"])
+SPLASH_KF_CSS = "\n".join(KF(f"sp{sp['k']}{e}", T_SP, st) for sp in SPLASH for e, st in sp["kf"].items())
 
 
-def mg_svg(k, drop, body=False):
+def drop_svg(k, color):
+    return (f'<g style="transform-box: view-box; transform-origin: 54px 64px; {H(k + ".drop")}">'
+            f'<circle cx="54" cy="64" r="4.2" style="fill: {color}"></circle></g>')
+
+
+def custom_svg(k, color):
+    """기본 아이콘: 한 실루엣을 불꽃(위) · 펜촉(아래)으로 잘라 따로 움직인다. 끝 모습은 아이콘 그대로."""
     vb = "transform-box: view-box; "
     g = lambda key, org, inner: f'<g style="{vb}transform-origin: {org}; {H(k + "." + key)}">{inner}</g>'
-    flame = f'<path d="{NIB_FLAME}" clip-path="url(#mgT{k})" style="fill: {V_DEEP}"></path>'
-    nib = f'<path d="{NIB_FLAME}" clip-path="url(#mgB{k})" style="fill: {V_DEEP}"></path>'
+    flame = f'<path d="{NIB_FLAME}" clip-path="url(#spT{k})" style="fill: {V_DEEP}"></path>'
+    nib = f'<path d="{NIB_FLAME}" clip-path="url(#spB{k})" style="fill: {V_DEEP}"></path>'
     sl = (f'<circle cx="54" cy="69" r="3" style="fill: {I_PALE}"></circle>'
           f'<rect x="52.6" y="69" width="2.8" height="17" style="fill: {I_PALE}"></rect>')
-    dr = g("drop", "54px 64px", f'<circle cx="54" cy="64" r="4.2" style="fill: {V_DEEP}"></circle>') if drop else ""
-    return (f'<svg aria-hidden="true" width="{DISC}" height="{DISC}" viewBox="18 18 72 72" style="display: block; overflow: visible">'
-            f'<clipPath id="mgT{k}"><rect x="0" y="0" width="108" height="64.5"></rect></clipPath>'
-            f'<clipPath id="mgB{k}"><rect x="0" y="63.5" width="108" height="44.5"></rect></clipPath>'
+    return (f'<clipPath id="spT{k}"><rect x="0" y="0" width="108" height="64.5"></rect></clipPath>'
+            f'<clipPath id="spB{k}"><rect x="0" y="63.5" width="108" height="44.5"></rect></clipPath>'
             + g("disc", "54px 54px", f'<circle cx="54" cy="54" r="36" style="fill: {I_PALE}"></circle>')
-            + g("glyph", "54px 86px", (g("body", "54px 64px", f'<rect x="48" y="27" width="12" height="38" rx="2.5" style="fill: {V_DEEP}"></rect>') if body else "")
-                + g("flame", "54px 64px", flame) + g("nib", "54px 86px", nib + g("slit", "54px 66px", sl)))
-            + dr + '</svg>')
+            + g("flame", "54px 64px", flame) + g("nib", "54px 86px", nib + g("slit", "54px 66px", sl))
+            + drop_svg(k, color))
 
 
-def mg_card(sp, lib_html):
-    k = sp["k"]
-    left, top = (380 - DISC) // 2, (820 - DISC) // 2
-    icon = (f'<div style="position: absolute; left: {left}px; top: {top}px; width: {DISC}px; height: {DISC}px; transform-origin: 80px 151px; {H(k + ".icon")}">'
-            f'{mg_svg(k, sp["drop"], sp["body"])}</div>')
-    text = ""
-    if sp["text"]:  # 펜 끝(기준 위치 x 190, y 481)이 글자 기준선을 따라 x 100 → 280
-        text = (f'<div style="position: absolute; left: 0; top: 440px; width: 380px; height: 60px; {H(k + ".text")}">'
-                f'<svg aria-hidden="true" width="380" height="60" viewBox="0 0 380 60" style="display: block">'
-                f'<text x="190" y="41" text-anchor="middle" textLength="180" lengthAdjust="spacingAndGlyphs" style="font: italic 600 40px {SERIF}; fill: var(--ink)">Civilight</text></svg></div>')
-    splash = layer(text + icon, "background: var(--bg); " + H(k + ".splash"), 2, "true")
-    lib = layer(f'<div style="position: absolute; inset: 0; {H(k + ".libIn")}">{lib_html}</div>', "", 1)
-    f = frame(sc_if(k + ".showLib", lib) + sc_if(k + ".showSplash", splash, True))
-    meta = f"0프레임 {sp['f0']} · 모션 {sp['T']:.2f}초 → 퇴장 0.25초 · 합 {sp['T'] + HOLD + .25:.2f}초 · 강제 재생"
-    ico = next(x for x in SHORTLIST if x["id"] == "s-nib-flame-mono")
+def glyph_svg_anim(k, ico, color):
     c = dict(ico["c"])
-    return (f'<section aria-label="{sp["title"]}" style="width: 382px; flex: none; display: flex; flex-direction: column; gap: 14px">'
-            f'<div style="height: 250px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">'
-            f'<span style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--line)">'
-            f'<svg aria-hidden="true" width="36" height="36" viewBox="18 18 72 72" style="display: block"><rect x="0" y="0" width="108" height="108" style="fill: {c["bg"]}"></rect>{ico["glyph"](c)}</svg></span>'
-            f'<h2 style="margin: 0; font: 700 19px/1.3 {SERIF}">{sp["title"]}</h2></span>'
-            f'<span style="font-size: 12px; font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums">{meta}</span>'
-            f'<b style="font-size: 13px; line-height: 1.5">{sp["motion"]}</b>'
-            f'<p style="margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink2)">{sp["intent"]}</p>'
-            f'<div style="display: flex; align-items: center; gap: 12px; margin-top: auto">{replay_btn(k + "Play", sp["title"])}'
-            f'<span role="status" style="font-size: 13px; color: var(--ink2)">{H(k + ".step")}</span></div></div>{f}</section>')
-
-
-def icon_total(sp):
-    return max(d + t for _, _, t, _, d in sp["anim"])
+    a = {e: H(f"{k}.{e}") for e in GLYPH_KEYS}
+    disc = (f'<g style="transform-box: view-box; transform-origin: 54px 54px; {H(k + ".disc")}">'
+            f'<circle cx="54" cy="54" r="36" style="fill: {c["bg"]}"></circle></g>')
+    return disc + ico["glyph"](c, a) + drop_svg(k, color)
 
 
 def splash_card(sp, lib_html):
     k, ico = sp["k"], sp["ico"]
-    a = {e: H(f"{k}.{e}") for e, *_ in sp["anim"] if e not in ("icon", "disc", "glyph")}
     c = dict(ico["c"])
-    vb = "transform-box: view-box; transform-origin: 54px 54px; "
-    svg = (f'<svg aria-hidden="true" width="{DISC}" height="{DISC}" viewBox="18 18 72 72" style="display: block">'
-           f'<g style="{vb}{H(k + ".disc")}"><circle cx="54" cy="54" r="36" style="fill: {c["bg"]}"></circle></g>'
-           f'<clipPath id="disc{k}"><circle cx="54" cy="54" r="36"></circle></clipPath>'
-           f'<g clip-path="url(#disc{k})"><g style="transform-box: view-box; transform-origin: 54px 90px; {H(k + ".glyph")}">{ico["glyph"](c, a)}</g></g></svg>')
+    inner = custom_svg(k, sp["drop"]) if sp.get("custom") else glyph_svg_anim(k, ico, sp["drop"])
+    svg = (f'<svg aria-hidden="true" width="{DISC}" height="{DISC}" viewBox="18 18 72 72" style="display: block; overflow: visible">{inner}</svg>')
     left, top = (380 - DISC) // 2, (820 - DISC) // 2
-    icon = (f'<div style="position: absolute; left: {left}px; top: {top}px; width: {DISC}px; height: {DISC}px; border-radius: 50%; {H(k + ".icon")}">'
-            f'{svg}</div>')
+    icon = f'<div style="position: absolute; left: {left}px; top: {top}px; width: {DISC}px; height: {DISC}px; {H(k + ".icon")}">{svg}</div>'
     splash = layer(icon, "background: var(--bg); " + H(k + ".splash"), 2, "true")
     lib = layer(f'<div style="position: absolute; inset: 0; {H(k + ".libIn")}">{lib_html}</div>', "", 1)
     f = frame(sc_if(k + ".showLib", lib) + sc_if(k + ".showSplash", splash, True))
-    tot = icon_total(sp)
-    meta = f"고유 동작 {tot:.2f}초 → 퇴장 0.25초 · 합 {tot + HOLD + .25:.2f}초 · 바탕 앱 배경 + 아이콘 바탕 원({ico['bgName']})"
+    meta = f"0프레임 빈 바탕 · 장면 {T_SP:.2f}초 → 퇴장 0.25초 · 합 {T_SP + HOLD + .25:.2f}초 · 강제 재생 · 바탕 원({ico['bgName']})"
     return (f'<section aria-label="{ico["name"]} 시작 화면" style="width: 382px; flex: none; display: flex; flex-direction: column; gap: 14px">'
             f'<div style="height: 210px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">'
             f'<span style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--line)">'
@@ -931,99 +865,74 @@ def splash_board():
     per = 4
     cards = [splash_card(sp, lib_html) for sp in SPLASH]
     rows = "".join(f'<div style="display: flex; gap: 40px; align-items: flex-start">{"".join(cards[i:i + per])}</div>' for i in range(0, len(cards), per))
-    sec_h = lambda t, d: (f'<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 20px">'
-                          f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">{t}</h2><p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 1100px">{d}</p></div>')
-    mg_row = (sec_h("모션그래픽 안 · 기본 아이콘으로 세 가지 (1~2초 · 강제 재생)",
-                    "사용자 요청(2026-12-08): 짧은 움직임 대신 영상 같은 시작 장면. 먼저 기본 아이콘 하나로 세 안을 만들어 방향을 고른 뒤 나머지 일곱 아이콘으로 넓힌다. "
-                    "「빈 바탕」 안은 시스템 스플래시 아이콘을 투명으로 둬야 해서 실기기 확인이 필요하다. 「아이콘」 안은 지금 제약 그대로 된다.")
-              + f'<div style="display: flex; gap: 40px; align-items: flex-start">{"".join(mg_card(sp, lib_html) for sp in MG)}</div>'
-              + sec_h("짧은 안 · 아이콘마다 (0.85초)", "앞서 그린 여덟 개. 모션그래픽 방향이 정해지면 이 줄을 그 방향으로 바꾼다."))
     spec_w = 400
-    items = ["앱 아이콘을 바꾸는 별칭(activity-alias)은 테마를 가질 수 없어, 시스템 스플래시 애니메이션은 아이콘마다 다르게 못 한다. "
-             "그래서 시스템 스플래시는 움직이는 아이콘 없이 두고(별칭 아이콘 정지 화면 — 실기기 확인 필요), 움직임은 앱이 이어서 그린다.",
-             "배경은 불투명한 한 가지 색(앱 바탕, 라이트 · 다크 따로). 아이콘 바탕이 있으면 240dp 중 지름 160dp 원.",
-             "시스템 쪽 아이콘 애니메이션 권장은 1초 이하, 시작 지연 166ms 이하. 아래쪽 브랜드 이미지는 쓰지 않는다.",
-             "이어받기: setOnExitAnimationListener에서 iconView 자리에 같은 아이콘을 겹치고 시작, 끝나면 remove().",
-             "핫 스타트(이미 떠 있는 앱으로 돌아옴)에는 스플래시가 없다."]
-    ours = ["0프레임 = 정지 아이콘과 같은 자리 · 크기 · 색. 통째로 다시 그리지 않고 부분만 움직인다.",
-            "아이콘마다 고유 동작 하나(흔들림 · 다시 긋기 · 숨 · 책장 안착 · 먹 번짐), 0.6초 안. 앞에 0.97배 예비 동작(먹 바탕 셋은 바탕 원이 번짐).",
-            "밝기 깜빡임 · 섬광 없음. 불꽃의 일렁임은 모양 · 흔들림으로만(WCAG 2.3.1 1초 3번 기준과 거리 둠).",
-            "퇴장: 아이콘 0.9배 + 사라짐 0.2초(강조 가속), 바탕 0.25초, 서재 1.02 → 1배 0.25초(강조 감속). 합 0.85초 안팎.",
-            "누르면 건너뛴다. 반복 없음 — 앱 준비가 늦으면 다 그린 모습으로 멈춰 기다린다.",
-            "동작 줄이기(애니메이션 삭제)면 고유 동작 없이 바로 서재."]
-    mg_rules = ["강제 재생: 누르면 건너뛰기 · 일찍 끊기 없음(사용자 결정). 콜드 · 웜 스타트마다 1~2초가 더해진다.",
-                "모션 1.35~1.8초 + 퇴장 0.25초, 길어도 5초 안(WCAG 2.2.2), 반복 없음.",
-                "「빈 바탕」 안은 시스템 스플래시 아이콘을 투명으로 둬야 한다 — 실기기 확인 전. 「아이콘」 안은 지금 제약 그대로.",
-                "기법은 변형 · 잘라 드러내기 · 크기 드러내기만. 경로 morph · 섬광 · 글로우 · 파티클 없음(WCAG 2.3.1).",
-                "동작 줄이기(애니메이션 삭제)면 장면 없이 바로 서재."]
+    items = ["앱 아이콘을 바꾸는 별칭(activity-alias)은 테마를 가질 수 없어, 시스템 스플래시는 아이콘마다 다르게 못 한다. "
+             "그래서 시스템 스플래시는 아이콘을 투명으로 두어 바탕만 보이게 하고(실기기 확인 전), 장면은 앱이 처음부터 그린다.",
+             "배경은 불투명한 한 가지 색(앱 바탕, 라이트 · 다크 따로). 아이콘 바탕 원은 240dp 중 지름 160dp.",
+             "이어받기: setOnExitAnimationListener에서 장면을 시작하고, 끝나면 remove().",
+             "핫 스타트(이미 떠 있는 앱으로 돌아옴)에는 스플래시가 없다. 콜드 · 웜 스타트에만."]
+    ours = ["채택: 「다 · 먹 한 방울」(사용자 2026-12-08). 아이콘마다 같은 줄거리 — 방울이 떨어짐 → 닿으며 바탕 원이 번짐 → 불꽃이 솟음 → 펜촉 · 책장 · 심지가 뒤따름.",
+            "바탕이 먹색인 아이콘은 먹 방울이 그대로 바탕이 되고, 옅은 바탕 아이콘은 불꽃 색 방울이 불꽃이 된다.",
+            "강제 재생: 누르면 건너뛰기 · 일찍 끊기 없음(사용자 결정). 장면 1.6초 + 퇴장 0.25초, 반복 없음. 앱 준비가 늦으면 끝 모습으로 멈춰 기다린다.",
+            "변형 · 크기 드러내기만 쓴다. 경로 morph · 섬광 · 글로우 · 파티클 없음(WCAG 2.3.1). 5초 안에 끝나 멈춤 장치는 필요 없다(2.2.2).",
+            "퇴장: 아이콘 0.9배 + 사라짐 0.2초(강조 가속), 바탕 0.25초, 서재 1.02 → 1배 0.25초(강조 감속).",
+            "동작 줄이기(애니메이션 삭제)면 장면 없이 바로 서재."]
     spec = (f'<aside style="width: {spec_w}px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 24px; background: var(--surf); padding: 24px 26px; '
             f'display: flex; flex-direction: column; gap: 18px; align-self: flex-start">'
             f'<h2 style="margin: 0; font: 700 21px/1.3 {SERIF}">제약 · Android 12+ SplashScreen</h2>'
             f'<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65">{"".join(f"<li>{t}</li>" for t in items)}</ul>'
             f'<h3 style="margin: 0; font-size: 15px">우리 규칙</h3>'
             f'<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65">{"".join(f"<li>{t}</li>" for t in ours)}</ul>'
-            f'<h3 style="margin: 0; font-size: 15px">모션그래픽 안 규칙 (2026-12-08)</h3>'
-            f'<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65">{"".join(f"<li>{t}</li>" for t in mg_rules)}</ul>'
-            f'<h3 style="margin: 0; font-size: 15px">순서 (짧은 안)</h3>'
-            f'<ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65"><li>시스템 스플래시: 바탕 + 고른 아이콘(정지)</li>'
-            f'<li>앱이 같은 자리에서 이어받아 고유 동작(0.6초 안)</li><li>퇴장 0.25초</li><li>서재</li></ol>'
+            f'<h3 style="margin: 0; font-size: 15px">순서</h3>'
+            f'<ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65"><li>시스템 스플래시: 바탕만(아이콘 투명)</li>'
+            f'<li>앱이 먹 한 방울 장면을 그림(1.6초)</li><li>퇴장 0.25초</li><li>서재</li></ol>'
             f'<span style="font-size: 12px; line-height: 1.6; color: var(--ink2)">출처: {link(SRC_SPLASH, "Android · Splash screens")} · '
             f'{link("https://developer.android.com/guide/topics/manifest/activity-alias-element", "activity-alias")} · '
-            f'{link("https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html", "WCAG 2.3.1")} · 곡선 {link(SRC_M3, "M3 모션 토큰")}. '
-            f'근거 정리: research/splash-motion.md · research/app-icon-picker.md. 아이콘 그림은 「앱 아이콘 시안」 보드의 추린 후보 8.</span></aside>')
+            f'{link("https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html", "WCAG 2.3.1")} · '
+            f'{link("https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide", "WCAG 2.2.2")} · 곡선 {link(SRC_M3, "M3 모션 토큰")}. '
+            f'근거 정리: research/splash-motion-graphics.md · research/app-icon-picker.md. 아이콘 그림은 「앱 아이콘 시안」 보드의 추린 후보 8.</span></aside>')
     W = 48 * 2 + 382 * per + 40 * (per - 1) + 40 + spec_w
     Hh = SPLASH_H
     play_all = (f'<button type="button" onClick="{H("playAll")}" style="min-height: 40px; align-self: flex-start; border: 1px solid var(--line2); border-radius: 999px; background: var(--surf); color: var(--ink); '
                 f'padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">{ic("restore", 16)}여덟 개 한꺼번에 다시 보기</button>')
-    body = (head("스플래시 · 앱 시작 · 아이콘마다",
-                 "앱 아이콘을 고르면 시작 화면도 그 아이콘의 것으로 바뀐다(추린 후보 8). 위 줄 = 모션그래픽 세 안(사용자 요청 2026-12-08, 1~2초 강제 재생, 기본 아이콘으로 시제작 — 방향을 고르면 여덟 아이콘으로 넓힌다). "
-                 "아래 줄 = 앞서 그린 짧은 안(정지 아이콘에서 부분 하나만 움직임, 0.85초). 바탕은 시안 도구 띠의 라이트/다크를 따른다.",
-                 "카드마다 「다시 보기」 · 위 버튼으로 세 안 / 여덟 개 한꺼번에 · 라이트/다크로 바탕을 바꿔 보세요", W, Hh,
-                 '<div style="display: flex; gap: 10px">' + play_all.replace('playAll', 'playMg').replace('여덟 개 한꺼번에 다시 보기', '모션그래픽 세 안 다시 보기') + play_all + '</div>')
-            + f'<div style="display: flex; gap: 40px; align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 48px">{mg_row}{rows}</div>{spec}</div>' + tail())
+    body = (head("스플래시 · 앱 시작 · 먹 한 방울",
+                 "앱 아이콘을 고르면 시작 장면도 그 아이콘의 것으로 바뀐다(추린 후보 8). 채택안 「다 · 먹 한 방울」(사용자 2026-12-08): 빈 바탕에 먹 한 방울이 떨어져 번지고, 방울이 불꽃으로 솟아 아이콘이 된다. "
+                 "1~2초 강제 재생. 앞선 짧은 안(0.85초)과 가 · 나 안은 git 기록. 바탕은 시안 도구 띠의 라이트/다크를 따른다.",
+                 "카드마다 「다시 보기」 · 위 버튼으로 여덟 개 한꺼번에 · 라이트/다크로 바탕을 바꿔 보세요", W, Hh, play_all)
+            + f'<div style="display: flex; gap: 40px; align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 48px">{rows}</div>{spec}</div>' + tail())
     spec_js = {}
     for sp in SPLASH:
-        tot = icon_total(sp)
         spec_js[sp["k"]] = dict(
-            anim={e: f"{kf} {t}s {EZ[c]} {d}s both" for e, kf, t, c, d in sp["anim"]},
+            anim={e: f"sp{sp['k']}{e} {T_SP}s linear 0s both" for e in sp["kf"]},
             out={e: f"{kf} {t}s {EZ[c]} {d}s both" for e, kf, t, c, d in OUT_ANIM},
             libIn=f"{LIB_IN[0]} {LIB_IN[1]}s {EZ[LIB_IN[2]]} both",
-            t1=int(round((tot + HOLD) * 1000)), t2=260)
-    for sp in MG:
-        spec_js[sp["k"]] = dict(
-            anim={e: f"mg{sp['k']}{e} {sp['T']}s linear 0s both" for e in sp["kf"]},
-            out={e: f"{kf} {t}s {EZ[c]} {d}s both" for e, kf, t, c, d in OUT_ANIM},
-            libIn=f"{LIB_IN[0]} {LIB_IN[1]}s {EZ[LIB_IN[2]]} both",
-            pre=sp["pre"], post=sp["post"], s0="시스템 스플래시 · " + sp["f0"], s1="모션그래픽",
-            t1=int(round((sp["T"] + HOLD) * 1000)), t2=260)
-    init = {**{sp["k"]: 0 for sp in SPLASH}, **{sp["k"]: 4 for sp in MG}}  # 모션그래픽 카드는 처음에 끝 모습(4)
-    keys = ["icon", "disc", "glyph", "splash", "libIn", "text", "drop", "nib", "flame", "slit", "body"] + sorted({e for sp in SPLASH for e, *_ in sp["anim"]})
-    keys = list(dict.fromkeys(keys))
+            pre={e: v for e, v in PRE.items() if e in sp["kf"]},
+            t1=int(round((T_SP + HOLD) * 1000)), t2=260)
+    init = {sp["k"]: 4 for sp in SPLASH}  # 처음에는 끝 모습(4)
+    keys = ["icon", "disc", "splash", "libIn", "drop"] + GLYPH_KEYS
     logic = f"""    const s = this.state;
     const SP = {json.dumps(spec_js)};
     const KEYS = {json.dumps(keys)};
-    const STEP = {{ '-1': '', 0: '정지 아이콘(시스템 스플래시)', 1: '이어받아 고유 동작', 2: '퇴장', 3: '서재', 4: '끝 모습 · 다시 보기를 누르세요' }};
+    const STEP = {{ '-1': '', 0: '시스템 스플래시 · 빈 바탕', 1: '먹 한 방울', 2: '퇴장', 3: '서재', 4: '끝 모습 · 다시 보기를 누르세요' }};
     const out = {{ ...base }};
     const play = (k) => this.run(k, [[0, {{ [k]: -1 }}], [30, {{ [k]: 0 }}], [330, {{ [k]: 1 }}], [330 + SP[k].t1, {{ [k]: 2 }}], [330 + SP[k].t1 + SP[k].t2, {{ [k]: 3 }}]]);
     Object.keys(SP).forEach((k) => {{
       const p = SP[k], ph = s[k];
-      const o = {{ showSplash: (ph >= -1 && ph <= 2) || ph === 4, showLib: ph === 2 || ph === 3, step: (ph === 0 && p.s0) || (ph === 1 && p.s1) || STEP[ph] }};
+      const o = {{ showSplash: (ph >= -1 && ph <= 2) || ph === 4, showLib: ph === 2 || ph === 3, step: STEP[ph] }};
       KEYS.forEach((e) => {{ o[e] = ''; }});
-      if (ph <= 0 && p.pre) Object.keys(p.pre).forEach((e) => {{ o[e] = p.pre[e]; }});
-      if (ph === 4 && p.post) Object.keys(p.post).forEach((e) => {{ o[e] = p.post[e]; }});
+      if (ph <= 0) Object.keys(p.pre).forEach((e) => {{ o[e] = p.pre[e]; }});
+      if (ph === 2 || ph === 4) o.drop = 'opacity: 0;';
       if (ph === 1) Object.keys(p.anim).forEach((e) => {{ o[e] = 'animation: ' + p.anim[e] + ';'; }});
       if (ph === 2) {{
         Object.keys(p.out).forEach((e) => {{ o[e] = 'animation: ' + p.out[e] + ';'; }});
-        if (p.post) Object.keys(p.post).forEach((e) => {{ o[e] = p.post[e]; }});
         o.libIn = 'animation: ' + p.libIn + ';';
       }}
       out[k] = o;
       out[k + 'Play'] = () => play(k);
     }});
-    out.playAll = () => Object.keys(SP).filter((k) => k[0] === 's').forEach(play);
-    out.playMg = () => Object.keys(SP).filter((k) => k[0] === 'm').forEach(play);
+    out.playAll = () => Object.keys(SP).forEach(play);
     return out;"""
-    return ("motion/Splash.dc.html", page("스플래시 · 앱 시작", W, Hh, body, logic, extra_css=MOTION_CSS + "\n" + SPLASH_CSS + "\n" + MG_CSS, state_init=json.dumps(init), methods=RUN_METHODS), (W, Hh), init)
+    return ("motion/Splash.dc.html", page("스플래시 · 앱 시작", W, Hh, body, logic, extra_css=MOTION_CSS + "\n" + SPLASH_CSS + "\n" + SPLASH_KF_CSS, state_init=json.dumps(init), methods=RUN_METHODS), (W, Hh), init)
 
 
 CW_METHOD = """
@@ -1039,11 +948,11 @@ CARD_RECT = (468, 16, 538)  # 위키 목록의 「유리등」 카드: 위·옆 
 # 보드 높이(미리보기에서 scrollHeight를 재서 맞춘 값)
 TRANS_H = 3800
 ICON_H = 4220
-SPLASH_H = 3860
+SPLASH_H = 2450
 
 TITLES = {
     "motion/Transitions.dc.html": "전환 · 모션 · 시트 + 에서 펼치기 · 패널 밀어 넣기 · 페이드 · 장면 모드 입력란 가운데로 축소(+ 반짝 실험)",
-    "motion/Splash.dc.html": "스플래시 · 아이콘마다 8 · 정지 아이콘에서 이어받아 부분 하나가 한 번 → 서재",
+    "motion/Splash.dc.html": "스플래시 · 먹 한 방울 · 아이콘마다 8 · 1.6초 강제 재생 → 서재",
     "motion/Icon.dc.html": "앱 아이콘 시안 · 추린 후보 8(고른 5 다듬음 + 섞어 본 3) + 설계 방법별 후보 16개",
 }
 
@@ -1104,7 +1013,7 @@ PREVIEWS = {  # 파일 → [(꼬리표, 상태 덮어쓰기)]
                                    ("-closed", {"push": False, "pushN": 2, "drw": False, "drwN": 2, "sht": "out", "ct": "out",
                                                 "rgPop": "close", "sz": "shrink", "cw": "note", "cwPrev": "scene", "cwN": 2, "mode": "line", "mdPrev": "note", "mdAnim": True}),
                                    ("-dark", {"dark": True})],
-    "motion/Splash.dc.html": [("", {}), ("-library", {f"s{i}": 3 for i in range(8)}), ("-play", {**{f"s{i}": 1 for i in range(8)}, **{f"m{i}": 1 for i in range(3)}}), ("-out", {**{f"s{i}": 2 for i in range(8)}, **{f"m{i}": 2 for i in range(3)}}), ("-pre", {f"m{i}": 0 for i in range(3)}), ("-dark", {"dark": True})],
+    "motion/Splash.dc.html": [("", {}), ("-library", {f"s{i}": 3 for i in range(8)}), ("-play", {f"s{i}": 1 for i in range(8)}), ("-out", {f"s{i}": 2 for i in range(8)}), ("-pre", {f"s{i}": 0 for i in range(8)}), ("-dark", {"dark": True})],
     "motion/Icon.dc.html": [("", {}), ("-noguides", {"guides": False}), ("-dark", {"dark": True})],
 }
 

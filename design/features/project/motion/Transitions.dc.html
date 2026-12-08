@@ -119,7 +119,7 @@ class Component extends DCLogic {
       lightPressed: d ? 'false' : 'true', darkPressed: d ? 'true' : 'false'
     };
     const s = this.state;
-    const EZ = {"std": "cubic-bezier(.2,0,0,1)", "dec": "cubic-bezier(0,0,0,1)", "acc": "cubic-bezier(.3,0,1,1)", "emDec": "cubic-bezier(.05,.7,.1,1)", "emAcc": "cubic-bezier(.3,0,.8,.15)", "lin": "linear", "inOut": "cubic-bezier(.45,0,.55,1)", "drop": "cubic-bezier(.5,0,1,1)"};
+    const EZ = {"std": "cubic-bezier(.2,0,0,1)", "dec": "cubic-bezier(0,0,0,1)", "acc": "cubic-bezier(.3,0,1,1)", "emDec": "cubic-bezier(.05,.7,.1,1)", "emAcc": "cubic-bezier(.3,0,.8,.15)", "lin": "linear", "drop": "cubic-bezier(.5,0,1,1)"};
     const DUR = {"pop": 0.16, "sheet": 0.2, "screen": 0.22, "swap": 0.2, "block": 0.2, "moment": 0.9, "morph": 0.26, "size": 0.24, "dither": 0.22};
     const go = (k, steps) => () => this.run(k, steps);
     const A = (name, sec, ez, delay) => 'animation: ' + name + ' ' + sec + 's ' + ez + ' ' + (delay || 0) + 's both;';
