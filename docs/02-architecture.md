@@ -38,6 +38,9 @@ feature/
 - Navigation 3: 키는 기능 `api` 모듈, 화면 함수는 `impl`, 조립은 `app`(`Root.kt`). 쌓인 화면은 앱이 가진 목록(서재가 맨 아래). 접고 펼 때 액티비티를 다시 만들지 않아(`configChanges`) ViewModel 없이 상태를 유지한다.
 - 사이드 패널은 `app`의 `ProjectPanel`(목적지 4개 · 찾기 · 장 · 최근 위키 문서 · 설정). 화면은 `ProjectNavButton`으로 ≡/←만 정한다.
 - 버전 · 서명: [`research/android-release.md`](../research/android-release.md).
+- **목록-상세 두 칸**(2026-12-09, 시안 16 · 17): 기능 모듈끼리 impl을 부르지 않게 앱(`Root.kt`)이 `LocalDetailPane`(core:ui, 화면 키 → 화면)을 넣어 준다. 연표(home) → 사건 문서(wiki), 조사 노트 목록(home) → 메모(wiki). 칸 안 화면은 `LocalInPane`이라 위 막대 ←를 그리지 않는다.
+- **조사 노트 저장소**(2026-12-09, 시안 17): `ProjectRepository.open("notes")`가 앱 안 `files/notes/` 폴더를 프로젝트와 같은 `ProjectStore`로 연다(서재 목록에서는 뺌). 메모 화면 = wiki의 문서 편집기 메모 모드(`PageEditor(note = true)`), 노드 노트 = mindmap의 노드 화면 노트 모드(`NodesContent(mapId = …)`), 목록 = home `NotesContent`. 보내기 시트 · 공유 받기는 core:ui(`SendNoteSheet`, `ShareToNote`).
+- **페이지 템플릿**(2026-12-09, 시안 16): `core:data` assets `templates/*.template.json`을 `core:plugin` `TemplateParser`로 읽어 `ProjectStore.createPage`가 채운다(데이터 확장 — 재빌드 없이 바꿀 템플릿은 다음 단계에서 플러그인 폴더로).
 
 ### 의존 규칙
 | 모듈 | 의존해도 되는 것 | 금지 |
