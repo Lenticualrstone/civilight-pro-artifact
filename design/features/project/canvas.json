@@ -61,6 +61,10 @@
   {
    "id": "home-plan",
    "name": "11 · 서재를 메인 홈답게 (가 + 펼침 2 선택)"
+  },
+  {
+   "id": "confirm",
+   "name": "12 · 확인할 것 넷 (확인 대기)"
   }
  ],
  "boards": {
@@ -243,6 +247,15 @@
    "title": "11 · 서재를 메인 홈답게 · 세 안 (가 + 펼친 화면 2 선택)",
    "page": "home-plan",
    "is_interactive": true
+  },
+  "pages/Confirm.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1350,
+   "h": 3836,
+   "title": "12 · 확인할 것 넷 · 선반 표지 · 즐겨찾기 · ⋮ 메뉴 · 다크 누름 면 (확인 대기)",
+   "page": "confirm",
+   "is_interactive": true
   }
  },
  "order": [
@@ -266,7 +279,8 @@
   "motion/Icon.dc.html",
   "pages/ColorPlan.dc.html",
   "pages/Accents.dc.html",
-  "pages/HomePlan.dc.html"
+  "pages/HomePlan.dc.html",
+  "pages/Confirm.dc.html"
  ],
  "notes": {},
  "designSystems": []
