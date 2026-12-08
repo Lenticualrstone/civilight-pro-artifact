@@ -49,10 +49,6 @@
   {
    "id": "icon",
    "name": "8 · 앱 아이콘"
-  },
-  {
-   "id": "desk",
-   "name": "9 · 서재 책상 · 3D 시험"
   }
  ],
  "boards": {
@@ -208,15 +204,6 @@
    "title": "앱 아이콘 시안 · 추린 후보 8(고른 5 다듬음 + 섞어 본 3) + 설계 방법별 후보 16개",
    "page": "icon",
    "is_interactive": true
-  },
-  "motion/Desk.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1840,
-   "h": 1300,
-   "title": "서재 책상 · 3D 시험 · 펼침 책상 · 커버 더미 · 열기 전환",
-   "page": "desk",
-   "is_interactive": true
   }
  },
  "order": [
@@ -237,8 +224,7 @@
   "pages/Theme.dc.html",
   "motion/Transitions.dc.html",
   "motion/Splash.dc.html",
-  "motion/Icon.dc.html",
-  "motion/Desk.dc.html"
+  "motion/Icon.dc.html"
  ],
  "notes": {},
  "designSystems": []
