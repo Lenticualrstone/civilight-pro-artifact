@@ -55,11 +55,11 @@ def panel(inner):
 
 
 def square(icon, label, on=False, gold=False):
-    """둥근 직사각형 아이콘 버튼. 셋이 패널 폭을 똑같이 나눈다(높이 48, 글자 없음 — 이름은 aria-label · 길게 누르면 툴팁)."""
+    """둥근 직사각형 아이콘 버튼. 셋이 패널 폭을 똑같이 나눈다(높이 40 — 누르는 영역은 위아래 여백까지 48, 글자 없음 — 이름은 aria-label · 길게 누르면 툴팁)."""
     col = "var(--aGoldB)" if gold else "var(--onInv)"
     extra = FILL if on else ""
-    return (f'<span aria-label="{label}" role="button" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 14px; '
-            f'border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: {col}; display: inline-flex; align-items: center; justify-content: center">{ic(icon, 22, 1.8, extra)}</span>')
+    return (f'<span aria-label="{label}" role="button" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; border-radius: 12px; '
+            f'border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: {col}; display: inline-flex; align-items: center; justify-content: center">{ic(icon, 20, 1.8, extra)}</span>')
 
 
 # ───────── 서재 ─────────
@@ -143,8 +143,8 @@ def p_panel():
             f'<b style="font: 700 21px/1.25 {SERIF}">유리등 항로</b><span style="width: 48px; height: 1px; margin-top: 4px; background: var(--aGoldB)"></span></div>')
     squares = (f'<div style="display: flex; gap: 8px; padding: 0 16px 12px">'
                + square("home", "서재로") + square("set", "프로젝트 설정") + square("star", "즐겨찾기 해제 (지금 켜짐)", on=True, gold=True) + '</div>')
-    search = (f'<div style="margin: 0 16px 8px; min-height: 44px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 0 12px; '
-              f'display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--onInv2)">{ic("search", 18)}이 프로젝트에서 찾기 · 이름·본문</div>')
+    search = (f'<div style="margin: 0 16px 10px; min-height: 52px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 0 14px; '
+              f'display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--onInv2)">{ic("search", 20)}<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">이 프로젝트에서 찾기</span></div>')
     inner = (head + squares + search
              + nav("home", "개요", True) + nav("pen", "원고") + nav("nodes", "노드") + nav("wiki", "위키") + nav("star", "즐겨찾기", trail="2")
              + plabel("장") + pdoc(f'<span style="font: 600 14px/1 {SERIF}; color: var(--aGoldB)">1장</span>&nbsp;· 첫 번째 등')
