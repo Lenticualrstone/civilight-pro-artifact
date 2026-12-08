@@ -68,7 +68,11 @@
   },
   {
    "id": "panels",
-   "name": "13 · 사이드 패널 두 개 (확인 대기)"
+   "name": "13 · 사이드 패널 두 개 (답 반영)"
+  },
+  {
+   "id": "wiki-input",
+   "name": "14 · 위키 문서 입력 — 지금 모습"
   }
  ],
  "boards": {
@@ -265,9 +269,18 @@
    "x": 0,
    "y": 0,
    "w": 1762,
-   "h": 2350,
-   "title": "13 · 사이드 패널 두 개 · 서재 패널(아카이브) · 프로젝트 패널(홈 · 설정 · 즐겨찾기 + 찾기 막대) (확인 대기)",
+   "h": 2372,
+   "title": "13 · 사이드 패널 두 개 · 서재 패널(아카이브) · 프로젝트 패널(홈 · 설정 · 즐겨찾기 + 찾기 막대) (답 반영)",
    "page": "panels",
+   "is_interactive": true
+  },
+  "pages/WikiInput.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1762,
+   "h": 8762,
+   "title": "14 · 위키 문서 입력 — 지금 모습 (0.1.2.0 실제 화면 · 고칠 곳 고르기)",
+   "page": "wiki-input",
    "is_interactive": true
   }
  },
@@ -294,7 +307,8 @@
   "pages/Accents.dc.html",
   "pages/HomePlan.dc.html",
   "pages/Confirm.dc.html",
-  "pages/Panels.dc.html"
+  "pages/Panels.dc.html",
+  "pages/WikiInput.dc.html"
  ],
  "notes": {},
  "designSystems": []

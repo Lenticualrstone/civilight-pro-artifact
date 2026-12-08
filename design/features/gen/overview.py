@@ -23,7 +23,8 @@ FEATS = [
     ("pages/Accents.dc.html", "accents", "10", "강조색 역할 분담 (나 선택)", "캐릭터 색 여섯(보라 · 남보라 · 금 · 라일락 · 은 · 발광)에 한 가지 일씩 — 나: 고른 것에 옅은 면, 링크는 누를 때만"),
     ("pages/HomePlan.dc.html", "home-plan", "11", "서재를 메인 홈답게 (가 + 펼침 2 선택)", "가 표지 책장(새 프로젝트 = 오른쪽 아래 떠 있는 버튼) · 나 원고 한 장 · 다 작품 격자"),
     ("pages/Confirm.dc.html", "confirm", "12", "확인할 것 넷 (2차 확인 대기)", "선반 표지 3:4 따로 맞추기 · 즐겨찾기 금 별 · 표지와 블록의 ⋮ 메뉴 · 다크의 링크 누름 면"),
-    ("pages/Panels.dc.html", "panels", "13", "사이드 패널 두 개 (확인 대기)", "서재 패널(서재 · 즐겨찾기 · 아이디어/조사 노트 · 가린 항목 · 설정) · 프로젝트 패널(홈 · 프로젝트 설정 · 즐겨찾기 버튼 + 찾기 막대)"),
+    ("pages/Panels.dc.html", "panels", "13", "사이드 패널 두 개 (답 반영)", "서재 패널(서재 · 즐겨찾기 · 조사 노트 · 가린 항목 · 설정) · 프로젝트 패널(홈 · 프로젝트 설정 · 즐겨찾기 버튼 + 찾기 막대)"),
+    ("pages/WikiInput.dc.html", "wiki-input", "14", "위키 문서 입력 — 지금 모습", "0.1.2.0 실제 화면으로 본 만들기 · 편집 · 링크 · 각주 · 관계, 화면 뒤 규칙, 걸리는 곳 A–M(고칠 곳 고르기)"),
 ]
 
 
@@ -90,7 +91,7 @@ def build_canvas():
     mw, mh = preview_size(ROOT / "Main.dc.html")
     boards["Main.dc.html"] = {"x": 0, "y": 0, "w": mw, "h": mh, "title": "개요", "page": "overview", "is_interactive": True}
     order.append("Main.dc.html")
-    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels")}
+    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels"), **titles_of("wikiinput")}
     for f, pid, n, t, _ in FEATS:
         if not (ROOT / f).exists():
             continue
