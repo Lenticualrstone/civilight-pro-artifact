@@ -54,6 +54,21 @@
 맞지 않는 것
 - 홀로그램 발광(Dead Space), 반투명 유리(visionOS), 계속 흔들리는 대기 카메라 · 상시 센서 시차, 화려한 색 덩어리와 메뉴마다 다른 배치(P5). 금지 규칙에 걸리고 글쓰기 집중을 해친다.
 
+## 6. 서재 책상 화면 참고안 (2026-12-08, 사용자가 첫 시험 자리로 고름)
+
+| 참고안 | 무엇 | 우리에게 |
+| --- | --- | --- |
+| Papers, Please 모바일 이식 (Lucas Pope 개발 기록, 2022) | 책상 위에 서류를 끌어 놓는 게임. 휴대폰으로 옮길 때 **서류가 너무 작고 책상이 붐벼서**, 가독성과 펼쳐 놓을 자리가 근본적으로 부딪친다고 보고 가까이 보기는 넘기기(carousel), 빠른 이동은 꽂이(rack)로 바꿈 | **커버(좁은 화면)에서는 책상을 그대로 줄이지 말 것** — 겹쳐 넘기는 더미로. 넓은 화면에서만 책상 |
+| Cultist Simulator (Weather Factory, GDC 2019) | 탁자 위 카드가 게임 전체. 일부러 최소한의 UI, 탁자 자체가 몰입을 만듦. 붐비면 어수선해진다는 평 | 책상 위 물건 수를 적게(프로젝트 몇 개 + 이어 쓰기 하나) |
+| Paper by FiftyThree | 일지(journal)를 실시간 3D · 그림자로 그려 열고 닫음(OpenGL ES 2) | 「묶음을 집어 들어 펼침」 전환의 선례 |
+| iOS 7 Safari 탭 · Android 5 최근 앱 | 페이지 · 앱을 기울어진 카드 더미(롤로덱스)로, 카드마다 깊이 · 그림자, 넘기며 고름 | 커버 화면의 더미 넘기기 모양 |
+| Cover Flow (Apple, 2006~2018) | 표지를 소실점 원근으로 늘어놓고 넘김. 원근을 빼면 효과가 약해진다는 분석. 이후 평면 격자(앨범 벽 · 갤러리)로 대체됨 | 원근은 살리되, **결국 평면 목록이 더 오래 남았다** — 평면 보기를 늘 함께 둔다 |
+| Microsoft Courier (2009 콘셉트) | 두 화면 책 모양 기기, 일지 · 색인 카드 넘기기 | 펼침 화면 = 펼친 책상/일지 비유 |
+
+정리(추론): 넓은 화면 = 낮은 각도 책상 위 원고 묶음 몇 개, 좁은 화면 = 기울어진 더미 넘기기, 언제든 평면(위에서 본) 보기로 바꿀 수 있게. 깊이는 그림자 하나 + 겹침, 나뭇결 · 조명 · 반사 같은 질감은 쓰지 않는다.
+
+출처: https://dukope.com/devlogs/papers-please/mobile (개발자 기록) · https://www.gamedeveloper.com/design/why-the-i-cultist-simulator-i-devs-built-their-lovecraftian-game-on-a-house-of-cards (인터뷰) · https://gdcvault.com/play/1026512/-Cultist-Simulator-Designing-an (GDC) · https://en.wikipedia.org/wiki/FiftyThree · https://idsa.org/?p=6386 (디자인상 소개) · https://imore.com/ios-7-preview-safari-amps-search-tabs-sharing-reading-and-more · https://www.droid-life.com/2014/07/01/android-l-features-new-multi-tasking/ · https://en.wikipedia.org/wiki/Cover_Flow · https://learn.microsoft.com/en-us/archive/blogs/deviations/silverlight-and-cover-flow-part-ii · https://en.wikipedia.org/wiki/Microsoft_Courier · https://gizmodo.com/courier-user-interface-in-depth-5380626 — 모두 설명 · 원리만 참고, 그림 · 코드는 가져오지 않음.
+
 ## 출처
 
 | 출처 | 발행 | 성격 |
