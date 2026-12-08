@@ -7,7 +7,7 @@
 - 「이미지나 노드 같은 것들을 중간에 첨부(임베드)하는 게 사실상 불가능하게 설계되어 있다는 것도 문제」
 - 「본문과 섹션 제목은 하나의 섹션으로 묶여 있는 건가? 그 상태로 섹션 전체의 순서만 조정할 수 있는 거고?」
 - 범위: 「임베드까지 전부」
-참고안: research/wiki-blocks.md · 지금 모습: 시안 14 · 블록 동작 규칙: 시안 12 2차(가)
+참고안: research/wiki-blocks.md · 지금 모습: 시안 14 · 블록 동작 규칙: 시안 12 3차(꾹 누르기)
 실행: design/features 에서 `python3 gen/wikiblocks.py project`
 """
 import json
@@ -184,12 +184,14 @@ def doc_top(locked=False):
 
 
 def head_card():
-    """편집 모드의 머리 + 인포박스: 읽기 모양 그대로 접어 두고, 누르면 아래 시트에서 고친다."""
-    return (f'<div style="border: 1px solid var(--line); border-top: 2px solid var(--aGoldLine); border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; background: var(--surf)">'
-            f'<span style="width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font: 600 17px/1 {SERIF}">하</span>'
-            f'<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font: 700 17px/1.2 {SERIF}">하늬</b>'
-            f'<span style="font-size: 12px; color: var(--ink2)">견습 항해사 · 소속 등불조합 · 인포박스 3</span></span>'
-            f'<span style="font-size: 12px; font-weight: 600; color: var(--aVio); display: inline-flex; align-items: center; gap: 4px">{ic("edit", 16)}머리 · 인포박스</span></div>')
+    """열린 문서의 머리 + 인포박스: 읽는 모양 그대로(잠긴 문서와 같음). 이 둘레를 누르면 아래 시트에서 고친다."""
+    info = "".join(f'<div style="display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px"><span style="width: 44px; color: var(--ink2)">{k}</span><span>{v}</span></div>'
+                   for k, v in (("나이", "17"), ("배", "등대선 「여름별」"), ("고향", lk("북항"))))
+    return (f'<div style="display: flex; flex-direction: column; gap: 8px">'
+            f'<div style="display: flex; align-items: flex-end; gap: 8px"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font: 700 24px/1.25 {SERIF}">하늬</b>'
+            f'<span style="font-size: 14px; color: var(--ink2)">견습 항해사 · 소속 {lk("등불조합")}</span></span>'
+            f'<span style="flex: none; min-height: 32px; padding: 0 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line2); font-size: 12px; font-weight: 600; color: var(--ink2); display: inline-flex; align-items: center; gap: 4px">{ic("edit", 14)}머리 · 인포박스</span></div>'
+            f'<div style="border: 1px solid var(--line); border-top: 2px solid var(--aGoldLine); border-radius: 12px; padding: 2px 12px">{info}</div></div>')
 
 
 def h_block(no, t, level=1):
@@ -250,6 +252,63 @@ def e_note():
     return edit_screen(body, "각주", pop)
 
 
+# ───────── 2-1 · 커서 자리 ─────────
+def guide(y, label, side="right"):
+    return (f'<div aria-hidden="true" style="position: absolute; left: 8px; right: 8px; top: {y}px; z-index: 6; border-top: 1.5px dashed var(--aVio)">'
+            f'<span style="position: absolute; {side}: 0; top: -18px; font-size: 10px; font-weight: 700; color: var(--aVio); background: var(--bg); padding: 0 4px; border-radius: 4px">{label}</span></div>')
+
+
+def band(y1, y2):
+    return f'<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {y1}px; height: {y2 - y1}px; z-index: 0; background: var(--tVio); opacity: .45"></div>'
+
+
+GAP = '<div aria-hidden="true" style="flex: none; height: 22px"></div>'
+
+
+def c_band():
+    body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
+            + h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다. 열일곱 봄{caret()}', focus=True) + GAP)
+    return edit_screen(body, extra_top=band(84, 490) + guide(84, "위 한계 · 한 줄") + guide(490, "아래 한계 = 막대 위 한 줄"))
+
+
+def c_newline():
+    arrow = (f'<div aria-hidden="true" style="position: absolute; right: 12px; top: 430px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--aVio); background: var(--bg); border-radius: 6px; padding: 2px 4px; font-size: 10px; font-weight: 700">'
+             f'<span style="display: inline-flex; transform: rotate(-90deg)">{ic("chevr", 18)}</span>한 줄</div>')
+    body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
+            + h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다. 열일곱 봄,<br>{caret()}', focus=True) + GAP)
+    return edit_screen(body, extra_top=band(84, 490) + guide(490, "아래 한계") + arrow
+                       + note("줄을 바꿔 커서가 아래 한계를 넘을 때만, 넘은 만큼(한 줄) 문서가 올라간다. 같은 줄에서 글자를 치는 동안 · 한글을 조합하는 동안은 아무것도 움직이지 않는다.", 12))
+
+
+def c_popup():
+    sugg = "".join(
+        f'<div style="height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; {"background: var(--tVio);" if i == 0 else ""}">'
+        f'<span style="color: var(--ink2); display: inline-flex">{ic(icn, 18)}</span><b style="font-weight: 600">{t}</b><span style="font-size: 12px; color: var(--ink2)">{k}</span></div>'
+        for i, (icn, t, k) in enumerate((("pin", "북항", "장소"), ("flag", "북해 연합", "국가"), ("plus", "「북」 새 문서로", ""))))
+    pop = (f'<div style="flex: none; height: 158px; box-sizing: border-box; margin: 0 8px 6px; background: var(--surf); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.14), 0 0 0 1px var(--line); overflow: hidden">'
+           f'<div style="font-size: 11px; font-weight: 700; color: var(--ink2); padding: 8px 12px 2px">링크할 문서 · 「북」</div>{sugg}</div>')
+    body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
+            + h_block(2, "이야기") + p_block(f'<span style="background: var(--tVio); border-radius: 3px">[[북{caret()}</span>에서 자라 열넷에 {lk("등불조합")}에 들어갔다.', focus=True) + GAP)
+    return edit_screen(body, "링크", pop, extra_top=band(84, 326) + guide(326, "아래 한계 = 후보 칸 위 한 줄")
+                       + note("후보 칸은 높이가 정해져 있고(세 줄) 막대에 붙는다. 글자를 칠 때마다 후보가 바뀌어도 칸 높이 · 자리는 그대로라 커서도 문서도 흔들리지 않는다.", 640))
+
+
+CURSOR = [
+    ("한 곳에서만", "글쇠판 높이(IME 인셋)는 문서 화면 맨 바깥 한 곳에서만 받는다. 막대 · 후보 칸은 그 위에 붙고, 움직이는(스크롤) 것은 문서 하나뿐. 화면 밀기(adjustPan)와 섞지 않는다."),
+    ("띠 안에서는 가만히", "커서 줄이 위 한계와 아래 한계(막대 · 후보 칸 위 한 줄) 사이에 있으면 문서를 움직이지 않는다. 넘었을 때만 넘은 만큼 움직인다 — 가운데로 끌어오지 않는다."),
+    ("글쇠마다 다시 재지 않기", "글자 · 한글 조합이 바뀔 때마다가 아니라, 커서의 줄이 바뀌었을 때만 본다. 블록 높이가 늘면 아래로만 자란다."),
+    ("글쇠판이 다 올라온 뒤", "글쇠판이 열리고 닫히는 동안은 같이 움직이고(애니메이션 따라감), 다 열린 뒤 한 번만 커서 자리를 맞춘다. 제안 줄이 켜지고 꺼져 높이가 조금 바뀌어도, 커서가 띠 안이면 그대로."),
+    ("팝업은 커서가 아니라 막대에", "[[ 후보 · 각주 칸 · 콜아웃 종류 칸은 막대 바로 위, 높이 고정. 칸이 열리고 닫힐 때만 아래 한계가 바뀐다."),
+    ("시험할 것", "Gboard · 삼성 키보드(한글), 제안 줄 켜고 끄기, 떠 있는 글쇠판, 가로 화면, 접는 폰 펼침, 긴 문단 끝에서 줄 바꾸기, 맨 아래 블록, 후보 칸 열린 채 계속 치기. 「글쇠마다 커서 · 팝업이 위아래로 흔들림」이 다시 나오는지 화면 녹화로 확인."),
+]
+
+
+def cursor_table():
+    rows = "".join(f'<tr><td style="padding: 10px 12px; border-top: 1px solid var(--line); font-weight: 700; white-space: nowrap; vertical-align: top; width: 170px">{k}</td>'
+                   f'<td style="padding: 10px 12px; border-top: 1px solid var(--line); line-height: 1.6">{v}</td></tr>' for k, v in CURSOR)
+    return f'<table style="border-collapse: collapse; font-size: 14px; width: 100%; max-width: 1600px">{rows}</table>'
+
+
 # ───────── 3 · 블록 · 임베드 ─────────
 def block_sheet():
     def tile(icon, t, sub):
@@ -282,7 +341,7 @@ def img_block(edit=False):
 
 def b_image():
     body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.') + img_block(True))
-    return edit_screen(body, align="flex-start")
+    return edit_screen(body)
 
 
 def mini_map(w=346, h=170, focus="하늬"):
@@ -543,11 +602,17 @@ PARTS = [
      [("① 개요의 + · 인물", n_sheet_person), ("② 소속 고르기(국가 › 세력)", n_affil_open), ("③ 세력 분류 페이지의 + · 속한 국가", n_faction), ("④ 사용자 분류가 있을 때", n_more)]),
     ("2", "편집 — 읽는 모양 그대로, 글쇠판 위 도구 막대",
      "편집 모드를 따로 켜지 않는다. 문서는 처음부터 열린 상태(위 막대 자물쇠 열림)라 글을 누르면 그 자리에 바로 커서가 들어가고, 입력칸 더미로 바뀌지 않는다. 고쳐지는 것은 글만 — 이미지 · 블록 종류 바꾸기는 꾹 눌러 메뉴로(5). "
-     "자물쇠를 누르면 보기 모드(잠김): 눌러도 고쳐지지 않고 링크 · 각주만 열리며, 꾹 눌러 「이 블록 고치기」로만 고친다. 머리(프로필 · 제목 · 한 줄 설명 · 태그 · 소속)와 인포박스는 한 장의 카드로 접혀 「머리 · 인포박스」를 누르면 아래 시트에서 고친다. "
+     "자물쇠를 누르면 보기 모드(잠김): 눌러도 고쳐지지 않고 링크 · 각주만 열리며, 꾹 눌러 「이 블록 고치기」로만 고친다. 머리(프로필 · 제목 · 한 줄 설명 · 태그 · 소속)와 인포박스도 읽는 모양 그대로 보이고, 이 둘레나 「머리 · 인포박스」를 누르면 아래 시트에서 고친다(칸이 많아 제자리 입력은 하지 않음). "
      "글쇠판이 뜨면 그 바로 위에 도구 막대가 붙는다: 블록 넣기 · 링크 · 각주 · 바꾸기(문단 · 소제목 · 인용 · 콜아웃) · 글쇠판 내리기. 글자를 고르면 이 막대가 서식 막대로 바뀐다(4). 링크는 버튼 또는 [[를 치면 막대 위에 문서 후보가 뜨고(없으면 그 이름으로 새 문서), 편집 중에도 기호 대신 남보라 밑줄로 보인다. "
      "각주는 커서 자리에 번호를 넣고 막대 위 칸에서 바로 내용을 쓴다 — 맨 아래로 내려가지 않는다.",
-     "① 연필(편집 모드) 대신 자물쇠 — 열림이 기본, 잠그면 보기 모드, ② 머리 · 인포박스를 카드로 접고 시트에서 고치기, ③ 도구 막대 다섯(블록 · 링크 · 각주 · 바꾸기 · 내리기)과 순서, ④ [[ 자동 후보 + 「새 문서로 만들기」, ⑤ 각주를 그 자리에서 쓰기. 열린 문서에서 링크 글자를 누르면 커서가 들어가고 위에 작은 「열기」가 뜬다.",
+     "① 연필(편집 모드) 대신 자물쇠 — 열림이 기본, 잠그면 보기 모드, ② 머리 · 인포박스는 읽는 모양 그대로 두고 누르면 시트에서 고치기, ③ 도구 막대 다섯(블록 · 링크 · 각주 · 바꾸기 · 내리기)과 순서, ④ [[ 자동 후보 + 「새 문서로 만들기」, ⑤ 각주를 그 자리에서 쓰기. 열린 문서에서 링크 글자를 누르면 커서가 들어가고 위에 작은 「열기」가 뜬다.",
      [("① 문서 열기 → 글을 누름", e_first), ("② 링크 — [[ 또는 버튼", e_link), ("③ 각주 — 그 자리에서", e_note)]),
+    ("2-1", "커서 자리 — 글쇠판에 가리지 않게, 흔들리지 않게",
+     "사용자: 「입력하는 것에 따라 내가 어디 입력하고 있는지 알아야 하니 입력 커서의 높이와 키보드의 높이가 알맞게 조정되어야 하는데, 예전에 글쇠를 칠 때마다 커서 · 팝업 위치가 멋대로 위아래로 움직인 적이 있다. 조심스럽게」. "
+     "그래서 커서가 머물 수 있는 띠(옅은 보라)를 정하고, 띠 안에서는 문서를 움직이지 않는다. 넘었을 때만 넘은 만큼. 화면에 보이는 것은 없고 규칙만 — 아래 표가 앱에 넣을 때 지킬 것.",
+     "① 아래 한계 = 막대(또는 후보 칸) 위 한 줄, ② 넘을 때만 넘은 만큼 움직이기(가운데로 끌어오지 않음), ③ 후보 칸 높이 고정(세 줄)으로 흔들림 막기.",
+     [("① 커서가 머무는 띠", c_band), ("② 줄을 바꿔 한계를 넘으면 한 줄만", c_newline), ("③ 후보 칸이 열리면 한계도 위로", c_popup)],
+     cursor_table()),
     ("3", "블록 — 섹션 안에 이미지 · 노드를 끼워 넣기",
      "도구 막대의 「블록」(또는 블록을 꾹 › 아래에 블록 넣기)으로 커서 아래에 넣는다: 문단 · 섹션 제목 · 소제목 · 인용 · 콜아웃 · 이미지 · 노드(인용 · 콜아웃은 4). 시트는 글쇠판 자리에 열려 화면이 튀지 않는다. "
      "이미지는 자르기 뒤 캡션, 노드는 「이 문서 둘레」처럼 범위를 골라 관계도 한 부분을 창으로 보여 준다(누르면 노드 탭).",
@@ -570,13 +635,13 @@ PARTS = [
 
 def build():
     W = 1762
-    H = 6668  # 미리보기에서 잰 높이(6부 끝 6620 + 48)
+    H = 8010  # 미리보기에서 잰 높이(마지막 부분 끝 7962 + 48)
     body = f"""<div style="{{{{ vars }}}}; {PLAN_NA}; width: {W}px; min-height: {H}px; background: var(--bg); color: var(--ink); font-family: {SANS}">
 {toolstrip("라이트/다크를 바꿔 본다. 보라 테 = 지금 고치는 블록, 보라 막대 = 글쇠판 위 도구 막대에서 켜진 것. 확인해 주실 것은 보라 띠에.")}
 <div style="padding: 36px 48px 48px; display: flex; flex-direction: column; gap: 28px">
   <div><h1 style="margin: 0; font: 700 30px/1.25 {SERIF}">{TITLE}</h1>
   <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 1560px">사용자 2026-12-08 (시안 14를 보고): 「원래 긴 캡슐이 있었지 않나?」 · 「새 문서 팝업 모양이 왜 두 종류지? 일관성 있게 통일」 · 「위계 순서를 지정해 줬을 건데」 · 「각주는 툴바가 키보드 위에 붙어서 나타나는 형태로, 다른 입력 편의 기능도」 · 「이미지나 노드를 중간에 첨부(임베드)하는 게 사실상 불가능」 → 「임베드까지 전부」. 이어서 「굵게, 취소선, 기울기, 스포일러 처리 같은 것도 있어야 되는 거 아닌가? 인용/콜아웃 블록이나 그런 것도」 → 4부.
-  참고안 research/wiki-blocks.md. 블록 동작은 원고 블록(시안 12 2차 가)과 같게 맞췄다. 예시 문서는 「하늬」.</p></div>
+  참고안 research/wiki-blocks.md. 블록 동작(꾹 = 메뉴 · 끌기)은 원고 블록(시안 12 3차)과 같다. 예시 문서는 「하늬」.</p></div>
   {"".join(part(*p) for p in PARTS)}
   <section style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg)">
     <b style="font: 700 22px/1.3 {SERIF}">6 · 문서 구조 · 저장 형식에서 바뀌는 것</b>{model_table()}

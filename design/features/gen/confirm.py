@@ -274,7 +274,7 @@ def c_hold():
     blocks = blk(*BLOCKS[0], "tap") + lifted + blk(*BLOCKS[2], "tap") + blk(*BLOCKS[3], "tap")
     hint = (f'<div style="position: absolute; left: 16px; right: 16px; top: 64px; z-index: 3; font-size: 12px; line-height: 1.5; color: var(--ink2); background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px">'
             f'꾹 누르면 블록이 들리고(짧은 진동) 메뉴가 떠요. 손을 떼면 메뉴가 남고, 누른 채 움직이면 메뉴가 닫히며 끌기로 이어져요.</div>')
-    return editor(blocks, menu(BLOCK_MENU, "right: 14px; top: 392px") + hint)
+    return editor(blocks, menu(BLOCK_MENU, "right: 14px; top: 180px") + hint)
 
 
 def c_swipe():

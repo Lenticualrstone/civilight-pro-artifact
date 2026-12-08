@@ -30,10 +30,21 @@
 | 스포일러 `||글||`, 읽기에서 먹 막대 · 눌러 보기 | Discord 도움말: `||글||`로 가리고 누르면 보임, 모바일도 같은 표기 | Obsidian은 플러그인(inline spoilers)으로만 |
 | 콜아웃 = 종류 셋 + 접어 두기 | Obsidian 콜아웃: 종류 표식(`[!note]` 등, 종류마다 색 · 아이콘), `+`/`-`로 접기. Notion 콜아웃: 팁 · 주의 상자 | 종류를 열두 개에서 셋(메모 · 주의 · 미정)으로 줄임, 색은 선과 아이콘에만 |
 | 인용 = 왼쪽 선 + 출처 한 줄 | Notion 인용 블록, 마크다운 `>` | |
-| 밀기 빼고 꾹 누르기 | NN/g 「Contextual Swipe」: 밀기 동작은 잘 안 보이고 실수로 지우기 쉬움, 몸짓이 아닌 대안(꾹 누르기 메뉴 · 보이는 버튼)을 권함 | 사용자 지적과 같은 방향 |
+| 밀기 빼고 꾹 누르기 | NN/g 「Contextual Swipe」: 밀기 동작은 잘 안 보이고 실수로 지우기 쉬움. 꾹 누르기 메뉴를 대안으로 드는 것은 LogRocket 글 · 접근성 컨설턴트 글(검색 요약) | 사용자 지적과 같은 방향 |
 | 꾹 = 메뉴, 누른 채 움직이면 끌기 | Material(옛 m1/m2) 몸짓 안내: 꾹 눌러 들어 끌기로 순서 바꾸기. 안드로이드 런처의 아이콘 꾹 → 바로가기 메뉴, 움직이면 옮기기(흔한 방식, 공식 문서로는 확인 못 함) | 옛 Material 안내는 「꾹을 메뉴에 쓰지 말라」고도 함 → 두 동작을 한 몸짓에 겹친 것은 확인 대기 |
 | 연필(편집 모드) 대신 자물쇠(보기 모드) | Notion 「Lock page」: 켜면 실수로 고치지 않게 읽기 전용, 같은 메뉴로 끔. 모바일 페이지 메뉴에도 있음(도움말 검색 요약) | Notion은 ••• 메뉴 안, 이 시안은 위 막대에 바로 |
 | 가리기 · 풀기 확인 창, 버튼은 먹 | 지우기 확인(시안 12 · 15)과 같은 모양. 되돌릴 수 있는 일이라 빨강은 지우기에만 | |
+
+## 2-1. 커서 자리 (같은 날 사용자)
+
+「입력 커서의 높이와 키보드의 높이가 알맞게 조정되어야 하는데, 예전에 글쇠를 칠 때마다 입력 커서 · 팝업의 위치가 멋대로 위아래로 움직이는 현상까지」 → 시안 15 2-1부.
+
+| 확인한 것 | 출처 | 시안 규칙 |
+| --- | --- | --- |
+| Android 15(API 35)부터 화면 끝까지 그리기(edge-to-edge)가 기본, 그래도 `adjustResize`로 IME 인셋을 받아 패딩을 준다 | Android 개발자 문서 「Set up edge-to-edge」 | 인셋은 한 곳에서만 |
+| `WindowInsetsAnimationCompat`로 글쇠판이 올라오는 움직임에 맞춰 앱을 같이 움직일 수 있다(Android 11+) | Android 개발자 문서 「Control and animate the software keyboard」 | 글쇠판이 다 올라온 뒤 한 번만 커서 자리를 맞춤 |
+| `imePadding`을 트리 위쪽에 두면 앱 전체가 밀려 올라간다, `bringIntoView`는 글쇠판 애니메이션 중에 부르면 어긋나고 스크롤 부모가 여럿이면 문제 | Kotlin Slack 스레드들(개발자 경험담, 검색 요약) | 움직이는 것은 문서 하나, 애니메이션이 끝난 뒤 |
+| 커서가 글쇠마다 흔들리는 원인을 다룬 공식 문서는 **찾지 못함** | — | 원인 추정(조합 중 글자 바뀜마다 스크롤 · 팝업 높이 변화)에 맞춘 규칙. 앱에서 화면 녹화로 확인 |
 
 ## 3. 고르지 않은 것
 
@@ -59,6 +70,10 @@
 | https://obsidian.md/help/embeds | Obsidian | `![[ ]]` 임베드, 검색 요약만, 인용만 |
 | https://forum.obsidian.md/t/show-a-complete-preview-of-the-canvas-including-text-when-a-canvas-is-embedded-in-a-note/51614 | Obsidian 포럼 | 사용자 요청, 검색 요약만 |
 | https://www.github.com/vslinko/obsidian-outliner/discussions/438 | GitHub 토론 | 검색 결과 제목만 — 본문 확인 안 함 |
+| https://developer.android.com/develop/ui/compose/system/setup-e2e | Google | 검색 요약만, 문서 CC BY 4.0 · 코드 Apache 2.0 |
+| https://developer.android.com/develop/ui/views/layout/sw-keyboard | Google | 검색 요약만, 문서 CC BY 4.0 · 코드 Apache 2.0 |
+| https://slack-chats.kotlinlang.org/t/24789200/how-do-i-fix-a-textfield-above-the-ime-during-its-opening-an | Kotlin Slack(사용자 대화) | 검색 요약만 |
+| https://slack-chats.kotlinlang.org/t/10274420/i-m-a-little-confused-on-how-the-modifier-imepadding-is-supp | Kotlin Slack(사용자 대화) | 검색 요약만 |
 | https://obsidian.md/help/callouts | Obsidian | 콜아웃 종류 · 접기, 검색 요약만, 인용만 |
 | https://support.discord.com/hc/en-us/articles/360022320632 | Discord | 스포일러 `||`, 검색 요약만, 인용만 |
 | https://classroom-physicists.physics.mcgill.ca/documentation/notes/quick-guide-to-using-notion/styles-customization | McGill(제3자 안내서) | Notion 모바일 글자 골라 서식, 검색 요약만 |
