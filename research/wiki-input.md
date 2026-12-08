@@ -34,7 +34,7 @@
 | 위키백과 「VisualEditor on mobile / Toolbar refresh」(2019, 끝난 과제) | 작은 화면에서 도구 찾기 · 게시 방법 · 되돌리기 방법이 어려웠다는 문제 → 한 상태의 도구 막대로 모음. 시험에서 대부분 편집 도구를 쉽게 찾았고, 일부는 편집 모드와 읽기 모드를 헷갈렸다. 막대가 글쇠판 위에 있는지는 문서에 없음 | B · C · G |
 | 위키백과 안드로이드 앱(Phabricator 버그 보고) | 편집 도구 막대(내부 링크 · 틀 · 출처 · 링크 미리보기)가 글쇠판 위에 떠야 하는데 일부 기기에서 안 뜬다는 보고 — 막대가 글쇠판 위에 있다는 것만 확인 | B · D |
 | Obsidian 모바일 1.16.0 변경 기록(2026-12-02) | 「글쇠판 자리를 떠나지 않고」 서식 · 마크다운 블록을 고친다. 「Aa」에 제목 · 글자 서식 · 링크 · 각주 · 목록, 옆 버튼은 커서 이동 · 선택 · 줄 옮기기 판 | B · D · M |
-| Notion 단축키 문서 | `[[` + 문서 이름 = 링크, 그 문서 이름을 바꾸면 링크도 바뀜(데스크톱 기준, 모바일 같은지 확인 못 함) | C · E · J |
+| Notion 단축키 문서(블로그 사본으로 확인) | `[[` + 문서 이름 = 링크, 그 문서 이름을 바꾸면 링크도 바뀜(데스크톱 기준, 모바일 같은지 확인 못 함) | C · E · J |
 | Obsidian 포럼(사용자 보고 하나) | 이름을 바꾸면 링크를 고쳐 주는 기능이 iPad에서 두 번째부터 안 됐다는 보고 — 이름 따라가기는 꼼꼼한 시험 필요 | E |
 | 나무위키 | 공식 도움말에서 모바일 편집(미리보기 · 문단 편집) 방식을 **찾지 못함**. 미러에서 문단 문법(`== ==`, 문단 번호 ↔ 목차)만 | M |
 | Notion 모바일 `[[` | **찾지 못함** — 2021 릴리스 노트는 글쇠판 위 서식 막대를 다시 만들었다는 것만 | — |
@@ -44,10 +44,11 @@
 | 출처 | 발행 | 비고 |
 | --- | --- | --- |
 | https://www.mediawiki.org/wiki/VisualEditor_on_mobile/Toolbar_refresh | Wikimedia | 본문 읽음, CC BY-SA 4.0 |
-| https://phabricator.wikimedia.org/T392573 | Wikimedia | 검색 요약만 |
+| https://phabricator.wikimedia.org/T392573 | Wikimedia | 검색 결과 중 하나 — 버그 보고 내용이 이 과제인지 본문을 열어 확인하지 않음 |
 | https://www.mediawiki.org/wiki/Android_editing_features | Wikimedia | 검색 요약만, CC BY-SA 4.0 |
 | https://obsidian.md/changelog/2026-12-02-mobile-v1.16.0/ | Obsidian | 본문 읽음, 라이선스 표시 없음(© Obsidian), 인용만 |
 | https://forum.obsidian.md/t/internal-links-not-updating-after-renaming-files-on-ipad-no-sync-no-plugins/101595 | Obsidian 포럼 | 사용자 보고, 검색 요약만 |
-| https://www.notion.com/releases/2020-09-17 | Notion | 검색 요약만 |
+| https://cnblogs.com/vliamzh/p/17778776.html | 블로그(Notion 단축키 문서 사본) | `[[` 링크 · 이름 바꾸면 따라감 문구의 출처, 검색 요약만 |
+| https://www.notion.com/releases/2020-09-17 | Notion | 인라인 문서 링크 · 백링크, 검색 요약만 |
 | https://www.notion.com/releases/2021-07-14 | Notion | 검색 요약만 |
 | https://thewiki.kr/w/문단 | 나무위키 미러 | 검색 요약만, 참고만 |
