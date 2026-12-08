@@ -36,7 +36,7 @@
   },
   {
    "id": "theme",
-   "name": "5 · 설정 › 테마"
+   "name": "5 · 설정 › 테마 · 앱 아이콘"
   },
   {
    "id": "motion",
@@ -116,6 +116,14 @@
    "title": "과업 5 · 테마 바꾸기 (3번)",
    "page": "flow"
   },
+  "flow/Task6.dc.html": {
+   "x": 0,
+   "y": 8369,
+   "w": 2006,
+   "h": 957,
+   "title": "과업 6 · 앱 아이콘 바꾸기 (5번 · 앱이 닫힘)",
+   "page": "flow"
+  },
   "Main.dc.html": {
    "x": 0,
    "y": 0,
@@ -164,9 +172,9 @@
   "pages/Theme.dc.html": {
    "x": 0,
    "y": 0,
-   "w": 1832,
-   "h": 1406,
-   "title": "5 · 설정 › 테마 (컬러)",
+   "w": 4044,
+   "h": 1466,
+   "title": "5 · 설정 › 테마 · 앱 아이콘 (컬러)",
    "page": "theme",
    "is_interactive": true
   },
@@ -182,9 +190,9 @@
   "motion/Splash.dc.html": {
    "x": 0,
    "y": 0,
-   "w": 1340,
-   "h": 1300,
-   "title": "스플래시 · 푸른 불(점화 → 일렁임 → 섬광) / 크리스탈(펼쳐짐 → 반짝) → 서재",
+   "w": 2184,
+   "h": 2460,
+   "title": "스플래시 · 아이콘마다 8 · 정지 아이콘에서 이어받아 부분 하나가 한 번 → 서재",
    "page": "splash",
    "is_interactive": true
   },
@@ -207,6 +215,7 @@
   "flow/Task3.dc.html",
   "flow/Task4.dc.html",
   "flow/Task5.dc.html",
+  "flow/Task6.dc.html",
   "Main.dc.html",
   "pages/Home.dc.html",
   "pages/Editor.dc.html",

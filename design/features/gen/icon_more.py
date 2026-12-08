@@ -280,47 +280,57 @@ CORE_CUT = "M54.5 55C59 61 62 65 62 69.5A8 8 0 0 1 46 69.5C46 65 49.5 61 54.5 55
 NIB_FLAME = "M54 86L40.5 63.5C39 56.5 41.5 49.5 46 43.5C47.5 49 50 51.5 52 52.5C50.5 41.5 52 31.5 57 22C62.5 32 69.5 40.5 68.5 53.5C68 57.5 67.5 60.5 67.5 63.5Z"
 
 
-def slit(c, x_top, y_top, y_bot, r, color):
-    """펜촉 틈 + 숨구멍. 24px에서 남도록 틈 2.8dp, 구멍 지름 6.4dp(처음엔 1.8 / 4.8)."""
-    return (f'<rect x="{54 - 1.4}" y="{y_top}" width="2.8" height="{y_bot - y_top}" style="fill: {color}"></rect>'
-            f'<circle cx="54" cy="{y_top}" r="{r}" style="fill: {color}"></circle>')
+def G(a, key, inner, origin="50% 100%"):
+    """스플래시용 움직임 묶음. a(요소 키 → 애니메이션 style)가 없으면 그대로(아이콘 보드 출력은 바뀌지 않음)."""
+    if not a:
+        return inner
+    return f'<g style="transform-box: fill-box; transform-origin: {origin}; {a.get(key, "")}">{inner}</g>'
 
 
-def g2_nib(c, outer=V_OUT, shade=V_SHADE):
+def slit(c, x_top, y_top, y_bot, r, color, a=None):
+    """펜촉 틈 + 숨구멍. 24px에서 남도록 틈 2.8dp, 구멍 지름 6.4dp(처음엔 1.8 / 4.8). 스플래시: 숨구멍이 먼저, 틈은 위에서 아래로 그어짐."""
+    return (G(a, "hole", f'<circle cx="54" cy="{y_top}" r="{r}" style="fill: {color}"></circle>', "50% 50%")
+            + G(a, "slit", f'<rect x="{54 - 1.4}" y="{y_top}" width="2.8" height="{y_bot - y_top}" style="fill: {color}"></rect>', "50% 0%"))
+
+
+def g2_nib(c, a=None, outer=V_OUT, shade=V_SHADE):
     """불꽃 펜촉 (다듬음): 펜촉 구멍을 키우고 틈 · 숨구멍을 굵게."""
     f = m(c, outer)
-    out = path(FLAME, f)
+    fl = path(FLAME, f)
     if shade and not c.get("mono"):
-        out += path(FLAME_SHADE, shade)
-    out += path(NIB_CUT, m(c, c["bg"], True))
-    return out + slit(c, 54, 64, 82, 3.2, f)
+        fl += path(FLAME_SHADE, shade)
+    out = G(a, "flame", G(a, "flick", fl))
+    out += G(a, "cut", path(NIB_CUT, m(c, c["bg"], True)), "50% 100%")
+    return out + slit(c, 54, 64, 82, 3.2, f, a)
 
 
-def g2_nib_ink(c):
+def g2_nib_ink(c, a=None):
     """섞어 봄: 먹 바탕 한 색 + 불꽃 펜촉."""
-    return g2_nib(c, V_LIGHT, None)
+    return g2_nib(c, a, V_LIGHT, None)
 
 
-def g2_flame2(c):
-    return path(FLAME, m(c, V_DEEP)) + path(CORE_CUT, m(c, c["bg"], True))
+def g2_flame2(c, a=None, col=V_DEEP):
+    return G(a, "flame", G(a, "flick", path(FLAME, m(c, col)))) + G(a, "core", path(CORE_CUT, m(c, c["bg"], True)), "50% 100%")
 
 
-def g2_flame_ink(c):
-    return path(FLAME, m(c, V_LIGHT)) + path(CORE_CUT, m(c, c["bg"], True))
+def g2_flame_ink(c, a=None):
+    return g2_flame2(c, a, V_LIGHT)
 
 
-def g2_nib_flame(c, two_tone=True):
+def g2_nib_flame(c, a=None, two_tone=True):
     """펜촉 불꽃 (다듬음): 실루엣을 넓히고(어깨 27dp) 틈 · 숨구멍을 굵게."""
-    out = path(NIB_FLAME, m(c, V_OUT if two_tone else V_DEEP))
+    fl = path(NIB_FLAME, m(c, V_OUT if two_tone else V_DEEP))
+    nib = core = ""
     if two_tone and not c.get("mono"):
-        out += path("M54 86L40.5 63.5H67.5Z", V_DEEP)
-        out += path("M56 37C59.5 44 63 48.5 63 54.5A7 7 0 0 1 49 54.5C49 48.5 52.5 44 56 37Z", BLUE)
-    return out + slit(c, 54, 69, 86, 3, m(c, c["bg"], True))
+        nib = path("M54 86L40.5 63.5H67.5Z", V_DEEP)
+        core = path("M56 37C59.5 44 63 48.5 63 54.5A7 7 0 0 1 49 54.5C49 48.5 52.5 44 56 37Z", BLUE)
+    out = G(a, "flame", G(a, "flick", fl + G(a, "core", core))) + G(a, "nib", nib, "50% 100%")
+    return out + slit(c, 54, 69, 86, 3, m(c, c["bg"], True), a)
 
 
-def g2_nib_flame_mono(c):
+def g2_nib_flame_mono(c, a=None):
     """섞어 봄: 두 색 펜촉 불꽃 — 실루엣 하나 + 바탕색 틈."""
-    return g2_nib_flame(c, False)
+    return g2_nib_flame(c, a, False)
 
 
 BOOK_L = "M27 61C36 58.5 46 60.5 52 66V81C46 75.5 36 73.5 27 76Z"
@@ -329,18 +339,18 @@ BOOK_FLAME = "M54 21C59 30 68 37.5 68 48.5C68 57.5 61.5 63.5 54 63.5C46.5 63.5 4
 BOOK_CORE = "M54.5 41.5C58 46.5 61 50 61 54A6.5 6.5 0 0 1 48 54C48 50 51 46.5 54.5 41.5Z"
 
 
-def g2_book(c, page_l=INK, page_r="#3A3A3A", flame=V_OUT, core=BLUE):
+def g2_book(c, a=None, page_l=INK, page_r="#3A3A3A", flame=V_OUT, core=BLUE):
     """책에서 오르는 불 (다듬음): 책장을 휘게(펼친 원고), 불꽃을 키워 위쪽 무게를 불꽃에. 책 · 학습 아이콘과 덜 닮게."""
-    out = path(BOOK_L, m(c, page_l)) + path(BOOK_R, m(c, page_r))
-    out += path(BOOK_FLAME, m(c, flame))
-    out += path(BOOK_CORE, m(c, c["bg"], True) if c.get("mono") or core is None else core)
+    out = G(a, "pageL", path(BOOK_L, m(c, page_l)), "100% 50%") + G(a, "pageR", path(BOOK_R, m(c, page_r)), "0% 50%")
+    cr = path(BOOK_CORE, m(c, c["bg"], True) if c.get("mono") or core is None else core)
+    out += G(a, "flame", G(a, "flick", path(BOOK_FLAME, m(c, flame)) + G(a, "core", cr)))
     # 책장 아래 모서리가 안전 영역(지름 66dp 원) 밖으로 나가 원 마스크에서 잘려서 가운데 기준 88%로 줄임
     return f'<g transform="translate(54 54) scale(.88) translate(-54 -54)">{out}</g>'
 
 
-def g2_book_ink(c):
+def g2_book_ink(c, a=None):
     """섞어 봄: 먹 바탕 · 옅은 책장 · 한 색 불꽃(심지는 바탕색으로 뚫음)."""
-    return g2_book(c, "#E6E3EF", "#C9C4D8", V_LIGHT, None)
+    return g2_book(c, a, "#E6E3EF", "#C9C4D8", V_LIGHT, None)
 
 
 SHORTLIST = [

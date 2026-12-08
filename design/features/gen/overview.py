@@ -15,7 +15,7 @@ FEATS = [
     ("pages/Editor.dc.html", "editor", "2", "원고 · 채팅형 에디터", "장 목록, 대사·지침·장면 블록, 모드별 입력란(화자 프로필·첨부·넓게)"),
     ("pages/Nodes.dc.html", "nodes", "3", "노드", "화면보다 큰 캔버스, 노드 고르기·선 잇기·관계 이름"),
     ("pages/Wiki.dc.html", "wiki", "4", "위키", "찾기·분류 칩·카드 목록 → 세부(인포박스·번호 섹션·관계)"),
-    ("pages/Theme.dc.html", "theme", "5", "설정 › 테마", "밝기, 테마 카드(고르는 즉시 바뀜), 파일에서 테마 불러오기"),
+    ("pages/Theme.dc.html", "theme", "5", "설정 › 테마 · 앱 아이콘", "밝기, 테마 카드(고르는 즉시 바뀜), 파일에서 테마 불러오기, 앱 아이콘 8개 격자 · 바꾸기 확인"),
     ("motion/Transitions.dc.html", "motion", "6", "화면 전환 · 모션", "화면 이동·시트·팝오버·내용 교체의 시간과 곡선, 동작 줄이기"),
     ("motion/Splash.dc.html", "splash", "7", "스플래시 · 앱 시작", "앱을 열 때 한 번, 짧게 · 반복 없음"),
     ("motion/Icon.dc.html", "icon", "8", "앱 아이콘", "적응형 아이콘(배경·전경·단색) 후보"),
@@ -75,7 +75,7 @@ def build_canvas():
     if (ROOT / "flow" / "Structure.dc.html").exists():
         pages.append({"id": "flow", "name": "★ 화면 구조 · 과업 흐름 (단색)"})
         y = 0
-        for name in ["Structure", "Screens", "Composer", "Task1", "Task2", "Task3", "Task4", "Task5"]:
+        for name in ["Structure", "Screens", "Composer", "Task1", "Task2", "Task3", "Task4", "Task5", "Task6"]:
             k = f"flow/{name}.dc.html"
             fw, fh = preview_size(ROOT / k)
             boards[k] = {"x": 0, "y": y, "w": fw, "h": fh, "title": flow_t.get(k, name), "page": "flow"}

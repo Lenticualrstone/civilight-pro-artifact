@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import flow as F  # noqa: E402
+import appicon as A  # noqa: E402
 from flow import (S, screen, topbar, scroll, card, row, btn, fab, seg, sheet, field, cell, section, avatar, block, composer,  # noqa: E402
                   doc_row, mono, wcard, find_box, cat_menu, add_sheet, new_doc_sheet, drawer, toast, node_html, overview_head)
 from lib import page, toolstrip, ic, SANS, SERIF, write  # noqa: E402
@@ -126,7 +127,7 @@ def scr_wiki_wide():
 
 
 def scr_theme_wide():
-    t = F.scr_theme()
+    t = F.scr_theme(color=True)
     inner = t[t.index('<div style="flex: 1; min-height: 0; overflow: hidden;'):t.rindex('</div>')]
     s_ = F.scr_settings()
     rows = s_[s_.index('<div style="flex: 1; min-height: 0; overflow: hidden;'):s_.rindex('</div>')]
@@ -250,17 +251,38 @@ def page_wiki():
     return board("pages/Wiki.dc.html", "4 · 위키", "분류별 카드 목록과 세부 문서. 인포박스는 일반 면(띠 아님). 관계는 이름이 보이는 행으로.", comps, cols, "라이트/다크를 바꿔 본다.")
 
 
+def scr_app_icon_wide(sel=A.DEFAULT):
+    """펼친 화면: 왼쪽 설정 목록, 오른쪽 앱 아이콘 격자 4열(8개 = 두 줄)."""
+    s_ = F.scr_settings()
+    rows = s_[s_.index('<div style="flex: 1; min-height: 0; overflow: hidden;'):s_.rindex('</div>')]
+    left = f'<div style="width: 300px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column">{topbar("설정", back="서재")}{rows}</div>'
+    right = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">{topbar("앱 아이콘", back="테마")}'
+             + scroll(A.picker_body(sel, 4), "4px 24px 24px", 18) + '</div>')
+    return screen(left + right, 880, 800, 24, "row")
+
+
 def page_theme():
-    comps = [C(specimen("밝기", f'<div style="width: 300px">{seg(["라이트", "다크", "시스템"], "시스템", h=40)}</div>', 300), 300, 90),
-             C(specimen("설정 행", f'<div style="width: 300px">{row("테마", "라일락 레이븐 · 시스템 밝기 따름", "palette")}</div>', 300), 300, 90)]
+    pick = A.ICONS[3]
+    comps = [C(specimen("밝기", f'<div style="width: 300px">{seg(["라이트", "다크", "시스템"], "시스템", h=40)}</div>', 300), 300, 150),
+             C(specimen("설정 행", f'<div style="width: 300px">{row("테마", "라일락 레이븐 · 시스템 밝기 따름", "palette")}</div>', 300), 300, 150),
+             C(specimen("앱 아이콘 행", f'<div style="width: 320px">{A.theme_row()}</div>', 320, "오른쪽에 지금 아이콘(DuckDuckGo)"), 320, 150),
+             C(specimen("격자 칸 · 지금 / 다른 것", f'<div style="display: flex; gap: 6px; width: 240px">{A.cell(A.ICONS[0], True)}{A.cell(pick, False)}</div>', 240,
+                        "고른 것 = 바이올렛 바깥 테 · 이름 굵게"), 240, 150)]
     cols = [cover("설정", "서재 ⚙ · 사이드 패널 아래", F.scr_settings()),
-            cover("테마", "밝기 · 테마 카드(고른 것 = 바이올렛 테) · 파일에서 불러오기", F.scr_theme()),
-            widecol("설정 · 펼친 화면", "목록과 내용을 나란히", scr_theme_wide())]
-    return board("pages/Theme.dc.html", "5 · 설정 › 테마", "테마는 데이터 파일로 늘린다(실행 코드 없음). 밝기는 라이트·다크·시스템.", comps, cols, "라이트/다크를 바꿔 본다.")
+            cover("테마", "밝기 · 테마 카드(고른 것 = 바이올렛 테) · 파일에서 불러오기 · 맨 아래 앱 아이콘", F.scr_theme(color=True)),
+            cover("앱 아이콘", "안내 한 줄 · 8개 격자 3열 · 첫 칸 = 기본", F.scr_app_icon(color=True)),
+            cover("바꾸기 확인", "시작 화면 미리보기 · 앱이 닫힌다고 알림", F.scr_app_icon(color=True, overlay=A.confirm_dialog(pick))),
+            cover("바꾸지 못했을 때", "아래 알림 · 다시 시도", F.scr_app_icon(color=True, overlay=A.fail_snackbar())),
+            widecol("설정 · 펼친 화면", "목록과 내용을 나란히", scr_theme_wide()),
+            widecol("앱 아이콘 · 펼친 화면", "격자 4열 · 두 줄", scr_app_icon_wide())]
+    return board("pages/Theme.dc.html", "5 · 설정 › 테마 · 앱 아이콘",
+                 "테마는 데이터 파일로 늘린다(실행 코드 없음). 밝기는 라이트·다크·시스템. 앱 아이콘은 앱에 미리 넣은 8개 중 하나(플러그인 불가) — 참고안: 설정 행에 지금 아이콘(DuckDuckGo) · 별도 화면 격자 · 바깥 테 · 확인 대화상자(Signal · DuckDuckGo · Firefox), 근거 research/app-icon-picker.md. "
+                 "첫 칸(기본 아이콘)은 아직 정하지 않아 불꽃 펜촉으로 가정. 아이콘 색은 테마를 따르지 않는 고정 그림.",
+                 comps, cols, "라이트/다크를 바꿔 본다. 시작 화면 움직임은 7 · 스플래시 보드에서 재생.")
 
 
 TITLES = {"pages/Home.dc.html": "1 · 서재 · 개요 · 분류 (컬러)", "pages/Editor.dc.html": "2 · 원고 · 에디터 (컬러)",
-          "pages/Nodes.dc.html": "3 · 노드 (컬러)", "pages/Wiki.dc.html": "4 · 위키 (컬러)", "pages/Theme.dc.html": "5 · 설정 › 테마 (컬러)"}
+          "pages/Nodes.dc.html": "3 · 노드 (컬러)", "pages/Wiki.dc.html": "4 · 위키 (컬러)", "pages/Theme.dc.html": "5 · 설정 › 테마 · 앱 아이콘 (컬러)"}
 
 if __name__ == "__main__":
     sizes = dict(f() for f in (page_home, page_editor, page_map, page_wiki, page_theme))

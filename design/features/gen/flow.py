@@ -9,6 +9,7 @@ import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import ic, IC, SANS, SERIF, FONT_LINK, write
+import appicon as A
 
 IC.setdefault("clip", '<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3l7.5-7.5"/>')
 IC.setdefault("flag", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>')
@@ -540,7 +541,7 @@ def scr_settings(s=S()):
     return screen(topbar("설정", back="서재") + scroll(f"<div>{rows}</div>"))
 
 
-def scr_theme(s=S()):
+def scr_theme(s=S(), color=False, app_icon=None):
     # 견본 색은 테마마다 --sw<키>* 변수(컬러 보드에서 채움). 없으면 단색 보드처럼 회색.
     tcard = lambda n, sub, on, k: (f'<button type="button" aria-pressed="{"true" if on else "false"}" style="border: {"2px solid var(--focus)" if on else "1px solid var(--line)"}; border-radius: 16px; background: var(--surf); padding: 10px; display: flex; flex-direction: column; gap: 8px; text-align: left">'
                                    f'<span style="height: 64px; border-radius: 10px; background: var(--sw{k}Bg, var(--sc)); border: 1px solid var(--line); display: flex; align-items: flex-end; gap: 6px; padding: 6px; box-sizing: border-box">'
@@ -552,8 +553,15 @@ def scr_theme(s=S()):
             + scroll(section("밝기", seg(["라이트", "다크", "시스템"], "시스템", s, "mode-", h=40))
                      + section("테마", f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">{cards}</div>')
                      + btn("파일에서 테마 불러오기", "secondary", "down")
-                     + '<span style="font-size: 12px; color: var(--ink2)">고르는 즉시 바뀌어요. 저장 버튼은 없어요.</span>'))
+                     + '<span style="font-size: 12px; color: var(--ink2)">고르는 즉시 바뀌어요. 저장 버튼은 없어요.</span>'
+                     + f'<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 4px">{s.H("row-앱 아이콘", A.theme_row(color, app_icon or A.DEFAULT), 12)}</div>'))
     return screen(body)
+
+
+def scr_app_icon(s=S(), color=False, sel=None, hl=None, overlay=""):
+    """설정 › 테마 › 앱 아이콘: 안내 한 줄 + 8개 격자(커버 3열). 누르면 확인 대화상자."""
+    body = topbar("앱 아이콘", back="테마") + scroll(A.picker_body(sel or A.DEFAULT, 3, s, hl, color), gap=16)
+    return screen(body + overlay)
 
 
 def scr_overview_wide():
@@ -728,7 +736,7 @@ def ia_board():
     {down}
     {sub("설정", "테마 · 글꼴 · 앱 정보 (서재 ⚙ · 사이드 패널 아래)", 260)}
     {down}
-    {sub("테마", "밝기(라이트·다크·시스템) · 테마 카드 · 파일에서 불러오기", 260)}
+    {sub("테마", "밝기(라이트·다크·시스템) · 테마 카드 · 파일에서 불러오기 · 앱 아이콘 › 8개 격자", 260)}
   </div>
   {arrow("프로젝트를<br>누르면")}
   <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1.5px dashed var(--line2); border-radius: 24px">
@@ -800,6 +808,20 @@ def tasks():
                            ("밝기 「다크」 또는 테마 카드", scr_theme(S("mode-다크", 3)))],
                           ["프로젝트 안에서는 사이드 패널 아래 「설정」.",
                            "고르는 즉시 바뀌고, 저장 버튼은 없다. 테마 팩은 「파일에서 테마 불러오기」."]))
+    pick = A.ICONS[3]
+    out.append(task_board("flow/Task6.dc.html", 6, "앱 아이콘 바꾸기",
+                          "설정에서 앱 아이콘을 「" + pick["name"] + "」" + A.ro(pick["name"])[len(pick["name"]):] + " 바꾸기. 시작 화면(스플래시)도 그 아이콘의 것으로 바뀐다.",
+                          ("누르기 5번", "앱이 닫힘 → 다시 열기"),
+                          [("서재 오른쪽 위 설정", scr_library(S("settings", 1))),
+                           ("「테마」", scr_settings(S("row-테마", 2))),
+                           ("맨 아래 「앱 아이콘」 행", scr_theme(S("row-앱 아이콘", 3))),
+                           ("바꿀 아이콘", scr_app_icon(S("icon-" + pick["id"], 4), hl=pick["id"])),
+                           ("확인 「아이콘 바꾸기」", scr_app_icon(overlay=A.confirm_dialog(pick, S("apply", 5), False))),
+                           (None, screen(A.next_launch(pick, False)))],
+                          ["참고안(research/app-icon-picker.md): 설정 행에 지금 아이콘(DuckDuckGo) · 별도 화면 격자 · 바깥 테 · 확인 대화상자(Signal · DuckDuckGo · Firefox). 기본 아이콘은 첫 칸, 배지 없음.",
+                           "확인을 받는 까닭: 지금 쓰는 아이콘 진입점을 끄면 시스템이 앱 화면을 닫는다(AOSP 코드). 「앱이 닫혀요」를 미리 알린다.",
+                           "홈 화면 반영은 1초 이상 걸릴 수 있다. 바꾸지 못하면 아래에 「아이콘을 바꾸지 못했어요 · 다시 시도」.",
+                           "흐름 보드는 단색이라 아이콘도 한 색(테마 아이콘처럼)으로 보인다. 색은 5 · 설정 › 테마 페이지."]))
     return out
 
 
@@ -812,6 +834,7 @@ TITLES = {
     "flow/Task3.dc.html": "과업 3 · 쓰다가 설정 찾아보기 (3번 + 뒤로)",
     "flow/Task4.dc.html": "과업 4 · 관계 잇기 (6번)",
     "flow/Task5.dc.html": "과업 5 · 테마 바꾸기 (3번)",
+    "flow/Task6.dc.html": "과업 6 · 앱 아이콘 바꾸기 (5번 · 앱이 닫힘)",
 }
 
 if __name__ == "__main__":
