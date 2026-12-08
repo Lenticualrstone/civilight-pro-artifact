@@ -40,7 +40,7 @@ EZ = {"std": "cubic-bezier(.2,0,0,1)",        # standard (M3 웹 토큰에서는
       "emAcc": "cubic-bezier(.3,0,.8,.15)",   # emphasized-accelerate (나감)
       "lin": "linear"}                        # 디더 단계 넘김(단계가 고르게)
 EZ_NAME = {"std": "표준", "dec": "표준 감속", "acc": "표준 가속", "emDec": "강조 감속", "emAcc": "강조 가속", "lin": "선형"}
-DUR = {"pop": .16, "sheet": .2, "screen": .22, "swap": .2, "block": .2, "moment": .9, "morph": .26, "size": .24, "dither": .22, "spark": .4}
+DUR = {"pop": .16, "sheet": .2, "screen": .22, "swap": .2, "block": .2, "moment": .9, "morph": .26, "size": .24, "dither": .22}
 TOKENS = [  # (무엇, 시간 키, 곡선, 움직임, 쓰는 곳)
     ("팝오버", "pop", "emDec / emAcc", "누른 자리(왼쪽 아래)에서 커짐 · 그 자리로 작아짐", "화자 목록·메뉴"),
     ("사이드 패널", "sheet", "emDec / emAcc", "옆에서 밀어 넣기 · 들어옴 감속 · 나감 가속", "≡ 패널 · 뒤 어둡게 (채택)"),
@@ -49,8 +49,7 @@ TOKENS = [  # (무엇, 시간 키, 곡선, 움직임, 쓰는 곳)
     ("블록 보내기", "block", "emDec", "14px 올라옴 · 위 블록 밀림", "에디터"),
     ("기준점 확장", "morph", "emDec / emAcc", "누른 것의 모양에서 펼쳐짐 · 닫으면 그 자리로", "+ → 새 문서 시트 (채택) · 카드 → 세부"),
     ("크기 변화", "size", "std", "높이·너비가 부드럽게 늘고 줄기", "시트 칸 추가 · 입력란 넓어짐"),
-    ("가운데로 축소", "sheet", "std", "왼쪽 버튼이 제자리 가운데로 작아지고 입력란이 0.06초 뒤 그 밑으로 넓어짐(0.24초)", "장면 모드로 들고 날 때"),
-    ("반짝 (실험)", "spark", "dec", "작아진 자리에서 작은 별 하나가 한 번 돌며 사라짐", "위 축소 끝 · 채택하면 순간 효과 셋째"),
+    ("가운데로 축소", "sheet", "std", "왼쪽 버튼이 제자리 가운데로 작아지고 입력란이 0.06초 뒤 그 밑으로 넓어짐(0.24초)", "장면 모드로 들고 날 때 (채택)"),
     ("화자 전환 링", "moment", "dec", "링 한 번 퍼짐", "순간 효과 ①"),
     ("저장 빛", "moment", "std", "빛 한 번 지나감", "순간 효과 ②"),
 ]
@@ -96,7 +95,6 @@ MOTION_CSS = """@keyframes mvIn{from{opacity:0}to{opacity:1}}
 @keyframes mvExpandW2{from{width:0;margin-right:-8px}to{width:44px;margin-right:0}}
 @keyframes mvShrinkC{0%{transform:scale(1);opacity:1}85%{opacity:1}100%{transform:scale(0);opacity:0}}
 @keyframes mvGrowC{0%{transform:scale(0);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
-@keyframes mvSpark{0%{opacity:0;transform:scale(0) rotate(0deg)}35%{opacity:1;transform:scale(1) rotate(30deg)}100%{opacity:0;transform:scale(.3) rotate(80deg)}}
 @keyframes mvNoteToScene{from{border-radius:14px}to{border-radius:4px}}
 @keyframes mvSceneToNote{from{border-radius:4px}to{border-radius:14px}}
 @keyframes mvIgnite{0%{transform:scale(.2,0)}100%{transform:none}}
@@ -328,7 +326,7 @@ def transitions_board():
                  + sc_if("sz.place", layer(sp_place, "", 4), True) + sc_if("sz.person", layer(sp_person, "", 4)))
 
     # 13 입력란 넓어짐 (사용자 2026-12-08): 장면 모드로 들고 날 때 왼쪽 버튼(프로필 · 첨부)이 제자리 가운데로 작아지고, 입력란이 그 밑으로 넓어진다.
-    #   디더 안(가·나)은 사용자가 되돌림. 기존(투명도) / 다 가운데로 축소 / 라 축소 + 반짝(실험).
+    #   디더 안(가·나)은 사용자가 되돌림. 세 안(기존 투명도 / 다 / 라 + 반짝) 가운데 「다」 채택(사용자 2026-12-08), 나머지는 뺌.
     #   버튼은 자리(44px 칸) 안에 절대 위치로 두어, 칸이 줄어도 버튼 중심은 움직이지 않는다(입력란이 그 밑으로 들어옴).
     #   순서: 대사 → 장면 → 지침 → 장면 → 대사 (프로필과 첨부 둘 다 본다). 끝 모습은 정적 스타일로도 적어 둔다.
     def left_btn(mode):
@@ -339,27 +337,20 @@ def transitions_board():
     c_note, att = left_btn("지침")
     row_open = '<div style="display: flex; gap: 8px; align-items: center">'
     box = '<div style="flex: 1; min-height: 44px; '
-    STAR = ('<svg aria-hidden="true" width="14" height="14" viewBox="-7 -7 14 14" style="display: block">'
-            '<path d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" style="fill: var(--act)"></path></svg>')
     def slot(inner, v, kind, static_w, static_b, extra=""):
         return (f'<div aria-hidden="{"true" if kind == "shrink" else "false"}" style="position: relative; flex: none; width: {static_w}; height: 44px; {"margin-right: -8px; " if kind == "shrink" else ""}{H(f"cw.{v}W{kind}")}">'
                 f'<span style="position: absolute; left: 0; top: 0; z-index: 2; display: inline-flex; transform-origin: 50% 50%; {static_b}{H(f"cw.{v}B{kind}")}">{inner}</span>{extra}</div>')
     def cw_frame(v):
-        spark = (f'<span aria-hidden="true" style="position: absolute; left: 15px; top: 15px; z-index: 3; display: block; pointer-events: none; opacity: 0; {H("cw.spark")}">{STAR}</span>'
-                 if v == "spark" else "")
         ghost = sc_if("cw.fromLine", spk) + sc_if("cw.fromNote", att)
-        hidden_b = "opacity: 0; " if v == "fade" else "transform: scale(0); opacity: 0; "
+        hidden_b = "transform: scale(0); opacity: 0; "
         cs = composer(S(), "", "하늬", mode="장면")
-        cs = must(cs, row_open, row_open + slot(ghost, v, "shrink", "0", hidden_b, spark))
+        cs = must(cs, row_open, row_open + slot(ghost, v, "shrink", "0", hidden_b))
         cs = must(cs, box, box + H("cw.boxS") + " ")
         cl = must(must(c_line, spk, slot(spk, v, "grow", "44px", "")), box, box + H("cw.boxL") + " ")
         cn = must(must(c_note, att, slot(att, v, "grow", "44px", "")), box, box + H("cw.boxN") + " ")
         return frame(sc_if("cw.line", layer(must(ed, base_comp, cl)), True) + sc_if("cw.note", layer(must(ed, base_comp, cn)))
                      + sc_if("cw.scene", layer(must(ed, base_comp, cs))))
-    cw_lab = (("fade", "기존 · 투명도로 사라짐"), ("shrink", "다 · 가운데로 작아짐"), ("spark", "라 · 작아진 뒤 반짝 (실험)"))
-    f_cw = ('<div style="display: flex; gap: 24px">' + "".join(
-        f'<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px">{lb}</b>{cw_frame(v)}</div>' for v, lb in cw_lab) + '</div>')
-    CW_W = 382 * 3 + 24 * 2
+    f_cw = cw_frame("shrink")
 
     S_ = lambda k, c: f"{sec(k)} · {EZ_NAME[c]} {bez(c)}"
     cards = [
@@ -375,9 +366,9 @@ def transitions_board():
          "위키 「유리등」 카드가 그 자리에서 세부 화면으로 커진다. 뒤로 하면 카드 자리로 줄어든다.", "ctPlay", "ct.step", f_ct),
         ("시트 높이 · 부드러운 확장", f"{S_('size', 'std')}",
          "분류를 장소 → 인물로 바꾸면 「소속」 칸이 생기며 시트가 부드럽게 늘고, 되돌리면 줄어든다.", "szPlay", "sz.step", f_sz),
-        ("입력란 넓어짐 · 장면 모드 · 가운데로 축소", f"버튼 {sec('sheet')} {EZ_NAME['std']} · 너비 {S_('size', 'std')} · 반짝 {sec('spark')} {EZ_NAME['dec']} (실험)",
+        ("입력란 넓어짐 · 장면 모드 · 가운데로 축소 (채택)", f"버튼 {sec('sheet')} {EZ_NAME['std']} · 너비 {S_('size', 'std')}",
          "장면을 고르면 왼쪽 버튼(대사 = 프로필, 지침 = 첨부)이 제자리 가운데로 작아지고 입력란이 그 밑으로 넓어진다. 장면에서 나오면 거꾸로. 대사 → 장면 → 지침 → 장면 → 대사.",
-         "cwPlay", "cw.step", f_cw, CW_W, (("cwSlowPlay", "느리게 ×5"),)),
+         "cwPlay", "cw.step", f_cw, 382, (("cwSlowPlay", "느리게 ×5"),)),
     ]
     html_cards = [demo_card(*c) for c in cards]
     gap = 40
@@ -385,7 +376,7 @@ def transitions_board():
     tok_w = row2_w - (382 * 4 + gap * 4)
     sub = (f'<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 24px">'
            f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">부드러운 확장 · 장면 모드 입력란</h2>'
-           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">디더는 쓰지 않는다(일반 페이드 채택, 입력란 디더 안도 되돌림). 반짝은 실험 — 채택하면 순간 효과가 셋이 된다. 열기와 닫기를 짝으로 보여 준다. '
+           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">디더는 쓰지 않는다(일반 페이드 채택, 입력란 디더 안도 되돌림). 입력란은 「다 · 가운데로 작아짐」 채택(2026-12-08) — 기존 투명도 안과 반짝 실험안은 뺐다. 열기와 닫기를 짝으로 보여 준다. '
            f'동작 줄이기면 모두 바로 바뀐다(디더·확장 없이).</p></div>')
     row = lambda items: f'<div style="display: flex; gap: {gap}px; align-items: flex-start">{"".join(items)}</div>'
     W = 48 * 2 + row2_w
@@ -451,11 +442,10 @@ def transitions_board():
       fromLine: s.cwPrev === 'line', fromNote: s.cwPrev === 'note',
       boxS: toS ? an(T(s.cwPrev === 'note' ? 'mvNoteToScene' : 'mvToScene', DUR.size, EZ.std)) : '',
       boxL: fromS && s.cw === 'line' ? an(T('mvToLine', DUR.size, EZ.std)) : '',
-      boxN: fromS && s.cw === 'note' ? an(T('mvSceneToNote', DUR.size, EZ.std)) : '',
-      spark: toS ? an(T('mvSpark', DUR.spark, EZ.dec, .14)) : '' }};
-    ['fade', 'shrink', 'spark'].forEach((v) => {{
-      const sh = v === 'fade' ? T('mvOut', DUR.pop, EZ.std) : T('mvShrinkC', DUR.sheet, EZ.std);
-      const gr = v === 'fade' ? T('mvIn', DUR.pop, EZ.std, .08) : T('mvGrowC', DUR.sheet, EZ.std, .06);
+      boxN: fromS && s.cw === 'note' ? an(T('mvSceneToNote', DUR.size, EZ.std)) : '' }};
+    ['shrink'].forEach((v) => {{
+      const sh = T('mvShrinkC', DUR.sheet, EZ.std);
+      const gr = T('mvGrowC', DUR.sheet, EZ.std, .06);
       cw[v + 'Wshrink'] = toS ? an(T('mvCollapseW2', DUR.size, EZ.std, .06)) : '';
       cw[v + 'Bshrink'] = toS ? an(sh) : '';
       cw[v + 'Wgrow'] = fromS ? an(T('mvExpandW2', DUR.size, EZ.std)) : '';
