@@ -40,7 +40,7 @@ EZ = {"std": "cubic-bezier(.2,0,0,1)",        # standard (M3 웹 토큰에서는
       "emAcc": "cubic-bezier(.3,0,.8,.15)",   # emphasized-accelerate (나감)
       "lin": "linear"}                        # 디더 단계 넘김(단계가 고르게)
 EZ_NAME = {"std": "표준", "dec": "표준 감속", "acc": "표준 가속", "emDec": "강조 감속", "emAcc": "강조 가속", "lin": "선형"}
-DUR = {"pop": .16, "sheet": .2, "screen": .22, "swap": .2, "block": .2, "moment": .9, "morph": .26, "size": .24, "dither": .22}
+DUR = {"pop": .16, "sheet": .2, "screen": .22, "swap": .2, "block": .2, "moment": .9, "morph": .26, "size": .24, "dither": .22, "spark": .4}
 TOKENS = [  # (무엇, 시간 키, 곡선, 움직임, 쓰는 곳)
     ("팝오버", "pop", "emDec / emAcc", "누른 자리(왼쪽 아래)에서 커짐 · 그 자리로 작아짐", "화자 목록·메뉴"),
     ("사이드 패널", "sheet", "emDec / emAcc", "옆에서 밀어 넣기 · 들어옴 감속 · 나감 가속", "≡ 패널 · 뒤 어둡게 (채택)"),
@@ -49,7 +49,8 @@ TOKENS = [  # (무엇, 시간 키, 곡선, 움직임, 쓰는 곳)
     ("블록 보내기", "block", "emDec", "14px 올라옴 · 위 블록 밀림", "에디터"),
     ("기준점 확장", "morph", "emDec / emAcc", "누른 것의 모양에서 펼쳐짐 · 닫으면 그 자리로", "+ → 새 문서 시트 (채택) · 카드 → 세부"),
     ("크기 변화", "size", "std", "높이·너비가 부드럽게 늘고 줄기", "시트 칸 추가 · 입력란 넓어짐"),
-    ("디더", "size", "lin", "Bayer 4×4 점 16단계 · 너비 변화와 같은 시간", "장면 모드로 들고 날 때 입력란 (후보) · 그 밖은 일반 페이드"),
+    ("가운데로 축소", "sheet", "std", "왼쪽 버튼이 제자리 가운데로 작아지고 입력란이 0.06초 뒤 그 밑으로 넓어짐(0.24초)", "장면 모드로 들고 날 때"),
+    ("반짝 (실험)", "spark", "dec", "작아진 자리에서 작은 별 하나가 한 번 돌며 사라짐", "위 축소 끝 · 채택하면 순간 효과 셋째"),
     ("화자 전환 링", "moment", "dec", "링 한 번 퍼짐", "순간 효과 ①"),
     ("저장 빛", "moment", "std", "빛 한 번 지나감", "순간 효과 ②"),
 ]
@@ -93,6 +94,19 @@ MOTION_CSS = """@keyframes mvIn{from{opacity:0}to{opacity:1}}
 @keyframes mvExpandW{from{width:0;margin-right:-8px;opacity:0}to{width:44px;margin-right:0;opacity:1}}
 @keyframes mvCollapseW2{from{width:44px;margin-right:0}to{width:0;margin-right:-8px}}
 @keyframes mvExpandW2{from{width:0;margin-right:-8px}to{width:44px;margin-right:0}}
+@keyframes mvShrinkC{0%{transform:scale(1);opacity:1}85%{opacity:1}100%{transform:scale(0);opacity:0}}
+@keyframes mvGrowC{0%{transform:scale(0);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes mvSpark{0%{opacity:0;transform:scale(0) rotate(0deg)}35%{opacity:1;transform:scale(1) rotate(30deg)}100%{opacity:0;transform:scale(.3) rotate(80deg)}}
+@keyframes mvNoteToScene{from{border-radius:14px}to{border-radius:4px}}
+@keyframes mvSceneToNote{from{border-radius:4px}to{border-radius:14px}}
+@keyframes mvIgnite{0%{transform:scale(.2,0)}100%{transform:none}}
+@keyframes mvFlicker{0%{transform:none}20%{transform:skewX(-4deg) scaleY(1.04)}45%{transform:skewX(3deg) scaleY(.97)}70%{transform:skewX(-2deg) scaleY(1.02)}100%{transform:none}}
+@keyframes mvCoreFlick{0%{transform:none}30%{transform:translate(-1px,-1px) scale(1.08)}60%{transform:translate(1px,0) scale(.94)}100%{transform:none}}
+@keyframes mvSparkPop{0%{opacity:0;transform:scale(0)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.6)}}
+@keyframes mvFlash{0%{transform:scale(0);opacity:1}45%{transform:scale(26);opacity:1}100%{transform:scale(26);opacity:0}}
+@keyframes mvGone{to{opacity:0}}
+@keyframes mvTwistIn{from{opacity:0;transform:rotate(-40deg) scale(.3)}to{opacity:1;transform:none}}
+@keyframes mvGlint{from{transform:translateX(-20px)}to{transform:translateX(26px)}}
 @keyframes mvToScene{from{border-radius:22px;border-color:var(--line2)}to{border-radius:4px;border-color:var(--ink)}}
 @keyframes mvToLine{from{border-radius:4px;border-color:var(--ink)}to{border-radius:22px;border-color:var(--line2)}}
 a{color:var(--ink)}"""
@@ -313,38 +327,36 @@ def transitions_board():
     f_sz = frame(layer(ov) + layer("", "background: var(--scrim)", 3, "true")
                  + sc_if("sz.place", layer(sp_place, "", 4), True) + sc_if("sz.person", layer(sp_person, "", 4)))
 
-    # 13 입력란 넓어짐 (사용자: 장면 모드로 들고 날 때 넓어지고 줄어드는 연출은 좋음 → 디더를 더해 보기, 2026-12-08)
-    #   기존 = 프로필 자리가 줄며 투명도로 사라짐 · 가 = 프로필이 점(디더)으로 사라짐 · 나 = 가 + 입력란 테두리(둥근 알약 ↔ 각진 띠)도 디더로 바뀜
-    #   너비는 세 안 모두 같은 시간·곡선으로 부드럽게. 나가는 쪽의 끝 모습은 정적 스타일로도 적어 둔다(동작 줄이기면 그 모습 그대로).
-    from flow import COMPOSER_SHAPE
-    comp_line = composer(S(), "", "하늬")
-    spk = re.search(r'<button type="button" aria-label="화자 바꾸기 \(지금 하늬\)".*?</button>', comp_line, re.S).group(0)
+    # 13 입력란 넓어짐 (사용자 2026-12-08): 장면 모드로 들고 날 때 왼쪽 버튼(프로필 · 첨부)이 제자리 가운데로 작아지고, 입력란이 그 밑으로 넓어진다.
+    #   디더 안(가·나)은 사용자가 되돌림. 기존(투명도) / 다 가운데로 축소 / 라 축소 + 반짝(실험).
+    #   버튼은 자리(44px 칸) 안에 절대 위치로 두어, 칸이 줄어도 버튼 중심은 움직이지 않는다(입력란이 그 밑으로 들어옴).
+    #   순서: 대사 → 장면 → 지침 → 장면 → 대사 (프로필과 첨부 둘 다 본다). 끝 모습은 정적 스타일로도 적어 둔다.
+    def left_btn(mode):
+        c = composer(S(), "", "하늬", mode=mode)
+        lab = "화자 바꾸기 \\(지금 하늬\\)" if mode == "대사" else "첨부 \\("
+        return c, re.search(r'<button type="button" aria-label="' + lab + r'.*?</button>', c, re.S).group(0)
+    c_line, spk = left_btn("대사")
+    c_note, att = left_btn("지침")
     row_open = '<div style="display: flex; gap: 8px; align-items: center">'
     box = '<div style="flex: 1; min-height: 44px; '
-    box_tail = 'display: flex; align-items: center; background: var(--bg); '
-    EMPTY = EMPTY_TILE
-    def outline(mode, k, bw_box):
-        return (f'<span aria-hidden="true" style="position: absolute; inset: -{bw_box}px; z-index: -1; pointer-events: none; box-sizing: border-box; '
-                f'{COMPOSER_SHAPE[mode]}; background: var(--bg); {DITHER_BOX}{H("cw." + k)}"></span>')
+    STAR = ('<svg aria-hidden="true" width="14" height="14" viewBox="-7 -7 14 14" style="display: block">'
+            '<path d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" style="fill: var(--act)"></path></svg>')
+    def slot(inner, v, kind, static_w, static_b, extra=""):
+        return (f'<div aria-hidden="{"true" if kind == "shrink" else "false"}" style="position: relative; flex: none; width: {static_w}; height: 44px; {"margin-right: -8px; " if kind == "shrink" else ""}{H(f"cw.{v}W{kind}")}">'
+                f'<span style="position: absolute; left: 0; top: 0; z-index: 2; display: inline-flex; transform-origin: 50% 50%; {static_b}{H(f"cw.{v}B{kind}")}">{inner}</span>{extra}</div>')
     def cw_frame(v):
-        dz = v != "fade"
-        wrap = "display: flex; justify-content: center; " if dz else ""
-        hid_btn = f"-webkit-mask-image: {EMPTY}; mask-image: {EMPTY}; {DITHER_BOX}" if dz else "opacity: 0; "
+        spark = (f'<span aria-hidden="true" style="position: absolute; left: 15px; top: 15px; z-index: 3; display: block; pointer-events: none; opacity: 0; {H("cw.spark")}">{STAR}</span>'
+                 if v == "spark" else "")
+        ghost = sc_if("cw.fromLine", spk) + sc_if("cw.fromNote", att)
+        hidden_b = "opacity: 0; " if v == "fade" else "transform: scale(0); opacity: 0; "
         cs = composer(S(), "", "하늬", mode="장면")
-        cs = must(cs, row_open, row_open + f'<div aria-hidden="true" style="flex: none; overflow: hidden; width: 0; margin-right: -8px; {wrap}{hid_btn}{H("cw.btn_" + v)}">{spk}</div>')
-        cl = must(comp_line, spk, f'<div style="flex: none; overflow: hidden; width: 44px; {wrap}{DITHER_BOX if dz else ""}{H("cw.btn_" + v)}">{spk}</div>')
-        if v == "d2":
-            # 테두리·바탕은 겹친 두 겹이 그리고(옛 모양은 점으로 사라지고, 새 모양은 점으로 나타남), 상자 자신은 투명
-            flat = "position: relative; z-index: 0; border-color: transparent; background: transparent; "
-            cs = must(cs, box_tail, box_tail + flat)
-            cs = must(cs, '"><span style="display: inline-block; width: 2px', '">' + outline("대사", "olOldS", 1.5) + outline("장면", "olNewS", 1.5) + '<span style="display: inline-block; width: 2px')
-            cl = must(cl, box_tail, box_tail + flat)
-            cl = must(cl, '"><span style="display: inline-block; width: 2px', '">' + outline("장면", "olOldL", 1) + outline("대사", "olNewL", 1) + '<span style="display: inline-block; width: 2px')
-        else:
-            cs = must(cs, box, box + H("cw.box") + " ")
-            cl = must(cl, box, box + H("cw.box") + " ")
-        return frame(sc_if("cw.line", layer(must(ed, base_comp, cl)), True) + sc_if("cw.scene", layer(must(ed, base_comp, cs))))
-    cw_lab = (("fade", "기존 · 투명도로 사라짐"), ("d1", "가 · 프로필이 점으로 사라짐"), ("d2", "나 · 가 + 테두리도 점으로 바뀜"))
+        cs = must(cs, row_open, row_open + slot(ghost, v, "shrink", "0", hidden_b, spark))
+        cs = must(cs, box, box + H("cw.boxS") + " ")
+        cl = must(must(c_line, spk, slot(spk, v, "grow", "44px", "")), box, box + H("cw.boxL") + " ")
+        cn = must(must(c_note, att, slot(att, v, "grow", "44px", "")), box, box + H("cw.boxN") + " ")
+        return frame(sc_if("cw.line", layer(must(ed, base_comp, cl)), True) + sc_if("cw.note", layer(must(ed, base_comp, cn)))
+                     + sc_if("cw.scene", layer(must(ed, base_comp, cs))))
+    cw_lab = (("fade", "기존 · 투명도로 사라짐"), ("shrink", "다 · 가운데로 작아짐"), ("spark", "라 · 작아진 뒤 반짝 (실험)"))
     f_cw = ('<div style="display: flex; gap: 24px">' + "".join(
         f'<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px">{lb}</b>{cw_frame(v)}</div>' for v, lb in cw_lab) + '</div>')
     CW_W = 382 * 3 + 24 * 2
@@ -363,8 +375,8 @@ def transitions_board():
          "위키 「유리등」 카드가 그 자리에서 세부 화면으로 커진다. 뒤로 하면 카드 자리로 줄어든다.", "ctPlay", "ct.step", f_ct),
         ("시트 높이 · 부드러운 확장", f"{S_('size', 'std')}",
          "분류를 장소 → 인물로 바꾸면 「소속」 칸이 생기며 시트가 부드럽게 늘고, 되돌리면 줄어든다.", "szPlay", "sz.step", f_sz),
-        ("입력란 넓어짐 · 장면 모드 + 디더", f"너비 {S_('size', 'std')} · 디더 {sec('pop')} {EZ_NAME['lin']}(프로필 먼저 사라짐, 너비 0.1초 뒤) · Bayer 4×4, 점 {DOT}px",
-         "장면을 고르면 왼쪽 프로필 자리가 줄며 입력란이 넓어지고, 대사로 돌아오면 좁아진다. 세 안을 나란히 — 사라지고 나타나는 것을 투명도 / 점으로. 「느리게 ×5」로 단계를 본다.",
+        ("입력란 넓어짐 · 장면 모드 · 가운데로 축소", f"버튼 {sec('sheet')} {EZ_NAME['std']} · 너비 {S_('size', 'std')} · 반짝 {sec('spark')} {EZ_NAME['dec']} (실험)",
+         "장면을 고르면 왼쪽 버튼(대사 = 프로필, 지침 = 첨부)이 제자리 가운데로 작아지고 입력란이 그 밑으로 넓어진다. 장면에서 나오면 거꾸로. 대사 → 장면 → 지침 → 장면 → 대사.",
          "cwPlay", "cw.step", f_cw, CW_W, (("cwSlowPlay", "느리게 ×5"),)),
     ]
     html_cards = [demo_card(*c) for c in cards]
@@ -372,8 +384,8 @@ def transitions_board():
     row2_w = 788 + 382 * 4 + gap * 4
     tok_w = row2_w - (382 * 4 + gap * 4)
     sub = (f'<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 24px">'
-           f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">부드러운 확장 · 디더 후보</h2>'
-           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">디더는 화면 전환에서는 빼고(일반 페이드 채택), 장면 모드 입력란에만 후보로 둔다. 열기와 닫기를 짝으로 보여 준다. '
+           f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">부드러운 확장 · 장면 모드 입력란</h2>'
+           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">디더는 쓰지 않는다(일반 페이드 채택, 입력란 디더 안도 되돌림). 반짝은 실험 — 채택하면 순간 효과가 셋이 된다. 열기와 닫기를 짝으로 보여 준다. '
            f'동작 줄이기면 모두 바로 바뀐다(디더·확장 없이).</p></div>')
     row = lambda items: f'<div style="display: flex; gap: {gap}px; align-items: flex-start">{"".join(items)}</div>'
     W = 48 * 2 + row2_w
@@ -393,7 +405,7 @@ def transitions_board():
     init = dict(push=False, pushN=0, pushStep="개요", drw=False, drwN=0, drwStep="닫힘", sht="idle", shtStep="닫힘",
                 mode="line", mdPrev="line", mdAnim=False, mdStep="대사", sent=True, sendN=0, sndStep="보냄",
                 rgWho="무진", rgPop="none", rgN=0, rgStep="무진", svOn=False, svStep="대기", wide=True, fdN=0, fdStep="펼침",
-                ct="idle", ctStep="목록", sz="place", szN=0, szStep="장소", cw="line", cwSlow=False, cwStep="대사")
+                ct="idle", ctStep="목록", sz="place", szN=0, szStep="장소", cw="line", cwPrev="line", cwN=0, cwSlow=False, cwStep="대사")
     logic = f"""    const s = this.state;
     const EZ = {json.dumps(EZ)};
     const DUR = {json.dumps(DUR)};
@@ -431,23 +443,24 @@ def transitions_board():
     const sz = {{ place: s.sz !== 'person', person: s.sz === 'person', ghost: s.sz === 'shrink', step: s.szStep,
       grow: s.szN && s.sz === 'person' ? 'animation: mvFieldGrow ' + DUR.size + 's ' + EZ.std + ' backwards;' : '',
       shrink: s.sz === 'shrink' ? A('mvFieldShrink', DUR.size, EZ.std) : '' }};
-    // 입력란: 너비는 표준 곡선, 디더는 같은 시간 선형(점이 고르게 바뀌게). 느리게 ×5면 모두 5배.
-    const cT = DUR.size * (s.cwSlow ? 5 : 1), inS = s.cw === 'scene', back = s.cw === 'back';
-    const W2 = (k, d) => k + ' ' + cT + 's ' + EZ.std + ' ' + (d || 0) + 's both';
-    const D = (k, t, d) => k + ' ' + (t || cT) + 's linear ' + (d || 0) + 's both';
-    // 프로필: 너비가 먼저 줄면 점이 보이기 전에 잘려 나가므로, 들어갈 때는 점으로 먼저 사라지고(0.16초) 0.1초 뒤 자리가 준다.
-    // 나올 때는 자리가 먼저 생기고 0.12초 뒤 점으로 나타난다.
-    const k = s.cwSlow ? 5 : 1, dT = DUR.pop * k;
-    const cw = {{ line: s.cw !== 'scene', scene: inS, step: s.cwStep,
-      btn_fade: inS ? A('mvCollapseW', cT, EZ.std) : back ? A('mvExpandW', cT, EZ.std) : '',
-      btn_d1: inS ? 'animation: ' + W2('mvCollapseW2', .1 * k) + ', ' + D('mvDitherOut', dT) + ';' : back ? 'animation: ' + W2('mvExpandW2') + ', ' + D('mvDitherIn', dT, .12 * k) + ';' : '',
-      box: inS ? A('mvToScene', cT, EZ.std) : back ? A('mvToLine', cT, EZ.std) : '',
-      olOldS: inS ? 'animation: ' + D('mvDitherOut') + ';' : '', olNewS: inS ? 'animation: ' + D('mvDitherIn') + ';' : '',
-      olOldL: back ? 'animation: ' + D('mvDitherOut') + ';' : '', olNewL: back ? 'animation: ' + D('mvDitherIn') + ';' : '' }};
-    cw.btn_d2 = cw.btn_d1;
-    // 옛 테두리는 끝 모습(다 사라짐)을 정적 스타일로도 적는다 → 동작 줄이기면 새 모양만 보인다
-    const hide = '-webkit-mask-image: ' + {json.dumps(EMPTY_TILE)} + '; mask-image: ' + {json.dumps(EMPTY_TILE)} + ';';
-    cw.olOldS = hide + cw.olOldS; cw.olOldL = hide + cw.olOldL;
+    // 입력란: 버튼은 제자리 가운데로 작아짐(표준 0.2초 — 강조 가속은 짧은 시간에 끝에 몰려 작아지는 게 안 보임), 칸 너비는 0.06초 뒤. 나올 때는 칸이 먼저 생기고 버튼이 커짐.
+    const k = s.cwSlow ? 5 : 1, on = s.cwN > 0, toS = on && s.cw === 'scene', fromS = on && s.cwPrev === 'scene' && s.cw !== 'scene';
+    const T = (name, t, ez, d) => name + ' ' + (t * k) + 's ' + ez + ' ' + ((d || 0) * k) + 's both';
+    const an = (...xs) => 'animation: ' + xs.join(', ') + ';';
+    const cw = {{ line: s.cw === 'line', note: s.cw === 'note', scene: s.cw === 'scene', step: s.cwStep,
+      fromLine: s.cwPrev === 'line', fromNote: s.cwPrev === 'note',
+      boxS: toS ? an(T(s.cwPrev === 'note' ? 'mvNoteToScene' : 'mvToScene', DUR.size, EZ.std)) : '',
+      boxL: fromS && s.cw === 'line' ? an(T('mvToLine', DUR.size, EZ.std)) : '',
+      boxN: fromS && s.cw === 'note' ? an(T('mvSceneToNote', DUR.size, EZ.std)) : '',
+      spark: toS ? an(T('mvSpark', DUR.spark, EZ.dec, .14)) : '' }};
+    ['fade', 'shrink', 'spark'].forEach((v) => {{
+      const sh = v === 'fade' ? T('mvOut', DUR.pop, EZ.std) : T('mvShrinkC', DUR.sheet, EZ.std);
+      const gr = v === 'fade' ? T('mvIn', DUR.pop, EZ.std, .08) : T('mvGrowC', DUR.sheet, EZ.std, .06);
+      cw[v + 'Wshrink'] = toS ? an(T('mvCollapseW2', DUR.size, EZ.std, .06)) : '';
+      cw[v + 'Bshrink'] = toS ? an(sh) : '';
+      cw[v + 'Wgrow'] = fromS ? an(T('mvExpandW2', DUR.size, EZ.std)) : '';
+      cw[v + 'Bgrow'] = fromS ? an(gr) : '';
+    }});
     return {{ ...base, push, drw, sht, md, snd, rg, fd, ct, sz, cw, sv: {{ on: s.svOn, step: s.svStep }},
       pushPlay: go('push', [[0, {{ push: true, pushN: s.pushN + 1, pushStep: '개요 → 인물' }}], [1500, {{ push: false, pushN: s.pushN + 2, pushStep: '뒤로 · 인물 → 개요' }}], [2200, {{ pushStep: '개요' }}]]),
       drwPlay: go('drw', [[0, {{ drw: true, drwN: s.drwN + 1, drwStep: '열기' }}], [1700, {{ drw: false, drwN: s.drwN + 2, drwStep: '닫기' }}], [2100, {{ drwStep: '닫힘' }}]]),
@@ -480,73 +493,99 @@ def _st(a, k):
     return (a or {}).get(k, "")
 
 
-def glyph_lamp(c, a=None):
-    fg = c["fg"]
-    return (f'<path d="M46 30h16" style="fill: none; stroke: {fg}; stroke-width: 4; stroke-linecap: round; {_st(a, "cap")}"></path>'
-            f'<path d="M40 77V48a14 14 0 0 1 28 0v29" style="fill: none; stroke: {fg}; stroke-width: 4; stroke-linejoin: round; --len: 102; stroke-dasharray: 102; {_st(a, "arch")}"></path>'
-            f'<path d="M37 80h34" style="fill: none; stroke: {fg}; stroke-width: 4; stroke-linecap: round; --len: 34; stroke-dasharray: 34; {_st(a, "base")}"></path>'
-            f'<path d="M54 51c4 5 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 2.5-7 6.5-12z" style="fill: {c["acc"]}; transform-box: fill-box; transform-origin: 50% 100%; {_st(a, "flame")}"></path>')
+# ── 새 아이콘 두 안 (사용자 제안 2026-12-08). 이전 다섯 안(유리등·이음·대본·보랏빛 등불·펼침)은 모두 보류 → git 기록에.
+FIRE = dict(outer="#6A4FE0", shade="#4A35B5", mid="#3E7BF2", core="#DCE9FF")  # 보라 겉불 · 셀 그림자 한 단 · 파란 속불 · 옅은 심지
+NIGHT = "#16151F"  # 푸른 불 바탕(먹보다 살짝 푸름)
+FACET = ("#C4B8F4", "#7B66E0", "#5B47C8", "#3B2C8C")  # 크리스탈 면: 왼위(빛) · 오른위 · 왼아래 · 오른아래(그늘)
 
 
-def glyph_nodes(c, a=None):
-    fg, fill = c["fg"], c["fill"]
-    pop = "transform-box: fill-box; transform-origin: center; "
-    return (f'<path d="M37 38L54 70" style="fill: none; stroke: {fg}; stroke-width: 3.5; --len: 37; stroke-dasharray: 37; {_st(a, "l1")}"></path>'
-            f'<path d="M54 70L71 38" style="fill: none; stroke: {fg}; stroke-width: 3.5; --len: 37; stroke-dasharray: 37; {_st(a, "l2")}"></path>'
-            f'<rect x="29" y="30" width="16" height="16" rx="1.5" style="fill: {fill}; stroke: {fg}; stroke-width: 4; {pop}{_st(a, "sq")}"></rect>'
-            f'<path d="M71 28L81 38L71 48L61 38Z" style="fill: {fill}; stroke: {fg}; stroke-width: 4; stroke-linejoin: round; {pop}{_st(a, "dia")}"></path>'
-            f'<circle cx="54" cy="70" r="9" style="fill: {c["acc"]}; {pop}{_st(a, "dot")}"></circle>')
+def P(pts):
+    return "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z"
 
 
-def glyph_script(c, a=None):
-    fg = c["fg"]
-    return (f'<rect x="30" y="32" width="48" height="12" rx="1.5" style="fill: {fg}"></rect>'
-            f'<circle cx="36" cy="57" r="6" style="fill: none; stroke: {c["acc"]}; stroke-width: 3.5"></circle>'
-            f'<path d="M48 57H77" style="fill: none; stroke: {fg}; stroke-width: 4; stroke-linecap: round"></path>'
-            f'<circle cx="36" cy="74" r="6" style="fill: none; stroke: {fg}; stroke-width: 3.5"></circle>'
-            f'<path d="M48 74H68" style="fill: none; stroke: {fg}; stroke-width: 4; stroke-linecap: round"></path>')
+def pinwheel(a=13, b=9, w=11, cx=54, cy=54):
+    """마름모(크리스탈) 둘레에 사다리꼴 4개. 변마다 한쪽으로 길게 늘려(다음 사다리꼴의 시작선까지) 바람개비처럼 꼬인 모양.
+    사다리꼴 = 마름모 꼭짓점 → 늘린 끝 → 바깥 모서리 → 바깥 시작. 바깥 선은 변과 평행(너비 w)."""
+    import math
+    V = [(cx, cy - a), (cx + b, cy), (cx, cy + a), (cx - b, cy)]
+    n = 4
+    sub = lambda p, q: (p[0] - q[0], p[1] - q[1])
+    add = lambda p, q: (p[0] + q[0], p[1] + q[1])
+    mul = lambda p, k: (p[0] * k, p[1] * k)
+    def unit(p):
+        l = math.hypot(*p); return (p[0] / l, p[1] / l)
+    def inter(p, d, q, e):
+        den = d[0] * e[1] - d[1] * e[0]
+        t = ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / den
+        return add(p, mul(d, t))
+    U = [unit(sub(V[(i + 1) % n], V[i])) for i in range(n)]
+    N = []
+    for i in range(n):
+        nn = (U[i][1], -U[i][0]); m = mul(add(V[i], V[(i + 1) % n]), .5)
+        if (m[0] + nn[0] - cx) ** 2 + (m[1] + nn[1] - cy) ** 2 < (m[0] - cx) ** 2 + (m[1] - cy) ** 2:
+            nn = mul(nn, -1)
+        N.append(nn)
+    O = [add(V[i], mul(N[i], w)) for i in range(n)]
+    Cs = [inter(O[i], U[i], V[i], U[i - 1]) for i in range(n)]
+    Ce = [inter(O[i], U[i], O[(i + 1) % n], U[(i + 1) % n]) for i in range(n)]
+    return V, [[V[i], Cs[(i + 1) % n], Ce[i], Cs[i]] for i in range(n)]
 
 
-def glyph_fold(c, a=None):
-    fg = c["fg"]
-    ln = lambda y, x2, k: f'<path d="M62 {y}H{x2}" style="fill: none; stroke: {fg}; stroke-width: 3; stroke-linecap: round; {_st(a, k)}"></path>'
-    return (f'<rect x="31" y="33" width="22" height="42" rx="2.5" style="fill: {fg}; {_st(a, "left")}"></rect>'
-            f'<rect x="57.75" y="34.75" width="18.5" height="38.5" rx="2" style="fill: {c["fill"]}; stroke: {fg}; stroke-width: 3.5; transform-box: fill-box; transform-origin: 0% 50%; {_st(a, "right")}"></rect>'
-            + ln(50, 72, "t1") + ln(58, 72, "t2") + ln(66, 69, "t3")
-            + f'<path d="M67 34.75V46l3-2.6 3 2.6V34.75z" style="fill: {c["acc"]}; {_st(a, "mark")}"></path>')
+STAR4 = "M0 -6L1.4 -1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4 -1.4Z"
 
 
-PALE, SHADE = LIGHT["pc"], LIGHT["onPc"]
+def glyph_fire(c, a=None):
+    """푸른 불 · 셀 채색: 보라 겉불(왼쪽 혀 하나) · 오른쪽 그늘 한 단 · 파란 속불 · 옅은 심지. 그라디언트·글로우 없음."""
+    m = c.get("mono")
+    outer, shade, mid, core = (c["fg"], c["fg"], c["bg"], c["fg"]) if m else (FIRE["outer"], FIRE["shade"], FIRE["mid"], FIRE["core"])
+    bot = "transform-box: fill-box; transform-origin: 50% 100%; "
+    spark = (f'<path d="M54 72l3 4-3 4-3-4z" style="fill: {FIRE["core"]}; opacity: 0; transform-box: fill-box; transform-origin: center; {_st(a, "spark")}"></path>' if a else "")
+    return (f'<g style="{bot}{_st(a, "ignite")}"><g style="{bot}{_st(a, "flick")}">'
+            f'<path d="M54 24C60 36 75 46 75 62C75 75 65.5 83 54 83C42.5 83 33 75 33 62C33 52 39 45 43.5 39C44.5 45 46.5 49.5 50 51C49.5 41 50.5 32 54 24Z" style="fill: {outer}"></path>'
+            + ("" if m else f'<path d="M54 24C60 36 75 46 75 62C75 75 65.5 83 54 83C61 79 66 72 66 63C66 50 58 40 54 24Z" style="fill: {shade}"></path>')
+            + f'<g style="{bot}{_st(a, "mid")}"><path d="M55.5 40C60.5 48 67 55 67 64C67 72.5 61 78 54 78C47 78 41 72.5 41 65C41 59 45 55 48.5 51C49.5 55.5 51.5 58 54 58.5C53 52 53.5 46 55.5 40Z" style="fill: {mid}"></path></g>'
+            f'<g style="{bot}{_st(a, "coreF")}"><g style="{bot}{_st(a, "core")}"><path d="M54.5 57C58.5 62 61 65.5 61 69.5A7 7 0 0 1 47 69.5C47 65.5 50 62 54.5 57Z" style="fill: {core}"></path></g></g>'
+            f'</g></g>{spark}')
 
 
-def glyph_violet(c, a=None, parts=("body", "light")):
-    """보랏빛 등불 · 셀 채색: 유리(바이올렛) · 그림자 한 단(짙은 바이올렛, 경계 또렷) · 불빛(옅은 바이올렛). 그라디언트·광택 없음."""
-    ink, glass, shade, light, gold = c["fg"], c.get("glass", c["fg"]), c.get("shade", c["fg"]), c.get("light", c["bg"]), c["acc"]
-    out = '<g transform="translate(0 4)">'
-    if "body" in parts:
-        out += (f'<path d="M47 31a7 7 0 0 1 14 0" style="fill: none; stroke: {ink}; stroke-width: 3.5; stroke-linecap: round"></path>'
-                f'<circle cx="54" cy="23.2" r="2.2" style="fill: {gold}"></circle>'
-                f'<path d="M43 31h22l4 7H39z" style="fill: {ink}"></path>'
-                f'<rect x="41" y="38" width="26" height="32" style="fill: {glass}"></rect>'
-                f'<rect x="58" y="38" width="9" height="32" style="fill: {shade}"></rect>'
-                f'<path d="M39 70h30l-3 7H42z" style="fill: {ink}"></path>')
-    if "light" in parts:
-        out += f'<path d="M52 44c4.5 5 7 8.5 7 12.5a7 7 0 0 1-14 0c0-4 2.5-7.5 7-12.5z" style="fill: {light}"></path>'
-    return out + '</g>'
+def glyph_crystal(c, a=None):
+    """크리스탈 바람개비: 가운데 보랏빛 마름모(면 4개, 셀 채색) + 둘레 사다리꼴 4개(보라 빼고 핵심 색). 이음매는 바탕색 선."""
+    m = c.get("mono")
+    V, B = pinwheel()
+    T, R, Bo, L = V
+    C = (54, 54)
+    seam = c["bg"]
+    vb = "transform-box: view-box; transform-origin: 54px 54px; "
+    out = ""
+    for i, (bl, col) in enumerate(zip(B, c.get("blades", [c["fg"]] * 4))):
+        fill = c["fg"] if m else col
+        out += f'<path d="{P(bl)}" style="fill: {fill}; stroke: {seam}; stroke-width: 1.6; stroke-linejoin: round; {vb}{_st(a, "b" + str(i))}"></path>'
+    faces = [[T, C, L], [T, R, C], [L, C, Bo], [C, R, Bo]]
+    cry = "".join(f'<path d="{P(f)}" style="fill: {c["fg"] if m else col}; {"opacity: " + op + "; " if m else ""}"></path>'
+                  for f, col, op in zip(faces, FACET, (".45", ".7", ".8", "1")))
+    cry += f'<path d="{P(V)}" style="fill: none; stroke: {seam}; stroke-width: 1.6; stroke-linejoin: round"></path>'
+    glint = ""
+    if a:  # 스플래시에서만: 납작한 흰 띠가 크리스탈을 한 번 가로지르고, 오른쪽 위에 작은 별 하나
+        glint = (f'<clipPath id="cryClipSplash"><path d="{P(V)}"></path></clipPath>'
+                 f'<g clip-path="url(#cryClipSplash)"><path d="M46 36h5l-8 36h-5z" style="fill: #FFFFFF; opacity: .9; transform: translateX(-20px); {_st(a, "glint")}"></path></g>'
+                 f'<g transform="translate(64 41)"><path d="{STAR4}" style="fill: #FFFFFF; stroke: {FACET[3]}; stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; {_st(a, "star")}"></path></g>')  # 애니메이션의 transform이 속성을 덮지 않게 g로 감쌈
+    return out + f'<g style="{vb}{_st(a, "cry")}">{cry}</g>{glint}'
 
 
-ICONS = [
-    dict(id="lamp", name="가 · 유리등", glyph=glyph_lamp, c=dict(bg=INK, fg=ON_INK, acc=VIO_L, fill=INK), accent="바이올렛",
-         intent="쓰는 사람 곁의 등 하나. 먹색 바탕에 유리등 윤곽, 불씨 하나만 바이올렛.", like="랜턴·전구 계열과 겹칠 수 있음"),
-    dict(id="nodes", name="나 · 이음", glyph=glyph_nodes, c=dict(bg=PAPER, fg=INK, acc=VIO, fill=PAPER), accent="바이올렛",
-         intent="원고(사각)·인물(원)·분기점(마름모)을 선으로 잇는다. 노드 화면의 모양 언어 그대로.", like="공유 아이콘(세 점 두 선)과 구분 — 모양이 셋 다 다르고 V자"),
-    dict(id="script", name="다 · 대본", glyph=glyph_script, c=dict(bg=PAPER, fg=INK, acc=VIO, fill=PAPER), accent="바이올렛",
-         intent="장면 띠 아래 대사 두 줄. 에디터 블록(각진 띠·원형 프로필) 그대로, 지금 화자 링만 바이올렛.", like="채팅·목록 아이콘처럼 읽힐 수 있음"),
-    dict(id="violet", name="마 · 보랏빛 등불", glyph=glyph_violet, c=dict(bg=PALE, fg=INK, acc=GOLD, fill=PALE, glass=VIO, shade=SHADE, light=VIO_L), accent="바이올렛(면 3단) + 금 점",
-         intent="셀 채색 등불. 평평한 바이올렛 세 단(유리 · 또렷한 그림자 한 단 · 불빛)과 먹색 뚜껑·받침, 손잡이 위 금 점 하나.", like="랜턴 이모지·게임 아이템과 겹칠 수 있음 — 면 수를 줄여 구분"),
-    dict(id="fold", name="라 · 펼침", glyph=glyph_fold, c=dict(bg=PAPER, fg=INK, acc=GOLD, fill=PAPER), accent="금색",
-         intent="펼친 폴더블: 왼쪽 먹색 사이드 패널, 오른쪽 원고, 금색 책갈피 하나.", like="책·리더 앱 아이콘과 가까움"),
+CRYSTAL_SETS = [
+    ("가", "차분한 사원색", ["#3A6FD8", "#CC4B5C", "#E0B040", "#2F9A72"], PAPER, "흰 종이", "청 · 홍 · 황 · 녹, 채도를 한 단 낮춤"),
+    ("나", "테마 색", ["#1C3A94", GOLD, "#2A2A2A", "#A7ADB8"], PAPER, "흰 종이", "시빌라이트 네이비의 남 · 표식 금 · 먹 · 은회"),
+    ("다", "차가운 빛", ["#5FA8E8", "#2BA6A0", "#2C4BB8", "#BFD6F2"], NIGHT, "밤 먹색", "하늘 · 청록 · 남 · 서리"),
 ]
+ICONS = [dict(id="fire", name="푸른 불", glyph=glyph_fire, c=dict(bg=NIGHT, fg=ON_INK), bgName="밤 먹색",
+              accent="보라 겉불 · 파란 속불 · 옅은 심지 (셀 채색 4단)",
+              intent="파랑과 보라가 섞인 불꽃 하나. 겉불(보라)과 오른쪽 그늘 한 단, 속불(파랑), 옅은 심지를 평평한 면으로 겹쳤다. 스플래시에서 점화 → 일렁임 → 섬광.",
+              like="가스 불꽃 · 「핫」 이모지 · 연료 앱과 닮을 수 있음 — 왼쪽 혀 하나로 구분")]
+ICONS += [dict(id="crystal-" + k, name=f"크리스탈 · {k} {t}", glyph=glyph_crystal, c=dict(bg=bg, fg=INK if bg == PAPER else ON_INK, blades=cols), bgName=bgn,
+               accent=f"가운데 보랏빛 마름모(면 4개) + 둘레 4색: {d}",
+               intent="가운데 보랏빛 크리스탈(마름모, 빛 · 그늘 면 4개). 마름모의 네 변을 한쪽으로 길게 늘린 사다리꼴 4개가 바람개비처럼 둘러 꼬인 듯 보인다. 스플래시에서 사다리꼴이 돌며 펼쳐지고 크리스탈이 한 번 반짝.",
+               like="보석 · 게임 아이템, 바람개비 로고와 닮을 수 있음")
+          for k, t, cols, bg, bgn, d in CRYSTAL_SETS]
 WALL = {"light": LIGHT["sc2"], "dark": DARK["bg"]}
 SLOT = {"light": LIGHT["line"], "dark": DARK["line"]}
 LABEL = {"light": LIGHT["ink"], "dark": DARK["ink"]}
@@ -556,7 +595,7 @@ THEMED = {"light": dict(bg=LIGHT["line"], fg=LIGHT["ink"]), "dark": dict(bg=DARK
 def icon_svg(ico, size, view="18 18 72 72", mono=None, a=None):
     c = dict(ico["c"])
     if mono:
-        c = dict(bg=mono["bg"], fg=mono["fg"], acc=mono["fg"], fill=mono["bg"])
+        c = dict(bg=mono["bg"], fg=mono["fg"], mono=True)
     return (f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="{view}" style="display: block">'
             f'<rect x="0" y="0" width="108" height="108" style="fill: {c["bg"]}"></rect>{ico["glyph"](c, a)}</svg>')
 
@@ -596,7 +635,6 @@ def guides():
             '<circle cx="54" cy="54" r="33" style="fill: none; stroke: var(--ann); stroke-width: .8; stroke-dasharray: 1 1.6"></circle></svg>')
 
 
-ICONS.insert(0, ICONS.pop(next(n for n, i in enumerate(ICONS) if i["id"] == "violet")))  # 사용자 지정 후보를 맨 앞에
 ICON_COLS = [(216, "적응형 아이콘 · 108dp"), (276, "마스크 · 원 / 둥근 사각 / 물방울"), (240, "홈 화면 · 라이트 / 다크"), (220, "테마 아이콘(단색)"), (128, "작은 크기 · 48 / 24px")]
 
 
@@ -616,7 +654,7 @@ def icon_board():
         intent = (f'<div style="width: {intent_w}px; flex: none; display: flex; flex-direction: column; gap: 8px">'
                   f'<h2 style="margin: 0; font: 700 21px/1.3 {SERIF}">{ico["name"]}</h2>'
                   f'<p style="margin: 0; font-size: 14px; line-height: 1.6">{ico["intent"]}</p>'
-                  f'<span style="font-size: 12px; line-height: 1.5; color: var(--ink2)">강조색: {ico["accent"]} 하나 · 바탕: { {INK: "먹색", PAPER: "흰 종이", PALE: "옅은 라일락"}[ico["c"]["bg"]] }</span>'
+                  f'<span style="font-size: 12px; line-height: 1.5; color: var(--ink2)">색: {ico["accent"]} · 바탕: {ico["bgName"]}</span>'
                   f'<span style="font-size: 12px; line-height: 1.5; color: var(--ink2)">닮을 수 있는 것: {ico["like"]}</span></div>')
         cells = [adaptive, mk, f'<div style="display: flex; flex-direction: column; gap: 12px">{hm}</div>', th, sm]
         rows += (f'<section aria-label="{ico["name"]}" style="display: flex; gap: {gap}px; align-items: flex-start; padding: 24px 0; border-top: 1px solid var(--line)">{intent}'
@@ -632,10 +670,11 @@ def icon_board():
              f'<b style="color: var(--ink); font-size: 14px">규격 · 출처</b>'
              f'<span>적응형 아이콘: 앞·뒤 두 층 모두 108dp, 바깥 18dp는 마스크·효과 자리. 안내선 = 실선 108dp · 점선 72dp(스플래시 문서가 말하는 마스크 영역) · 점 원 66dp(어떤 마스크에도 잘리지 않는 안전 영역). '
              f'로고는 48dp 이상 66dp 이하. 마스크 모양은 제조사가 정한다(원 · 둥근 사각 · 물방울은 예). 테마 아이콘은 단색 층 하나(Android 13+). — {link(SRC_ICON, "Android · Adaptive icons")}</span>'
-             f'<span>아이콘 색은 테마를 따르지 않는 고정 자산이라 hex로 둔다(라일락 레이븐 팔레트의 먹 {INK} · 종이 {PAPER} · 옅은 라일락 {PALE} · 바이올렛 {VIO}/{VIO_L}/{SHADE} · 금 {GOLD}). 홈 화면 바탕·옆 아이콘 자리는 회색 견본.</span></div>')
+             f'<span>아이콘 색은 테마를 따르지 않는 고정 자산이라 hex로 둔다. 불: 겉불 {FIRE["outer"]} · 그늘 {FIRE["shade"]} · 속불 {FIRE["mid"]} · 심지 {FIRE["core"]} · 바탕 {NIGHT}. '
+             f'크리스탈 면: {" · ".join(FACET)}. 앱 화면의 「바이올렛은 동작 · 선택에만」 규칙은 아이콘에는 적용하지 않는다(사용자 요청). 홈 화면 바탕 · 옆 아이콘 자리는 회색 견본.</span></div>')
     body = (head("앱 아이콘 시안",
-                 "「Civilight Pro」 아이콘 다섯 안(맨 위 「보랏빛 등불」은 요청 후보). 모두 직접 그린 SVG. 먹 흑백 바탕에 바이올렛이나 금색 중 한 가지만 작게 쓴다. "
-                 "세계관을 잇는 노드, 원고, 빛에서 착안했다. 안마다 적응형 캔버스 · 마스크 · 홈 화면 · 테마 아이콘 · 48px를 본다.",
+                 "사용자 제안 두 안(2026-12-08): 「푸른 불」과 「크리스탈 바람개비」(둘레 색 세 벌). 모두 직접 그린 SVG, 셀 채색(평평한 면 · 또렷한 경계, 그라디언트 · 광택 · 글로우 없음). "
+                 "이전 다섯 안(유리등 · 이음 · 대본 · 보랏빛 등불 · 펼침)은 보류. 안마다 적응형 캔버스 · 마스크 · 홈 화면 · 테마 아이콘 · 48px를 본다.",
                  "「안내선 보기」로 108dp 캔버스·72dp·66dp 안내선을 켜고 끕니다", W, Hh)
             + header + f'<div style="display: flex; flex-direction: column">{rows}</div>' + notes + tail())
     logic = """    const g = this.state.guides;
@@ -647,32 +686,23 @@ def icon_board():
 
 # ───────────────────────── 3. 스플래시 ─────────────────────────
 # 아이콘 애니메이션: (요소 키, 키프레임, 시간, 곡선, 지연). 모두 1초 이하, 시작 지연 0.
+# 아이콘 애니메이션: (요소 키, 키프레임, 시간, 곡선, 지연) — 1초 이하. 퇴장: (요소, 키프레임, 시간, 곡선, 지연).
+FIRE_ICO = ICONS[0]
+CRY_ICO = ICONS[1]
 SPLASH = [
-    dict(k="s1", ico=next(i for i in ICONS if i["id"] == "lamp"), name="안 1 · 등 켜기", bgIcon=True,
-         intent="유리등 윤곽이 그려지고 불씨가 한 번 켜진다. 빛은 켜지는 순간까지만.",
-         anim=[("cap", "mvIn", .2, "std", 0), ("arch", "mvDraw", .45, "std", 0), ("base", "mvDraw", .3, "std", .1), ("flame", "mvFlame", .3, "emDec", .5)],
-         out=[("icon", "mvOutIcon", .22, "emAcc"), ("splash", "mvOut", .22, "std")], libIn=None,
+    dict(k="f", ico=FIRE_ICO, name="푸른 불 · 점화 → 일렁임 → 섬광", bg=NIGHT, bgName="밤 먹색(라이트 · 다크 같음)",
+         intent="아래에서 불씨가 튀고, 겉불 · 속불 · 심지 순서로 점화된다. 불꽃이 두 번 일렁이고 멈춘다(반복 없음).",
+         anim=[("spark", "mvSparkPop", .2, "dec", 0), ("ignite", "mvIgnite", .32, "emDec", .08), ("mid", "mvIgnite", .28, "emDec", .16),
+               ("core", "mvIgnite", .24, "emDec", .22), ("flick", "mvFlicker", .5, "std", .44), ("coreF", "mvCoreFlick", .5, "std", .44)],
+         out=[("flash", "mvFlash", .45, "std", 0), ("splash", "mvGone", .04, "lin", .2)], libIn=None,
+         exit="섬광: 심지 색 원이 불꽃 자리에서 화면 끝까지 0.2초에 번진 뒤 걷히며 서재가 드러난다. 한 번만."),
+    dict(k="c", ico=CRY_ICO, name="크리스탈 · 펼쳐짐 → 반짝", bg="var(--bg)", bgName="앱 바탕(라이트 · 다크)",
+         intent="가운데 크리스탈이 나타나고, 사다리꼴 4개가 가운데에서 돌며 차례로 펼쳐진다. 크리스탈 위로 흰 띠가 한 번 지나가고 작은 별이 한 번.",
+         anim=[("cry", "mvPopIn", .22, "emDec", 0), ("b0", "mvTwistIn", .38, "emDec", .1), ("b1", "mvTwistIn", .38, "emDec", .14),
+               ("b2", "mvTwistIn", .38, "emDec", .18), ("b3", "mvTwistIn", .38, "emDec", .22), ("glint", "mvGlint", .26, "std", .58), ("star", "mvSparkPop", .34, "dec", .64)],
+         out=[("icon", "mvOutIcon", .22, "emAcc", 0), ("splash", "mvOut", .22, "std", 0)], libIn=None,
          exit="아이콘이 작아지며 사라지고, 바탕이 걷혀 서재가 드러난다."),
-    dict(k="s2", ico=next(i for i in ICONS if i["id"] == "nodes"), name="안 2 · 잇기", bgIcon=False,
-         intent="원고 → 인물 → 분기점 순서로 노드가 놓이고 선이 이어진다. 세계관을 잇는 앱이라는 첫인상.",
-         anim=[("sq", "mvPopIn", .2, "emDec", 0), ("l1", "mvDraw", .25, "std", .15), ("dot", "mvPopIn", .2, "emDec", .35),
-               ("l2", "mvDraw", .25, "std", .45), ("dia", "mvPopIn", .2, "emDec", .65)],
-         out=[("splash", "mvOut", .16, "std")], libIn=("mvRise", .22, "emDec"),
-         exit="스플래시가 먼저 사라지고 서재가 24px 아래에서 올라온다."),
-    dict(k="s3", ico=next(i for i in ICONS if i["id"] == "fold"), name="안 3 · 펼치기", bgIcon=False,
-         intent="접힌 책이 펴지듯 오른쪽 면이 열리고, 금색 책갈피가 마지막에 내려앉는다. 폴더블을 펴는 몸짓.",
-         anim=[("left", "mvIn", .15, "std", 0), ("right", "mvOpen", .4, "emDec", .1), ("t1", "mvIn", .2, "std", .4),
-               ("t2", "mvIn", .2, "std", .45), ("t3", "mvIn", .2, "std", .5), ("mark", "mvDrop", .2, "emDec", .65)],
-         out=[("splash", "mvOut", .22, "std")], libIn=("mvSettle", .22, "emDec"),
-         exit="스플래시와 서재가 겹쳐 바뀐다. 서재는 98%에서 제자리로."),
 ]
-SPLASH.insert(0, dict(k="s4", ico=None, name="안 0 · 보랏빛 등불 · 디더", bgIcon=True,
-         intent="등불 몸체가 나타난 뒤, 불빛이 Bayer 점 패턴으로 번지며 한 번 켜진다. 글로우 없이 점으로만.",
-         anim=[("body", "mvIn", .2, "std", 0), ("light", "mvDitherIn", .45, "lin", .2)],
-         out=[("icon", "mvOutIcon", .22, "emAcc"), ("splash", "mvOut", .22, "std")], libIn=None,
-         exit="아이콘이 작아지며 사라지고, 바탕이 걷혀 서재가 드러난다."))
-SPLASH_C = {"s2": dict(bg="var(--bg)", fg="var(--ink)", acc="var(--p)", fill="var(--bg)"),
-            "s3": dict(bg="var(--bg)", fg="var(--ink)", acc="var(--mark)", fill="var(--bg)")}
 HOLD = .25
 
 
@@ -686,29 +716,21 @@ def splash_board():
     for sp in SPLASH:
         k, ico = sp["k"], sp["ico"]
         a = {e: H(f"{k}.{e}") for e, *_ in sp["anim"]}
-        if k == "s4":
-            v = next(i for i in ICONS if i["id"] == "violet")
-            sv = lambda inner, extra="": f'<svg aria-hidden="true" width="160" height="160" viewBox="18 18 72 72" style="position: absolute; inset: 0; display: block{extra}">{inner}</svg>'
-            svg = (f'<div style="position: relative; width: 160px; height: 160px">'
-                   + sv(f'<circle cx="54" cy="54" r="36" style="fill: {v["c"]["bg"]}"></circle>')
-                   + f'<div style="position: absolute; inset: 0; {a["body"]}">{sv(glyph_violet(v["c"], parts=("body",)))}</div>'
-                   + f'<div style="position: absolute; inset: 0; {DITHER_BOX}{a["light"]}">{sv(glyph_violet(v["c"], parts=("light",)))}</div></div>')
-        elif sp["bgIcon"]:
-            svg = (f'<svg aria-hidden="true" width="160" height="160" viewBox="18 18 72 72" style="display: block">'
-                   f'<circle cx="54" cy="54" r="36" style="fill: {ico["c"]["bg"]}"></circle>{ico["glyph"](ico["c"], a)}</svg>')
-        else:
-            svg = (f'<svg aria-hidden="true" width="160" height="160" viewBox="18 18 72 72" style="display: block">{ico["glyph"](SPLASH_C[k], a)}</svg>')
+        c = dict(ico["c"], bg=sp["bg"])
+        svg = f'<svg aria-hidden="true" width="160" height="160" viewBox="18 18 72 72" style="display: block; overflow: visible">{ico["glyph"](c, a)}</svg>'
         icon = f'<div style="position: absolute; left: 110px; top: 330px; width: 160px; height: 160px; {H(k + ".icon")}">{svg}</div>'
-        splash = layer(icon, "background: var(--bg); " + H(k + ".splash"), 2, "true")
+        splash = layer(icon, f"background: {sp['bg']}; " + H(k + ".splash"), 2, "true")
+        flash = (layer(f'<div style="position: absolute; left: 170px; top: 390px; width: 40px; height: 40px; border-radius: 50%; background: {FIRE["core"]}; transform: scale(0); {H(k + ".flash")}"></div>', "pointer-events: none; overflow: hidden;", 3, "true")
+                 if any(o[0] == "flash" for o in sp["out"]) else "")
         lib = layer(lib_html, H(k + ".libIn"), 1)
-        f = frame(sc_if(k + ".showLib", lib) + sc_if(k + ".showSplash", splash, True))
+        f = frame(sc_if(k + ".showLib", lib) + sc_if(k + ".showSplash", splash + flash, True))
         tot = icon_total(sp)
-        out_t = max(t for _, _, t, _ in sp["out"] + ([("", "", sp["libIn"][1], "")] if sp["libIn"] else []))
+        out_t = max(t + d for _, _, t, _, d in sp["out"])
         chips = (f'<span style="display: inline-flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink2)">'
                  + "".join(f'<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: {v}; box-shadow: 0 0 0 1px var(--line2)"></span>{t} {v}</span>'
-                           for t, v in (("라이트", LIGHT["bg"]), ("다크", DARK["bg"])) + ((("아이콘 배경", PALE if k == "s4" else ico["c"]["bg"]),) if sp["bgIcon"] else ()))
+                           for t, v in ((("바탕", NIGHT),) if sp["bg"] == NIGHT else (("라이트", LIGHT["bg"]), ("다크", DARK["bg"]))))
                  + '</span>')
-        meta = (f"아이콘 {tot:.2f}초 → 퇴장 {out_t:.2f}초 · " + ("아이콘 배경 있음(160dp 원)" if sp["bgIcon"] else "아이콘 배경 없음(192dp 원 안)"))
+        meta = f"아이콘 {tot:.2f}초 → 퇴장 {out_t:.2f}초 · 아이콘 배경 없음(192dp 원 안) · 바탕 {sp['bgName']}"
         cards.append(
             f'<section aria-label="{sp["name"]}" style="width: 382px; flex: none; display: flex; flex-direction: column; gap: 14px">'
             f'<div style="height: 200px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">'
@@ -725,7 +747,8 @@ def splash_board():
              "퇴장 애니메이션은 앱이 정한다(setOnExitAnimationListener → 끝나면 remove()).",
              "아래쪽 브랜드 이미지는 쓰지 않는다(가이드도 권하지 않음)."]
     ours = ["반복 없음. 시작이 1초보다 길어도 반복하지 않고 마지막 모습으로 멈춘다(가이드는 반복을 제안하지만 우리 규칙이 우선).",
-            "빛은 한 번 켜지는 데까지. 글로우·광택 없음.",
+            "빛은 한 번 켜지는 데까지. 글로우·광택 없음(반짝 · 섬광도 납작한 면).",
+            "일렁임은 두 번 흔들리고 멈춘다. 섬광은 퇴장 때 한 번(광과민 기준: 1초에 3번 넘게 번쩍이지 않음).",
             "동작 줄이기면 아이콘은 다 그려진 모습으로 바로, 퇴장도 바로 서재.",
             "퇴장 뒤 첫 화면은 서재(이어 쓰기 카드가 맨 위)."]
     spec = (f'<aside style="width: {spec_w}px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 24px; background: var(--surf); padding: 24px 26px; '
@@ -738,21 +761,21 @@ def splash_board():
             f'<ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65"><li>시스템이 스플래시를 띄운다(들어오는 움직임은 시스템 몫)</li>'
             f'<li>아이콘 애니메이션 (1초 이하)</li><li>앱 준비가 끝나면 퇴장 {sec("screen")}</li><li>서재</li></ol>'
             f'<span style="margin-top: auto; font-size: 12px; line-height: 1.6; color: var(--ink2)">출처: {link(SRC_SPLASH, "Android · Splash screens")} · '
-            f'곡선 {link(SRC_M3, "M3 모션 토큰")}. 아이콘 그림은 「앱 아이콘 시안」 보드의 마·가·나·라 안.</span></aside>')
+            f'곡선 {link(SRC_M3, "M3 모션 토큰")}. 아이콘 그림은 「앱 아이콘 시안」 보드의 푸른 불 · 크리스탈(가 사원색).</span></aside>')
     W = 48 * 2 + 382 * len(SPLASH) + 40 * len(SPLASH) + spec_w
     Hh = SPLASH_H
     body = (head("스플래시 · 앱 런치",
-                 "앱을 켤 때 아이콘이 1초 안에 한 번 움직이고, 서재로 넘어간다. 네 안 모두 Android 12+ SplashScreen 규격(가운데 아이콘 · 단색 배경)을 지킨다. "
+                 "앱을 켤 때 아이콘이 1초 안에 한 번 움직이고, 서재로 넘어간다. 사용자 제안 두 안(푸른 불 · 크리스탈), Android 12+ SplashScreen 규격(가운데 아이콘 · 단색 배경). 이전 네 안은 보류. "
                  "바탕은 시안 도구 띠의 라이트/다크를 따른다.",
                  "안마다 「다시 보기」 · 위의 라이트/다크로 바탕색을 바꿔 보세요", W, Hh)
             + f'<div style="display: flex; gap: 40px; align-items: flex-start">{"".join(cards)}{spec}</div>' + tail())
     spec_js = {}
     for sp in SPLASH:
         tot = icon_total(sp)
-        out_ms = max([t for *_, t, _ in [(o[0], o[1], o[2], o[3]) for o in sp["out"]]] + ([sp["libIn"][1]] if sp["libIn"] else []))
+        out_ms = max(t + d for _, _, t, _, d in sp["out"])
         spec_js[sp["k"]] = dict(
             anim={e: f"{kf} {t}s {EZ[c]} {d}s both" for e, kf, t, c, d in sp["anim"]},
-            out={e: f"{kf} {t}s {EZ[c]} both" for e, kf, t, c in sp["out"]},
+            out={e: f"{kf} {t}s {EZ[c]} {d}s both" for e, kf, t, c, d in sp["out"]},
             libIn=(f"{sp['libIn'][0]} {sp['libIn'][1]}s {EZ[sp['libIn'][2]]} both" if sp["libIn"] else ""),
             t1=int(round((tot + HOLD) * 1000)), t2=int(round(out_ms * 1000)) + 30)
     init = {sp["k"]: 0 for sp in SPLASH}
@@ -762,7 +785,7 @@ def splash_board():
     const out = {{ ...base }};
     Object.keys(SP).forEach((k) => {{
       const p = SP[k], ph = s[k];
-      const o = {{ showSplash: ph >= 0 && ph <= 2, showLib: ph >= 2, step: STEP[ph], icon: '', splash: '', libIn: '' }};
+      const o = {{ showSplash: ph >= 0 && ph <= 2, showLib: ph >= 2, step: STEP[ph], icon: '', splash: '', flash: '', libIn: '' }};
       Object.keys(p.anim).forEach((e) => {{ o[e] = ph === 1 ? 'animation: ' + p.anim[e] + ';' : ''; }});
       if (ph === 2) {{
         Object.keys(p.out).forEach((e) => {{ o[e] = 'animation: ' + p.out[e] + ';'; }});
@@ -777,20 +800,23 @@ def splash_board():
 
 CW_METHOD = """
   playCw(slow) {
-    const t = DUR_SIZE * (slow ? 5 : 1) * 1000;
-    this.run('cw', [[0, { cw: 'line', cwSlow: slow, cwStep: '대사' }], [600, { cw: 'scene', cwStep: '대사 → 장면 · 넓어짐' }], [600 + t + 1100, { cw: 'back', cwStep: '장면 → 대사 · 좁아짐' }]]);
-  }""".replace("DUR_SIZE", str(DUR["size"]))
+    const g = (900 + 600 * (slow ? 5 : 1));
+    const seq = [['line', '대사'], ['scene', '대사 → 장면 · 프로필이 작아지고 입력란이 넓어짐'], ['note', '장면 → 지침 · 첨부가 커짐'],
+                 ['scene', '지침 → 장면 · 첨부가 작아짐'], ['line', '장면 → 대사 · 프로필이 커짐']];
+    let prev = 'line';
+    this.run('cw', seq.map(([m, st], i) => { const o = [i ? 500 + (i - 1) * g : 0, { cw: m, cwPrev: prev, cwN: i ? (this.state.cwN || 0) + i : 0, cwSlow: slow, cwStep: st }]; prev = m; return o; }));
+  }"""
 CARD_RECT = (468, 16, 538)  # 위키 목록의 「유리등」 카드: 위·옆 여백, 아래 끝(px). 미리보기에서 잰 값.
 
 # 보드 높이(미리보기에서 scrollHeight를 재서 맞춘 값)
 TRANS_H = 3800
-ICON_H = 1800
+ICON_H = 1620
 SPLASH_H = 1300
 
 TITLES = {
-    "motion/Transitions.dc.html": "전환 · 모션 · 시트 + 에서 펼치기 · 패널 밀어 넣기 · 페이드 · 장면 모드 입력란 디더 세 안",
-    "motion/Splash.dc.html": "스플래시 · 앱 런치 네 안 · 보랏빛 등불(디더) / 등 켜기 / 잇기 / 펼치기 → 서재",
-    "motion/Icon.dc.html": "앱 아이콘 시안 다섯 안 · 보랏빛 등불 / 유리등 / 이음 / 대본 / 펼침",
+    "motion/Transitions.dc.html": "전환 · 모션 · 시트 + 에서 펼치기 · 패널 밀어 넣기 · 페이드 · 장면 모드 입력란 가운데로 축소(+ 반짝 실험)",
+    "motion/Splash.dc.html": "스플래시 · 푸른 불(점화 → 일렁임 → 섬광) / 크리스탈(펼쳐짐 → 반짝) → 서재",
+    "motion/Icon.dc.html": "앱 아이콘 시안 · 푸른 불 / 크리스탈 바람개비(사원색 · 테마 색 · 차가운 빛)",
 }
 
 
@@ -846,11 +872,11 @@ def to_static(html, override=None):
 
 PREVIEWS = {  # 파일 → [(꼬리표, 상태 덮어쓰기)]
     "motion/Transitions.dc.html": [("", {}), ("-open", {"push": True, "pushN": 1, "drw": True, "drwN": 1, "sht": "in", "mode": "note", "rgWho": "하늬", "rgPop": "open", "svOn": True, "wide": False,
-                                             "ct": "in", "sz": "person", "cw": "scene"}),
+                                             "ct": "in", "sz": "person", "cw": "scene", "cwPrev": "line", "cwN": 1}),
                                    ("-closed", {"push": False, "pushN": 2, "drw": False, "drwN": 2, "sht": "out", "ct": "out",
-                                                "rgPop": "close", "sz": "shrink", "cw": "back", "mode": "line", "mdPrev": "note", "mdAnim": True}),
+                                                "rgPop": "close", "sz": "shrink", "cw": "note", "cwPrev": "scene", "cwN": 2, "mode": "line", "mdPrev": "note", "mdAnim": True}),
                                    ("-dark", {"dark": True})],
-    "motion/Splash.dc.html": [("", {}), ("-library", {"s1": 3, "s2": 3, "s3": 3, "s4": 3}), ("-play", {"s1": 1, "s2": 1, "s3": 1, "s4": 1}), ("-dark", {"dark": True})],
+    "motion/Splash.dc.html": [("", {}), ("-library", {"f": 3, "c": 3}), ("-play", {"f": 1, "c": 1}), ("-out", {"f": 2, "c": 2}), ("-dark", {"dark": True})],
     "motion/Icon.dc.html": [("", {}), ("-noguides", {"guides": False}), ("-dark", {"dark": True})],
 }
 
