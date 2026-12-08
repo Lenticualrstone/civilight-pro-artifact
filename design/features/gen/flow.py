@@ -82,7 +82,7 @@ def btn(label, kind="primary", icon=None, full=True, h=48):
     base = f"min-height: {h}px; border-radius: 999px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; box-sizing: border-box"
     if full:
         base += "; width: 100%"
-    sty = {"primary": "border: 0; background: var(--act); color: var(--onAct)",
+    sty = {"primary": "border: 0; background: var(--actWide, var(--act)); color: var(--onActWide, var(--onAct))",
            "secondary": "border: 1px solid var(--line2); background: var(--surf); color: var(--ink)",
            "ghost": "border: 0; background: transparent; color: var(--ink)"}[kind]
     return f'<button type="button" style="{base}; {sty}">{ic(icon, 18) if icon else ""}{label}</button>'
@@ -296,7 +296,7 @@ def cat_menu(s=S(), cols=1, empty=False, with_char=False):
 
 
 def fab(label, s=S(), key="fab"):
-    b = (f'<button type="button" style="min-height: 56px; border: 0; border-radius: 18px; padding: 0 20px 0 16px; background: var(--act); color: var(--onAct); display: inline-flex; align-items: center; gap: 8px; '
+    b = (f'<button type="button" style="min-height: 56px; border: 0; border-radius: 18px; padding: 0 20px 0 16px; background: var(--actFab, var(--act)); color: var(--onActFab, var(--onAct)); border: var(--fabBorder, 0); display: inline-flex; align-items: center; gap: 8px; '
          f'font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.18)">{ic("plus", 22)}{label}</button>')
     return f'<div style="position: absolute; right: 16px; bottom: 20px; z-index: 3">{s.H(key, b, 18, block=False)}</div>'
 

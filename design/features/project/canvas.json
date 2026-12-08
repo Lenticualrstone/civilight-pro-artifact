@@ -49,6 +49,14 @@
   {
    "id": "icon",
    "name": "8 · 앱 아이콘"
+  },
+  {
+   "id": "colorplan",
+   "name": "9 · 색 배치 시안 (확인 대기)"
+  },
+  {
+   "id": "accents",
+   "name": "10 · 강조색 역할 분담 (확인 대기)"
   }
  ],
  "boards": {
@@ -204,6 +212,24 @@
    "title": "앱 아이콘 시안 · 추린 후보 8(고른 5 다듬음 + 섞어 본 3) + 설계 방법별 후보 16개",
    "page": "icon",
    "is_interactive": true
+  },
+  "pages/ColorPlan.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1762,
+   "h": 4786,
+   "title": "9 · 색 배치 시안 · 넓은 버튼과 보라의 자리 (확인 대기)",
+   "page": "colorplan",
+   "is_interactive": true
+  },
+  "pages/Accents.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2158,
+   "h": 2940,
+   "title": "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (확인 대기)",
+   "page": "accents",
+   "is_interactive": true
   }
  },
  "order": [
@@ -224,7 +250,9 @@
   "pages/Theme.dc.html",
   "motion/Transitions.dc.html",
   "motion/Splash.dc.html",
-  "motion/Icon.dc.html"
+  "motion/Icon.dc.html",
+  "pages/ColorPlan.dc.html",
+  "pages/Accents.dc.html"
  ],
  "notes": {},
  "designSystems": []
