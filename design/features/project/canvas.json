@@ -56,7 +56,11 @@
   },
   {
    "id": "accents",
-   "name": "10 · 강조색 역할 분담 (확인 대기)"
+   "name": "10 · 강조색 역할 분담 (나 선택)"
+  },
+  {
+   "id": "home-plan",
+   "name": "11 · 서재를 메인 홈답게 (확인 대기)"
   }
  ],
  "boards": {
@@ -227,8 +231,17 @@
    "y": 0,
    "w": 2158,
    "h": 2940,
-   "title": "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (확인 대기)",
+   "title": "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (나 선택 · 금 톤 확인 대기)",
    "page": "accents",
+   "is_interactive": true
+  },
+  "pages/HomePlan.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1398,
+   "h": 3296,
+   "title": "11 · 서재를 메인 홈답게 · 세 안 (확인 대기)",
+   "page": "home-plan",
    "is_interactive": true
   }
  },
@@ -252,7 +265,8 @@
   "motion/Splash.dc.html",
   "motion/Icon.dc.html",
   "pages/ColorPlan.dc.html",
-  "pages/Accents.dc.html"
+  "pages/Accents.dc.html",
+  "pages/HomePlan.dc.html"
  ],
  "notes": {},
  "designSystems": []

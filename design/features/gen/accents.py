@@ -19,7 +19,7 @@ from lib import page, toolstrip, ic, SANS, SERIF, write  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "project"
 NAME = "pages/Accents.dc.html"
-TITLE = "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (확인 대기)"
+TITLE = "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (나 선택 · 금 톤 확인 대기)"
 
 # 강조 역할 변수 (라이트 / 다크). B = 반대 색 띠(라이트의 검은 띠, 다크의 흰 띠) 위에 쓰는 값.
 LX = {"aSil": "#6F727A", "aSilLine": "#ADB0B7", "aLil": "#6E6491", "aLilB": "#BDB6CF",
@@ -40,9 +40,10 @@ INK = "--actWide: var(--ink); --onActWide: var(--surf); --actFab: var(--ink); --
 # (기호, 이름, 한 줄, 변수 덮어쓰기, 배지)
 PLANS = [
     ("가", "작은 표식만", "강조는 선 · 점 · 글자 · 작은 아이콘. 옅은 면도 쓰지 않는다. 종이 위에 색이 점점이 흩어진 정도.",
-     f"{INK}", "추천"),
-    ("나", "표식 + 옅은 면", "가에 더해 고른 칩 · 인포박스 머리 · 고른 노드 · 링크 · 패널의 지금 항목에 같은 계열의 아주 옅은 바탕을 깐다.",
-     f"{INK}; --chipBg: var(--tLil); --infoHeadBg: var(--tGold); --nodeSelBg: var(--tVio); --linkBg: var(--tInd); --panelCurBg: var(--tPanel)", ""),
+     f"{INK}", ""),
+    ("나", "표식 + 옅은 면", "가에 더해 고른 칩 · 인포박스 머리 · 고른 노드 · 패널의 지금 항목에 같은 계열의 아주 옅은 바탕을 깐다. "
+     "<b>링크(나무위키식 다른 문서 링크)는 평소엔 남보라 글자 + 밑줄만, 누르거나 가리키는 동안에만 옅은 면</b> — 보드의 링크를 눌러 보세요(사용자 2026-12-08).",
+     f"{INK}; --chipBg: var(--tLil); --infoHeadBg: var(--tGold); --nodeSelBg: var(--tVio); --linkBg: var(--tInd); --panelCurBg: var(--tPanel)", "선택 · 사용자 2026-12-08"),
 ]
 
 PHONE_W, PHONE_H = 380, 820
@@ -54,7 +55,8 @@ def meta(t):
 
 
 def link(t):
-    return (f'<span style="color: var(--aInd); background: var(--linkBg, transparent); border-radius: 4px; padding: 0 2px; '
+    """나무위키식 다른 문서 링크. 평소엔 남보라 글자 + 밑줄만, 누르거나 가리킬 때만 옅은 면(--linkBg)."""
+    return (f'<span class="cvlink" tabindex="0" role="link" style="color: var(--aInd); border-radius: 4px; padding: 0 2px; '
             f'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px">{t}</span>')
 
 
@@ -307,7 +309,9 @@ def build():
 </div>"""
     logic = ("    const X = d ? " + json.dumps(DX) + " : " + json.dumps(LX) + ";\n"
              "    return { ...base, vars: base.vars + Object.entries(X).map(([k, v]) => '--' + k + ':' + v).join(';') + ';' };")
-    write(OUT, NAME, page(TITLE, W, H, body, logic))
+    css = (".cvlink{cursor:pointer;transition:background-color .12s ease-out}"
+           ".cvlink:hover,.cvlink:active,.cvlink:focus-visible{background:var(--linkBg,transparent);outline:none}")
+    write(OUT, NAME, page(TITLE, W, H, body, logic, extra_css=css))
     return NAME, (W, H), counts
 
 
