@@ -496,27 +496,24 @@ def callout(kind, title, text="", folded=False, focus=False):
             f'<b style="flex: 1; font-size: 14px">{title}</b>{chev}</div>{body}</div>')
 
 
-def fmt_bar():
-    items = [("bold", "굵게", True), ("italic", "기울임", False), ("strike", "취소선", False), ("eyeoff", "스포일러", False), ("link", "링크", False), ("fnote", "각주", False)]
-    bt = "".join(
-        f'<span style="flex: 1; height: 44px; border-radius: 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10px; font-weight: 600; '
-        f'{"background: var(--tVio); color: var(--aVio);" if on else "color: var(--ink);"}">{ic(i, 18)}{t}</span>' for i, t, on in items)
-    return (f'<div style="flex: none; height: 56px; display: flex; align-items: center; gap: 2px; padding: 0 6px; background: var(--surf); border-top: 1px solid var(--line2)">{bt}'
-            f'<span style="width: 1px; height: 28px; background: var(--line2); margin: 0 2px"></span><span style="width: 40px; display: inline-flex; justify-content: center; color: var(--ink2)">{ic("x", 18)}</span></div>')
-
-
 def f_select():
     sel = '<span style="background: rgba(108,70,196,.22); border-radius: 2px">어머니의 목소리</span>'
     handle = lambda side: f'<span style="position: absolute; {side}; bottom: -14px; width: 14px; height: 14px; border-radius: {"0 50% 50% 50%" if "left" in side else "50% 0 50% 50%"}; background: var(--aVio)"></span>'
-    sysm = (f'<div style="position: absolute; left: 40px; top: -46px; z-index: 4; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--surf); '
+    def fb(icn, label, on=False):
+        st = "background: var(--tVio); color: var(--aVio);" if on else "color: var(--ink);"
+        return f'<span aria-label="{label}" style="width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; {st}">{ic(icn, 18)}</span>'
+    sysm = (f'<div style="position: absolute; left: -2px; top: -52px; z-index: 4; display: flex; align-items: center; gap: 0; padding: 4px; border-radius: 10px; background: var(--surf); '
             f'box-shadow: 0 4px 14px rgba(0,0,0,.18), 0 0 0 1px var(--line); font-size: 13px; white-space: nowrap">'
-            + "".join(f'<span style="padding: 8px 10px">{t}</span>' for t in ("잘라내기", "복사", "붙여넣기", "모두 선택")) + '</div>')
+            + fb("bold", "굵게", True) + fb("italic", "기울임") + fb("strike", "취소선") + fb("eyeoff", "스포일러")
+            + '<span style="width: 1px; height: 24px; background: var(--line2); margin: 0 4px"></span>'
+            + "".join(f'<span style="padding: 8px 7px">{t}</span>' for t in ("잘라내기", "복사", "붙여넣기"))
+            + f'<span style="color: var(--ink2); display: inline-flex; padding: 0 2px">{ic("morev", 16, 2.4)}</span></div>')
     para = (f'<div style="position: relative; font-size: 15px; line-height: 1.7; box-shadow: 0 0 0 1.5px var(--aVio); border-radius: 10px; padding: 6px 8px; margin: 0 -8px">{sysm}'
             f'안개 속에서 <span style="position: relative">{b(sel)}{handle("left: -7px")}{handle("right: -7px")}</span>가 들렸다고, 하늬는 끝내 아무에게도 말하지 않았다.</div>')
     body = (h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다.') + h_block("2.1", "어머니", 2) + para)
     scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: visible; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end">{body}</div>'
-           + fmt_bar() + keyboard()
-           + note("글자를 고르면 글쇠판 위 막대가 서식 막대로 바뀐다. 「굵게」를 한 번 더 누르면 풀린다. 위의 「잘라내기 · 복사」는 시스템 메뉴 그대로.", 66))
+           + toolbar() + keyboard()
+           + note("글자를 고르면 뜨는 선택 메뉴 앞쪽에 굵게 · 기울임 · 취소선 · 스포일러(누른 것은 보라, 다시 누르면 풀림), 뒤쪽은 시스템 그대로(잘라내기 · 복사 · 붙여넣기, ⋮ 안에 모두 선택). 글쇠판 위 막대는 바뀌지 않는다 — 고른 채 「링크」 · 「각주」를 누르면 고른 글자에 건다.", 66))
     return screen(scr)
 
 
@@ -603,7 +600,7 @@ PARTS = [
     ("2", "편집 — 읽는 모양 그대로, 글쇠판 위 도구 막대",
      "편집 모드를 따로 켜지 않는다. 문서는 처음부터 열린 상태(위 막대 자물쇠 열림)라 글을 누르면 그 자리에 바로 커서가 들어가고, 입력칸 더미로 바뀌지 않는다. 고쳐지는 것은 글만 — 이미지 · 블록 종류 바꾸기는 꾹 눌러 메뉴로(5). "
      "자물쇠를 누르면 보기 모드(잠김): 눌러도 고쳐지지 않고 링크 · 각주만 열리며, 꾹 눌러 「이 블록 고치기」로만 고친다. 머리(프로필 · 제목 · 한 줄 설명 · 태그 · 소속)와 인포박스도 읽는 모양 그대로 보이고, 이 둘레나 「머리 · 인포박스」를 누르면 아래 시트에서 고친다(칸이 많아 제자리 입력은 하지 않음). "
-     "글쇠판이 뜨면 그 바로 위에 도구 막대가 붙는다: 블록 넣기 · 링크 · 각주 · 바꾸기(문단 · 소제목 · 인용 · 콜아웃) · 글쇠판 내리기. 글자를 고르면 이 막대가 서식 막대로 바뀐다(4). 링크는 버튼 또는 [[를 치면 막대 위에 문서 후보가 뜨고(없으면 그 이름으로 새 문서), 편집 중에도 기호 대신 남보라 밑줄로 보인다. "
+     "글쇠판이 뜨면 그 바로 위에 도구 막대가 붙는다: 블록 넣기 · 링크 · 각주 · 바꾸기(문단 · 소제목 · 인용 · 콜아웃) · 글쇠판 내리기. 글자를 고르면 뜨는 선택 메뉴에 서식이 더해진다(4). 링크는 버튼 또는 [[를 치면 막대 위에 문서 후보가 뜨고(없으면 그 이름으로 새 문서), 편집 중에도 기호 대신 남보라 밑줄로 보인다. "
      "각주는 커서 자리에 번호를 넣고 막대 위 칸에서 바로 내용을 쓴다 — 맨 아래로 내려가지 않는다.",
      "① 연필(편집 모드) 대신 자물쇠 — 열림이 기본, 잠그면 보기 모드, ② 머리 · 인포박스는 읽는 모양 그대로 두고 누르면 시트에서 고치기, ③ 도구 막대 다섯(블록 · 링크 · 각주 · 바꾸기 · 내리기)과 순서, ④ [[ 자동 후보 + 「새 문서로 만들기」, ⑤ 각주를 그 자리에서 쓰기. 열린 문서에서 링크 글자를 누르면 커서가 들어가고 위에 작은 「열기」가 뜬다.",
      [("① 문서 열기 → 글을 누름", e_first), ("② 링크 — [[ 또는 버튼", e_link), ("③ 각주 — 그 자리에서", e_note)]),
@@ -619,11 +616,12 @@ PARTS = [
      "① 블록 종류 일곱(표 · 목록은 넣지 않음), ② 이미지 캡션 한 줄, ③ 노드 창의 범위 셋과 「노드가 바뀌면 따라 바뀜」, ④ 보기 모드의 모양(소제목 2.1 · 이미지 · 노드 창).",
      [("① 블록 넣기", b_add), ("② 이미지 블록 · 캡션", b_image), ("③ 노드 블록 · 범위 고르기", b_node), ("④ 잠긴 문서(보기 모드)로 본 결과", r_result)]),
     ("4", "글자 서식 · 인용 · 콜아웃",
-     "글자를 고르면 글쇠판 위 막대가 서식 막대로 바뀐다: 굵게 · 기울임 · 취소선 · 스포일러 · 링크 · 각주(누른 것은 보라, 한 번 더 누르면 풀림). 고른 글이 없으면 막대는 2의 모양 그대로라 평소에는 늘지 않는다. "
+     "사용자: 「잘라내기/복사/붙여넣기 쪽에 굵게/기울임/취소선/스포일러를 넣어도 되지 않던가? 카카오톡에선 저기다 넣었었는데」 — 그래서 서식은 글자를 고르면 뜨는 선택 메뉴에 넣는다(카카오톡 v26.9.0, 2026-10: 입력창에서 글을 고르면 굵게 · 기울임 · 취소선 · 목록). 서식 넷을 앞에 아이콘으로, 시스템 항목은 뒤에 그대로. "
+     "글쇠판 위 막대는 늘 같은 모양(2)이라 고를 때 바뀌는 곳이 하나뿐이다. 고른 채 막대의 링크 · 각주를 누르면 고른 글자에 건다. "
      "스포일러는 편집 중에는 점선 면으로 보이고, 읽기에서는 먹 막대로 가려져 누르면 보인다. 기울임은 한글 글꼴에 기울임꼴이 없어 기계적으로 기울어진다. "
      "인용은 왼쪽 선 + 명조 + 출처 한 줄, 콜아웃은 회색 면 + 종류 표식 하나(메모 남보라 · 주의 금 · 미정 보라 — 왼쪽 선과 아이콘에만 색). 콜아웃은 「읽을 때 접어 두기」로 제목만 보이게 할 수 있다.",
-     "① 서식 넷(굵게 · 기울임 · 취소선 · 스포일러)과 밑줄 · 글자 색 · 형광을 넣지 않기, ② 글자를 골랐을 때만 서식 막대(따로 「Aa」 버튼 없음), ③ 스포일러 — 읽기에서 먹 막대 · 눌러 보기, ④ 콜아웃 종류 셋(메모 · 주의 · 미정)과 접어 두기, ⑤ 인용의 출처 한 줄.",
-     [("① 글자를 고르면 서식 막대", f_select), ("② 편집 중 보이는 모양", f_edit_view), ("③ 콜아웃 종류 · 접어 두기", f_callout), ("④ 읽기 모드", f_read)]),
+     "① 서식 넷(굵게 · 기울임 · 취소선 · 스포일러)과 밑줄 · 글자 색 · 형광을 넣지 않기, ② 서식은 선택 메뉴에(서식 넷이 앞, 아이콘만) — 글쇠판 위 막대는 그대로, 따로 「Aa」 버튼 없음, ③ 스포일러 — 읽기에서 먹 막대 · 눌러 보기, ④ 콜아웃 종류 셋(메모 · 주의 · 미정)과 접어 두기, ⑤ 인용의 출처 한 줄.",
+     [("① 글자를 고르면 선택 메뉴에 서식", f_select), ("② 편집 중 보이는 모양", f_edit_view), ("③ 콜아웃 종류 · 접어 두기", f_callout), ("④ 읽기 모드", f_read)]),
     ("5", "블록 옮기기 · 지우기 — 꾹 눌러서(밀기 · ⋮ 없음, 원고 블록도 같게)",
      "사용자 지적대로 왼쪽으로 밀기는 뺐다(둥근 블록이 옆으로 밀려 버튼이 드러나는 모양이 어색하고, 밀기 동작은 잘 안 보이고 실수로 지우기 쉽다 — NN/g). 늘 보이던 ⋮도 뺐다. "
      "모든 블록은 꾹 누르면 들리고 메뉴가 뜬다: 문단 · 제목은 바꾸기 · 위로 · 아래로 · 아래에 블록 넣기 · 지우기, 이미지는 사진 바꾸기 · 다시 자르기 · 위로 · 아래로 · 아래에 넣기 · 지우기, 잠긴 문서에서는 맨 위에 「이 블록 고치기」. "

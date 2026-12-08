@@ -25,7 +25,7 @@
 
 | 결정 | 따른 참고안 | 비고 |
 | --- | --- | --- |
-| 서식은 글자를 골랐을 때만 막대에 | Notion 모바일: 글자를 고르면 글쇠판 위 막대에 굵게 · 기울임 · 취소선 · 코드 · 링크 · 색(대학 안내서, 검색 요약) | 따로 「Aa」 버튼은 두지 않음 — 확인 대기 |
+| 서식은 글자를 고르면 뜨는 선택 메뉴에(잘라내기 · 복사 · 붙여넣기 앞) — 사용자 제안 | 카카오톡 v26.9.0(2026-10-21 카카오 발표): 입력창에서 글을 고르면 굵게 · 기울임 · 취소선 · 목록. 블로그 정리로는 선택 메뉴의 화살표로 넘기면 나옴. 안드로이드 Compose는 선택 메뉴에 항목을 더하는 길이 있음(`LocalTextContextMenuToolbarProvider` · 옛 `LocalTextToolbar`) — 바텀 시트 안 입력칸에서는 안 됐다는 보고(Reddit) | 처음 안(글쇠판 위 막대가 서식 막대로 바뀜, Notion 방식)은 버림. 앱에 넣을 때 Compose 버전에서 메뉴 항목 순서 · 넘침을 시험 |
 | 서식 넷 = 굵게 · 기울임 · 취소선 · 스포일러, 밑줄 없음 | 나무위키 문법: 굵게 `'''` · 기울임 `''` · 취소선 `~~`/`--`. 밑줄은 이 앱에서 링크 표시라 헷갈림 | 글자 색 · 형광은 범위 밖 |
 | 스포일러 `||글||`, 읽기에서 먹 막대 · 눌러 보기 | Discord 도움말: `||글||`로 가리고 누르면 보임, 모바일도 같은 표기 | Obsidian은 플러그인(inline spoilers)으로만 |
 | 콜아웃 = 종류 셋 + 접어 두기 | Obsidian 콜아웃: 종류 표식(`[!note]` 등, 종류마다 색 · 아이콘), `+`/`-`로 접기. Notion 콜아웃: 팁 · 주의 상자 | 종류를 열두 개에서 셋(메모 · 주의 · 미정)으로 줄임, 색은 선과 아이콘에만 |
@@ -74,6 +74,9 @@
 | https://developer.android.com/develop/ui/views/layout/sw-keyboard | Google | 검색 요약만, 문서 CC BY 4.0 · 코드 Apache 2.0 |
 | https://slack-chats.kotlinlang.org/t/24789200/how-do-i-fix-a-textfield-above-the-ime-during-its-opening-an | Kotlin Slack(사용자 대화) | 검색 요약만 |
 | https://slack-chats.kotlinlang.org/t/10274420/i-m-a-little-confused-on-how-the-modifier-imepadding-is-supp | Kotlin Slack(사용자 대화) | 검색 요약만 |
+| https://www.kakaocorp.com/page/detail/12174 | 카카오 | 입력창 글자 서식, 검색 요약만, 인용만 |
+| https://funissu.com/kakaotalk-bold-text/ | 블로그 | 카카오톡 서식 메뉴 쓰는 법, 검색 요약만 |
+| https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/contextmenu/provider/package-summary | Google | 선택 메뉴 제공자, 검색 요약만, Apache 2.0 |
 | https://obsidian.md/help/callouts | Obsidian | 콜아웃 종류 · 접기, 검색 요약만, 인용만 |
 | https://support.discord.com/hc/en-us/articles/360022320632 | Discord | 스포일러 `||`, 검색 요약만, 인용만 |
 | https://classroom-physicists.physics.mcgill.ca/documentation/notes/quick-guide-to-using-notion/styles-customization | McGill(제3자 안내서) | Notion 모바일 글자 골라 서식, 검색 요약만 |
