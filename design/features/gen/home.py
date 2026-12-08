@@ -11,13 +11,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from flow import btn, seg, screen, card  # noqa: E402
+from flow import btn, seg, screen, card, fab  # noqa: E402
 from lib import page, toolstrip, ic, IC, SANS, SERIF, write  # noqa: E402
 from accents import LX, DX, star, orb, meta, avatar  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "project"
 NAME = "pages/HomePlan.dc.html"
-TITLE = "11 · 서재를 메인 홈답게 · 세 안 (확인 대기)"
+TITLE = "11 · 서재를 메인 홈답게 · 세 안 (가 선택 · 확인 대기)"
 
 IC.setdefault("lamp", '<path d="M9 3h6M10 3v2M14 3v2M7 8l1-3h8l1 3M7 8h10l-1 9H8zM10 21h4M12 17v4"/><path d="M12 10.5c1 1 1 2.2 0 3-1-.8-1-2 0-3z"/>')
 IC.setdefault("leaf", '<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l8-8"/>')
@@ -94,22 +94,22 @@ def a_hero(p, cw, ch, quote=True):
 def a_phone():
     head = (f'<div style="padding: 14px 8px 4px 20px; display: flex; align-items: center; justify-content: space-between">{wordmark()}<span style="display: flex">{iconbtns(*TOOLS)}</span></div>'
             f'<div style="padding: 0 20px 12px"><h1 style="margin: 0; font: 700 30px/1.2 {SERIF}">서재</h1>{meta("진행 중 3 · 보관 1")}</div>')
-    shelf = (f'<div style="display: flex; gap: 14px; overflow: hidden; margin-right: -16px">{new_tile(104, 138)}'
+    shelf = (f'<div style="display: flex; gap: 14px; overflow: hidden; margin-right: -16px">'
              + "".join(shelf_item(p) for p in P[1:] + P[:1]) + '</div>')
     body = head + (f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 22px">'
                    f'{a_hero(P[0], 96, 128)}<div style="display: flex; flex-direction: column; gap: 12px">{section_head("진행 중", "보관 1")}{shelf}</div></div>')
-    return screen(body)
+    return screen(body + fab("새 프로젝트"))
 
 
 def a_wide():
     left = (f'<div style="width: 400px; flex: none; display: flex; flex-direction: column; gap: 18px">'
             f'<div style="display: flex; flex-direction: column; gap: 6px">{wordmark()}<h1 style="margin: 0; font: 700 34px/1.2 {SERIF}">서재</h1>{meta("진행 중 3 · 보관 1")}</div>'
             f'{a_hero(P[0], 132, 176)}</div>')
-    grid = "".join(shelf_item(p, 112, 150) for p in P) + f'<div style="display: flex; flex-direction: column; gap: 6px">{new_tile(112, 150)}</div>'
+    grid = "".join(shelf_item(p, 112, 150) for p in P)
     right = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 52px">{section_head("진행 중", "보관 1")}'
              f'<div style="display: grid; grid-template-columns: repeat(3, 112px); gap: 18px 20px">{grid}</div></div>')
     body = (f'<div style="position: absolute; right: 12px; top: 10px; display: flex">{iconbtns(*TOOLS)}</div>'
-            f'<div style="flex: 1; display: flex; gap: 36px; padding: 28px 28px 24px">{left}{right}</div>')
+            f'<div style="flex: 1; display: flex; gap: 36px; padding: 28px 28px 24px">{left}{right}</div>' + fab("새 프로젝트"))
     return screen(body, w=840, h=760, direction="row")
 
 
@@ -197,7 +197,7 @@ def c_wide():
 
 # ───────── 보드 ─────────
 OPTIONS = [
-    ("가", "표지 책장", "맨 위에 지금 쓰는 작품을 큰 표지 + 마지막 대사 + 이어 쓰기로, 아래는 진행 중 작품의 표지가 책장처럼 가로로. 새 프로젝트는 책장 첫 칸(+ 버튼 없음).",
+    ("가", "표지 책장", "맨 위에 지금 쓰는 작품을 큰 표지 + 마지막 대사 + 이어 쓰기로, 아래는 진행 중 작품의 표지가 책장처럼 가로로. <b>새 프로젝트는 오른쪽 아래 떠 있는 버튼(먹)</b> — 처음엔 책장 첫 칸의 점선 빈칸이라 항목으로 읽히지 않았다(사용자 지적, 고침).",
      "Apple Books 「지금 읽는 중」 · Kindle 홈(이어 읽기가 맨 위) · 앱의 표지 기능을 홈의 얼굴로", "펼침: 왼쪽 이어 쓰기 · 오른쪽 표지 격자", a_phone, a_wide, ""),
     ("나", "원고 한 장", "카드 없이 마지막으로 쓴 대사 두 줄을 명조로 크게 — 책상에 펴 둔 원고처럼. 이어 쓰기 · 개요 두 버튼, 아래는 작품마다 「마지막: 몇 장」이 보이는 목록.",
      "iA Writer · Ulysses(글자가 주인공, 장식 최소) · Material 목록-상세", "펼침: 왼쪽 작품 목록 · 오른쪽 고른 작품(표지 · 마지막 대사 · 장 목록)", b_phone, b_wide, ""),
