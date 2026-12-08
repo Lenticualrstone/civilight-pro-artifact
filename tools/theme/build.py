@@ -49,6 +49,23 @@ CONTRAST_PAIRS = [
     ("inversePrimary", "inverseSurface", 3.0),
     ("accent", "surface", 3.0),  # 강조(선택 역할 — 없으면 건너뜀): 링크 · 각주 번호 · 화자 링
     ("onAccent", "accent", 4.5),
+    # 탐정 강조 역할(2026-12-08) — 없는 테마는 건너뜀
+    ("link", "surface", 4.5),
+    ("link", "linkContainer", 4.5),
+    ("subtle", "surface", 4.5),
+    ("subtle", "subtleContainer", 4.5),
+    ("meta", "surface", 4.5),
+    ("meta", "background", 4.5),
+    ("tertiary", "surface", 4.5),
+    ("tertiary", "markContainer", 4.5),
+    ("markLine", "surface", 3.0),
+    ("accent", "accentContainer", 4.5),
+    ("glow", "surface", 3.0),
+    ("accentOnBand", "inverseSurface", 4.5),
+    ("linkOnBand", "inverseSurface", 4.5),
+    ("markOnBand", "inverseSurface", 4.5),
+    ("subtleOnBand", "inverseSurface", 4.5),
+    ("inverseOnSurface", "bandSelection", 4.5),
 ]
 FONT_ROLES = ["ui", "heading", "body", "script", "scene"]
 FONT_CATALOG = ROOT / "tokens" / "fonts" / "catalog.json"

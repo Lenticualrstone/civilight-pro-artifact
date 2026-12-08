@@ -89,6 +89,8 @@ tokens/
   | `primaryContainer`·`onPrimaryContainer` | 선택 표시(옅은 3단계 바탕) |
   | `inversePrimary` | 스낵바 안 동작 |
   | `accent`·`onAccent` (선택) | 강조색: 링크 · 각주 번호 · 화자 링 · 보낸 직후 표시처럼 작은 곳만. 없으면 `primary`. 탐정 = 보라, 주 버튼 · 선택(`primary`)은 먹 |
+  | `accentContainer` · `link` · `linkContainer` · `subtle` · `subtleContainer` · `meta` · `glow` · `markLine` · `markContainer` (선택) | 탐정 테마의 강조 여섯 역할(2026-12-08). 없으면 기존 역할로 대체(link→accent, subtle · meta→onSurfaceVariant, glow→accent, markLine→tertiary, …Container→surfaceContainer / primaryContainer) |
+  | `accentOnBand` · `linkOnBand` · `markOnBand` · `subtleOnBand` · `bandSelection` (선택) | 반대 색 띠 위 강조와 지금 항목의 옅은 면. 없으면 inversePrimary · inverseOnSurface · inverseSurface. 8자리 hex는 쓰지 말고 섞은 불투명 값으로 |
   | `tertiary`·`onTertiary` | 표식 전용(북마크·별표·고정) |
 - 강조색은 **최대 2개**(주 + 표식). 원본에서 뽑은 나머지 색은 팔레트의 `reserve`에만 보관.
 - 원본 배경이 무채색이면 순수 gray, 강조 hue가 하나뿐이면 그 짝 착색 회색(Radix mauve↔violet, slate↔indigo, sand↔노랑)도 가능.

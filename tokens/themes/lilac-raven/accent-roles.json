@@ -1,45 +1,153 @@
 {
+  "$description": "mono-ink 위에 덮어쓰는 강조 역할(2026-12-08 시안 10 「나」 확정). 주 버튼 · 넓은 면 · 선 · 글자는 흑백 그대로(primary = 먹). 강조는 선 · 점 · 글자 · 작은 아이콘과 고른 것의 옅은 면에만.",
   "schemes": {
     "light": {
       "accent": {
         "$type": "color",
-        "$value": "{palette.violet.light.9}",
-        "$description": "강조 전용(작은 곳만): 링크 · 각주 번호 · 화자 링 · 보낸 직후 표시. 주 버튼 · 선택 · 켜진 상태는 먹(mono-ink의 primary)"
+        "$value": "{palette.violet.light.9}"
       },
       "onAccent": {
         "$type": "color",
         "$value": "{palette.gray.light.1}"
       },
+      "accentContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.light.3}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.indigo.light}"
+      },
+      "linkContainer": {
+        "$type": "color",
+        "$value": "{palette.indigo.tintLight}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{palette.lilac.light}"
+      },
+      "subtleContainer": {
+        "$type": "color",
+        "$value": "{palette.lilac.tintLight}"
+      },
+      "meta": {
+        "$type": "color",
+        "$value": "{palette.silver.light}"
+      },
+      "glow": {
+        "$type": "color",
+        "$value": "{palette.glowViolet.light}"
+      },
       "tertiary": {
         "$type": "color",
-        "$value": "{palette.gold.light}",
-        "$description": "표식 전용: 북마크·별표·고정"
+        "$value": "{palette.gold.light}"
       },
       "onTertiary": {
         "$type": "color",
         "$value": "{palette.gold.onLight}"
+      },
+      "markLine": {
+        "$type": "color",
+        "$value": "{palette.gold.lineLight}"
+      },
+      "markContainer": {
+        "$type": "color",
+        "$value": "{palette.gold.tintLight}"
+      },
+      "accentOnBand": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.9}"
+      },
+      "linkOnBand": {
+        "$type": "color",
+        "$value": "{palette.indigo.dark}"
+      },
+      "markOnBand": {
+        "$type": "color",
+        "$value": "{palette.gold.dark}"
+      },
+      "subtleOnBand": {
+        "$type": "color",
+        "$value": "{palette.lilac.dark}"
+      },
+      "bandSelection": {
+        "$type": "color",
+        "$value": "{palette.band.selLight}"
       }
     },
     "dark": {
       "accent": {
         "$type": "color",
-        "$value": "{palette.violet.dark.9}",
-        "$description": "강조 전용(작은 곳만): 링크 · 각주 번호 · 화자 링 · 보낸 직후 표시. 주 버튼 · 선택 · 켜진 상태는 먹(mono-ink의 primary)"
+        "$value": "{palette.violet.dark.9}"
       },
       "onAccent": {
         "$type": "color",
         "$value": "{palette.violet.dark.on}"
       },
+      "accentContainer": {
+        "$type": "color",
+        "$value": "{palette.violet.dark.3}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.indigo.dark}"
+      },
+      "linkContainer": {
+        "$type": "color",
+        "$value": "{palette.indigo.tintDark}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{palette.lilac.dark}"
+      },
+      "subtleContainer": {
+        "$type": "color",
+        "$value": "{palette.lilac.tintDark}"
+      },
+      "meta": {
+        "$type": "color",
+        "$value": "{palette.silver.dark}"
+      },
+      "glow": {
+        "$type": "color",
+        "$value": "{palette.glowViolet.dark}"
+      },
       "tertiary": {
         "$type": "color",
-        "$value": "{palette.gold.dark}",
-        "$description": "표식 전용: 북마크·별표·고정"
+        "$value": "{palette.gold.dark}"
       },
       "onTertiary": {
         "$type": "color",
         "$value": "{palette.gold.onDark}"
+      },
+      "markLine": {
+        "$type": "color",
+        "$value": "{palette.gold.lineDark}"
+      },
+      "markContainer": {
+        "$type": "color",
+        "$value": "{palette.gold.tintDark}"
+      },
+      "accentOnBand": {
+        "$type": "color",
+        "$value": "{palette.violet.light.9}"
+      },
+      "linkOnBand": {
+        "$type": "color",
+        "$value": "{palette.indigo.light}"
+      },
+      "markOnBand": {
+        "$type": "color",
+        "$value": "{palette.gold.light}"
+      },
+      "subtleOnBand": {
+        "$type": "color",
+        "$value": "{palette.lilac.light}"
+      },
+      "bandSelection": {
+        "$type": "color",
+        "$value": "{palette.band.selDark}"
       }
     }
-  },
-  "$description": "mono-ink 위에 덮어쓰는 역할은 강조(accent · onAccent, 보라)와 표식(tertiary · onTertiary, 금)뿐. 주 버튼 · 선택 · 면 · 선 · 글자는 흑백 그대로(2026-12-08 사용자: 검정 · 하양이 주색, 회색(은색) · 보라 · 금은 보조 · 강조)"
+  }
 }

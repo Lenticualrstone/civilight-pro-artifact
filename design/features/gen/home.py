@@ -17,7 +17,7 @@ from accents import LX, DX, star, orb, meta, avatar  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "project"
 NAME = "pages/HomePlan.dc.html"
-TITLE = "11 · 서재를 메인 홈답게 · 세 안 (가 선택 · 확인 대기)"
+TITLE = "11 · 서재를 메인 홈답게 · 세 안 (가 + 펼친 화면 2 선택)"
 
 IC.setdefault("lamp", '<path d="M9 3h6M10 3v2M14 3v2M7 8l1-3h8l1 3M7 8h10l-1 9H8zM10 21h4M12 17v4"/><path d="M12 10.5c1 1 1 2.2 0 3-1-.8-1-2 0-3z"/>')
 IC.setdefault("leaf", '<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l8-8"/>')
