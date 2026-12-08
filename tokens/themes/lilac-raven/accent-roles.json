@@ -1,27 +1,14 @@
 {
   "schemes": {
     "light": {
-      "primary": {
+      "accent": {
         "$type": "color",
         "$value": "{palette.violet.light.9}",
-        "$description": "버튼·보내기·화자 링·켜진 상태·링크·각주 번호"
+        "$description": "강조 전용(작은 곳만): 링크 · 각주 번호 · 화자 링 · 보낸 직후 표시. 주 버튼 · 선택 · 켜진 상태는 먹(mono-ink의 primary)"
       },
-      "onPrimary": {
+      "onAccent": {
         "$type": "color",
         "$value": "{palette.gray.light.1}"
-      },
-      "primaryContainer": {
-        "$type": "color",
-        "$value": "{palette.violet.light.3}",
-        "$description": "선택 표시(모드 칩·사이드 패널 선택)"
-      },
-      "onPrimaryContainer": {
-        "$type": "color",
-        "$value": "{palette.violet.light.11}"
-      },
-      "inversePrimary": {
-        "$type": "color",
-        "$value": "{palette.violet.dark.9}"
       },
       "tertiary": {
         "$type": "color",
@@ -34,27 +21,14 @@
       }
     },
     "dark": {
-      "primary": {
+      "accent": {
         "$type": "color",
         "$value": "{palette.violet.dark.9}",
-        "$description": "버튼·보내기·화자 링·켜진 상태·링크·각주 번호"
+        "$description": "강조 전용(작은 곳만): 링크 · 각주 번호 · 화자 링 · 보낸 직후 표시. 주 버튼 · 선택 · 켜진 상태는 먹(mono-ink의 primary)"
       },
-      "onPrimary": {
+      "onAccent": {
         "$type": "color",
         "$value": "{palette.violet.dark.on}"
-      },
-      "primaryContainer": {
-        "$type": "color",
-        "$value": "{palette.violet.dark.3}",
-        "$description": "선택 표시(모드 칩·사이드 패널 선택)"
-      },
-      "onPrimaryContainer": {
-        "$type": "color",
-        "$value": "{palette.violet.dark.11}"
-      },
-      "inversePrimary": {
-        "$type": "color",
-        "$value": "{palette.violet.light.9}"
       },
       "tertiary": {
         "$type": "color",
@@ -67,5 +41,5 @@
       }
     }
   },
-  "$description": "mono-ink 위에 덮어쓰는 역할은 이 7개뿐. secondary(제목·장면 글자)·면·선은 회색 그대로"
+  "$description": "mono-ink 위에 덮어쓰는 역할은 강조(accent · onAccent, 보라)와 표식(tertiary · onTertiary, 금)뿐. 주 버튼 · 선택 · 면 · 선 · 글자는 흑백 그대로(2026-12-08 사용자: 검정 · 하양이 주색, 회색(은색) · 보라 · 금은 보조 · 강조)"
 }

@@ -47,6 +47,8 @@ CONTRAST_PAIRS = [
     ("primary", "surface", 3.0),  # 아이콘·강조선
     ("inverseOnSurface", "inverseSurface", 4.5),
     ("inversePrimary", "inverseSurface", 3.0),
+    ("accent", "surface", 3.0),  # 강조(선택 역할 — 없으면 건너뜀): 링크 · 각주 번호 · 화자 링
+    ("onAccent", "accent", 4.5),
 ]
 FONT_ROLES = ["ui", "heading", "body", "script", "scene"]
 FONT_CATALOG = ROOT / "tokens" / "fonts" / "catalog.json"
