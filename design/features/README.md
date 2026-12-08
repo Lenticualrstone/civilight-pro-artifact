@@ -49,7 +49,7 @@ cd gen && python3 overview.py ../project
 - 곡선·규격 출처: [Material 모션 토큰](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-motion.scss), [Android 스플래시](https://developer.android.com/develop/ui/views/launch/splash-screen), [적응형 아이콘](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive), [prefers-reduced-motion](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion).
 - **결정(사용자, 2026-12-08)**: 시트 = + 에서 펼치기, 사이드 패널 = 밀어 넣기, 나타나고 사라지기 = 일반 페이드. 장면 모드 입력란 디더 안은 되돌리고 「가운데로 축소」로. 아이콘·스플래시는 사용자 제안 두 안으로 새로 그림.
 - **앱 아이콘 고르기**(범위 결정 2026-12-08): 설정 › 테마 맨 아래 「앱 아이콘」 행(오른쪽에 지금 아이콘) → 8개 격자(커버 3열 · 펼침 4열, 원 모양 통일, 고른 것 = 바이올렛 바깥 테, 첫 칸 = 기본) → 확인 대화상자(시작 화면 미리보기 · "바꾸면 앱이 닫혀요") → 실패하면 아래 알림. 과업 6 = 누르기 5번. 참고안 · 기술 근거 [`research/app-icon-picker.md`](../../research/app-icon-picker.md).
-- 고를 것: 장면 모드 입력란(기존 / 다 / 라 반짝), **기본 아이콘**(추린 후보 8 중 첫 칸 — 지금은 불꽃 펜촉으로 가정), 스플래시 움직임 8개 각각.
+- 고를 것: 장면 모드 입력란(기존 / 다 / 라 반짝), 스플래시 움직임 8개 각각. **기본 아이콘 = 「한 색 펜촉 불꽃」**(사용자 결정 2026-12-08) — 아이콘 보드 · 격자 · 스플래시 보드 모두 첫 칸.
 - 남은 문제: 캔버스 런타임에서의 재생은 로컬에서 확인 못 함(정적 상태·재생 중간 스냅샷만 확인). 강조 감속 곡선은 앞이 빨라 「기준점에서 나온다」는 느낌이 처음 10%에만 보인다 — 표준 곡선이 나을 수 있다. 「라 · 펼침」은 24px에서 책갈피가 사라지고 「다 · 대본」은 목록 아이콘처럼 읽힐 수 있다. `Transitions`가 약 400KB. 위키 카드 위치(`CARD_RECT`)는 고정값.
 
 ## 지킨 규칙

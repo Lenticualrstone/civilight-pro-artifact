@@ -743,7 +743,10 @@ SPLASH_CSS = """@keyframes mvAntic{0%{transform:none}14%{transform:scale(.97)}70
 ANTIC = ("icon", "mvAntic", .56, "std", 0)
 INK = ("disc", "mvInk", .32, "std", 0)
 SWAY = lambda d=.08, t=.4: ("flick", "mvSway", t, "std", d)
-SPLASH = [
+SPLASH = [  # 첫 카드 = 기본 아이콘
+    dict(id="s-nib-flame-mono", motion="펜이 종이에 닿듯 한 번 눌렸다가, 불꽃이 흔들리고 틈이 그어진다",
+         intent="한 색 실루엣 전체가 2dp 내려앉았다 돌아오고(펜을 대는 순간), 위쪽 불꽃이 흔들린 뒤 틈이 한 획.",
+         anim=[("glyph", "mvTap", .28, "std", 0), SWAY(.12), ("slit", "mvRedrawY", .3, "std", .2)]),
     dict(id="s-nib", motion="불꽃이 한 번 흔들리고, 펜촉 틈이 위에서 아래로 다시 그어진다",
          intent="펜촉(빈자리)은 제자리에 두고 둘레 불꽃만 아래를 축으로 ±3° 한 번 흔들린다. 그 사이 숨구멍 아래 틈이 한 획으로 다시 그어진다 — 빛 속에서 쓰기 시작.",
          anim=[ANTIC, SWAY(), ("slit", "mvRedrawY", .3, "std", .14)]),
@@ -762,9 +765,6 @@ SPLASH = [
     dict(id="s-nib-ink", motion="먹 바탕이 번지고, 불꽃이 흔들리며 펜촉 틈이 그어진다",
          intent="먹 바탕 원이 퍼지듯 자리 잡고, 옅은 불꽃이 흔들리는 사이 펜촉 틈이 한 획으로 다시 그어진다.",
          anim=[INK, SWAY(.1), ("slit", "mvRedrawY", .3, "std", .16)]),
-    dict(id="s-nib-flame-mono", motion="펜이 종이에 닿듯 한 번 눌렸다가, 불꽃이 흔들리고 틈이 그어진다",
-         intent="한 색 실루엣 전체가 2dp 내려앉았다 돌아오고(펜을 대는 순간), 위쪽 불꽃이 흔들린 뒤 틈이 한 획.",
-         anim=[("glyph", "mvTap", .28, "std", 0), SWAY(.12), ("slit", "mvRedrawY", .3, "std", .2)]),
     dict(id="s-book-ink", motion="먹 바탕이 번지고, 책장이 자리 잡으며 불꽃이 다시 오른다",
          intent="먹 바탕 원이 퍼지듯 자리 잡고, 옅은 책장 두 쪽이 벌어졌다 닫히며 불꽃이 한 번 더 오른다.",
          anim=[INK, ("pageL", "mvPageL", .32, "std", .08), ("pageR", "mvPageR", .32, "std", .08), ("flame", "mvRiseAgain", .36, "std", .16)]),

@@ -353,7 +353,10 @@ def g2_book_ink(c, a=None):
     return g2_book(c, a, "#E6E3EF", "#C9C4D8", V_LIGHT, None)
 
 
-SHORTLIST = [
+SHORTLIST = [  # 첫 항목 = 기본 아이콘(Play 스토어 · 처음 설치 · 격자 첫 칸)
+    dict(id="s-nib-flame-mono", name="한 색 펜촉 불꽃", tag="기본 아이콘 (사용자 결정 2026-12-08) · 섞어 봄 · 두 색 불꽃 + 펜촉 불꽃", glyph=g2_nib_flame_mono, c=dict(bg=PALE, fg=INK), bgName="옅은 라일락",
+         accent="짙은 보라 한 색 + 바탕색 틈", intent="펜촉 불꽃을 두 색 불꽃처럼 실루엣 하나로. 속불 · 펜촉 색 나눔을 빼고 틈만 남겼다.",
+         like="깃펜 · 서명 아이콘"),
     dict(id="s-nib", name="불꽃 펜촉", tag="고름 · 다듬음", glyph=g2_nib, c=dict(bg=NIGHT, fg=PAPER), bgName="밤 먹색",
          accent="보라 겉불 · 그늘 한 단 + 펜촉 모양 빈자리", intent="푸른 불 안쪽을 펜촉 모양으로 비웠다(네거티브 스페이스). 다듬음: 펜촉을 키우고 틈 2.8dp · 숨구멍 6.4dp로 굵게 — 24px에서도 남게.",
          like="잉크 · 글쓰기 앱의 펜촉 아이콘 — 불꽃 실루엣이 먼저 보여 구분"),
@@ -372,9 +375,6 @@ SHORTLIST = [
     dict(id="s-nib-ink", name="먹 바탕 불꽃 펜촉", tag="섞어 봄 · 먹 바탕 한 색 + 불꽃 펜촉", glyph=g2_nib_ink, c=dict(bg=INK, fg=PAPER), bgName="먹색",
          accent="옅은 바이올렛 한 색 + 펜촉 빈자리", intent="고른 것 둘을 합쳤다: 먹 바탕 한 색 불꽃에 불꽃 펜촉의 빈자리. 색은 하나, 뜻은 빛 + 쓰기.",
          like="펜촉 아이콘"),
-    dict(id="s-nib-flame-mono", name="한 색 펜촉 불꽃", tag="섞어 봄 · 두 색 불꽃 + 펜촉 불꽃", glyph=g2_nib_flame_mono, c=dict(bg=PALE, fg=INK), bgName="옅은 라일락",
-         accent="짙은 보라 한 색 + 바탕색 틈", intent="펜촉 불꽃을 두 색 불꽃처럼 실루엣 하나로. 속불 · 펜촉 색 나눔을 빼고 틈만 남겼다.",
-         like="깃펜 · 서명 아이콘"),
     dict(id="s-book-ink", name="먹 바탕 책 불꽃", tag="섞어 봄 · 먹 바탕 한 색 + 책에서 오르는 불", glyph=g2_book_ink, c=dict(bg=INK, fg=PAPER), bgName="먹색",
          accent="옅은 책장 두 단 + 옅은 바이올렛 불꽃", intent="책에서 오르는 불을 먹 바탕 한 색 규칙으로. 심지는 바탕색으로 뚫었다.",
          like="책 · 학습 앱"),

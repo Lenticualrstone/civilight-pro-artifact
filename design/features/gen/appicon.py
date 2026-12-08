@@ -18,7 +18,7 @@ def ro(name):
     j = (ord(name[-1]) - 0xAC00) % 28 if "가" <= name[-1] <= "힣" else 0
     return name + ("로" if j in (0, 8) else "으로")
 
-ICONS = SHORTLIST                   # 순서 = 격자 순서. 첫 칸이 기본 아이콘(아직 정하지 않음 → 불꽃 펜촉으로 가정)
+ICONS = SHORTLIST                   # 순서 = 격자 순서. 첫 칸 = 기본 아이콘 「한 색 펜촉 불꽃」(사용자 결정 2026-12-08)
 BY_ID = {x["id"]: x for x in ICONS}
 DEFAULT = ICONS[0]["id"]
 
