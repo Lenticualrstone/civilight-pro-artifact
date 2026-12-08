@@ -31,11 +31,21 @@ IC.setdefault("para", '<path d="M5 7h14M5 12h14M5 17h9"/>')
 IC.setdefault("h1", '<path d="M5 5v14M13 5v14M5 12h8M17 10l2-1.5V19"/>')
 IC.setdefault("h2", '<path d="M4 5v14M11 5v14M4 12h7M15 11a2.2 2.2 0 1 1 4 1.3L15 19h4.5"/>')
 IC.setdefault("swap", '<path d="M7 7h11l-3-3M17 17H6l3 3"/>')
+IC.setdefault("bold", '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>')
+IC.setdefault("italic", '<path d="M10 5h8M6 19h8M14 5l-4 14"/>')
+IC.setdefault("strike", '<path d="M4 12h16M16 7.5C15.4 6 13.9 5 12 5c-2.5 0-4 1.4-4 3.2M8 16.5c.6 1.5 2.1 2.5 4 2.5 2.5 0 4-1.4 4-3.2"/>')
+IC.setdefault("eyeoff", '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.6 3.2M6.6 7.6C4.4 9.1 3 12 3 12s4 6 9 6c1.4 0 2.7-.4 3.8-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>')
+IC.setdefault("quote", '<path d="M5 18v-5a5 5 0 0 1 4-5M5 13h4v5H5zM14 18v-5a5 5 0 0 1 4-5M14 13h4v5h-4z"/>')
+IC.setdefault("callout", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14"/>')
+IC.setdefault("info", '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>')
+IC.setdefault("alert", '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/>')
+IC.setdefault("qmark", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>')
+IC.setdefault("unlock", '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/>')
 IC.setdefault("drag", '<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>')
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "project"
 NAME = "pages/WikiBlocks.dc.html"
-TITLE = "15 · 위키 문서 입력 2안 · 새 문서 시트 하나 · 글쇠판 위 도구 막대 · 블록 본문(이미지 · 노드) (확인 대기)"
+TITLE = "15 · 위키 문서 입력 2안 · 새 문서 시트 하나 · 글쇠판 위 도구 막대 · 블록 본문(이미지 · 노드 · 인용 · 콜아웃) · 글자 서식 (확인 대기)"
 ERR = "var(--err, #B3261E)"
 
 
@@ -164,11 +174,12 @@ def toolbar(on=None):
             f'{b}<span style="flex: 1"></span>{tbtn("kbdown", "")}</div>')
 
 
-def doc_top(edit=True):
-    pen = ("edit", "편집 끝내기", None)
-    bar = topbar("하늬", back=" ", sub="위키 · 인물", right=(pen, ("morev", "문서 메뉴", None)), serif=True)
-    if edit:
-        bar = bar.replace(ic("edit", 22), f'<span style="color: var(--aVio); display: inline-flex">{ic("edit", 22)}</span>')
+def doc_top(locked=False):
+    """연필(편집 모드 켜기) 대신 자물쇠: 열림 = 누르면 바로 고침(기본), 잠김 = 보기 모드(꾹 눌러 「고치기」로만)."""
+    lock = ("lock", "잠금 풀기", None) if locked else ("unlock", "잠그기 · 보기 모드", None)
+    bar = topbar("하늬", back=" ", sub="위키 · 인물", right=(lock, ("morev", "문서 메뉴", None)), serif=True)
+    if locked:
+        bar = bar.replace(ic("lock", 22), f'<span style="color: var(--ink); display: inline-flex; align-items: center; gap: 2px">{ic("lock", 20)}<span style="font: 600 11px/1 {SANS}">잠김</span></span>')
     return bar
 
 
@@ -205,7 +216,7 @@ def edit_screen(body_html, tb_on=None, popup="", extra_top="", align="flex-end")
 
 def e_first():
     body = (head_card() + h_block(1, "개요")
-            + p_block(f'등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.{caret()}', focus=True, dots=True))
+            + p_block(f'등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.{caret()}', focus=True))
     return edit_screen(f'<div style="display: flex; flex-direction: column; gap: 14px; flex: 1">{body}</div>')
 
 
@@ -218,7 +229,7 @@ def e_link():
              f'{ic("plus", 18)}「북」 새 문서로 만들기</div>')
     pop = (f'<div style="flex: none; margin: 0 8px 6px; background: var(--surf); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.14), 0 0 0 1px var(--line); overflow: hidden">'
            f'<div style="font-size: 11px; font-weight: 700; color: var(--ink2); padding: 8px 12px 2px">링크할 문서 · 「북」</div>{sugg}</div>')
-    body = (h_block(1, "개요")
+    body = (head_card() + h_block(1, "개요")
             + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
             + h_block(2, "이야기")
             + p_block(f'<span style="background: var(--tVio); border-radius: 3px">[[북{caret()}</span>에서 자라 열넷에 {lk("등불조합")}에 들어갔다.', focus=True))
@@ -231,7 +242,8 @@ def e_note():
            f'<div style="display: flex; gap: 8px; align-items: center"><span style="flex: 1; min-height: 44px; border: 2px solid var(--focus); border-radius: 10px; padding: 0 12px; display: flex; align-items: center; font-size: 14px">'
            f'어머니의 목소리가 잔향으로 들린다는 것은{caret()}</span>'
            f'<span style="height: 44px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: var(--surf); display: inline-flex; align-items: center; font-size: 14px; font-weight: 600">넣기</span></div></div>')
-    body = (h_block(2, "이야기")
+    body = (h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
+            + img_block() + h_block(2, "이야기")
             + p_block(f'북항에서 자라 열넷에 {lk("등불조합")}에 들어갔다.')
             + h_block("2.1", "어머니", 2)
             + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다.{sup(1, True)}', focus=True))
@@ -241,14 +253,14 @@ def e_note():
 # ───────── 3 · 블록 · 임베드 ─────────
 def block_sheet():
     def tile(icon, t, sub):
-        return (f'<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg)">'
-                f'<span style="color: var(--ink); display: inline-flex">{ic(icon, 22)}</span><b style="font-size: 14px">{t}</b><span style="font-size: 11px; line-height: 1.4; color: var(--ink2)">{sub}</span></div>')
-    tiles = (tile("para", "문단", "글") + tile("h1", "섹션 제목", "1. 2. 번호, 접기")
-             + tile("h2", "소제목", "섹션 안 2.1") + tile("image", "이미지", "사진 · 캡션")
-             + tile("nodes", "노드", "관계도 한 부분"))
+        return (f'<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg)">'
+                f'<span style="color: var(--ink); display: inline-flex">{ic(icon, 22)}</span><b style="font-size: 13px; white-space: nowrap">{t}</b><span style="font-size: 11px; line-height: 1.4; color: var(--ink2)">{sub}</span></div>')
+    tiles = (tile("para", "문단", "글") + tile("h1", "섹션 제목", "1. 2.") + tile("h2", "소제목", "2.1")
+             + tile("quote", "인용", "말 · 출처") + tile("callout", "콜아웃", "메모 · 주의 · 미정")
+             + tile("image", "이미지", "사진 · 캡션") + tile("nodes", "노드", "관계도 일부"))
     return (f'<div style="flex: none; height: 302px; box-sizing: border-box; background: var(--surf); border-top: 1px solid var(--line2); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">'
             f'<div style="display: flex; align-items: center"><b style="flex: 1; font-size: 15px">커서 아래에 넣기</b><span style="color: var(--ink2)">{ic("x", 20)}</span></div>'
-            f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">{tiles}</div></div>')
+            f'<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">{tiles}</div></div>')
 
 
 def b_add():
@@ -263,8 +275,7 @@ def img_block(edit=False):
     cap = (f'<span style="min-height: 36px; border-bottom: 1px solid var(--focus); display: flex; align-items: center; font-size: 13px; color: var(--ink)">여름별에서 본 북항 등대{caret()}</span>'
            if edit else '<span style="font-size: 12px; color: var(--ink2); text-align: center">여름별에서 본 북항 등대</span>')
     sel = "box-shadow: 0 0 0 1.5px var(--aVio); border-radius: 12px; padding: 6px; margin: 0 -6px;" if edit else ""
-    d = (f'<span style="position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border-radius: 999px; background: var(--surf); box-shadow: 0 0 0 1px var(--line2); '
-         f'display: inline-flex; align-items: center; justify-content: center; color: var(--ink2)">{ic("morev", 18, 2.4)}</span>') if edit else ""
+    d = ""
     return (f'<figure style="position: relative; margin: 0; display: flex; flex-direction: column; gap: 6px; {sel}">'
             f'<span style="border-radius: 10px; overflow: hidden; display: block">{photo(VB_WIDE, 346 if not edit else 334, 190 if not edit else 184)}</span>{cap}{d}</figure>')
 
@@ -319,7 +330,7 @@ def r_result():
             + h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다.')
             + h_block("2.1", "어머니", 2) + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다.{sup(1)}')
             + mini_map(346, 160))
-    scr = (topbar("하늬", back=" ", sub="위키 · 인물", right=(("edit", "편집", None), ("morev", "문서 메뉴", None)), serif=True)
+    scr = (doc_top(locked=True)
            + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 12px">{body}</div>')
     return screen(scr, h=1180)
 
@@ -329,12 +340,20 @@ REST = (lambda: p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조�
         + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다.{sup(1)}'))
 
 
+def lifted_img():
+    return (f'<figure style="position: relative; z-index: 3; margin: 0 -4px; display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--surf); border-radius: 14px; '
+            f'box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px var(--line); transform: scale(1.02)">'
+            f'<span style="border-radius: 10px; overflow: hidden; display: block">{photo(VB_WIDE, 334, 184)}</span>'
+            f'<span style="font-size: 12px; color: var(--ink2); text-align: center">여름별에서 본 북항 등대</span></figure>')
+
+
 def m_menu():
-    m = menu([("swap", "바꾸기 · 문단 ↔ 소제목", None, None), ("up", "위로 옮기기", None, None), ("down", "아래로 옮기기", None, None),
-              ("plus", "아래에 블록 넣기", None, None), ("x", "지우기", ERR, ERR)], "right: 14px; top: 300px; width: 240px")
-    body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.', focus=True, dots=True)
-            + img_block() + h_block(2, "이야기") + REST())
-    scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px">{body}</div>' + m)
+    m = menu([("image", "사진 바꾸기", None, None), ("swap", "다시 자르기", None, None), ("up", "위로 옮기기", None, None), ("down", "아래로 옮기기", None, None),
+              ("plus", "아래에 블록 넣기", None, None), ("x", "지우기", ERR, ERR)], "right: 18px; top: 470px; width: 220px")
+    body = (head_card() + h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.')
+            + lifted_img() + h_block(2, "이야기") + REST())
+    scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px">{body}</div>' + m
+           + note("꾹 누르면 블록이 살짝 들리고(짧은 진동) 메뉴가 뜬다. 손을 떼면 메뉴가 남고, 누른 채 움직이면 메뉴가 닫히며 끌기(②)로 이어진다. 이미지는 눌러도 고쳐지지 않고 크게 보기.", 66))
     return screen(scr)
 
 
@@ -348,18 +367,18 @@ def m_drag():
             + '<div style="flex: none; height: 150px; border: 1.5px dashed var(--line2); border-radius: 14px; opacity: .6"></div>'
             + h_block(3, "항로") + p_block(f'열일곱 봄, {lk("여름별")}이 처음으로 안개 띠를 넘는다.'))
     scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px">{body}</div>' + lifted
-           + note("길게 누르면 들리고(짧은 진동) 보라 선 자리에 놓는다. 섹션 제목을 들면 그 아래 블록(다음 같은 단계 제목 전까지)이 함께 옮겨지고, 섹션 사이에만 놓인다. 문단 · 이미지 · 노드는 하나씩, 다른 섹션 안으로도.", 690))
+           + note("꾹 누른 채 움직이면 메뉴가 닫히고 끌기로 — 보라 선 자리에 놓는다. 섹션 제목을 들면 그 아래 블록(다음 같은 단계 제목 전까지)이 함께 옮겨지고, 섹션 사이에만 놓인다. 문단 · 이미지 · 노드는 하나씩, 다른 섹션 안으로도.", 690))
     return screen(scr)
 
 
-def m_swipe():
-    acts = (f'<div style="position: absolute; right: 0; top: 0; bottom: 0; display: flex">'
-            f'<span style="width: 72px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--ink); color: var(--surf); font-size: 12px; font-weight: 600">{ic("edit", 20)}수정</span>'
-            f'<span style="width: 72px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: {ERR}; color: #fff; font-size: 12px; font-weight: 600; border-radius: 0 12px 12px 0">{ic("x", 20)}지우기</span></div>')
-    slid = (f'<div style="position: relative; border-radius: 12px; overflow: hidden; background: var(--sc)">{acts}'
-            f'<div style="position: relative; transform: translateX(-144px); background: var(--bg)">{img_block()}</div></div>')
-    body = h_block(1, "개요") + p_block('등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.') + slid + h_block(2, "이야기") + REST()
-    scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px">{body}</div>')
+def m_locked():
+    m = menu([("edit", "이 블록 고치기", "var(--aVio)", "var(--aVio)"), ("swap", "바꾸기 · 소제목 · 인용 · 콜아웃", None, None), ("up", "위로 옮기기", None, None),
+              ("down", "아래로 옮기기", None, None), ("plus", "아래에 블록 넣기", None, None), ("x", "지우기", ERR, ERR)], "right: 14px; top: 196px; width: 270px")
+    lifted = (f'<div style="position: relative; z-index: 3; margin: 0 -8px; padding: 8px 10px; background: var(--surf); border-radius: 12px; '
+              f'box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px var(--line); font-size: 15px; line-height: 1.7">등대선 「여름별」의 견습 항해사. 안개 속 목소리를 처음 들은 사람.</div>')
+    body = (h_block(1, "개요") + lifted + img_block() + h_block(2, "이야기") + REST())
+    scr = (doc_top(locked=True) + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px">{body}</div>' + m
+           + note("잠긴 문서는 눌러도 커서가 들어가지 않고 링크 · 각주만 열린다. 꾹 눌러 「이 블록 고치기」를 고르면 그 블록만 열리고, 다 쓰면 다시 잠긴 채로.", 704))
     return screen(scr)
 
 
@@ -377,6 +396,112 @@ def m_confirm():
     return screen(scr)
 
 
+# ───────── 4 · 글자 서식 · 인용 · 콜아웃 ─────────
+def b(t):
+    return f'<b style="font-weight: 700">{t}</b>'
+
+
+def it(t):
+    return f'<i style="font-style: italic">{t}</i>'
+
+
+def st(t):
+    return f'<s style="text-decoration-thickness: 1.5px">{t}</s>'
+
+
+def spo(t, mode="edit"):
+    """스포일러: edit = 점선 면으로 표시만, hidden = 읽기에서 먹 막대, shown = 누른 뒤."""
+    if mode == "edit":
+        return f'<span style="background: var(--sc2); border-radius: 4px; outline: 1px dashed var(--line2); padding: 0 2px">{t}</span>'
+    if mode == "hidden":
+        return f'<span style="background: var(--ink); color: transparent; border-radius: 4px; padding: 0 2px">{t}</span>'
+    return f'<span style="background: var(--tVio); border-radius: 4px; padding: 0 2px">{t}</span>'
+
+
+def quote_block(text, src, focus=False):
+    fx = "box-shadow: 0 0 0 1.5px var(--aVio); border-radius: 10px; padding: 6px 8px; margin: 0 -8px;" if focus else ""
+    return (f'<div style="{fx}"><div style="border-left: 3px solid var(--line2); padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 4px">'
+            f'<span style="font: 400 16px/1.7 {SERIF}">{text}</span><span style="font-size: 12px; color: var(--ink2)">— {src}</span></div></div>')
+
+
+CALL = {"메모": ("info", "var(--aInd)"), "주의": ("alert", "var(--aGoldLine)"), "미정": ("qmark", "var(--aVio)")}
+
+
+def callout(kind, title, text="", folded=False, focus=False):
+    icn, col = CALL[kind]
+    fx = "box-shadow: 0 0 0 1.5px var(--aVio);" if focus else ""
+    chev = f'<span style="color: var(--ink2); display: inline-flex; transform: rotate({0 if folded else 90}deg)">{ic("chevr", 16)}</span>'
+    body = "" if folded else f'<div style="font-size: 14px; line-height: 1.65; padding-left: 26px">{text}</div>'
+    return (f'<div style="background: var(--sc); border-radius: 12px; border-left: 3px solid {col}; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; {fx}">'
+            f'<div style="display: flex; align-items: center; gap: 8px"><span style="color: {col}; display: inline-flex">{ic(icn, 18)}</span>'
+            f'<b style="flex: 1; font-size: 14px">{title}</b>{chev}</div>{body}</div>')
+
+
+def fmt_bar():
+    items = [("bold", "굵게", True), ("italic", "기울임", False), ("strike", "취소선", False), ("eyeoff", "스포일러", False), ("link", "링크", False), ("fnote", "각주", False)]
+    bt = "".join(
+        f'<span style="flex: 1; height: 44px; border-radius: 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10px; font-weight: 600; '
+        f'{"background: var(--tVio); color: var(--aVio);" if on else "color: var(--ink);"}">{ic(i, 18)}{t}</span>' for i, t, on in items)
+    return (f'<div style="flex: none; height: 56px; display: flex; align-items: center; gap: 2px; padding: 0 6px; background: var(--surf); border-top: 1px solid var(--line2)">{bt}'
+            f'<span style="width: 1px; height: 28px; background: var(--line2); margin: 0 2px"></span><span style="width: 40px; display: inline-flex; justify-content: center; color: var(--ink2)">{ic("x", 18)}</span></div>')
+
+
+def f_select():
+    sel = '<span style="background: rgba(108,70,196,.22); border-radius: 2px">어머니의 목소리</span>'
+    handle = lambda side: f'<span style="position: absolute; {side}; bottom: -14px; width: 14px; height: 14px; border-radius: {"0 50% 50% 50%" if "left" in side else "50% 0 50% 50%"}; background: var(--aVio)"></span>'
+    sysm = (f'<div style="position: absolute; left: 40px; top: -46px; z-index: 4; display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: var(--surf); '
+            f'box-shadow: 0 4px 14px rgba(0,0,0,.18), 0 0 0 1px var(--line); font-size: 13px; white-space: nowrap">'
+            + "".join(f'<span style="padding: 8px 10px">{t}</span>' for t in ("잘라내기", "복사", "붙여넣기", "모두 선택")) + '</div>')
+    para = (f'<div style="position: relative; font-size: 15px; line-height: 1.7; box-shadow: 0 0 0 1.5px var(--aVio); border-radius: 10px; padding: 6px 8px; margin: 0 -8px">{sysm}'
+            f'안개 속에서 <span style="position: relative">{b(sel)}{handle("left: -7px")}{handle("right: -7px")}</span>가 들렸다고, 하늬는 끝내 아무에게도 말하지 않았다.</div>')
+    body = (h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다.') + h_block("2.1", "어머니", 2) + para)
+    scr = (doc_top() + f'<div style="flex: 1; min-height: 0; overflow: visible; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end">{body}</div>'
+           + fmt_bar() + keyboard()
+           + note("글자를 고르면 글쇠판 위 막대가 서식 막대로 바뀐다. 「굵게」를 한 번 더 누르면 풀린다. 위의 「잘라내기 · 복사」는 시스템 메뉴 그대로.", 66))
+    return screen(scr)
+
+
+def f_edit_view():
+    body = (h_block(2, "이야기") + p_block(f'{lk("북항")}에서 자라 열넷에 {lk("등불조합")}에 들어갔다.')
+            + h_block("2.1", "어머니", 2)
+            + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다. {st("아버지는 북항의 조합장이었다.")} {it("항로 일지")}는 매일 쓴다.{sup(1)}')
+            + p_block(f'열일곱 봄, 등대 아래에서 {spo("어머니의 낡은 나침반", "edit")}을 찾는다.', focus=True)
+            + quote_block("「안개가 말을 걸면, 대답하지 마라.」", "무진, 3장")
+            + callout("미정", "어머니가 사라진 해", "열둘 또는 열셋 — 2장 연표와 맞출 것."))
+    return edit_screen(body)
+
+
+def f_read():
+    body = (f'<div style="display: flex; flex-direction: column; gap: 2px"><b style="font: 700 24px/1.25 {SERIF}">하늬</b><span style="font-size: 14px; color: var(--ink2)">견습 항해사 · 소속 {lk("등불조합")}</span></div>'
+            + h_block("2.1", "어머니", 2)
+            + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다. {st("아버지는 북항의 조합장이었다.")} {it("항로 일지")}는 매일 쓴다.{sup(1)}')
+            + p_block(f'열일곱 봄, 등대 아래에서 {spo("어머니의 낡은 나침반", "hidden")}을 찾는다. 그날 밤 {spo("나침반이 안개 쪽을 가리킨다", "shown")}.')
+            + quote_block("「안개가 말을 걸면, 대답하지 마라.」", "무진, 3장")
+            + callout("메모", "여름별의 항로", f'북항 → {lk("안개해")} 가장자리 → 유리등. 열흘 길.')
+            + callout("주의", "3장과 어긋남", folded=True)
+            + callout("미정", "어머니가 사라진 해", folded=True))
+    scr = (doc_top(locked=True)
+           + f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 12px">{body}</div>'
+           + note("스포일러는 먹 막대로 가려지고 누르면 보인다(두 번째 줄 = 누른 뒤). 콜아웃은 제목을 눌러 접고 편다.", 704))
+    return screen(scr)
+
+
+def f_callout():
+    kinds = "".join(
+        f'<span style="flex: 1; height: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; '
+        f'{"background: var(--tVio); color: var(--ink); box-shadow: 0 0 0 1.5px var(--aVio);" if k == "주의" else "box-shadow: 0 0 0 1px var(--line2);"}">'
+        f'<span style="color: {c}; display: inline-flex">{ic(i, 16)}</span>{k}</span>' for k, (i, c) in CALL.items())
+    pop = (f'<div style="flex: none; margin: 0 8px 6px; background: var(--surf); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.14), 0 0 0 1px var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px">'
+           f'<div style="display: flex; gap: 6px">{kinds}</div>'
+           f'<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="flex: 1">읽을 때 접어 두기</span>'
+           f'<span style="width: 44px; height: 26px; border-radius: 999px; background: var(--aVio); position: relative"><span style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 999px; background: var(--surf)"></span></span></div></div>')
+    body = (h_block("2.1", "어머니", 2)
+            + p_block(f'어머니가 {lk("안개해")}에서 사라진 뒤로 {lk("유리등")}을 혼자 지킨다. {it("항로 일지")}는 매일 쓴다.{sup(1)}')
+            + p_block(f'열일곱 봄, 등대 아래에서 {spo("어머니의 낡은 나침반", "edit")}을 찾는다.')
+            + callout("주의", f'3장과 어긋남{caret()}', "3장에서는 나침반을 무진이 건넨다. 둘 중 하나로.", focus=True))
+    return edit_screen(body, None, pop, extra_top=note("콜아웃의 표식(아이콘)을 누르면 막대 위에 종류 칸이 뜬다. 바꾸기(문단 ↔ 콜아웃)는 꾹 눌러 메뉴에서.", 66))
+
+
 # ───────── 보드 ─────────
 def frame(label, f):
     return f'<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: var(--ink2)">{label}</span>{f()}</div>'
@@ -392,12 +517,15 @@ def part(no, name, lead, ask, frames, extra=""):
 
 MODEL = [
     ("지금", "섹션 = 제목 + 평문 본문 한 덩어리. 섹션 통째로만 위 · 아래로 옮김. 그림은 맨 위 프로필 하나."),
-    ("2안", "본문 = <b>블록 목록</b>: 섹션 제목(1. 2.) · 소제목(2.1) · 문단 · 이미지 · 노드. 섹션은 「섹션 제목 블록 + 다음 섹션 제목 전까지의 블록」으로 읽는다(따로 묶는 상자 없음)."),
+    ("2안", "본문 = <b>블록 목록</b>: 섹션 제목(1. 2.) · 소제목(2.1) · 문단 · 인용 · 콜아웃 · 이미지 · 노드. 섹션은 「섹션 제목 블록 + 다음 섹션 제목 전까지의 블록」으로 읽는다(따로 묶는 상자 없음)."),
     ("옛 문서 옮기기", "섹션 제목 → 섹션 제목 블록, 본문 → 빈 줄마다 문단 블록. 접힘 상태는 섹션 제목 블록에. 각주 · 관계 · 인포박스는 그대로."),
     ("링크 저장", "본문 링크는 겉으로 이름을 보이되 안에는 문서 id를 함께 적는다 → 이름을 바꿔도 끊기지 않음(시안 14의 E). 글자를 골라 둔 채 링크를 넣으면 고른 글자가 「보이는 글」(J)."),
     ("이미지", "사진 고르기 → 앱 안에서 자르기(프로필 · 표지와 같은 화면) → 잘린 결과만 프로젝트 media/에. 캡션 한 줄."),
+    ("글자 서식", "문단 · 인용 · 콜아웃 글 안의 표식: <code>**굵게**</code> · <code>*기울임*</code> · <code>~~취소선~~</code> · <code>||스포일러||</code>(Discord와 같은 표기). 화면에는 기호 없이 모양으로만. 밑줄은 링크와 헷갈려 넣지 않음."),
+    ("인용 · 콜아웃", "인용 블록 = 글 + 출처(선택). 콜아웃 블록 = 종류(메모 · 주의 · 미정) + 제목 + 글 + 「읽을 때 접어 두기」. 둘 다 안에 링크 · 각주 · 서식은 되고, 다른 블록을 품지는 않는다."),
     ("노드", "노드 지도의 한 부분을 보여 주는 창(읽기 전용). 범위 = 이 문서 둘레 / 다른 노드 둘레 / 노드 화면에서 보던 범위. 누르면 노드 탭이 그 자리로 열린다."),
-    ("범위 문서", "「세부 = 인포박스 + 섹션 + 각주 + 관계」 → 「… + 블록 본문(이미지 · 노드 포함)」. 이 시안이 확정되면 docs/00-scope.md · 파일 형식(03)을 고친다."),
+    ("잠금", "문서마다 「잠김」 하나만 저장. 새 문서는 열림. 잠금은 실수로 고치지 않게 하는 것이지 가리기(시안 13)나 암호가 아니다."),
+    ("범위 문서", "「세부 = 인포박스 + 섹션 + 각주 + 관계」 → 「… + 블록 본문(인용 · 콜아웃 · 이미지 · 노드) + 글자 서식」. 이 시안이 확정되면 docs/00-scope.md · 파일 형식(03)을 고친다."),
 ]
 
 
@@ -414,36 +542,44 @@ PARTS = [
      "① 캡슐 모양 · 칸 순서, ② 소속 목록의 묶음, ③ 세력의 「속한 국가」, ④ 사용자 분류를 「그 밖 ▾」 한 칸에 모으기(캡슐은 칸이 많아지면 읽기 힘들어 일곱 칸까지). 장소 · 용어도 소속(예: 장소 → 국가)을 둘지 — 지금 시안은 두지 않음.",
      [("① 개요의 + · 인물", n_sheet_person), ("② 소속 고르기(국가 › 세력)", n_affil_open), ("③ 세력 분류 페이지의 + · 속한 국가", n_faction), ("④ 사용자 분류가 있을 때", n_more)]),
     ("2", "편집 — 읽는 모양 그대로, 글쇠판 위 도구 막대",
-     "연필을 눌러도 문서가 입력칸 더미로 바뀌지 않는다. 머리(프로필 · 제목 · 한 줄 설명 · 태그 · 소속)와 인포박스는 한 장의 카드로 접혀 「머리 · 인포박스」를 누르면 아래 시트에서 고치고, 본문은 블록을 누른 자리에 바로 커서가 들어간다. "
-     "글쇠판이 뜨면 그 바로 위에 도구 막대가 붙는다: 블록 넣기 · 링크 · 각주 · 바꾸기(문단 ↔ 소제목) · 글쇠판 내리기. 링크는 버튼 또는 [[를 치면 막대 위에 문서 후보가 뜨고(없으면 그 이름으로 새 문서), 편집 중에도 기호 대신 남보라 밑줄로 보인다. "
+     "편집 모드를 따로 켜지 않는다. 문서는 처음부터 열린 상태(위 막대 자물쇠 열림)라 글을 누르면 그 자리에 바로 커서가 들어가고, 입력칸 더미로 바뀌지 않는다. 고쳐지는 것은 글만 — 이미지 · 블록 종류 바꾸기는 꾹 눌러 메뉴로(5). "
+     "자물쇠를 누르면 보기 모드(잠김): 눌러도 고쳐지지 않고 링크 · 각주만 열리며, 꾹 눌러 「이 블록 고치기」로만 고친다. 머리(프로필 · 제목 · 한 줄 설명 · 태그 · 소속)와 인포박스는 한 장의 카드로 접혀 「머리 · 인포박스」를 누르면 아래 시트에서 고친다. "
+     "글쇠판이 뜨면 그 바로 위에 도구 막대가 붙는다: 블록 넣기 · 링크 · 각주 · 바꾸기(문단 · 소제목 · 인용 · 콜아웃) · 글쇠판 내리기. 글자를 고르면 이 막대가 서식 막대로 바뀐다(4). 링크는 버튼 또는 [[를 치면 막대 위에 문서 후보가 뜨고(없으면 그 이름으로 새 문서), 편집 중에도 기호 대신 남보라 밑줄로 보인다. "
      "각주는 커서 자리에 번호를 넣고 막대 위 칸에서 바로 내용을 쓴다 — 맨 아래로 내려가지 않는다.",
-     "① 머리 · 인포박스를 카드로 접고 시트에서 고치기, ② 도구 막대 다섯(블록 · 링크 · 각주 · 바꾸기 · 내리기)과 순서, ③ [[ 자동 후보 + 「새 문서로 만들기」, ④ 각주를 그 자리에서 쓰기.",
-     [("① 편집 첫 화면 · 블록을 누름", e_first), ("② 링크 — [[ 또는 버튼", e_link), ("③ 각주 — 그 자리에서", e_note)]),
+     "① 연필(편집 모드) 대신 자물쇠 — 열림이 기본, 잠그면 보기 모드, ② 머리 · 인포박스를 카드로 접고 시트에서 고치기, ③ 도구 막대 다섯(블록 · 링크 · 각주 · 바꾸기 · 내리기)과 순서, ④ [[ 자동 후보 + 「새 문서로 만들기」, ⑤ 각주를 그 자리에서 쓰기. 열린 문서에서 링크 글자를 누르면 커서가 들어가고 위에 작은 「열기」가 뜬다.",
+     [("① 문서 열기 → 글을 누름", e_first), ("② 링크 — [[ 또는 버튼", e_link), ("③ 각주 — 그 자리에서", e_note)]),
     ("3", "블록 — 섹션 안에 이미지 · 노드를 끼워 넣기",
-     "도구 막대의 「블록」(또는 블록 ⋮ › 아래에 블록 넣기)으로 커서 아래에 넣는다: 문단 · 섹션 제목 · 소제목 · 이미지 · 노드. 시트는 글쇠판 자리에 열려 화면이 튀지 않는다. "
+     "도구 막대의 「블록」(또는 블록을 꾹 › 아래에 블록 넣기)으로 커서 아래에 넣는다: 문단 · 섹션 제목 · 소제목 · 인용 · 콜아웃 · 이미지 · 노드(인용 · 콜아웃은 4). 시트는 글쇠판 자리에 열려 화면이 튀지 않는다. "
      "이미지는 자르기 뒤 캡션, 노드는 「이 문서 둘레」처럼 범위를 골라 관계도 한 부분을 창으로 보여 준다(누르면 노드 탭).",
-     "① 블록 종류 다섯(표 · 인용 · 목록은 넣지 않음), ② 이미지 캡션 한 줄, ③ 노드 창의 범위 셋과 「노드가 바뀌면 따라 바뀜」, ④ 읽기 화면의 모양(소제목 2.1 · 이미지 · 노드 창).",
-     [("① 블록 넣기", b_add), ("② 이미지 블록 · 캡션", b_image), ("③ 노드 블록 · 범위 고르기", b_node), ("④ 읽기 모드 결과(길게)", r_result)]),
-    ("4", "블록 옮기기 · 지우기 — 원고 블록과 같은 규칙(시안 12 가)",
-     "누르면 ⋮(바꾸기 · 위로 · 아래로 · 아래에 블록 넣기 · 지우기), 길게 눌러 끌어 옮기기, 왼쪽으로 밀면 수정 · 지우기, 지우기는 늘 확인. 섹션 제목을 들면 섹션 통째로, 문단 · 이미지 · 노드는 하나씩 다른 섹션으로도 옮긴다. "
-     "인포박스 행 · 각주 · 관계의 휴지통도 같은 확인 창을 쓴다(시안 14의 G).",
-     "① ⋮ 메뉴 다섯, ② 섹션 제목을 들면 섹션 통째로, ③ 이미지 지울 때 쓰지 않는 사진 파일도 지우기.",
-     [("① 누르면 ⋮", m_menu), ("② 길게 눌러 끌기 · 섹션 통째로", m_drag), ("③ 왼쪽으로 밀기", m_swipe), ("④ 지우기 확인", m_confirm)]),
+     "① 블록 종류 일곱(표 · 목록은 넣지 않음), ② 이미지 캡션 한 줄, ③ 노드 창의 범위 셋과 「노드가 바뀌면 따라 바뀜」, ④ 보기 모드의 모양(소제목 2.1 · 이미지 · 노드 창).",
+     [("① 블록 넣기", b_add), ("② 이미지 블록 · 캡션", b_image), ("③ 노드 블록 · 범위 고르기", b_node), ("④ 잠긴 문서(보기 모드)로 본 결과", r_result)]),
+    ("4", "글자 서식 · 인용 · 콜아웃",
+     "글자를 고르면 글쇠판 위 막대가 서식 막대로 바뀐다: 굵게 · 기울임 · 취소선 · 스포일러 · 링크 · 각주(누른 것은 보라, 한 번 더 누르면 풀림). 고른 글이 없으면 막대는 2의 모양 그대로라 평소에는 늘지 않는다. "
+     "스포일러는 편집 중에는 점선 면으로 보이고, 읽기에서는 먹 막대로 가려져 누르면 보인다. 기울임은 한글 글꼴에 기울임꼴이 없어 기계적으로 기울어진다. "
+     "인용은 왼쪽 선 + 명조 + 출처 한 줄, 콜아웃은 회색 면 + 종류 표식 하나(메모 남보라 · 주의 금 · 미정 보라 — 왼쪽 선과 아이콘에만 색). 콜아웃은 「읽을 때 접어 두기」로 제목만 보이게 할 수 있다.",
+     "① 서식 넷(굵게 · 기울임 · 취소선 · 스포일러)과 밑줄 · 글자 색 · 형광을 넣지 않기, ② 글자를 골랐을 때만 서식 막대(따로 「Aa」 버튼 없음), ③ 스포일러 — 읽기에서 먹 막대 · 눌러 보기, ④ 콜아웃 종류 셋(메모 · 주의 · 미정)과 접어 두기, ⑤ 인용의 출처 한 줄.",
+     [("① 글자를 고르면 서식 막대", f_select), ("② 편집 중 보이는 모양", f_edit_view), ("③ 콜아웃 종류 · 접어 두기", f_callout), ("④ 읽기 모드", f_read)]),
+    ("5", "블록 옮기기 · 지우기 — 꾹 눌러서(밀기 · ⋮ 없음, 원고 블록도 같게)",
+     "사용자 지적대로 왼쪽으로 밀기는 뺐다(둥근 블록이 옆으로 밀려 버튼이 드러나는 모양이 어색하고, 밀기 동작은 잘 안 보이고 실수로 지우기 쉽다 — NN/g). 늘 보이던 ⋮도 뺐다. "
+     "모든 블록은 꾹 누르면 들리고 메뉴가 뜬다: 문단 · 제목은 바꾸기 · 위로 · 아래로 · 아래에 블록 넣기 · 지우기, 이미지는 사진 바꾸기 · 다시 자르기 · 위로 · 아래로 · 아래에 넣기 · 지우기, 잠긴 문서에서는 맨 위에 「이 블록 고치기」. "
+     "누른 채 움직이면 메뉴가 닫히고 끌기 — 섹션 제목을 들면 섹션 통째로, 다른 블록은 하나씩. 지우기는 늘 확인(인포박스 행 · 각주 · 관계의 휴지통도 같은 창, 시안 14의 G). 원고 블록(시안 12 가)도 같은 규칙으로 고친다.",
+     "① 꾹 = 메뉴, 누른 채 움직이면 끌기(한 동작에 둘), ② 메뉴 항목(문단 · 이미지 · 잠긴 문서), ③ 섹션 제목을 들면 섹션 통째로, ④ 이미지 지울 때 쓰지 않는 사진 파일도 지우기.",
+     [("① 꾹 누르면 메뉴(이미지)", m_menu), ("② 꾹 누른 채 움직이면 끌기", m_drag), ("③ 잠긴 문서(보기 모드)에서 꾹", m_locked), ("④ 지우기 확인", m_confirm)]),
 ]
 
 
 def build():
     W = 1762
-    H = 5320
+    H = 6668  # 미리보기에서 잰 높이(6부 끝 6620 + 48)
     body = f"""<div style="{{{{ vars }}}}; {PLAN_NA}; width: {W}px; min-height: {H}px; background: var(--bg); color: var(--ink); font-family: {SANS}">
 {toolstrip("라이트/다크를 바꿔 본다. 보라 테 = 지금 고치는 블록, 보라 막대 = 글쇠판 위 도구 막대에서 켜진 것. 확인해 주실 것은 보라 띠에.")}
 <div style="padding: 36px 48px 48px; display: flex; flex-direction: column; gap: 28px">
   <div><h1 style="margin: 0; font: 700 30px/1.25 {SERIF}">{TITLE}</h1>
-  <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 1560px">사용자 2026-12-08 (시안 14를 보고): 「원래 긴 캡슐이 있었지 않나?」 · 「새 문서 팝업 모양이 왜 두 종류지? 일관성 있게 통일」 · 「위계 순서를 지정해 줬을 건데」 · 「각주는 툴바가 키보드 위에 붙어서 나타나는 형태로, 다른 입력 편의 기능도」 · 「이미지나 노드를 중간에 첨부(임베드)하는 게 사실상 불가능」 → 「임베드까지 전부」.
+  <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 1560px">사용자 2026-12-08 (시안 14를 보고): 「원래 긴 캡슐이 있었지 않나?」 · 「새 문서 팝업 모양이 왜 두 종류지? 일관성 있게 통일」 · 「위계 순서를 지정해 줬을 건데」 · 「각주는 툴바가 키보드 위에 붙어서 나타나는 형태로, 다른 입력 편의 기능도」 · 「이미지나 노드를 중간에 첨부(임베드)하는 게 사실상 불가능」 → 「임베드까지 전부」. 이어서 「굵게, 취소선, 기울기, 스포일러 처리 같은 것도 있어야 되는 거 아닌가? 인용/콜아웃 블록이나 그런 것도」 → 4부.
   참고안 research/wiki-blocks.md. 블록 동작은 원고 블록(시안 12 2차 가)과 같게 맞췄다. 예시 문서는 「하늬」.</p></div>
   {"".join(part(*p) for p in PARTS)}
   <section style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg)">
-    <b style="font: 700 22px/1.3 {SERIF}">5 · 문서 구조 · 저장 형식에서 바뀌는 것</b>{model_table()}
+    <b style="font: 700 22px/1.3 {SERIF}">6 · 문서 구조 · 저장 형식에서 바뀌는 것</b>{model_table()}
   </section>
 </div>
 </div>"""

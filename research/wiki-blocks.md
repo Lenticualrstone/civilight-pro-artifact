@@ -16,10 +16,30 @@
 | 노드 임베드 = 지도를 그대로 보여 주는 창, 카드 글자도 보임 | Obsidian `![[캔버스]]` 임베드: 도형은 보이지만 카드 안 글자는 숨겨짐 → 포럼에서 오래된 불만 | 그래서 시안은 노드 이름을 다 보이게, 「노드 화면에서 열기」로 이어지게 함 |
 | 링크를 문서 id로 저장(이름 바꿔도 안 끊김) | Notion `[[` 링크는 이름을 바꾸면 따라감(시안 14 · 블로그 사본), Obsidian 이름 바꾸기 링크 갱신 실패 보고 | 시안 14 걸리는 곳 E · J |
 
-## 2. 고르지 않은 것
+## 2. 이어서 더한 것 (같은 날 사용자)
+
+1. 「굵게, 취소선, 기울기, 스포일러 처리 같은 것도 있어야 되는 거 아닌가? 인용/콜아웃 블록이나 그런 것도」 → 시안 15의 4부.
+2. 「블록을 밀어서 지우는 건 … 모서리가 둥글어서 옆으로 밀려나서 나타나는 인터페이스가 썩 좋아 보이진 않아. 차라리 꾹 눌러서 수정이나 지우기」 → 5부, 원고 블록(시안 12 3부)도 같게.
+3. 「편집 모드에서는 블록을 터치하면 바로 수정(이미지 · 블록 유형 변경은 제외, 텍스트만), 보기 모드(페이지 상단 잠금 표시)면 꾹 눌러서만 편집」 → 2부 · 5부, 연필 대신 자물쇠.
+4. 「가리기/가리기 해제에도 삭제와 마찬가지로 확인 매커니즘」 → 시안 13의 3부.
+
+| 결정 | 따른 참고안 | 비고 |
+| --- | --- | --- |
+| 서식은 글자를 골랐을 때만 막대에 | Notion 모바일: 글자를 고르면 글쇠판 위 막대에 굵게 · 기울임 · 취소선 · 코드 · 링크 · 색(대학 안내서, 검색 요약) | 따로 「Aa」 버튼은 두지 않음 — 확인 대기 |
+| 서식 넷 = 굵게 · 기울임 · 취소선 · 스포일러, 밑줄 없음 | 나무위키 문법: 굵게 `'''` · 기울임 `''` · 취소선 `~~`/`--`. 밑줄은 이 앱에서 링크 표시라 헷갈림 | 글자 색 · 형광은 범위 밖 |
+| 스포일러 `||글||`, 읽기에서 먹 막대 · 눌러 보기 | Discord 도움말: `||글||`로 가리고 누르면 보임, 모바일도 같은 표기 | Obsidian은 플러그인(inline spoilers)으로만 |
+| 콜아웃 = 종류 셋 + 접어 두기 | Obsidian 콜아웃: 종류 표식(`[!note]` 등, 종류마다 색 · 아이콘), `+`/`-`로 접기. Notion 콜아웃: 팁 · 주의 상자 | 종류를 열두 개에서 셋(메모 · 주의 · 미정)으로 줄임, 색은 선과 아이콘에만 |
+| 인용 = 왼쪽 선 + 출처 한 줄 | Notion 인용 블록, 마크다운 `>` | |
+| 밀기 빼고 꾹 누르기 | NN/g 「Contextual Swipe」: 밀기 동작은 잘 안 보이고 실수로 지우기 쉬움, 몸짓이 아닌 대안(꾹 누르기 메뉴 · 보이는 버튼)을 권함 | 사용자 지적과 같은 방향 |
+| 꾹 = 메뉴, 누른 채 움직이면 끌기 | Material(옛 m1/m2) 몸짓 안내: 꾹 눌러 들어 끌기로 순서 바꾸기. 안드로이드 런처의 아이콘 꾹 → 바로가기 메뉴, 움직이면 옮기기(흔한 방식, 공식 문서로는 확인 못 함) | 옛 Material 안내는 「꾹을 메뉴에 쓰지 말라」고도 함 → 두 동작을 한 몸짓에 겹친 것은 확인 대기 |
+| 연필(편집 모드) 대신 자물쇠(보기 모드) | Notion 「Lock page」: 켜면 실수로 고치지 않게 읽기 전용, 같은 메뉴로 끔. 모바일 페이지 메뉴에도 있음(도움말 검색 요약) | Notion은 ••• 메뉴 안, 이 시안은 위 막대에 바로 |
+| 가리기 · 풀기 확인 창, 버튼은 먹 | 지우기 확인(시안 12 · 15)과 같은 모양. 되돌릴 수 있는 일이라 빨강은 지우기에만 | |
+
+## 3. 고르지 않은 것
 
 - 마크다운 원문 편집(Obsidian 원문 모드): 작가가 기호를 외워야 한다 → 읽는 모양 그대로 편집.
-- 표 · 인용 · 목록 블록: 범위 밖(기능 늘리지 않기). 사용자가 원하면 `notes/improvement-notes.md`.
+- 표 · 목록 블록, 글자 색 · 형광 · 밑줄: 범위 밖. 사용자가 원하면 `notes/improvement-notes.md`.
+- 왼쪽으로 밀기(수정 · 지우기): 사용자가 뺌.
 - 노드 복사본(그림으로 굳히기): 노드가 바뀌면 문서와 어긋난다 → 창으로.
 
 ## 출처
@@ -39,4 +59,13 @@
 | https://obsidian.md/help/embeds | Obsidian | `![[ ]]` 임베드, 검색 요약만, 인용만 |
 | https://forum.obsidian.md/t/show-a-complete-preview-of-the-canvas-including-text-when-a-canvas-is-embedded-in-a-note/51614 | Obsidian 포럼 | 사용자 요청, 검색 요약만 |
 | https://www.github.com/vslinko/obsidian-outliner/discussions/438 | GitHub 토론 | 검색 결과 제목만 — 본문 확인 안 함 |
+| https://obsidian.md/help/callouts | Obsidian | 콜아웃 종류 · 접기, 검색 요약만, 인용만 |
+| https://support.discord.com/hc/en-us/articles/360022320632 | Discord | 스포일러 `||`, 검색 요약만, 인용만 |
+| https://classroom-physicists.physics.mcgill.ca/documentation/notes/quick-guide-to-using-notion/styles-customization | McGill(제3자 안내서) | Notion 모바일 글자 골라 서식, 검색 요약만 |
+| https://www.notion.com/help/customize-and-style-your-content | Notion | 콜아웃 · 인용 블록, 검색 요약만 |
+| https://www.notion.com/help/workspaces-on-mobile | Notion | 모바일 페이지 메뉴의 Lock page, 검색 요약만 |
+| https://www.notion.com/help/lock-pages-and-databases | Notion | 잠그면 읽기 전용, 검색 요약만 |
+| https://namu.moe/w/나무위키:문법%20도움말 | 나무위키 미러 | 굵게 · 기울임 · 취소선 문법, 검색 요약만, CC BY-NC-SA 2.0 KR |
+| https://www.nngroup.com/articles/contextual-swipe/ | Nielsen Norman Group | 밀기 동작의 문제, 검색 요약만, 인용만 |
+| https://m2.material.io/design/interaction/gestures | Google(Material 2) | 꾹 눌러 끌어 순서 바꾸기, 검색 요약만 |
 | https://www.notion.com/releases/2021-07-14 | Notion | 모바일 서식 막대 다시 만듦(시안 14), 검색 요약만 |

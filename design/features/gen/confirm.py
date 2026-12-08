@@ -25,7 +25,7 @@ FILL = ' style="fill: currentColor"'  # 채운 별(켜짐)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "project"
 NAME = "pages/Confirm.dc.html"
-TITLE = "12 · 확인할 것 넷 · 답 반영 2차 · 선반 표지 · 즐겨찾기 · 블록 동작 · 다크 누름 면 (확인 대기)"
+TITLE = "12 · 확인할 것 넷 · 답 반영 3차 · 선반 표지 · 즐겨찾기 · 블록 동작 · 다크 누름 면 (확인 대기)"
 
 
 # ───────── 사진 대신 쓰는 그림(16:9 바다 · 등대). 등대가 왼쪽 1/3에 있어 가운데 3:4 자동 자르기에서 빠진다 ─────────
@@ -262,8 +262,19 @@ def c_drag():
     blocks = (blk(*BLOCKS[0], "tap") + drop + blk(*BLOCKS[1], "tap") + blk(*BLOCKS[2], "tap")
               + '<div style="height: 64px; border: 1.5px dashed var(--line2); border-radius: 14px; opacity: .6"></div>')
     hint = (f'<div style="position: absolute; left: 16px; right: 16px; top: 64px; z-index: 3; font-size: 12px; line-height: 1.5; color: var(--ink2); background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px">'
-            f'길게 누르면 블록이 들리고(짧은 진동), 끌어서 보라 선 자리에 놓으면 옮겨져요. 화면 끝으로 끌면 원고가 따라 넘어가요.</div>')
+            f'꾹 누른 채 움직이면 블록이 따라오고, 보라 선 자리에 놓으면 옮겨져요. 화면 끝으로 끌면 원고가 따라 넘어가요.</div>')
     return editor(blocks, lifted + hint)
+
+
+def c_hold():
+    """3차: 꾹 누르면 블록이 들리고 메뉴. 누른 채 움직이면 끌기(②)."""
+    k, w, t = BLOCKS[1]
+    lifted = (f'<div style="position: relative; z-index: 3; padding: 8px 10px; background: var(--surf); border-radius: 14px; '
+              f'box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px var(--line); transform: scale(1.02)">{block(k, w, t)}</div>')
+    blocks = blk(*BLOCKS[0], "tap") + lifted + blk(*BLOCKS[2], "tap") + blk(*BLOCKS[3], "tap")
+    hint = (f'<div style="position: absolute; left: 16px; right: 16px; top: 64px; z-index: 3; font-size: 12px; line-height: 1.5; color: var(--ink2); background: var(--surf); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px">'
+            f'꾹 누르면 블록이 들리고(짧은 진동) 메뉴가 떠요. 손을 떼면 메뉴가 남고, 누른 채 움직이면 메뉴가 닫히며 끌기로 이어져요.</div>')
+    return editor(blocks, menu(BLOCK_MENU, "right: 14px; top: 392px") + hint)
 
 
 def c_swipe():
@@ -345,12 +356,12 @@ PARTS = [
      "사이드 패널에 「즐겨찾기 2」 한 줄(③), 누르면 분류별 목록 화면(④). 즐겨찾기한 것은 서재 책장 · 분류 목록에서 맨 앞.",
      "위키 문서는 위 막대 별 버튼으로 바로 켜고 끄는 것이 괜찮은지(아니면 ⋮ 메뉴 안으로), 즐겨찾기 화면에 장(원고)도 넣을지.",
      [("① 서재 · 표지의 ⋮ 메뉴", b_library), ("② 위키 문서 · 위 막대 별 버튼", b_wiki), ("③ 사이드 패널 · 「즐겨찾기」 탭", b_panel), ("④ 즐겨찾기 화면", b_favs)]),
-    ("3", "원고 블록의 동작 (답 반영)",
-     "사용자 답: 가(누르면 ⋮) + 길게 눌러 끌어서 자리 옮기기 + 왼쪽으로 밀면 수정 · 지우기 + 지우기는 반드시 확인. "
-     "길게 누르기가 「옮기기」가 되므로 블록 메뉴는 ⋮로만 연다(① 메뉴의 위로 · 아래로 옮기기는 끌기가 어려울 때를 위해 남김). 오른쪽으로 미는 지금의 수정은 없앤다. "
-     "⋮ 메뉴의 「지우기」와 밀어서 「지우기」 모두 같은 확인 창(④).",
-     "길게 누르기를 옮기기로 바꾸는 것, 밀었을 때 두 버튼(수정 · 지우기), 확인 창 문구.",
-     [("① 누르면 ⋮ → 메뉴", lambda: c_editor("tap")), ("② 길게 눌러 끌어 옮기기", c_drag), ("③ 왼쪽으로 밀면 수정 · 지우기", c_swipe), ("④ 지우기 확인", c_confirm)]),
+    ("3", "원고 블록의 동작 (3차 · 밀기 빼고 꾹 누르기)",
+     "2차 답(누르면 ⋮ + 길게 눌러 끌기 + 왼쪽으로 밀면 수정 · 지우기)에서, 사용자 3차 답(시안 15를 보고): 「밀어서 지우는 건 모서리가 둥글어서 옆으로 밀려나 나타나는 모양이 썩 좋아 보이지 않는다. 차라리 꾹 눌러서 수정이나 지우기」. "
+     "그래서 밀기와 ⋮를 빼고 꾹 누르기 하나로: 꾹 누르면 블록이 들리고 메뉴(수정 · 지침으로 바꾸기 · 위로 · 아래로 · 아래에 끼워 넣기 · 지우기), 누른 채 움직이면 메뉴가 닫히고 끌기. "
+     "오른쪽으로 미는 지금의 수정도 없앤다. 지우기는 늘 확인 창(③). 위키 블록(시안 15의 5)과 같은 규칙.",
+     "꾹 = 메뉴 · 누른 채 움직이면 끌기(한 동작에 둘), 블록을 그냥 눌렀을 때는 아무 일도 없게 둘지(지금 시안) 아니면 바로 「수정」(입력칸으로)으로 할지.",
+     [("① 꾹 누르면 메뉴", c_hold), ("② 누른 채 움직이면 끌기", c_drag), ("③ 지우기 확인", c_confirm)]),
     ("4", "다크에서 링크를 누를 때 깔리는 옅은 면 — 「조금 진하게」 선택",
      "사용자 답: 조금 진하게(#283152). 탐정 테마 다크 linkContainer를 이 값으로 바꾼다.",
      "없음(정해짐).",
@@ -360,7 +371,7 @@ PARTS = [
 
 def build():
     W = 48 + 24 + 380 * 4 + 32 * 3 + 24 + 48 + 2
-    H = 3836  # 미리보기에서 잰 높이(내용 끝 3833)
+    H = 3856  # 미리보기에서 잰 높이(3차, scrollHeight 3855)
     parts = []
     for no, name, lead, ask, frames, *rest in PARTS:
         extra = d_samples() if no == "4" else ""
