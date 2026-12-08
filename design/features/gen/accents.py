@@ -29,7 +29,7 @@ LX = {"aSil": "#6F727A", "aSilLine": "#ADB0B7", "aLil": "#6E6491", "aLilB": "#BD
 DX = {"aSil": "#ADB0B7", "aSilLine": "#5E6168", "aLil": "#BDB6CF", "aLilB": "#6E6491",
       "aVio": "#C4B8F4", "onVio": "#1E1A36", "aVioB": "#4B3AA6", "aGlow": "#8F72E6",
       "aInd": "#8FB2F2", "aIndB": "#3A4A8C", "aGold": "#C2AE98", "aGoldLine": "#A08F7C", "aGoldB": "#7D6E5F",
-      "tLil": "#24212E", "tVio": "#251F3D", "tInd": "#1E2333", "tGold": "#262319", "tPanel": "rgba(75,58,166,.14)"}
+      "tLil": "#24212E", "tVio": "#251F3D", "tInd": "#283152", "tGold": "#262319", "tPanel": "rgba(75,58,166,.14)"}
 
 ROLE = {"aVio": "보라", "aVioB": "보라", "aGlow": "발광", "aInd": "남보라", "aIndB": "남보라",
         "aGold": "금", "aGoldLine": "금", "aGoldB": "금", "aLil": "라일락", "aLilB": "라일락", "aSil": "은", "aSilLine": "은"}

@@ -23,6 +23,14 @@
 - 즐겨찾기는 새 화면 없이 ⋮ 메뉴 한 줄 + 금 별 표식 + 맨 앞 정렬 + 사이드 패널 묶음.
 - 다크의 누름 면은 세 진하기를 나란히(대비는 남보라 글자 `#8FB2F2` 기준).
 
+## 3. 2차 (사용자 답 뒤, 2026-12-08)
+
+| 참고안 | 요점 | 시안에서 |
+| --- | --- | --- |
+| Android Compose 「밀어서 닫기 · 바꾸기」(SwipeToDismissBox) | 왼쪽 · 오른쪽 방향을 따로 켜고, 뒤에 드러나는 배경 칸에 동작을 그린다. 확인 뒤 되돌리기(reset)도 된다. 버튼을 열어 둔 채 머무는 「밀어서 보이기」는 Wear의 SwipeToReveal(주 동작 + 보조 동작 최대 2) | 왼쪽으로 밀면 수정 · 지우기 두 칸이 열린 채 머문다 |
+| Reorderable(Calvin-LL, 오픈소스) · Compose `detectDragGesturesAfterLongPress` | 길게 누른 뒤 끌어 옮기기, 짧은 진동(LocalHapticFeedback). 길게 누르기 전에 누르기가 먼저 반응하거나 끄는 동안 물결이 남는 함정 | 길게 누르면 들리고 놓을 자리에 보라 선. 구현 때 라이선스 확인(Apache-2.0으로 알려짐, 채택 전 확인) |
+| FLAG_SECURE · BiometricPrompt(가리기 제안) | FLAG_SECURE는 창 단위: 최근 앱 미리보기 · 화면 캡처 · 녹화를 막고, 나갈 때 꺼야 다음 화면이 안 막힌다. 생체 인증의 유효 시간은 앱이 직접 정해야 한다 | 가리기는 범위 밖 제안으로 기록하고 질문부터(아래 개선 노트) |
+
 ## 출처
 
 | 출처 | 발행 | 비고 |
@@ -36,3 +44,8 @@
 | https://www.github.com/area17/twill/discussions/998 | Twill | 토론, 검색 요약만 |
 | https://getuploadkit.com/products/set-up-different-aspect-ratios-for-different-variants | UploadKit | 검색 요약만 |
 | https://ckeditor.com/docs/ckbox/latest/features/images/editing/cropping.html | CKEditor | 문서, 검색 요약만 |
+| https://developer.android.com/develop/ui/compose/touch-input/user-interactions/swipe-to-dismiss | Google | 문서 CC-BY 4.0, 검색 요약만 |
+| https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/SwipeToReveal.composable | Google | 문서, 검색 요약만 |
+| https://www.github.com/Calvin-LL/Reorderable | Calvin-LL | 오픈소스, 라이선스 채택 전 확인, 검색 요약만 |
+| https://proandroiddev.com/securing-your-android-app-in-jetpack-compose-from-flag-secure-to-keystore-encryption-8f9a8386996d | ProAndroidDev | 2차 출처, 검색 요약만 |
+| https://android-developers.googleblog.com/2020/09/lockscreen-and-authentication.html | Google | 블로그, 검색 요약만 |
