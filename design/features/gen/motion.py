@@ -43,13 +43,13 @@ EZ_NAME = {"std": "표준", "dec": "표준 감속", "acc": "표준 가속", "emD
 DUR = {"pop": .16, "sheet": .2, "screen": .22, "swap": .2, "block": .2, "moment": .9, "morph": .26, "size": .24, "dither": .22}
 TOKENS = [  # (무엇, 시간 키, 곡선, 움직임, 쓰는 곳)
     ("팝오버", "pop", "emDec / emAcc", "누른 자리(왼쪽 아래)에서 커짐 · 그 자리로 작아짐", "화자 목록·메뉴"),
-    ("시트·사이드 패널", "sheet", "emDec / emAcc", "들어옴 감속 · 나감 가속", "새 문서 시트 · ≡ 패널 · 뒤 어둡게"),
+    ("사이드 패널", "sheet", "emDec / emAcc", "옆에서 밀어 넣기 · 들어옴 감속 · 나감 가속", "≡ 패널 · 뒤 어둡게 (채택)"),
     ("화면 전환", "screen", "std", "24px 밀기 + 페이드 스루", "개요 → 분류 페이지 · 뒤로"),
     ("내용 교체", "swap", "std", "겹쳐 페이드", "입력 모드 · 펼침 ↔ 커버"),
     ("블록 보내기", "block", "emDec", "14px 올라옴 · 위 블록 밀림", "에디터"),
-    ("기준점 확장", "morph", "emDec / emAcc", "누른 것의 모양에서 펼쳐짐 · 닫으면 그 자리로", "+ → 시트 · ≡ → 패널 · 카드 → 세부"),
+    ("기준점 확장", "morph", "emDec / emAcc", "누른 것의 모양에서 펼쳐짐 · 닫으면 그 자리로", "+ → 새 문서 시트 (채택) · 카드 → 세부"),
     ("크기 변화", "size", "std", "높이·너비가 부드럽게 늘고 줄기", "시트 칸 추가 · 입력란 넓어짐"),
-    ("디더 디졸브", "dither", "lin", "Bayer 4×4 점 16단계 (페이드 대안)", "비교안"),
+    ("디더", "size", "lin", "Bayer 4×4 점 16단계 · 너비 변화와 같은 시간", "장면 모드로 들고 날 때 입력란 (후보) · 그 밖은 일반 페이드"),
     ("화자 전환 링", "moment", "dec", "링 한 번 퍼짐", "순간 효과 ①"),
     ("저장 빛", "moment", "std", "빛 한 번 지나감", "순간 효과 ②"),
 ]
@@ -91,6 +91,8 @@ MOTION_CSS = """@keyframes mvIn{from{opacity:0}to{opacity:1}}
 @keyframes mvFieldShrink{from{max-height:90px;margin-top:0;opacity:1}to{max-height:0;margin-top:-16px;opacity:0}}
 @keyframes mvCollapseW{from{width:44px;margin-right:0;opacity:1}to{width:0;margin-right:-8px;opacity:0}}
 @keyframes mvExpandW{from{width:0;margin-right:-8px;opacity:0}to{width:44px;margin-right:0;opacity:1}}
+@keyframes mvCollapseW2{from{width:44px;margin-right:0}to{width:0;margin-right:-8px}}
+@keyframes mvExpandW2{from{width:0;margin-right:-8px}to{width:44px;margin-right:0}}
 @keyframes mvToScene{from{border-radius:22px;border-color:var(--line2)}to{border-radius:4px;border-color:var(--ink)}}
 @keyframes mvToLine{from{border-radius:4px;border-color:var(--ink)}to{border-radius:22px;border-color:var(--line2)}}
 a{color:var(--ink)}"""
@@ -116,6 +118,8 @@ def dither_keyframes(name, rev=False):
 
 DITHER_CSS = MOTION_CSS + "\n" + dither_keyframes("mvDitherIn") + "\n" + dither_keyframes("mvDitherOut", True)
 DITHER_BOX = f"-webkit-mask-size: {DOT * 4}px {DOT * 4}px; mask-size: {DOT * 4}px {DOT * 4}px; -webkit-mask-repeat: repeat; mask-repeat: repeat; "
+
+EMPTY_TILE = "linear-gradient(transparent, transparent)"  # 다 숨기는 마스크(따옴표 없이 — style 속성 안에 들어간다)
 
 RUN_METHODS = """  run(k, steps) {
     this.tm = this.tm || {};
@@ -243,11 +247,13 @@ def transitions_board():
     d = must(drawer("개요"), '<div style="flex: 1; background: var(--scrim)"></div>', '<div style="flex: 1"></div>')
     f_drw = frame(layer(ov) + layer("", "background: var(--scrim); " + H("drw.scrim"), 4, "true") + layer(d, H("drw.panel"), 5, "drw.hid"))
 
-    # 3 시트: flow.sheet()의 어둡게를 떼고, 시트 판만 올린다
+    # 3 시트 (2026-12-08 채택: + 에서 펼치기). 시트 판이 + 버튼 모양(clip-path)에서 펼쳐지고, 닫으면 + 자리로 줄어든다.
     sh = add_sheet(S(), name="")
     sh = must(sh, "background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end", "display: flex; flex-direction: column; justify-content: flex-end")
-    sh = must(sh, '<div style="background: var(--surf); border-radius: 24px 24px 0 0;', f'<div style="{H("sht.panel")} background: var(--surf); border-radius: 24px 24px 0 0;')
-    f_sht = frame(layer(ov) + layer("", "background: var(--scrim); " + H("sht.scrim"), 4, "true") + layer(sh, H("sht.wrap"), 5, "sht.hid"))
+    sh = must(sh, '<div style="background: var(--surf); border-radius: 24px 24px 0 0;',
+              '<div style="--from: inset(calc(100% - 76px) 16px 20px calc(100% - 142px) round 18px); --to: inset(0 round 24px 24px 0 0); '
+              + H("sht.morph") + ' background: var(--surf); border-radius: 24px 24px 0 0;')
+    f_sht = frame(layer(ov) + layer("", H("sht.scrim"), 4, "true") + sc_if("sht.show", layer(sh, "", 5)))
 
     # 4 내용 교체: scr_editor는 mode 인자가 없어 입력란만 바꿔 끼운다. 이전 모드를 아래에 두고 새 모드를 위에서 페이드.
     ed = bare(scr_editor())
@@ -286,25 +292,6 @@ def transitions_board():
             + '</div>')
 
     # ── 더하기(사용자 요청 2026-12-08): 디더 · 부드러운 확장 · 기준점 ──
-    # 9 디더 디졸브 비교: 같은 화면 바꿈을 일반 페이드 / 디더로. 슬라이드 없이 투명도 방식만 비교한다.
-    def dz_frame(kind):
-        return frame(layer(ov) + sc_if("dz.on", layer(cat, H(f"dz.{kind}"), 2)))
-    f_dz = (f'<div style="display: flex; gap: 24px">'
-            f'<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px">일반 페이드</b>{dz_frame("fade")}</div>'
-            f'<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px">디더 디졸브 · Bayer 4×4, 점 {DOT}px</b>{dz_frame("dither")}</div></div>')
-
-    # 10 기준점에서 펼치기: + → 새 문서 시트, ≡ → 사이드 패널. 누른 것의 모양(clip-path)에서 펼쳐지고, 닫으면 그 자리로 줄어든다.
-    sh2 = add_sheet(S(), name="")
-    sh2 = must(sh2, "background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end", "display: flex; flex-direction: column; justify-content: flex-end")
-    sh2 = must(sh2, '<div style="background: var(--surf); border-radius: 24px 24px 0 0;',
-               '<div style="--from: inset(calc(100% - 76px) 16px 20px calc(100% - 142px) round 18px); --to: inset(0 round 24px 24px 0 0); '
-               + H("og.sheet") + ' background: var(--surf); border-radius: 24px 24px 0 0;')
-    d2 = must(drawer("개요"), '<div style="flex: 1; background: var(--scrim)"></div>', '<div style="flex: 1"></div>')
-    d2 = must(d2, '<nav aria-label="프로젝트" style="', '<nav aria-label="프로젝트" style="--from: inset(6px calc(100% - 50px) calc(100% - 50px) 6px round 22px); --to: inset(0 round 0 20px 20px 0); '
-              + H("og.panel") + ' ')
-    f_og = frame(layer(ov) + layer("", "background: var(--scrim); " + H("og.scrim"), 4, "true")
-                 + sc_if("og.showSheet", layer(sh2, "", 5)) + sc_if("og.showPanel", layer(d2, "", 5)))
-
     # 11 카드 → 세부 (컨테이너 변형): 위키 목록의 「유리등」 카드 모양에서 세부 화면이 펼쳐진다.
     wl = bare(scr_wiki_list())
     wd = bare(scr_wiki_detail())
@@ -326,46 +313,67 @@ def transitions_board():
     f_sz = frame(layer(ov) + layer("", "background: var(--scrim)", 3, "true")
                  + sc_if("sz.place", layer(sp_place, "", 4), True) + sc_if("sz.person", layer(sp_person, "", 4)))
 
-    # 13 입력란 넓어짐: 장면 모드로 바꾸면 왼쪽 프로필 자리가 줄어들며 입력란이 그만큼 넓어지고, 모서리가 각진다.
+    # 13 입력란 넓어짐 (사용자: 장면 모드로 들고 날 때 넓어지고 줄어드는 연출은 좋음 → 디더를 더해 보기, 2026-12-08)
+    #   기존 = 프로필 자리가 줄며 투명도로 사라짐 · 가 = 프로필이 점(디더)으로 사라짐 · 나 = 가 + 입력란 테두리(둥근 알약 ↔ 각진 띠)도 디더로 바뀜
+    #   너비는 세 안 모두 같은 시간·곡선으로 부드럽게. 나가는 쪽의 끝 모습은 정적 스타일로도 적어 둔다(동작 줄이기면 그 모습 그대로).
+    from flow import COMPOSER_SHAPE
     comp_line = composer(S(), "", "하늬")
     spk = re.search(r'<button type="button" aria-label="화자 바꾸기 \(지금 하늬\)".*?</button>', comp_line, re.S).group(0)
     row_open = '<div style="display: flex; gap: 8px; align-items: center">'
     box = '<div style="flex: 1; min-height: 44px; '
-    c_scene = composer(S(), "", "하늬", mode="장면")
-    c_scene = must(c_scene, row_open, row_open + f'<div aria-hidden="true" style="flex: none; overflow: hidden; width: 0; margin-right: -8px; opacity: 0; {H("cw.btn")}">{spk}</div>')
-    c_scene = must(c_scene, box, box + H("cw.box") + " ")
-    c_line = must(comp_line, spk, f'<div style="flex: none; overflow: hidden; width: 44px; {H("cw.btn")}">{spk}</div>')
-    c_line = must(c_line, box, box + H("cw.box") + " ")
-    f_cw = frame(sc_if("cw.line", layer(must(ed, base_comp, c_line)), True) + sc_if("cw.scene", layer(must(ed, base_comp, c_scene))))
+    box_tail = 'display: flex; align-items: center; background: var(--bg); '
+    EMPTY = EMPTY_TILE
+    def outline(mode, k, bw_box):
+        return (f'<span aria-hidden="true" style="position: absolute; inset: -{bw_box}px; z-index: -1; pointer-events: none; box-sizing: border-box; '
+                f'{COMPOSER_SHAPE[mode]}; background: var(--bg); {DITHER_BOX}{H("cw." + k)}"></span>')
+    def cw_frame(v):
+        dz = v != "fade"
+        wrap = "display: flex; justify-content: center; " if dz else ""
+        hid_btn = f"-webkit-mask-image: {EMPTY}; mask-image: {EMPTY}; {DITHER_BOX}" if dz else "opacity: 0; "
+        cs = composer(S(), "", "하늬", mode="장면")
+        cs = must(cs, row_open, row_open + f'<div aria-hidden="true" style="flex: none; overflow: hidden; width: 0; margin-right: -8px; {wrap}{hid_btn}{H("cw.btn_" + v)}">{spk}</div>')
+        cl = must(comp_line, spk, f'<div style="flex: none; overflow: hidden; width: 44px; {wrap}{DITHER_BOX if dz else ""}{H("cw.btn_" + v)}">{spk}</div>')
+        if v == "d2":
+            # 테두리·바탕은 겹친 두 겹이 그리고(옛 모양은 점으로 사라지고, 새 모양은 점으로 나타남), 상자 자신은 투명
+            flat = "position: relative; z-index: 0; border-color: transparent; background: transparent; "
+            cs = must(cs, box_tail, box_tail + flat)
+            cs = must(cs, '"><span style="display: inline-block; width: 2px', '">' + outline("대사", "olOldS", 1.5) + outline("장면", "olNewS", 1.5) + '<span style="display: inline-block; width: 2px')
+            cl = must(cl, box_tail, box_tail + flat)
+            cl = must(cl, '"><span style="display: inline-block; width: 2px', '">' + outline("장면", "olOldL", 1) + outline("대사", "olNewL", 1) + '<span style="display: inline-block; width: 2px')
+        else:
+            cs = must(cs, box, box + H("cw.box") + " ")
+            cl = must(cl, box, box + H("cw.box") + " ")
+        return frame(sc_if("cw.line", layer(must(ed, base_comp, cl)), True) + sc_if("cw.scene", layer(must(ed, base_comp, cs))))
+    cw_lab = (("fade", "기존 · 투명도로 사라짐"), ("d1", "가 · 프로필이 점으로 사라짐"), ("d2", "나 · 가 + 테두리도 점으로 바뀜"))
+    f_cw = ('<div style="display: flex; gap: 24px">' + "".join(
+        f'<div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 13px">{lb}</b>{cw_frame(v)}</div>' for v, lb in cw_lab) + '</div>')
+    CW_W = 382 * 3 + 24 * 2
 
     S_ = lambda k, c: f"{sec(k)} · {EZ_NAME[c]} {bez(c)}"
     cards = [
         ("화면 밀기", f"{S_('screen', 'std')} · 24px 밀기 + 페이드 스루", "개요에서 「인물」을 누르면 분류 페이지가 오른쪽에서 밀려 들어온다. 뒤로는 거꾸로.", "pushPlay", "push.step", f_push),
-        ("사이드 패널", f"{sec('sheet')} · 열기 {EZ_NAME['emDec']} {bez('emDec')} · 닫기 {EZ_NAME['emAcc']} {bez('emAcc')}", "왼쪽 위 ≡로 덮개처럼 연다. 뒤는 어두워진다. 바깥을 누르거나 뒤로 하면 닫힌다.", "drwPlay", "drw.step", f_drw),
-        ("시트 올라오기", f"{sec('sheet')} · 열기 {EZ_NAME['emDec']} · 닫기 {EZ_NAME['emAcc']} · 어둡게 {EZ_NAME['std']}", "오른쪽 아래 「+ 새 문서」를 누르면 시트가 아래에서 올라온다.", "shtPlay", "sht.step", f_sht),
-        ("내용 교체 · 입력 모드", f"{S_('swap', 'std')} · 겹쳐 페이드", "대사 → 지침 → 장면. 입력란 모양과 왼쪽 버튼(프로필 · 첨부 · 없음)만 겹쳐 바뀐다. 크기가 부드럽게 바뀌는 안은 아래 「입력란 넓어짐」.", "mdPlay", "md.step", f_md),
+        ("사이드 패널 · 밀어 넣기 (채택)", f"{sec('sheet')} · 열기 {EZ_NAME['emDec']} {bez('emDec')} · 닫기 {EZ_NAME['emAcc']} {bez('emAcc')}", "왼쪽 위 ≡를 누르면 패널이 왼쪽에서 밀려 들어온다. 뒤는 어두워진다. 바깥을 누르거나 뒤로 하면 닫힌다.", "drwPlay", "drw.step", f_drw),
+        ("시트 · + 에서 펼치기 (채택)", f"열기 {sec('morph')} {EZ_NAME['emDec']} · 닫기 {sec('sheet')} {EZ_NAME['emAcc']} · 어둡게 {EZ_NAME['std']}", "오른쪽 아래 「+ 새 문서」를 누르면 시트가 그 버튼 모양에서 펼쳐진다. 닫으면 + 자리로 줄어든다.", "shtPlay", "sht.step", f_sht),
+        ("내용 교체 · 입력 모드", f"{S_('swap', 'std')} · 겹쳐 페이드", "대사 ↔ 지침. 입력란 모양과 왼쪽 버튼(프로필 · 첨부)만 겹쳐 바뀐다. 장면으로 들고 날 때는 아래 「입력란 넓어짐」.", "mdPlay", "md.step", f_md),
         ("블록 보내기", f"{S_('block', 'emDec')} · 14px 올라옴", "보낸 블록이 아래에서 올라오고, 위 블록은 그만큼 밀려 올라간다.", "sndPlay", "snd.step", f_snd),
         ("화자 전환 링", f"팝오버 {sec('pop')} 왼쪽 아래 기준 커짐·줄어듦 · 링 {sec('moment')} 한 번 {EZ_NAME['dec']} {bez('dec')}", "프로필을 누르면 목록이 프로필 자리(왼쪽 아래)에서 커지고, 고르면 그 자리로 줄어든 뒤 새 프로필에 링이 한 번 퍼진다.", "rgPlay", "rg.step", f_rg),
         ("저장 빛", f"{sec('moment')} 한 번 · {EZ_NAME['std']} {bez('std')}", "블록을 고쳐 저장하면 그 블록 위로 빛이 한 번 지나간다.", "svPlay", "sv.step", f_sv),
         ("펼침 ↔ 커버", f"{S_('swap', 'std')} · 내용만 페이드", "접고 펴면 화면 크기는 시스템이 바꾼다. 앱은 내용만 페이드하고 보던 자리를 그대로 둔다.", "fdPlay", "fd.step", f_fd, 882),
-        ("디더 디졸브 · 비교안", f"{sec('dither')} · Bayer 4×4 16단계 · {EZ_NAME['lin']} / 일반 페이드 {sec('dither')} {EZ_NAME['std']}",
-         "같은 화면 바꿈(개요 ↔ 인물)을 투명도 대신 점 패턴으로 나타나고 사라지게 한다. 「느리게 ×5」로 단계를 본다.", "dzPlay", "dz.step", f_dz, 788, (("dzSlowPlay", "느리게 ×5"),)),
-        ("기준점 · + → 시트, ≡ → 패널", f"열기 {sec('morph')} {EZ_NAME['emDec']} · 닫기 {sec('sheet')} {EZ_NAME['emAcc']}",
-         "누른 버튼의 모양에서 펼쳐지고, 닫으면 그 버튼으로 줄어든다. 위 「시트 올라오기」·「사이드 패널」과 비교안.", "ogPlay", "og.step", f_og),
         ("카드 → 세부 · 컨테이너 변형", f"열기 {sec('morph')} {EZ_NAME['emDec']} · 닫기 {sec('sheet')} {EZ_NAME['emAcc']}",
          "위키 「유리등」 카드가 그 자리에서 세부 화면으로 커진다. 뒤로 하면 카드 자리로 줄어든다.", "ctPlay", "ct.step", f_ct),
         ("시트 높이 · 부드러운 확장", f"{S_('size', 'std')}",
          "분류를 장소 → 인물로 바꾸면 「소속」 칸이 생기며 시트가 부드럽게 늘고, 되돌리면 줄어든다.", "szPlay", "sz.step", f_sz),
-        ("입력란 넓어짐", f"{S_('size', 'std')} · 너비·모서리",
-         "장면을 고르면 왼쪽 프로필 자리가 줄며 입력란이 넓어지고 모서리가 각진다. 대사로 돌아오면 거꾸로.", "cwPlay", "cw.step", f_cw),
+        ("입력란 넓어짐 · 장면 모드 + 디더", f"너비 {S_('size', 'std')} · 디더 {sec('pop')} {EZ_NAME['lin']}(프로필 먼저 사라짐, 너비 0.1초 뒤) · Bayer 4×4, 점 {DOT}px",
+         "장면을 고르면 왼쪽 프로필 자리가 줄며 입력란이 넓어지고, 대사로 돌아오면 좁아진다. 세 안을 나란히 — 사라지고 나타나는 것을 투명도 / 점으로. 「느리게 ×5」로 단계를 본다.",
+         "cwPlay", "cw.step", f_cw, CW_W, (("cwSlowPlay", "느리게 ×5"),)),
     ]
     html_cards = [demo_card(*c) for c in cards]
     gap = 40
     row2_w = 788 + 382 * 4 + gap * 4
     tok_w = row2_w - (382 * 4 + gap * 4)
     sub = (f'<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 24px">'
-           f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">더하기 · 디더 · 기준점 · 부드러운 확장</h2>'
-           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">위 기본안과 바꿔 쓰거나 함께 쓸 후보. 열기와 닫기를 짝으로 보여 준다. '
+           f'<h2 style="margin: 0; font: 700 22px/1.3 {SERIF}">부드러운 확장 · 디더 후보</h2>'
+           f'<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2)">디더는 화면 전환에서는 빼고(일반 페이드 채택), 장면 모드 입력란에만 후보로 둔다. 열기와 닫기를 짝으로 보여 준다. '
            f'동작 줄이기면 모두 바로 바뀐다(디더·확장 없이).</p></div>')
     row = lambda items: f'<div style="display: flex; gap: {gap}px; align-items: flex-start">{"".join(items)}</div>'
     W = 48 * 2 + row2_w
@@ -377,15 +385,15 @@ def transitions_board():
                f'<span>시간 값(0.16 · 0.2 · 0.22 · 0.9초)은 시안 A에서 정한 값(0.26·0.24초는 이번에 더한 확장용). M3 시간 토큰(0.05~1초) 가운데 짧은 쪽이다.</span></div>')
     body = (head("전환 · 모션",
                  "기기 화면 안에서 실제로 움직인다. 카드마다 「다시 보기」. 모든 움직임은 누를 때 한 번만 일어나고, 반복하지 않는다. "
-                 "순간 효과는 화자 전환 링과 저장 빛 두 가지뿐이다. 동작 줄이기 설정이면 움직임 없이 바로 바뀐다.",
+                 "순간 효과는 화자 전환 링과 저장 빛 두 가지뿐이다. 동작 줄이기 설정이면 움직임 없이 바로 바뀐다. "
+                 "결정(2026-12-08): 시트 = + 에서 펼치기 · 사이드 패널 = 밀어 넣기 · 나타나고 사라지기 = 일반 페이드.",
                  "카드마다 「다시 보기」를 누르세요 · 동작 줄이기 설정이면 움직임 없이 바로 바뀝니다", W, Hh)
             + row(html_cards[:4] + [token_card(tok_w)]) + row(html_cards[4:8]) + sub + row(html_cards[8:]) + sources + tail())
 
-    init = dict(push=False, pushN=0, pushStep="개요", drw=False, drwN=0, drwStep="닫힘", sht=False, shtN=0, shtStep="닫힘",
+    init = dict(push=False, pushN=0, pushStep="개요", drw=False, drwN=0, drwStep="닫힘", sht="idle", shtStep="닫힘",
                 mode="line", mdPrev="line", mdAnim=False, mdStep="대사", sent=True, sendN=0, sndStep="보냄",
                 rgWho="무진", rgPop="none", rgN=0, rgStep="무진", svOn=False, svStep="대기", wide=True, fdN=0, fdStep="펼침",
-                dz="idle", dzSlow=False, dzStep="개요", og="idle", ogStep="닫힘", ct="idle", ctStep="목록",
-                sz="place", szN=0, szStep="장소", cw="line", cwStep="대사")
+                ct="idle", ctStep="목록", sz="place", szN=0, szStep="장소", cw="line", cwSlow=False, cwStep="대사")
     logic = f"""    const s = this.state;
     const EZ = {json.dumps(EZ)};
     const DUR = {json.dumps(DUR)};
@@ -407,8 +415,6 @@ def transitions_board():
         : {{ panel: hidden + A(outK, DUR.sheet, EZ.emAcc), scrim: 'opacity: 0; pointer-events: none;' + A('mvOut', DUR.sheet, EZ.std), hid: 'true', wrap: 'pointer-events: none;' }};
     const drw = cover(s.drw, s.drwN, 'mvSlideInL', 'mvSlideOutL', 'transform: translateX(-100%); pointer-events: none;');
     drw.step = s.drwStep;
-    const sht = cover(s.sht, s.shtN, 'mvSlideInB', 'mvSlideOutB', 'transform: translateY(100%);');
-    sht.step = s.shtStep;
     const md = {{ anim: s.mdAnim ? A('cvFade', DUR.swap, EZ.std) : '', step: s.mdStep }};
     ['line', 'note', 'scene'].forEach((k) => {{ md['cur_' + k] = s.mode === k; md['prev_' + k] = s.mdPrev === k && s.mdPrev !== s.mode; }});
     const snd = {{ pre: !s.sent, post: s.sent, step: s.sndStep,
@@ -417,46 +423,50 @@ def transitions_board():
       popAnim: s.rgPop === 'open' ? A('mvPopO', DUR.pop, EZ.emDec) : s.rgPop === 'close' ? 'opacity: 0;' + A('mvPopOOut', DUR.pop, EZ.emAcc) : '',
       anim: s.rgN ? 'animation: ' + (s.rgN % 2 ? 'cvRingA' : 'cvRingB') + ' ' + DUR.moment + 's ' + EZ.dec + ';' : '' }};
     const fd = {{ cover: !s.wide, wide: s.wide, step: s.fdStep, anim: s.fdN ? A('cvFade', DUR.swap, EZ.std) : '' }};
-    const dzT = DUR.dither * (s.dzSlow ? 5 : 1);
-    const dz = {{ on: s.dz !== 'idle', step: s.dzStep,
-      fade: s.dz === 'in' ? A('mvIn', dzT, EZ.std) : s.dz === 'out' ? 'opacity: 0;' + A('mvOut', dzT, EZ.std) : '',
-      dither: {json.dumps(DITHER_BOX)} + (s.dz === 'in' ? A('mvDitherIn', dzT, 'linear') : s.dz === 'out' ? A('mvDitherOut', dzT, 'linear') : '') }};
-    const oIn = (x) => s.og === x + 'In', oOut = (x) => s.og === x + 'Out';
     const morph = (inn, out) => inn ? A('mvMorphIn', DUR.morph, EZ.emDec) : out ? 'clip-path: var(--from);' + A('mvMorphOut', DUR.sheet, EZ.emAcc) : '';
-    const og = {{ step: s.ogStep, showSheet: oIn('sheet') || oOut('sheet'), showPanel: oIn('panel') || oOut('panel'),
-      sheet: morph(oIn('sheet'), oOut('sheet')), panel: morph(oIn('panel'), oOut('panel')),
-      scrim: s.og.endsWith('In') ? A('mvIn', DUR.morph, EZ.std) : s.og.endsWith('Out') ? 'opacity: 0; pointer-events: none;' + A('mvOut', DUR.sheet, EZ.std) : 'opacity: 0; pointer-events: none;' }};
+    const sht = {{ step: s.shtStep, show: s.sht !== 'idle', morph: morph(s.sht === 'in', s.sht === 'out'),
+      scrim: 'background: var(--scrim);' + (s.sht === 'in' ? A('mvIn', DUR.morph, EZ.std) : s.sht === 'out' ? 'opacity: 0; pointer-events: none;' + A('mvOut', DUR.sheet, EZ.std) : 'opacity: 0; pointer-events: none;') }};
     const ct = {{ on: s.ct !== 'idle', step: s.ctStep, clip: morph(s.ct === 'in', s.ct === 'out'),
       fade: s.ct === 'in' ? A('mvIn', DUR.morph * .6, 'linear', DUR.morph * .2) : s.ct === 'out' ? 'opacity: 0;' + A('mvOut', DUR.sheet * .5, 'linear') : '' }};
     const sz = {{ place: s.sz !== 'person', person: s.sz === 'person', ghost: s.sz === 'shrink', step: s.szStep,
       grow: s.szN && s.sz === 'person' ? 'animation: mvFieldGrow ' + DUR.size + 's ' + EZ.std + ' backwards;' : '',
       shrink: s.sz === 'shrink' ? A('mvFieldShrink', DUR.size, EZ.std) : '' }};
-    const cw = {{ line: s.cw !== 'scene', scene: s.cw === 'scene', step: s.cwStep,
-      btn: s.cw === 'scene' ? A('mvCollapseW', DUR.size, EZ.std) : s.cw === 'back' ? A('mvExpandW', DUR.size, EZ.std) : '',
-      box: s.cw === 'scene' ? A('mvToScene', DUR.size, EZ.std) : s.cw === 'back' ? A('mvToLine', DUR.size, EZ.std) : '' }};
-    return {{ ...base, push, drw, sht, md, snd, rg, fd, dz, og, ct, sz, cw, sv: {{ on: s.svOn, step: s.svStep }},
+    // 입력란: 너비는 표준 곡선, 디더는 같은 시간 선형(점이 고르게 바뀌게). 느리게 ×5면 모두 5배.
+    const cT = DUR.size * (s.cwSlow ? 5 : 1), inS = s.cw === 'scene', back = s.cw === 'back';
+    const W2 = (k, d) => k + ' ' + cT + 's ' + EZ.std + ' ' + (d || 0) + 's both';
+    const D = (k, t, d) => k + ' ' + (t || cT) + 's linear ' + (d || 0) + 's both';
+    // 프로필: 너비가 먼저 줄면 점이 보이기 전에 잘려 나가므로, 들어갈 때는 점으로 먼저 사라지고(0.16초) 0.1초 뒤 자리가 준다.
+    // 나올 때는 자리가 먼저 생기고 0.12초 뒤 점으로 나타난다.
+    const k = s.cwSlow ? 5 : 1, dT = DUR.pop * k;
+    const cw = {{ line: s.cw !== 'scene', scene: inS, step: s.cwStep,
+      btn_fade: inS ? A('mvCollapseW', cT, EZ.std) : back ? A('mvExpandW', cT, EZ.std) : '',
+      btn_d1: inS ? 'animation: ' + W2('mvCollapseW2', .1 * k) + ', ' + D('mvDitherOut', dT) + ';' : back ? 'animation: ' + W2('mvExpandW2') + ', ' + D('mvDitherIn', dT, .12 * k) + ';' : '',
+      box: inS ? A('mvToScene', cT, EZ.std) : back ? A('mvToLine', cT, EZ.std) : '',
+      olOldS: inS ? 'animation: ' + D('mvDitherOut') + ';' : '', olNewS: inS ? 'animation: ' + D('mvDitherIn') + ';' : '',
+      olOldL: back ? 'animation: ' + D('mvDitherOut') + ';' : '', olNewL: back ? 'animation: ' + D('mvDitherIn') + ';' : '' }};
+    cw.btn_d2 = cw.btn_d1;
+    // 옛 테두리는 끝 모습(다 사라짐)을 정적 스타일로도 적는다 → 동작 줄이기면 새 모양만 보인다
+    const hide = '-webkit-mask-image: ' + {json.dumps(EMPTY_TILE)} + '; mask-image: ' + {json.dumps(EMPTY_TILE)} + ';';
+    cw.olOldS = hide + cw.olOldS; cw.olOldL = hide + cw.olOldL;
+    return {{ ...base, push, drw, sht, md, snd, rg, fd, ct, sz, cw, sv: {{ on: s.svOn, step: s.svStep }},
       pushPlay: go('push', [[0, {{ push: true, pushN: s.pushN + 1, pushStep: '개요 → 인물' }}], [1500, {{ push: false, pushN: s.pushN + 2, pushStep: '뒤로 · 인물 → 개요' }}], [2200, {{ pushStep: '개요' }}]]),
       drwPlay: go('drw', [[0, {{ drw: true, drwN: s.drwN + 1, drwStep: '열기' }}], [1700, {{ drw: false, drwN: s.drwN + 2, drwStep: '닫기' }}], [2100, {{ drwStep: '닫힘' }}]]),
-      shtPlay: go('sht', [[0, {{ sht: true, shtN: s.shtN + 1, shtStep: '+ → 새 문서 시트' }}], [1900, {{ sht: false, shtN: s.shtN + 2, shtStep: '닫기' }}], [2300, {{ shtStep: '닫힘' }}]]),
+      shtPlay: go('sht', [[0, {{ sht: 'in', shtStep: '+ → 새 문서 시트' }}], [1500, {{ sht: 'out', shtStep: '닫기 → + 자리로' }}], [1500 + DUR.sheet * 1000 + 20, {{ sht: 'idle', shtStep: '닫힘' }}]]),
       mdPlay: go('md', [[0, {{ mode: 'line', mdPrev: 'line', mdAnim: false, mdStep: '대사' }}], [700, {{ mode: 'note', mdPrev: 'line', mdAnim: true, mdStep: '대사 → 지침' }}],
-        [1700, {{ mode: 'scene', mdPrev: 'note', mdStep: '지침 → 장면' }}], [2700, {{ mode: 'line', mdPrev: 'scene', mdStep: '장면 → 대사' }}]]),
+        [1700, {{ mode: 'line', mdPrev: 'note', mdStep: '지침 → 대사' }}]]),
       sndPlay: go('snd', [[0, {{ sent: false, sndStep: '보내기 전' }}], [800, {{ sent: true, sendN: s.sendN + 1, sndStep: '보냄 · 새 블록' }}]]),
       rgPlay: go('rg', [[0, {{ rgWho: '하늬', rgPop: 'none', rgStep: '하늬' }}], [500, {{ rgPop: 'open', rgStep: '프로필 → 화자 목록' }}],
         [1400, {{ rgPop: 'close', rgStep: '무진 고름 · 프로필로 줄어듦' }}],
         [1400 + DUR.pop * 1000, {{ rgPop: 'none', rgWho: '무진', rgN: s.rgN + 1, rgStep: '무진 · 링 한 번' }}]]),
-      dzPlay: () => this.playDz(false), dzSlowPlay: () => this.playDz(true),
-      ogPlay: go('og', [[0, {{ og: 'sheetIn', ogStep: '+ → 새 문서 시트' }}], [1300, {{ og: 'sheetOut', ogStep: '닫기 → + 자리로' }}],
-        [1300 + DUR.sheet * 1000 + 20, {{ og: 'idle', ogStep: '닫힘' }}], [1900, {{ og: 'panelIn', ogStep: '≡ → 사이드 패널' }}],
-        [3200, {{ og: 'panelOut', ogStep: '닫기 → ≡ 자리로' }}], [3200 + DUR.sheet * 1000 + 20, {{ og: 'idle', ogStep: '닫힘' }}]]),
       ctPlay: go('ct', [[0, {{ ct: 'in', ctStep: '카드 → 세부' }}], [1500, {{ ct: 'out', ctStep: '뒤로 → 카드 자리로' }}], [1500 + DUR.sheet * 1000 + 20, {{ ct: 'idle', ctStep: '목록' }}]]),
       szPlay: go('sz', [[0, {{ sz: 'place', szStep: '장소' }}], [700, {{ sz: 'person', szN: s.szN + 1, szStep: '장소 → 인물 · 소속 칸이 생김' }}],
         [2000, {{ sz: 'shrink', szStep: '인물 → 장소 · 줄어듦' }}], [2000 + DUR.size * 1000 + 40, {{ sz: 'place', szStep: '장소' }}]]),
-      cwPlay: go('cw', [[0, {{ cw: 'line', cwStep: '대사' }}], [700, {{ cw: 'scene', cwStep: '대사 → 장면 · 넓어짐' }}], [2000, {{ cw: 'back', cwStep: '장면 → 대사 · 좁아짐' }}]]),
+      cwPlay: () => this.playCw(false), cwSlowPlay: () => this.playCw(true),
       svPlay: go('sv', [[0, {{ svOn: false, svStep: '저장' }}], [40, {{ svOn: true, svStep: '저장 · 빛 한 번' }}], [1000, {{ svOn: false, svStep: '대기' }}]]),
       fdPlay: go('fd', [[0, {{ wide: true, fdN: 0, fdStep: '펼침' }}], [600, {{ wide: false, fdN: s.fdN + 1, fdStep: '접음 → 커버' }}], [2300, {{ wide: true, fdN: s.fdN + 2, fdStep: '폄 → 펼침' }}]])
     }};"""
     return ("motion/Transitions.dc.html",
-            page("전환 · 모션", W, Hh, body, logic, extra_css=DITHER_CSS, state_init=json.dumps(init, ensure_ascii=False), methods=RUN_METHODS + DZ_METHOD),
+            page("전환 · 모션", W, Hh, body, logic, extra_css=DITHER_CSS, state_init=json.dumps(init, ensure_ascii=False), methods=RUN_METHODS + CW_METHOD),
             (W, Hh), init)
 
 
@@ -765,11 +775,11 @@ def splash_board():
     return ("motion/Splash.dc.html", page("스플래시 · 앱 런치", W, Hh, body, logic, extra_css=DITHER_CSS, state_init=json.dumps(init), methods=RUN_METHODS), (W, Hh), init)
 
 
-DZ_METHOD = """
-  playDz(slow) {
-    const t = DUR_DITHER * (slow ? 5 : 1) * 1000;
-    this.run('dz', [[0, { dz: 'in', dzSlow: slow, dzStep: '개요 → 인물' }], [t + 900, { dz: 'out', dzStep: '인물 → 개요' }], [2 * t + 960, { dz: 'idle', dzStep: '개요' }]]);
-  }""".replace("DUR_DITHER", str(DUR["dither"]))
+CW_METHOD = """
+  playCw(slow) {
+    const t = DUR_SIZE * (slow ? 5 : 1) * 1000;
+    this.run('cw', [[0, { cw: 'line', cwSlow: slow, cwStep: '대사' }], [600, { cw: 'scene', cwStep: '대사 → 장면 · 넓어짐' }], [600 + t + 1100, { cw: 'back', cwStep: '장면 → 대사 · 좁아짐' }]]);
+  }""".replace("DUR_SIZE", str(DUR["size"]))
 CARD_RECT = (468, 16, 538)  # 위키 목록의 「유리등」 카드: 위·옆 여백, 아래 끝(px). 미리보기에서 잰 값.
 
 # 보드 높이(미리보기에서 scrollHeight를 재서 맞춘 값)
@@ -778,7 +788,7 @@ ICON_H = 1800
 SPLASH_H = 1300
 
 TITLES = {
-    "motion/Transitions.dc.html": "전환 · 모션 · 기본 8가지 + 디더 디졸브 · 기준점 확장/축소 · 카드→세부 · 부드러운 크기 변화",
+    "motion/Transitions.dc.html": "전환 · 모션 · 시트 + 에서 펼치기 · 패널 밀어 넣기 · 페이드 · 장면 모드 입력란 디더 세 안",
     "motion/Splash.dc.html": "스플래시 · 앱 런치 네 안 · 보랏빛 등불(디더) / 등 켜기 / 잇기 / 펼치기 → 서재",
     "motion/Icon.dc.html": "앱 아이콘 시안 다섯 안 · 보랏빛 등불 / 유리등 / 이음 / 대본 / 펼침",
 }
@@ -835,10 +845,10 @@ def to_static(html, override=None):
 
 
 PREVIEWS = {  # 파일 → [(꼬리표, 상태 덮어쓰기)]
-    "motion/Transitions.dc.html": [("", {}), ("-open", {"push": True, "pushN": 1, "drw": True, "drwN": 1, "sht": True, "shtN": 1, "mode": "scene", "rgWho": "하늬", "rgPop": "open", "svOn": True, "wide": False,
-                                             "dz": "in", "og": "sheetIn", "ct": "in", "sz": "person", "cw": "scene"}),
-                                   ("-closed", {"push": False, "pushN": 2, "drw": False, "drwN": 2, "sht": False, "shtN": 2, "og": "sheetOut", "ct": "out",
-                                                "rgPop": "close", "sz": "shrink", "cw": "back", "dz": "out", "mode": "line", "mdPrev": "scene", "mdAnim": True}),
+    "motion/Transitions.dc.html": [("", {}), ("-open", {"push": True, "pushN": 1, "drw": True, "drwN": 1, "sht": "in", "mode": "note", "rgWho": "하늬", "rgPop": "open", "svOn": True, "wide": False,
+                                             "ct": "in", "sz": "person", "cw": "scene"}),
+                                   ("-closed", {"push": False, "pushN": 2, "drw": False, "drwN": 2, "sht": "out", "ct": "out",
+                                                "rgPop": "close", "sz": "shrink", "cw": "back", "mode": "line", "mdPrev": "note", "mdAnim": True}),
                                    ("-dark", {"dark": True})],
     "motion/Splash.dc.html": [("", {}), ("-library", {"s1": 3, "s2": 3, "s3": 3, "s4": 3}), ("-play", {"s1": 1, "s2": 1, "s3": 1, "s4": 1}), ("-dark", {"dark": True})],
     "motion/Icon.dc.html": [("", {}), ("-noguides", {"guides": False}), ("-dark", {"dark": True})],
