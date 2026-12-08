@@ -64,11 +64,11 @@
   },
   {
    "id": "confirm",
-   "name": "12 · 확인할 것 넷 (3차 확인 대기)"
+   "name": "12 · 확인할 것 넷 (0.2.0.0 반영)"
   },
   {
    "id": "panels",
-   "name": "13 · 사이드 패널 두 개 (가리기 확인 대기)"
+   "name": "13 · 사이드 패널 두 개 (0.2.0.0 반영)"
   },
   {
    "id": "wiki-input",
@@ -76,7 +76,15 @@
   },
   {
    "id": "wiki-blocks",
-   "name": "15 · 위키 문서 입력 2안 (확인 대기)"
+   "name": "15 · 위키 문서 입력 2안 (0.2.0.0 반영)"
+  },
+  {
+   "id": "timeline",
+   "name": "16 · 사건 · 연표 (확인 대기)"
+  },
+  {
+   "id": "notes",
+   "name": "17 · 조사 노트 (확인 대기)"
   }
  ],
  "boards": {
@@ -295,6 +303,24 @@
    "title": "15 · 위키 문서 입력 2안 · 새 문서 시트 하나 · 글쇠판 위 도구 막대 · 블록 본문(이미지 · 노드 · 인용 · 콜아웃) · 글자 서식 (확인 대기)",
    "page": "wiki-blocks",
    "is_interactive": true
+  },
+  "pages/Timeline.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1900,
+   "h": 4860,
+   "title": "16 · 사건 · 연표 · 사건을 여섯 번째 분류로, 연표는 사건 분류 페이지의 때 순서 목록 (확인 대기)",
+   "page": "timeline",
+   "is_interactive": true
+  },
+  "pages/Notes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1900,
+   "h": 5806,
+   "title": "17 · 조사 노트 · 메모장처럼 바로 쓰기 + 조사 자료 모으기 · 일반 문서 · 노드 (확인 대기)",
+   "page": "notes",
+   "is_interactive": true
   }
  },
  "order": [
@@ -322,7 +348,9 @@
   "pages/Confirm.dc.html",
   "pages/Panels.dc.html",
   "pages/WikiInput.dc.html",
-  "pages/WikiBlocks.dc.html"
+  "pages/WikiBlocks.dc.html",
+  "pages/Timeline.dc.html",
+  "pages/Notes.dc.html"
  ],
  "notes": {},
  "designSystems": []

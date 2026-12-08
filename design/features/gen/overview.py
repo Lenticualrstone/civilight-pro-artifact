@@ -22,10 +22,12 @@ FEATS = [
     ("pages/ColorPlan.dc.html", "colorplan", "9", "색 배치 시안 (확인 대기)", "넓은 버튼(이어 쓰기 · 새로 추가)과 보라의 자리 — 네 안 비교"),
     ("pages/Accents.dc.html", "accents", "10", "강조색 역할 분담 (나 선택)", "캐릭터 색 여섯(보라 · 남보라 · 금 · 라일락 · 은 · 발광)에 한 가지 일씩 — 나: 고른 것에 옅은 면, 링크는 누를 때만"),
     ("pages/HomePlan.dc.html", "home-plan", "11", "서재를 메인 홈답게 (가 + 펼침 2 선택)", "가 표지 책장(새 프로젝트 = 오른쪽 아래 떠 있는 버튼) · 나 원고 한 장 · 다 작품 격자"),
-    ("pages/Confirm.dc.html", "confirm", "12", "확인할 것 넷 (3차 확인 대기)", "선반 표지 3:4 따로 맞추기 · 즐겨찾기 금 별 · 표지 ⋮ 메뉴 · 원고 블록은 꾹 눌러 메뉴 · 끌기(밀기 뺌) · 다크의 링크 누름 면"),
-    ("pages/Panels.dc.html", "panels", "13", "사이드 패널 두 개 (가리기 확인 대기)", "서재 패널(서재 · 즐겨찾기 · 조사 노트 · 가린 항목 · 설정) · 프로젝트 패널(홈 · 프로젝트 설정 · 즐겨찾기 버튼 + 찾기 막대) · 가리기 · 풀기 확인 창"),
+    ("pages/Confirm.dc.html", "confirm", "12", "확인할 것 넷 (0.2.0.0 반영)", "선반 표지 3:4 따로 맞추기 · 즐겨찾기 금 별 · 표지 ⋮ 메뉴 · 원고 블록은 꾹 눌러 메뉴 · 끌기(밀기 뺌) · 다크의 링크 누름 면"),
+    ("pages/Panels.dc.html", "panels", "13", "사이드 패널 두 개 (0.2.0.0 반영)", "서재 패널(서재 · 즐겨찾기 · 조사 노트 · 가린 항목 · 설정) · 프로젝트 패널(홈 · 프로젝트 설정 · 즐겨찾기 버튼 + 찾기 막대) · 가리기 · 풀기 확인 창"),
     ("pages/WikiInput.dc.html", "wiki-input", "14", "위키 문서 입력 — 지금 모습", "0.1.2.0 실제 화면으로 본 만들기 · 편집 · 링크 · 각주 · 관계, 화면 뒤 규칙, 걸리는 곳 A–M(고칠 곳 고르기)"),
-    ("pages/WikiBlocks.dc.html", "wiki-blocks", "15", "위키 문서 입력 2안 (확인 대기)", "새 문서 시트 하나(긴 캡슐 · 소속 위계) · 자물쇠 보기 모드 · 글쇠판 위 도구 막대(링크 · 각주) · 블록 본문(인용 · 콜아웃 · 이미지 · 노드) · 글자 서식(굵게 · 기울임 · 취소선 · 스포일러) · 꾹 눌러 메뉴 · 끌기"),
+    ("pages/WikiBlocks.dc.html", "wiki-blocks", "15", "위키 문서 입력 2안 (0.2.0.0 반영)", "새 문서 시트 하나(긴 캡슐 · 소속 위계) · 자물쇠 보기 모드 · 글쇠판 위 도구 막대(링크 · 각주) · 블록 본문(인용 · 콜아웃 · 이미지 · 노드) · 글자 서식(굵게 · 기울임 · 취소선 · 스포일러) · 꾹 눌러 메뉴 · 끌기"),
+    ("pages/Timeline.dc.html", "timeline", "16", "사건 · 연표 (확인 대기)", "사건 = 여섯째 기본 분류, 「때」 한 칸(연도 · ~경 · 대신 보일 글), 속한 사건 = 소속, 연표 = 사건 분류 페이지의 때 순서 목록, 「이 문서가 나오는 사건」"),
+    ("pages/Notes.dc.html", "notes", "17", "조사 노트 (확인 대기)", "서재 패널의 프로젝트 밖 노트 — 메모장처럼 바로 쓰기 + 조사 자료 모으기, 일반 문서 · 노드"),
 ]
 
 
@@ -92,7 +94,7 @@ def build_canvas():
     mw, mh = preview_size(ROOT / "Main.dc.html")
     boards["Main.dc.html"] = {"x": 0, "y": 0, "w": mw, "h": mh, "title": "개요", "page": "overview", "is_interactive": True}
     order.append("Main.dc.html")
-    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels"), **titles_of("wikiinput"), **titles_of("wikiblocks")}
+    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels"), **titles_of("wikiinput"), **titles_of("wikiblocks"), **titles_of("timeline"), **titles_of("notes")}
     for f, pid, n, t, _ in FEATS:
         if not (ROOT / f).exists():
             continue
