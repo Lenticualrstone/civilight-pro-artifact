@@ -1,5 +1,9 @@
-.claude/launch.json
+.claude/
 .DS_Store
 
 # 로컬 미리보기 스냅샷
 design/features/.preview/
+
+# 파이썬 캐시(로컬 경로가 들어감)
+__pycache__/
+*.pyc

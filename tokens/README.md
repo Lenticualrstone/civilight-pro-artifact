@@ -17,7 +17,7 @@ tokens/
     presets/*.json          # 글꼴 프리셋: 화면 역할 → 글꼴 묶음
   themes/
     _base/                  # 모든 테마가 물려받는 공통 (모양, 글꼴 묶음, 기본 글꼴 프리셋)
-    lilac-raven/            # 라일락 레이븐 = mono-ink + 강조 층 — **앱 기본 테마**
+    lilac-raven/            # 탐정(이전 이름 라일락 레이븐) = mono-ink + 강조 층 — **앱 기본 테마**
     mono-ink/               # 먹 흑백 — 강조 테마의 바탕 층 (Radix gray)
     civilight-navy/         # 시빌라이트 네이비 (시안 A 색, 사용자 지정 #031C35 계열)
     <id>.json               # (선택) 단일 파일 테마 — _base를 자동으로 물려받음

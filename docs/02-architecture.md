@@ -3,7 +3,8 @@
 목표: **기능을 고치거나 추가할 때 해당 모듈만 읽으면 되는 구조.** 디자인 시스템 교체·버그 수정이 다른 모듈을 건드리지 않게 한다.
 기준: [Now in Android](https://github.com/android/nowinandroid)(Apache-2.0)의 `core/*` + `feature/<x>/{api,impl}` + `build-logic` 컨벤션 플러그인 구조를 채용하고, Civilight Pro의 5개 기능에 맞게 줄인다.
 
-> 상태: **제안.** 디자인 시안 확정 후 스캐폴딩 시작. 기술 스택(Kotlin · Jetpack Compose · Material 3 Expressive)은 폴더블 지원과 최신 M3 컴포넌트 때문에 고른 제안이며, 확정 전에 바꿀 수 있다.
+> 상태: **구현 시작(2026-12-08, 0.1.0.0 프리릴리즈).** 아래 지도대로 만들었고, 실제와 다른 점은 「1-1. 실제 구현에서 바뀐 것」에 적는다.
+> 이전 상태: 제안. 디자인 시안 확정 후 스캐폴딩 시작. 기술 스택(Kotlin · Jetpack Compose · Material 3 Expressive)은 폴더블 지원과 최신 M3 컴포넌트 때문에 고른 제안이며, 확정 전에 바꿀 수 있다.
 
 ## 1. 모듈 지도
 
@@ -28,6 +29,15 @@ feature/
   wiki/       {api, impl}   # 카드 목록 + 세부 페이지
   settings/   {api, impl}   # 설정 · 테마
 ```
+
+### 1-1. 실제 구현에서 바뀐 것 (2026-12-08)
+- `build-logic/` 대신 루트 `build.gradle.kts`의 `subprojects { }` 공통 설정 — 모듈이 적어 컨벤션 플러그인까지는 필요 없었다. 모듈이 늘면 다시 나눈다.
+- `core:brand` 추가: 앱 아이콘 8개(적응형 아이콘 자원) · 시작 장면 「먹 한 방울」. 설정(아이콘 고르기)과 앱(별칭 · 시작 장면)이 함께 쓴다.
+- `core:testing` 은 아직 없음 — 순수 JVM 테스트는 `core:format` · `core:plugin` 안에.
+- DI 라이브러리 없이 `AppContainer`(core:data) 하나를 `LocalAppContainer`(core:ui)로 내려 준다.
+- Navigation 3: 키는 기능 `api` 모듈, 화면 함수는 `impl`, 조립은 `app`(`Root.kt`). 쌓인 화면은 앱이 가진 목록(서재가 맨 아래). 접고 펼 때 액티비티를 다시 만들지 않아(`configChanges`) ViewModel 없이 상태를 유지한다.
+- 사이드 패널은 `app`의 `ProjectPanel`(목적지 4개 · 찾기 · 장 · 최근 위키 문서 · 설정). 화면은 `ProjectNavButton`으로 ≡/←만 정한다.
+- 버전 · 서명: [`research/android-release.md`](../research/android-release.md).
 
 ### 의존 규칙
 | 모듈 | 의존해도 되는 것 | 금지 |

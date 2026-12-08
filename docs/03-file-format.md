@@ -19,11 +19,13 @@ EPUB(OCF), OpenDocument, OpenRaster(.ora)처럼 "zip 안에 mimetype + manifest 
 mimetype                         # STORED, 첫 엔트리
 manifest.json                    # formatVersion, project, entries[]
 project.json                     # 제목, 표지, 설명, 기본 테마 id, 생성/수정 시각
-pages/                           # 위키형 페이지 (카드 + 세부)
-  characters/<id>.json
-  terms/<id>.json
-  settings/<id>.json
-  <사용자 분류>/<id>.json
+pages/                           # 위키형 페이지 (카드 + 세부). 폴더 이름 = 분류 id
+  character/<id>.json            # 인물
+  nation/<id>.json               # 국가
+  faction/<id>.json              # 세력
+  place/<id>.json                # 장소
+  term/<id>.json                 # 용어
+  <사용자 분류 id>/<id>.json      # 「분류 추가」로 만든 분류 (이름 · 아이콘은 project.json categories)
 scenarios/                       # 채팅형 시나리오
   <scenario-id>/
     scenario.json                # 제목, 등장 화자 목록, 블록 순서

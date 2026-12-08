@@ -9,7 +9,7 @@
 사용자가 세 시안 중 **A**를 골랐다. 이후 모든 화면·컴포넌트·테마는 A를 기준으로 한다.
 - 시안: [`design/a-quiet-ink/`](../design/a-quiet-ink/) (README에 화면·모양 언어·M3 대응표)
 - A의 색은 [`tokens/themes/civilight-navy/`](../tokens/themes/civilight-navy/)(시빌라이트 네이비, 선택 테마)에 있다. 모양 언어·효과 절제는 모든 테마에 그대로 적용된다.
-- **기본 테마 = 라일락 레이븐** (2026-12-07 사용자 결정): [`tokens/themes/lilac-raven/`](../tokens/themes/lilac-raven/), 배치 시안 가.
+- **기본 테마 = 탐정** (이전 이름 라일락 레이븐. 2026-12-07 사용자 결정, 이름은 2026-12-08 「탐정」으로): [`tokens/themes/lilac-raven/`](../tokens/themes/lilac-raven/), 배치 시안 가.
 - 기본 글꼴 프리셋: `reading-myeongjo` (UI·제목·대사 프리텐다드, 위키 본문·장면 명조)
 - B(밤의 빛)·C(은빛 표현)는 채택하지 않았다. 참고용으로 브랜치 `design/b-night-lumen`, `design/c-silver-expressive`에만 남긴다.
 
