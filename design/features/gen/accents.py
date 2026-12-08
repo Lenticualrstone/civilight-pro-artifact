@@ -22,18 +22,19 @@ NAME = "pages/Accents.dc.html"
 TITLE = "10 · 강조색 여럿의 역할 분담 · 탐정 테마 (확인 대기)"
 
 # 강조 역할 변수 (라이트 / 다크). B = 반대 색 띠(라이트의 검은 띠, 다크의 흰 띠) 위에 쓰는 값.
-LX = {"aSil": "#6F727A", "aSilLine": "#ADB0B7", "aLil": "#6E6491", "aLilB": "#B4ACD0",
+LX = {"aSil": "#6F727A", "aSilLine": "#ADB0B7", "aLil": "#6E6491", "aLilB": "#BDB6CF",
       "aVio": "#4B3AA6", "onVio": "#fcfcfc", "aVioB": "#C4B8F4", "aGlow": "#6C46C4",
-      "aInd": "#3A4A8C", "aIndB": "#A3AEE8", "aGold": "#7A6F57", "aGoldLine": "#988F74", "aGoldB": "#BFB398",
+      "aInd": "#3A4A8C", "aIndB": "#8FB2F2", "aGold": "#7D6E5F", "aGoldLine": "#A08F7C", "aGoldB": "#C2AE98",
       "tLil": "#EFECF6", "tVio": "#F1EEFB", "tInd": "#ECEEF7", "tGold": "#F4F1EA", "tPanel": "rgba(196,184,244,.16)"}
-DX = {"aSil": "#ADB0B7", "aSilLine": "#5E6168", "aLil": "#B4ACD0", "aLilB": "#6E6491",
+DX = {"aSil": "#ADB0B7", "aSilLine": "#5E6168", "aLil": "#BDB6CF", "aLilB": "#6E6491",
       "aVio": "#C4B8F4", "onVio": "#1E1A36", "aVioB": "#4B3AA6", "aGlow": "#8F72E6",
-      "aInd": "#A3AEE8", "aIndB": "#3A4A8C", "aGold": "#BFB398", "aGoldLine": "#988F74", "aGoldB": "#7A6F57",
+      "aInd": "#8FB2F2", "aIndB": "#3A4A8C", "aGold": "#C2AE98", "aGoldLine": "#A08F7C", "aGoldB": "#7D6E5F",
       "tLil": "#24212E", "tVio": "#251F3D", "tInd": "#1E2333", "tGold": "#262319", "tPanel": "rgba(75,58,166,.14)"}
 
 ROLE = {"aVio": "보라", "aVioB": "보라", "aGlow": "발광", "aInd": "남보라", "aIndB": "남보라",
         "aGold": "금", "aGoldLine": "금", "aGoldB": "금", "aLil": "라일락", "aLilB": "라일락", "aSil": "은", "aSilLine": "은"}
-ORDER = ["보라", "남보라", "금", "라일락", "은", "발광"]
+ORDER = ["보라", "남보라", "금", "라일락", "발광", "은"]
+CHROMA = ["보라", "남보라", "금", "라일락", "발광"]
 
 INK = "--actWide: var(--ink); --onActWide: var(--surf); --actFab: var(--ink); --onActFab: var(--surf)"
 # (기호, 이름, 한 줄, 변수 덮어쓰기, 배지)
@@ -240,12 +241,14 @@ def dots(roles):
 def phone(label, fn_):
     html, notes = fn_()
     roles = count(html)
+    n = len([r for r in roles if r in CHROMA])
+    sil = " + 은(회색)" if "은" in roles else ""
     head = (f'<div style="display: flex; flex-direction: column; gap: 6px; min-height: 92px">'
             f'<div style="display: flex; align-items: baseline; gap: 8px"><b style="font-size: 14px">{label}</b>'
-            f'<span style="font-size: 12px; font-weight: 700; color: var(--ink)">강조 {len(roles)}색</span></div>'
+            f'<span style="font-size: 12px; font-weight: 700; color: var(--ink)">유채 강조 {n}색{sil}</span></div>'
             f'<div style="display: flex; flex-wrap: wrap; gap: 4px 10px">{dots(roles)}</div>'
             f'<div style="display: flex; flex-direction: column; gap: 1px">' + "".join(f'<span style="font-size: 11px; line-height: 1.4; color: var(--ink2)">{n}</span>' for n in notes) + '</div></div>')
-    return f'<div style="width: {PHONE_W}px; flex: none; display: flex; flex-direction: column; gap: 10px">{head}{html}</div>', len(roles)
+    return f'<div style="width: {PHONE_W}px; flex: none; display: flex; flex-direction: column; gap: 10px">{head}{html}</div>', n
 
 
 def plan_row(mark, name, lead, style, status):
@@ -259,7 +262,7 @@ def plan_row(mark, name, lead, style, status):
 
 PAL_ROWS = [("보라", "--aVio", "조끼 안감", "지금 · 나의 동작", "보내기 · 지금 화자 링 · 고른 노드 · 패널의 지금 항목 · 켜진 상태"),
             ("남보라", "--aInd", "배경 꽃잎 · 밤", "이어짐 · 참조", "[[위키 링크]] · 각주 번호 · 관계 이름"),
-            ("금 (회갈색 브러시드 메탈)", "--aGoldLine", "소매 · 금속 장식 · 표제 글자", "표식 · 장식", "고정 별 · 표지 액자 선 · 장 번호 · 장면 띠 표제 · 인포박스 머리 선"),
+            ("금 (회갈색 브러시드 메탈)", "--aGoldLine", "권총 · 손목 · 견장 금속", "표식 · 장식", "고정 별 · 표지 액자 선 · 장 번호 · 장면 띠 표제 · 인포박스 머리 선"),
             ("라일락 은빛", "--aLil", "머리칼", "보조 정보 · 띠 위", "이어 쓰기 머리말 · 분류 칩 · 노드 잇는 선 · 검은 띠 위 아이콘과 머리말"),
             ("은 (회색)", "--aSilLine", "지팡이 · 벨트 금속", "구조 · 메타", "시각 · 분량 · 노드 바탕 점 (선 · 테는 기존 회색 그대로)"),
             ("발광 보라", "--aGlow", "떠 있는 구슬", "순간 · 쓰는 중", "화자 전환 · 저장 0.9초 + 「쓰는 중」 구슬(금 테, 움직이지 않음)")]
@@ -288,13 +291,13 @@ def build():
     H = 2940  # 미리보기에서 잰 높이(내용 끝 2938)
     conflicts = ("<b>확인 후 고칠 규칙</b> — 디자인 브리프 §0-5 「강조색 최대 2개(주 1 + 표식 1)」 → 역할을 정한 강조 여섯 · "
                  "§0-7 「보라는 링크 · 각주 · 화자 링에만」 → 위 표대로 · 탐정 테마 「쓰지 않는 색(reserve)」의 남보라 · 라일락을 씀 · "
-                 "「금은 띠 위에 두지 않는다」 → 원본처럼 검은 띠 위 금 글자(장 번호 · 장면 표제)를 허용 · 금 값을 액자 금 #B38C5F에서 회갈색 금으로.")
+                 "「금은 띠 위에 두지 않는다」 → 원본처럼 검은 띠 위 금 글자(장 번호 · 장면 표제)를 허용 · 금 값을 액자 금 #B38C5F에서 캐릭터 금속 부위의 회갈색 금(#A69585 표본)으로 — <b>이 금 톤이 맞는지 함께 봐 주세요</b>.")
     body = f"""<div style="{{{{ vars }}}}; width: {W}px; min-height: {H}px; background: var(--bg); color: var(--ink); font-family: {SANS}">
 {toolstrip("라이트/다크를 바꿔 본다. 가 · 나 두 안은 같은 화면이고 옅은 면을 까는지만 다르다. 고를 안이나 바꿀 역할을 알려 주시면 그때 앱에 반영한다.")}
 <div style="padding: 36px 48px 48px; display: flex; flex-direction: column; gap: 28px">
   <div><h1 style="margin: 0; font: 700 30px/1.25 {SERIF}">{TITLE}</h1>
   <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 1500px">사용자 2026-12-08: 「한 화면에 2개 이상의 악센트가 나타나는 경우가 거의 없다 — 캐릭터 테마의 취지에서 벗어나 단일 화면에 단일 색상을 배정하는 효과」.
-  9번 시안의 「다」(넓은 버튼 둘 = 먹)를 바탕으로, 캐릭터 그림의 색 여섯에 <b>한 가지 일씩</b> 맡겨 모든 화면에 강조가 여럿 함께 나오게 했다. 각 화면 위의 「강조 N색」은 그 화면에 실제로 쓴 강조 역할을 센 값.
+  9번 시안의 「다」(넓은 버튼 둘 = 먹)를 바탕으로, 캐릭터 그림의 색 여섯에 <b>한 가지 일씩</b> 맡겨 모든 화면에 강조가 여럿 함께 나오게 했다. 각 화면 위의 「유채 강조 N색」은 그 화면에 실제로 쓴 유채색 강조 역할을 센 값(은은 기존 보조 글자 회색과 거의 같아 따로 적음). 강조색끼리의 색차(ΔE76, 발광 제외) 최소값: 라이트 19(남보라–라일락) · 다크 15(보라–남보라) · 검은 띠 위 15.
   참고안: Android 색 역할(강조 층 셋 · tertiary는 균형용 대비 강조) · Atlassian 강조색 · Things 3(무채색 위 파랑 · 노랑 · 빨강이 한 화면에) — research/multi-accent.md.</p></div>
   {palette()}
   <div style="padding: 14px 18px; border: 1px dashed var(--line2); border-radius: 14px; font-size: 13px; line-height: 1.65; color: var(--ink2)">{conflicts}<br>
