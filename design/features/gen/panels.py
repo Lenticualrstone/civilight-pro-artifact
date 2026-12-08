@@ -55,10 +55,10 @@ def panel(inner):
 
 
 def square(icon, label, on=False, gold=False):
-    """둥근 사각형 아이콘 버튼(48×48, 글자 없음 — 이름은 aria-label · 길게 누르면 툴팁)."""
+    """둥근 직사각형 아이콘 버튼. 셋이 패널 폭을 똑같이 나눈다(높이 48, 글자 없음 — 이름은 aria-label · 길게 누르면 툴팁)."""
     col = "var(--aGoldB)" if gold else "var(--onInv)"
     extra = FILL if on else ""
-    return (f'<span aria-label="{label}" role="button" style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 14px; '
+    return (f'<span aria-label="{label}" role="button" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 14px; '
             f'border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: {col}; display: inline-flex; align-items: center; justify-content: center">{ic(icon, 22, 1.8, extra)}</span>')
 
 
@@ -141,7 +141,7 @@ def overview_bg():
 def p_panel():
     head = (f'<div style="padding: 8px 24px 14px; display: flex; flex-direction: column; gap: 6px">'
             f'<b style="font: 700 21px/1.25 {SERIF}">유리등 항로</b><span style="width: 48px; height: 1px; margin-top: 4px; background: var(--aGoldB)"></span></div>')
-    squares = (f'<div style="display: flex; gap: 10px; padding: 0 20px 12px">'
+    squares = (f'<div style="display: flex; gap: 8px; padding: 0 16px 12px">'
                + square("home", "서재로") + square("set", "프로젝트 설정") + square("star", "즐겨찾기 해제 (지금 켜짐)", on=True, gold=True) + '</div>')
     search = (f'<div style="margin: 0 16px 8px; min-height: 44px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 0 12px; '
               f'display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--onInv2)">{ic("search", 18)}이 프로젝트에서 찾기 · 이름·본문</div>')
@@ -192,7 +192,7 @@ PARTS = [
      "아이디어 노트 · 조사 노트가 두 항목인지 한 항목(「노트」 안에서 둘로 나눔)인지, 노트는 프로젝트 밖의 자유 메모(제목 + 글)면 되는지. 가리는 단위는 프로젝트만인지(지금 시안), 프로젝트 안의 장 · 문서도인지.",
      [("① 서재 · ☰ 더함(설정은 패널로)", l_closed), ("② 서재 패널", l_open), ("③ 가린 항목 → 생체 인증이 저절로", l_auth), ("④ 풀린 가린 항목(5분 뒤 다시 잠김)", l_hidden)]),
     ("2", "프로젝트 패널 — 홈 · 프로젝트 설정 · 즐겨찾기 + 찾기 막대",
-     "「← 서재」 글자 링크와 「찾기」 항목을 없애고, 작품 이름 아래에 둥근 사각형 아이콘 버튼 셋(서재로 · 프로젝트 설정 · 즐겨찾기 토글 — 켜지면 금으로 채움), 그 아래 찾기 막대. "
+     "「← 서재」 글자 링크와 「찾기」 항목을 없애고, 작품 이름 아래에 패널 폭을 똑같이 나눈 둥근 직사각형 아이콘 버튼 셋(서재로 · 프로젝트 설정 · 즐겨찾기 토글 — 켜지면 금으로 채움), 그 아래 찾기 막대. "
      "나머지(개요 · 원고 · 노드 · 위키 · 즐겨찾기 탭 · 장 · 최근 위키 문서)는 그대로, 아래 끝 「설정」은 프로젝트 설정과 헷갈리지 않게 「앱 설정」으로. "
      "프로젝트 설정(②)은 지금 서재 메뉴 · 개요에 흩어진 것(이름 · 소개, 표지, 분류, 내보내기, 보관)을 한 화면에 모으고 즐겨찾기 · 가리기 · 지우기를 더한 것.",
      "세 버튼의 순서와 자리(작품 이름 아래), 「앱 설정」 이름, 프로젝트 설정 화면에 모을 항목.",
