@@ -69,6 +69,10 @@
 
 출처: https://dukope.com/devlogs/papers-please/mobile (개발자 기록) · https://www.gamedeveloper.com/design/why-the-i-cultist-simulator-i-devs-built-their-lovecraftian-game-on-a-house-of-cards (인터뷰) · https://gdcvault.com/play/1026512/-Cultist-Simulator-Designing-an (GDC) · https://en.wikipedia.org/wiki/FiftyThree · https://idsa.org/?p=6386 (디자인상 소개) · https://imore.com/ios-7-preview-safari-amps-search-tabs-sharing-reading-and-more · https://www.droid-life.com/2014/07/01/android-l-features-new-multi-tasking/ · https://en.wikipedia.org/wiki/Cover_Flow · https://learn.microsoft.com/en-us/archive/blogs/deviations/silverlight-and-cover-flow-part-ii · https://en.wikipedia.org/wiki/Microsoft_Courier · https://gizmodo.com/courier-user-interface-in-depth-5380626 — 모두 설명 · 원리만 참고, 그림 · 코드는 가져오지 않음.
 
+## 7. 시제작 (2026-12-08, 9번 보드 `motion/Desk`)
+
+사용자 결정: 카메라 = 흐름 따라 자동, 접힌 화면 = 기울어진 더미 넘기기(iOS 7 Safari 탭 · Android 5 최근 앱 모양), 프로젝트 = 원고 묶음. 펼친 화면은 Papers, Please · Cultist Simulator 쪽 책상(물건 수를 적게), 여는 전환은 Paper by FiftyThree의 「집어 들어 펼침」을 카메라가 내려가는 것으로 바꿈, 평면 보기를 함께 두는 것은 Cover Flow의 교훈. 아직 **시험**이고 범위 결정은 아님.
+
 ## 출처
 
 | 출처 | 발행 | 성격 |

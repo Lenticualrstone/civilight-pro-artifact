@@ -19,6 +19,7 @@ FEATS = [
     ("motion/Transitions.dc.html", "motion", "6", "화면 전환 · 모션", "화면 이동·시트·팝오버·내용 교체의 시간과 곡선, 동작 줄이기"),
     ("motion/Splash.dc.html", "splash", "7", "스플래시 · 앱 시작", "먹 한 방울 · 아이콘마다 · 1~2초 강제 재생 · 반복 없음"),
     ("motion/Icon.dc.html", "icon", "8", "앱 아이콘", "적응형 아이콘(배경·전경·단색) 후보"),
+    ("motion/Desk.dc.html", "desk", "9", "서재 책상 · 3D 시험", "기울어진 책상 위 원고 묶음 · 고르면 카메라가 내려가 개요 · 접힌 화면은 기울어진 더미 넘기기 (시험, 미확정)"),
 ]
 
 
@@ -36,7 +37,7 @@ def main_board():
 {toolstrip("모든 보드 위쪽의 이 띠에서 라이트/다크를 바꾼다 · 재생(Play)하면 눌러 볼 수 있는 보드가 있다")}
 <div style="padding: 32px 36px; display: flex; flex-direction: column; gap: 22px">
   <div><h1 style="margin: 0; font: 700 32px/1.2 {SERIF}">Civilight Pro · 기능별 시안</h1>
-    <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 860px">먼저 「★ 화면 구조 · 과업 흐름」(단색)에서 화면 구조와 누르는 순서를 정했고, 같은 화면을 기본 테마 라일락 레이븐으로 칠한 것이 1~5번이다. 6~8번은 모션·스플래시·앱 아이콘. 예시 세계관 「유리등 항로」는 시안용 가상 내용.</p></div>
+    <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); max-width: 860px">먼저 「★ 화면 구조 · 과업 흐름」(단색)에서 화면 구조와 누르는 순서를 정했고, 같은 화면을 기본 테마 라일락 레이븐으로 칠한 것이 1~5번이다. 6~8번은 모션·스플래시·앱 아이콘, 9번은 3D 서재 시험(미확정). 예시 세계관 「유리등 항로」는 시안용 가상 내용.</p></div>
   <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">{tiles}</div>
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
     <section style="padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf)">
@@ -85,7 +86,7 @@ def build_canvas():
     mw, mh = preview_size(ROOT / "Main.dc.html")
     boards["Main.dc.html"] = {"x": 0, "y": 0, "w": mw, "h": mh, "title": "개요", "page": "overview", "is_interactive": True}
     order.append("Main.dc.html")
-    titles = {**titles_of("color"), **titles_of("motion")}
+    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("desk")}
     for f, pid, n, t, _ in FEATS:
         if not (ROOT / f).exists():
             continue
