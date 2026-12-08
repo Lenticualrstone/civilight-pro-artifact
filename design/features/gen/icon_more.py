@@ -239,11 +239,11 @@ def g_three_nodes(c):
     return out
 
 GALLERY_ITEMS = [
-    dict(id="nib", name="불꽃 펜촉", method="네거티브 스페이스 [W2]", glyph=g_nib, c=dict(bg=NIGHT, fg=PAPER),
+    dict(id="nib", name="불꽃 펜촉", method="★ 고름 · 네거티브 스페이스 [W2]", glyph=g_nib, c=dict(bg=NIGHT, fg=PAPER),
          note="푸른 불 안쪽을 펜촉 모양으로 비웠다. 빛 + 쓰기. 24px에서는 펜촉 틈이 뭉개질 수 있다."),
-    dict(id="flame2", name="두 색 불꽃", method="단순화 · 실루엣 [P1][E1]", glyph=g_flame2, c=dict(bg=PALE, fg=INK),
+    dict(id="flame2", name="두 색 불꽃", method="★ 고름 · 단순화 · 실루엣 [P1][E1]", glyph=g_flame2, c=dict(bg=PALE, fg=INK),
          note="면 4단을 실루엣 하나 + 심지 구멍으로 줄였다. 작은 크기 · 단색 아이콘에서 가장 또렷."),
-    dict(id="flame-ink", name="먹 바탕 한 색 불꽃", method="색 줄이기 · 시안 A 규칙 [G2]", glyph=g_flame_ink, c=dict(bg=INK, fg=PAPER),
+    dict(id="flame-ink", name="먹 바탕 한 색 불꽃", method="★ 고름 · 색 줄이기 · 시안 A 규칙 [G2]", glyph=g_flame_ink, c=dict(bg=INK, fg=PAPER),
          note="먹색 바탕에 옅은 바이올렛 한 색. 앱 화면 규칙(강조색 하나)과 가장 가깝다."),
     dict(id="monogram", name="C 고리 불꽃", method="글자 하나 (레터마크) [P1]", glyph=g_monogram, c=dict(bg=PAPER, fg=INK),
          note="Civilight의 C 고리 끝에서 불꽃이 오른다. 글자를 쓰지 않고 모양으로만 C."),
@@ -259,9 +259,9 @@ GALLERY_ITEMS = [
          note="날개 넷 → 셋, 삼각 크리스탈. 색도 셋으로 줄어 24px에서 덜 복잡하다."),
     dict(id="three-nodes", name="세 점 별자리", method="은유 하나 · 단순화 [G1][G2]", glyph=g_three_nodes, c=dict(bg=NIGHT, fg=PAPER),
          note="선으로 이은 점 셋 — 세계관을 잇는 노드. 단색 · 24px에서 가장 강하다. 대신 불·크리스탈과는 멀다."),
-    dict(id="book", name="책에서 오르는 불", method="은유 하나 (이야기 + 빛) [G2]", glyph=g_book, c=dict(bg=PAPER, fg=INK),
+    dict(id="book", name="책에서 오르는 불", method="★ 고름 · 은유 하나 (이야기 + 빛) [G2]", glyph=g_book, c=dict(bg=PAPER, fg=INK),
          note="펼친 책에서 푸른 불이 오른다. 뜻은 가장 쉽지만 흔한 모양(책 · 학습 앱)과 닮는다."),
-    dict(id="nib-flame", name="펜촉 불꽃", method="두 모티프 → 실루엣 하나 (자체 정리)", glyph=g_nib_flame, c=dict(bg=PAPER, fg=INK),
+    dict(id="nib-flame", name="펜촉 불꽃", method="★ 고름 · 두 모티프 → 실루엣 하나 (자체 정리)", glyph=g_nib_flame, c=dict(bg=PAPER, fg=INK),
          note="펜촉 윗부분이 그대로 불꽃이 된다. 쓰기 + 빛이 한 덩어리. 펜촉 틈은 바탕색."),
     dict(id="rhombus-flame", name="마름모 속 불꽃", method="네거티브 스페이스 · 축소 [W2][P1]", glyph=g_rhombus_flame, c=dict(bg=PAPER, fg=INK),
          note="크리스탈 마름모(빛 · 그늘 두 면)를 비워 불꽃만 남겼다. 날개를 뺀 가장 단순한 크리스탈 + 불."),
@@ -271,4 +271,101 @@ GALLERY_ITEMS = [
          note="먹 잉크 방울 안을 불꽃 모양으로 비우고 심지만 바이올렛. 아래가 무거워 2dp 위로 올렸다. 시안 A 「조용한 잉크」와 이어짐."),
     dict(id="two-pages", name="펼친 두 쪽 · 빛 줄기", method="기기 비유 · 가로 키라인 [M1]", glyph=g_two_pages, c=dict(bg=PAPER, fg=INK),
          note="폴더블(또는 펼친 책)의 두 면, 접힘선에서 바이올렛 빛 한 줄기. 이전 「펼침」 안보다 단순."),
+]
+
+
+# ───────── 추린 후보 (사용자가 고른 5개 다듬기 + 섞어 보기, 2026-12-08) ─────────
+NIB_CUT = "M54 83L44.5 64.5C47.5 59 50.5 55.5 54 52C57.5 55.5 60.5 59 63.5 64.5Z"   # 펜촉(조금 키움)
+CORE_CUT = "M54.5 55C59 61 62 65 62 69.5A8 8 0 0 1 46 69.5C46 65 49.5 61 54.5 55Z"
+NIB_FLAME = "M54 86L40.5 63.5C39 56.5 41.5 49.5 46 43.5C47.5 49 50 51.5 52 52.5C50.5 41.5 52 31.5 57 22C62.5 32 69.5 40.5 68.5 53.5C68 57.5 67.5 60.5 67.5 63.5Z"
+
+
+def slit(c, x_top, y_top, y_bot, r, color):
+    """펜촉 틈 + 숨구멍. 24px에서 남도록 틈 2.8dp, 구멍 지름 6.4dp(처음엔 1.8 / 4.8)."""
+    return (f'<rect x="{54 - 1.4}" y="{y_top}" width="2.8" height="{y_bot - y_top}" style="fill: {color}"></rect>'
+            f'<circle cx="54" cy="{y_top}" r="{r}" style="fill: {color}"></circle>')
+
+
+def g2_nib(c, outer=V_OUT, shade=V_SHADE):
+    """불꽃 펜촉 (다듬음): 펜촉 구멍을 키우고 틈 · 숨구멍을 굵게."""
+    f = m(c, outer)
+    out = path(FLAME, f)
+    if shade and not c.get("mono"):
+        out += path(FLAME_SHADE, shade)
+    out += path(NIB_CUT, m(c, c["bg"], True))
+    return out + slit(c, 54, 64, 82, 3.2, f)
+
+
+def g2_nib_ink(c):
+    """섞어 봄: 먹 바탕 한 색 + 불꽃 펜촉."""
+    return g2_nib(c, V_LIGHT, None)
+
+
+def g2_flame2(c):
+    return path(FLAME, m(c, V_DEEP)) + path(CORE_CUT, m(c, c["bg"], True))
+
+
+def g2_flame_ink(c):
+    return path(FLAME, m(c, V_LIGHT)) + path(CORE_CUT, m(c, c["bg"], True))
+
+
+def g2_nib_flame(c, two_tone=True):
+    """펜촉 불꽃 (다듬음): 실루엣을 넓히고(어깨 27dp) 틈 · 숨구멍을 굵게."""
+    out = path(NIB_FLAME, m(c, V_OUT if two_tone else V_DEEP))
+    if two_tone and not c.get("mono"):
+        out += path("M54 86L40.5 63.5H67.5Z", V_DEEP)
+        out += path("M56 37C59.5 44 63 48.5 63 54.5A7 7 0 0 1 49 54.5C49 48.5 52.5 44 56 37Z", BLUE)
+    return out + slit(c, 54, 69, 86, 3, m(c, c["bg"], True))
+
+
+def g2_nib_flame_mono(c):
+    """섞어 봄: 두 색 펜촉 불꽃 — 실루엣 하나 + 바탕색 틈."""
+    return g2_nib_flame(c, False)
+
+
+BOOK_L = "M27 61C36 58.5 46 60.5 52 66V81C46 75.5 36 73.5 27 76Z"
+BOOK_R = "M81 61C72 58.5 62 60.5 56 66V81C62 75.5 72 73.5 81 76Z"
+BOOK_FLAME = "M54 21C59 30 68 37.5 68 48.5C68 57.5 61.5 63.5 54 63.5C46.5 63.5 40 57.5 40 48.5C40 41.5 44.5 36.5 47.5 32C48.5 36.5 50.5 39.5 52.5 40.5C52 32.5 52.5 26.5 54 21Z"
+BOOK_CORE = "M54.5 41.5C58 46.5 61 50 61 54A6.5 6.5 0 0 1 48 54C48 50 51 46.5 54.5 41.5Z"
+
+
+def g2_book(c, page_l=INK, page_r="#3A3A3A", flame=V_OUT, core=BLUE):
+    """책에서 오르는 불 (다듬음): 책장을 휘게(펼친 원고), 불꽃을 키워 위쪽 무게를 불꽃에. 책 · 학습 아이콘과 덜 닮게."""
+    out = path(BOOK_L, m(c, page_l)) + path(BOOK_R, m(c, page_r))
+    out += path(BOOK_FLAME, m(c, flame))
+    out += path(BOOK_CORE, m(c, c["bg"], True) if c.get("mono") or core is None else core)
+    # 책장 아래 모서리가 안전 영역(지름 66dp 원) 밖으로 나가 원 마스크에서 잘려서 가운데 기준 88%로 줄임
+    return f'<g transform="translate(54 54) scale(.88) translate(-54 -54)">{out}</g>'
+
+
+def g2_book_ink(c):
+    """섞어 봄: 먹 바탕 · 옅은 책장 · 한 색 불꽃(심지는 바탕색으로 뚫음)."""
+    return g2_book(c, "#E6E3EF", "#C9C4D8", V_LIGHT, None)
+
+
+SHORTLIST = [
+    dict(id="s-nib", name="불꽃 펜촉", tag="고름 · 다듬음", glyph=g2_nib, c=dict(bg=NIGHT, fg=PAPER), bgName="밤 먹색",
+         accent="보라 겉불 · 그늘 한 단 + 펜촉 모양 빈자리", intent="푸른 불 안쪽을 펜촉 모양으로 비웠다(네거티브 스페이스). 다듬음: 펜촉을 키우고 틈 2.8dp · 숨구멍 6.4dp로 굵게 — 24px에서도 남게.",
+         like="잉크 · 글쓰기 앱의 펜촉 아이콘 — 불꽃 실루엣이 먼저 보여 구분"),
+    dict(id="s-nib-flame", name="펜촉 불꽃", tag="고름 · 다듬음", glyph=g2_nib_flame, c=dict(bg=PAPER, fg=INK), bgName="흰 종이",
+         accent="보라 불꽃 · 짙은 보라 펜촉 · 파란 속불", intent="펜촉 윗부분이 그대로 불꽃. 다듬음: 실루엣을 넓혀(어깨 27dp) 마스크 안에서 덜 가늘게, 틈 · 숨구멍을 굵게.",
+         like="깃펜 · 서명 아이콘과 가까움"),
+    dict(id="s-book", name="책에서 오르는 불", tag="고름 · 다듬음", glyph=g2_book, c=dict(bg=PAPER, fg=INK), bgName="흰 종이",
+         accent="먹 책장 두 쪽 + 보라 불꽃 · 파란 심지", intent="펼친 원고에서 불이 오른다. 다듬음: 책장을 휘게 그리고 불꽃을 키워 무게를 위로 — 평평한 책 아이콘과 덜 닮게.",
+         like="책 · 학습 앱 — 여전히 가장 흔한 쪽"),
+    dict(id="s-flame2", name="두 색 불꽃", tag="고름", glyph=g2_flame2, c=dict(bg=PALE, fg=INK), bgName="옅은 라일락",
+         accent="짙은 보라 한 색 + 심지 구멍", intent="불꽃 실루엣 하나와 심지 구멍. 작은 크기 · 단색 테마 아이콘에서 가장 또렷.",
+         like="일반 불꽃 아이콘(핫 · 인기 표시) — 실루엣의 왼쪽 혀로 구분"),
+    dict(id="s-flame-ink", name="먹 바탕 한 색 불꽃", tag="고름", glyph=g2_flame_ink, c=dict(bg=INK, fg=PAPER), bgName="먹색",
+         accent="옅은 바이올렛 한 색", intent="먹색 바탕에 옅은 바이올렛 불꽃 하나. 앱 화면 규칙(흑백 + 강조색 하나)과 가장 가깝다.",
+         like="위 「두 색 불꽃」과 같음"),
+    dict(id="s-nib-ink", name="먹 바탕 불꽃 펜촉", tag="섞어 봄 · 먹 바탕 한 색 + 불꽃 펜촉", glyph=g2_nib_ink, c=dict(bg=INK, fg=PAPER), bgName="먹색",
+         accent="옅은 바이올렛 한 색 + 펜촉 빈자리", intent="고른 것 둘을 합쳤다: 먹 바탕 한 색 불꽃에 불꽃 펜촉의 빈자리. 색은 하나, 뜻은 빛 + 쓰기.",
+         like="펜촉 아이콘"),
+    dict(id="s-nib-flame-mono", name="한 색 펜촉 불꽃", tag="섞어 봄 · 두 색 불꽃 + 펜촉 불꽃", glyph=g2_nib_flame_mono, c=dict(bg=PALE, fg=INK), bgName="옅은 라일락",
+         accent="짙은 보라 한 색 + 바탕색 틈", intent="펜촉 불꽃을 두 색 불꽃처럼 실루엣 하나로. 속불 · 펜촉 색 나눔을 빼고 틈만 남겼다.",
+         like="깃펜 · 서명 아이콘"),
+    dict(id="s-book-ink", name="먹 바탕 책 불꽃", tag="섞어 봄 · 먹 바탕 한 색 + 책에서 오르는 불", glyph=g2_book_ink, c=dict(bg=INK, fg=PAPER), bgName="먹색",
+         accent="옅은 책장 두 단 + 옅은 바이올렛 불꽃", intent="책에서 오르는 불을 먹 바탕 한 색 규칙으로. 심지는 바탕색으로 뚫었다.",
+         like="책 · 학습 앱"),
 ]

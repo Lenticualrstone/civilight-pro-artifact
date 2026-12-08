@@ -638,9 +638,10 @@ def guides(size=216):
 ICON_COLS = [(216, "적응형 아이콘 · 108dp"), (276, "마스크 · 원 / 둥근 사각 / 물방울"), (240, "홈 화면 · 라이트 / 다크"), (220, "테마 아이콘(단색)"), (128, "작은 크기 · 48 / 24px")]
 
 
-from icon_more import GALLERY_ITEMS
+from icon_more import GALLERY_ITEMS, SHORTLIST as SHORT_ITEMS
 # 탐색 후보(아래 「설계 방법별 후보」). glyph(c)를 icon_svg가 부르는 glyph(c, a) 꼴로 감싼다.
 GALLERY = [dict(x, glyph=(lambda f: lambda c, a=None: f(c))(x["glyph"])) for x in GALLERY_ITEMS]
+SHORTLIST = [dict(x, glyph=(lambda f: lambda c, a=None: f(c))(x["glyph"])) for x in SHORT_ITEMS]  # 위 상세 행(사용자가 고른 5 + 섞어 본 3)
 
 
 def gallery_card(ico, w):
@@ -679,7 +680,7 @@ def icon_board():
     gap = 32
     intent_w = 280
     rows = ""
-    for ico in ICONS:
+    for ico in SHORTLIST:
         adaptive = (f'<div style="width: 216px; height: 216px; position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">'
                     f'{icon_svg(ico, 216, "0 0 108 108")}{sc_if("guidesOn", guides(), True)}</div>')
         mk = (f'<div style="display: flex; gap: 10px">{masked(ico, 84)}{masked(ico, 84, "squircle")}{masked(ico, 84, "drop")}</div>')
@@ -689,6 +690,7 @@ def icon_board():
         two = lambda m: f'<div style="display: flex; align-items: center; gap: 16px">{masked(ico, 48)}{masked(ico, 24)}</div>'
         sm = (f'<div style="display: flex; flex-direction: column; gap: 8px">{tile(two("light"), "light", 128, 64)}{tile(two("dark"), "dark", 128, 64)}</div>')
         intent = (f'<div style="width: {intent_w}px; flex: none; display: flex; flex-direction: column; gap: 8px">'
+                  f'<span style="font-size: 11px; font-weight: 700; color: var(--ink2)">{ico["tag"]}</span>'
                   f'<h2 style="margin: 0; font: 700 21px/1.3 {SERIF}">{ico["name"]}</h2>'
                   f'<p style="margin: 0; font-size: 14px; line-height: 1.6">{ico["intent"]}</p>'
                   f'<span style="font-size: 12px; line-height: 1.5; color: var(--ink2)">색: {ico["accent"]} · 바탕: {ico["bgName"]}</span>'
@@ -710,8 +712,8 @@ def icon_board():
              f'<span>아이콘 색은 테마를 따르지 않는 고정 자산이라 hex로 둔다. 불: 겉불 {FIRE["outer"]} · 그늘 {FIRE["shade"]} · 속불 {FIRE["mid"]} · 심지 {FIRE["core"]} · 바탕 {NIGHT}. '
              f'크리스탈 면: {" · ".join(FACET)}. 앱 화면의 「바이올렛은 동작 · 선택에만」 규칙은 아이콘에는 적용하지 않는다(사용자 요청). 홈 화면 바탕 · 옆 아이콘 자리는 회색 견본.</span></div>')
     body = (head("앱 아이콘 시안",
-                 "사용자 제안 두 안(2026-12-08): 「푸른 불」과 「크리스탈 바람개비」(둘레 색 세 벌). 모두 직접 그린 SVG, 셀 채색(평평한 면 · 또렷한 경계, 그라디언트 · 광택 · 글로우 없음). "
-                 "이전 다섯 안(유리등 · 이음 · 대본 · 보랏빛 등불 · 펼침)은 보류. 안마다 적응형 캔버스 · 마스크 · 홈 화면 · 테마 아이콘 · 48px를 본다.",
+                 "추린 후보(2026-12-08): 아래 「설계 방법별 후보」에서 사용자가 고른 다섯(불꽃 펜촉 · 펜촉 불꽃 · 책에서 오르는 불 · 두 색 불꽃 · 먹 바탕 한 색 불꽃)을 다듬고, 그 가운데 둘씩 섞어 본 셋을 더했다. "
+                 "셀 채색(평평한 면, 그라디언트 · 광택 · 글로우 없음). 안마다 적응형 캔버스 · 마스크 · 홈 화면 · 테마 아이콘 · 48px. 「푸른 불」 · 「크리스탈 바람개비」 상세 행은 뺐다(스플래시 보드에는 남음).",
                  "「안내선 보기」로 108dp 캔버스·72dp·66dp 안내선을 켜고 끕니다", W, Hh)
             + header + f'<div style="display: flex; flex-direction: column">{rows}</div>' + gallery_section(W - 96) + notes + tail())
     logic = """    const g = this.state.guides;
@@ -847,13 +849,13 @@ CARD_RECT = (468, 16, 538)  # 위키 목록의 「유리등」 카드: 위·옆 
 
 # 보드 높이(미리보기에서 scrollHeight를 재서 맞춘 값)
 TRANS_H = 3800
-ICON_H = 3200
+ICON_H = 4220
 SPLASH_H = 1300
 
 TITLES = {
     "motion/Transitions.dc.html": "전환 · 모션 · 시트 + 에서 펼치기 · 패널 밀어 넣기 · 페이드 · 장면 모드 입력란 가운데로 축소(+ 반짝 실험)",
     "motion/Splash.dc.html": "스플래시 · 푸른 불(점화 → 일렁임 → 섬광) / 크리스탈(펼쳐짐 → 반짝) → 서재",
-    "motion/Icon.dc.html": "앱 아이콘 시안 · 푸른 불 / 크리스탈 바람개비 + 설계 방법별 후보 16개",
+    "motion/Icon.dc.html": "앱 아이콘 시안 · 추린 후보 8(고른 5 다듬음 + 섞어 본 3) + 설계 방법별 후보 16개",
 }
 
 
