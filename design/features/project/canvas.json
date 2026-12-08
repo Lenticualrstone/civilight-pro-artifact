@@ -73,6 +73,10 @@
   {
    "id": "wiki-input",
    "name": "14 · 위키 문서 입력 — 지금 모습"
+  },
+  {
+   "id": "wiki-blocks",
+   "name": "15 · 위키 문서 입력 2안 (확인 대기)"
   }
  ],
  "boards": {
@@ -282,6 +286,15 @@
    "title": "14 · 위키 문서 입력 — 지금 모습 (0.1.2.0 실제 화면 · 고칠 곳 고르기)",
    "page": "wiki-input",
    "is_interactive": true
+  },
+  "pages/WikiBlocks.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1762,
+   "h": 5320,
+   "title": "15 · 위키 문서 입력 2안 · 새 문서 시트 하나 · 글쇠판 위 도구 막대 · 블록 본문(이미지 · 노드) (확인 대기)",
+   "page": "wiki-blocks",
+   "is_interactive": true
   }
  },
  "order": [
@@ -308,7 +321,8 @@
   "pages/HomePlan.dc.html",
   "pages/Confirm.dc.html",
   "pages/Panels.dc.html",
-  "pages/WikiInput.dc.html"
+  "pages/WikiInput.dc.html",
+  "pages/WikiBlocks.dc.html"
  ],
  "notes": {},
  "designSystems": []
