@@ -93,24 +93,66 @@ def a_hero(p, cw, ch, quote=True):
 
 def a_phone():
     head = (f'<div style="padding: 14px 8px 4px 20px; display: flex; align-items: center; justify-content: space-between">{wordmark()}<span style="display: flex">{iconbtns(*TOOLS)}</span></div>'
-            f'<div style="padding: 0 20px 12px"><h1 style="margin: 0; font: 700 30px/1.2 {SERIF}">서재</h1>{meta("진행 중 3 · 보관 1")}</div>')
+            f'<div style="padding: 0 20px 12px"><h1 style="margin: 0; font: 700 30px/1.2 {SERIF}">서재</h1>{meta("진행 중 6 · 보관 1")}</div>')
     shelf = (f'<div style="display: flex; gap: 14px; overflow: hidden; margin-right: -16px">'
-             + "".join(shelf_item(p) for p in P[1:] + P[:1]) + '</div>')
+             + "".join(shelf_item(p) for p in P6[1:]) + '</div>')
     body = head + (f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 22px">'
                    f'{a_hero(P[0], 96, 128)}<div style="display: flex; flex-direction: column; gap: 12px">{section_head("진행 중", "보관 1")}{shelf}</div></div>')
     return screen(body + fab("새 프로젝트"))
 
 
+# 가의 펼친 화면: 첫 그림은 오른쪽 격자가 화면 밖으로 넘치고(3열이 들어갈 폭이 아님) 아래 절반이 비어 「붕 뜬」 느낌(사용자 지적) → 두 안으로 다시.
+P6 = P + [("열두 번째 달", "달이 하나 더 뜨는 해의 기록", "2장 · 남은 달", "11월 3일", "원고 2장 · 위키 5", "1", "moon", False, False),
+          ("소금길 상단", "사막 소금길을 오가는 상단", "위키 · 상단 규약", "10월 21일", "위키 9", "2", "map", False, False),
+          ("등대지기의 편지", "편지로만 이어지는 두 사람", "1장 · 첫 편지", "10월 2일", "원고 1장", "3", "pen", False, False)]
+
+
+def wide_head():
+    return (f'<div style="display: flex; align-items: flex-end; justify-content: space-between">'
+            f'<div style="display: flex; flex-direction: column; gap: 4px">{wordmark()}<h1 style="margin: 0; font: 700 30px/1.15 {SERIF}">서재</h1></div>'
+            f'<span style="display: flex; margin-right: -10px">{iconbtns(*TOOLS)}</span></div>')
+
+
+def scroll_note():
+    return (f'<span style="position: absolute; right: 8px; bottom: 96px; writing-mode: vertical-rl; font-size: 11px; color: var(--ann); font-weight: 700">↓ 아래로 넘기면 나머지 작품</span>')
+
+
 def a_wide():
-    left = (f'<div style="width: 400px; flex: none; display: flex; flex-direction: column; gap: 18px">'
-            f'<div style="display: flex; flex-direction: column; gap: 6px">{wordmark()}<h1 style="margin: 0; font: 700 34px/1.2 {SERIF}">서재</h1>{meta("진행 중 3 · 보관 1")}</div>'
-            f'{a_hero(P[0], 132, 176)}</div>')
-    grid = "".join(shelf_item(p, 112, 150) for p in P)
-    right = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 52px">{section_head("진행 중", "보관 1")}'
-             f'<div style="display: grid; grid-template-columns: repeat(3, 112px); gap: 18px 20px">{grid}</div></div>')
-    body = (f'<div style="position: absolute; right: 12px; top: 10px; display: flex">{iconbtns(*TOOLS)}</div>'
-            f'<div style="flex: 1; display: flex; gap: 36px; padding: 28px 28px 24px">{left}{right}</div>' + fab("새 프로젝트"))
-    return screen(body, w=840, h=760, direction="row")
+    """펼침 1 · 위 이어 쓰기 띠 + 아래 책장 격자(5열, 아래로 넘김)."""
+    p = P[0]
+    hero = (f'<div style="display: flex; gap: 20px; align-items: stretch; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf); box-shadow: 0 1px 2px rgba(0,0,0,.06)">'
+            f'{cover(p, 120, 160)}<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">'
+            f'<span style="font-size: 12px; font-weight: 700; color: var(--aLil)">이어 쓰기</span>'
+            f'<span style="display: flex; align-items: center; gap: 6px"><b style="font: 700 22px/1.3 {SERIF}">{p[0]}</b>{star()}</span>'
+            f'<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">{orb()}{p[2]}</span>{meta(p[3] + " · " + p[4])}'
+            f'<span style="flex: 1"></span><div style="border-left: 2px solid var(--aGoldLine); padding: 2px 0 2px 12px; color: var(--ink2)">{quote_lines(14, LAST_LINES[1:])}</div></div>'
+            f'<div style="width: 200px; flex: none; display: flex; align-items: flex-end">{btn("이어 쓰기", icon="pen", h=48)}</div></div>')
+    grid = "".join(shelf_item(q, 136, 181) for q in P6)
+    body = (f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 20px 28px 0; display: flex; flex-direction: column; gap: 18px">{wide_head()}{hero}'
+            f'{section_head("진행 중 6", "보관 1")}<div style="display: grid; grid-template-columns: repeat(5, 136px); gap: 20px 26px">{grid}</div></div>'
+            + fab("새 프로젝트"))
+    return screen(body, w=840, h=760)
+
+
+def a_wide2():
+    """펼침 2 · 왼쪽 이어 쓰기 기둥(높이를 다 씀) + 오른쪽 책장 격자(3열, 아래로 넘김)."""
+    p = P[0]
+    left = (f'<div style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 16px; padding: 20px 0 24px">'
+            f'<div style="display: flex; flex-direction: column; gap: 4px">{wordmark()}<h1 style="margin: 0; font: 700 30px/1.15 {SERIF}">서재</h1>{meta("진행 중 6 · 보관 1")}</div>'
+            f'<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surf); box-shadow: 0 1px 2px rgba(0,0,0,.06)">'
+            f'<span style="font-size: 12px; font-weight: 700; color: var(--aLil)">이어 쓰기</span>'
+            f'<div style="align-self: center">{cover(p, 180, 240)}</div>'
+            f'<span style="display: flex; align-items: center; gap: 6px"><b style="font: 700 21px/1.3 {SERIF}">{p[0]}</b>{star()}</span>'
+            f'<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">{orb()}{p[2]}</span>{meta(p[3] + " · " + p[4])}'
+            f'<span style="flex: 1"></span><div style="border-left: 2px solid var(--aGoldLine); padding: 2px 0 2px 12px; color: var(--ink2)">{quote_lines(14, LAST_LINES[1:])}</div>'
+            f'{btn("이어 쓰기", icon="pen", h=48)}</div></div>')
+    grid = "".join(shelf_item(q, 136, 181) for q in P6)
+    right = (f'<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 20px">'
+             f'<div style="display: flex; justify-content: flex-end; margin-right: -10px">{iconbtns(*TOOLS)}</div>{section_head("진행 중", "보관 1")}'
+             f'<div style="display: grid; grid-template-columns: repeat(3, 136px); gap: 20px 24px">{grid}</div></div>')
+    body = (f'<div style="flex: 1; min-height: 0; overflow: hidden; padding: 0 28px; display: flex; gap: 28px">{left}{right}</div>'
+            + fab("새 프로젝트"))
+    return screen(body, w=840, h=760)
 
 
 # ───────── 나 · 원고 한 장 ─────────
@@ -197,8 +239,8 @@ def c_wide():
 
 # ───────── 보드 ─────────
 OPTIONS = [
-    ("가", "표지 책장", "맨 위에 지금 쓰는 작품을 큰 표지 + 마지막 대사 + 이어 쓰기로, 아래는 진행 중 작품의 표지가 책장처럼 가로로. <b>새 프로젝트는 오른쪽 아래 떠 있는 버튼(먹)</b> — 처음엔 책장 첫 칸의 점선 빈칸이라 항목으로 읽히지 않았다(사용자 지적, 고침).",
-     "Apple Books 「지금 읽는 중」 · Kindle 홈(이어 읽기가 맨 위) · 앱의 표지 기능을 홈의 얼굴로", "펼침: 왼쪽 이어 쓰기 · 오른쪽 표지 격자", a_phone, a_wide, ""),
+    ("가", "표지 책장", "맨 위에 지금 쓰는 작품을 큰 표지 + 마지막 대사 + 이어 쓰기로, 아래는 진행 중 작품의 표지가 책장처럼 가로로. <b>새 프로젝트는 오른쪽 아래 떠 있는 버튼(먹)</b> — 처음엔 책장 첫 칸의 점선 빈칸이라 항목으로 읽히지 않았다(사용자 지적, 고침). 펼친 화면은 첫 그림이 오른쪽으로 넘치고 아래가 비어 다시 그린 두 안. 폰의 책장은 옆으로 넘긴다(셋째 표지가 잘려 보이는 것은 넘길 수 있다는 표시).",
+     "Apple Books 「지금 읽는 중」 · Kindle 홈(이어 읽기가 맨 위) · 앱의 표지 기능을 홈의 얼굴로", "펼침 두 안: 1 = 위 이어 쓰기 띠 + 아래 5열 책장, 2 = 왼쪽 이어 쓰기 기둥 + 오른쪽 3열 책장(둘 다 아래로 넘김)", a_phone, [("펼친 화면 1 · 위 띠 + 아래 책장(아래로 넘김)", a_wide), ("펼친 화면 2 · 왼쪽 기둥 + 오른쪽 책장(오른쪽만 아래로 넘김)", a_wide2)], ""),
     ("나", "원고 한 장", "카드 없이 마지막으로 쓴 대사 두 줄을 명조로 크게 — 책상에 펴 둔 원고처럼. 이어 쓰기 · 개요 두 버튼, 아래는 작품마다 「마지막: 몇 장」이 보이는 목록.",
      "iA Writer · Ulysses(글자가 주인공, 장식 최소) · Material 목록-상세", "펼침: 왼쪽 작품 목록 · 오른쪽 고른 작품(표지 · 마지막 대사 · 장 목록)", b_phone, b_wide, ""),
     ("다", "작품 격자", "이어 쓰기는 한 줄 띠로 줄이고, 작품을 3:4 표지 카드 격자로. 작품이 많아질수록 한눈에 들어온다. 새 프로젝트는 격자 마지막 칸.",
@@ -213,11 +255,12 @@ def option_row(mark, name, lead, ref, wide_note, fphone, fwide, status):
     lbl = lambda t: f'<span style="font-size: 12px; font-weight: 700; color: var(--ink2)">{t}</span>'
     return (f'<section style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg)">{head}'
             f'<div style="display: flex; gap: 32px; align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 8px">{lbl("커버 화면 · 380")}{fphone()}</div>'
-            f'<div style="display: flex; flex-direction: column; gap: 8px">{lbl("펼친 화면 · 840")}{fwide()}</div></div></section>')
+            + "".join(f'<div style="display: flex; flex-direction: column; gap: 8px">{lbl(t + " · 840")}{f()}</div>' for t, f in (fwide if isinstance(fwide, list) else [("펼친 화면", fwide)]))
+            + '</div></section>')
 
 
 def build():
-    W = 96 + 48 + 380 + 32 + 840 + 2
+    W = 96 + 48 + 380 + 32 + 840 + 32 + 840 + 2
     H = 3296  # 미리보기에서 잰 높이(내용 끝 3292)
     common = ("세 안 공통 — 맨 위 이어 쓰기가 가장 먼저 보이고 누르면 바로 그 장 · 대사 입력으로. 표지는 금 머리카락 액자(사진 표지도 같은 액자), 쓰는 중인 작품엔 발광 구슬, 고정한 작품엔 금 별, 시각 · 분량은 은, 머리말은 라일락. "
               "넓은 면은 먹(이어 쓰기)과 종이. 파일에서 열기 · 설정은 오른쪽 위 아이콘. 범위 밖(쓴 분량 통계 · 목표 · 추천)은 넣지 않았다. 지금 앱(0.1.1.0)의 서재는 「이어 쓰기 카드 + 목록 + FAB」로 나와 가깝지만 표지가 없고 글자가 작다.")
