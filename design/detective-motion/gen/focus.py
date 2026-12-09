@@ -12,7 +12,9 @@ from screens import lib_ga, nt_ga, bd_ga, ov_ga
 # 시안 폰은 380dp를 300px로 줄여 그린다 → 1dp = 0.79px
 DP = 300 / 380
 BLUR_DP = 16
-GLASS_A = 0.58  # 서리유리 면의 종이 비율
+GLASS_A0, GLASS_B0 = 0.58, 18  # 5판 서리유리(너무 비침 — 사용자 2026-12-09)
+GLASS_A, GLASS_B = 0.88, 32    # 6판 추천: 종이 88% · 흐림 32px · 채도 1.15 · 밝기 1.04 · 잡음 2% · 위 가장자리 빛 1px (research/detective-apply-v6.md 1절)
+GLASS_STEPS = [(0.58, 18, "5판"), (0.78, 28, "78%"), (0.88, 32, "88% · 추천"), (0.94, 40, "94%")]
 
 EZ_STD, EZ_EMD, EZ_EMA = "cubic-bezier(.2,0,0,1)", "cubic-bezier(.05,.7,.1,1)", "cubic-bezier(.3,0,.8,.15)"
 
@@ -142,14 +144,21 @@ TEXTS = [("ink", "제목 · 본문"), ("ink2", "보조 글자"), ("meta", "메�
 
 
 def contrast_rows():
+    """패널 색 = 종이 A + (뒤 색 위 스크림 10%) (1−A). 흐림은 평균 색을 거의 바꾸지 않으므로 넓은 단색 뒤를 가장 나쁜 경우로 본다."""
     rows = []
     for mode, m in (("라이트", L), ("다크", D)):
         ref = {t: _cr(m[t], m["surf"]) for t, _ in TEXTS}
         rows.append((mode, "(가) 불투명 종이", m["surf"], ref))
-        for k, name in BACKS:
-            panel = _mix(m["surf"], m[k], GLASS_A)
-            rows.append((mode, f"(나) 뒤 = {name}", panel, {t: _cr(m[t], panel) for t, _ in TEXTS}))
+        for a, lab, mt in ((GLASS_A0, "5판 58%", "meta"), (GLASS_A, "6판 88% · 메타는 보조색", "ink2")):
+            for k, name in BACKS:
+                panel = _mix(m["surf"], _mix(m["shc"], m[k], .10), a)
+                rows.append((mode, f"(나) {lab} · 뒤 = {name}", panel, {t: _cr(m[mt if t == "meta" else t], panel) for t, _ in TEXTS}))
     return rows
+
+
+def min_by_alpha(a):
+    """알파 하나에서 글자 역할마다 가장 낮은 대비(라이트 · 다크 · 모든 뒤)."""
+    return {t: min(_cr(m[t], _mix(m["surf"], _mix(m["shc"], m[k], .10), a)) for m in (L, D) for k, _ in BACKS) for t, _ in TEXTS}
 
 
 def contrast_html():
@@ -185,6 +194,7 @@ CSS = """
 .fz.fb .bgl{filter:none!important}
 .fz.fb .scrm{background:color-mix(in srgb,var(--shc) 40%,transparent)}
 .fz.gls .scrm{background:color-mix(in srgb,var(--shc) 10%,transparent)}
+.fz.gls .meta,.fz.gls small.meta{color:var(--ink2)}   /* 6판: 서리유리 위 메타 글자는 보조 글자색 — 반투명이면 메타는 어느 알파에서도 4.5 미달 */
 .fsht{position:absolute;left:0;right:0;bottom:0;background:var(--surf);border-radius:22px 22px 0 0;padding:6px 18px 22px;display:flex;flex-direction:column;gap:8px;
  box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent),0 -8px 20px -14px color-mix(in srgb,var(--shc) 50%,transparent);transform:translateY(106%);transition:transform 150ms __EMA__}
 .fz.open .fsht{transform:none;transition:transform 200ms __EMD__}
@@ -208,8 +218,13 @@ CSS = """
 .fdlg p{margin:0;font-size:12.5px;color:var(--ink2)}
 .fdlg .fbt{margin-top:8px}
 /* (나) 서리유리 면 — (규칙 예외: 브리프 0절 6 글래스 금지) */
-.fz.gls .fsht,.fz.gls .fdlg{background:color-mix(in srgb,var(--surf) __GA__%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
- box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surf) 80%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--surf) 35%,transparent),0 12px 28px -16px color-mix(in srgb,var(--shc) 45%,transparent)}
+.fz.gls .fsht,.fz.gls .fdlg{background:color-mix(in srgb,var(--surf) var(--ga,__GA__%),transparent);-webkit-backdrop-filter:blur(var(--gb,__GB__px)) saturate(var(--gs,1.15)) brightness(var(--gl,1.04));backdrop-filter:blur(var(--gb,__GB__px)) saturate(var(--gs,1.15)) brightness(var(--gl,1.04));
+ box-shadow:inset 0 1px 0 var(--ghl,color-mix(in srgb,var(--surf) 90%,transparent)),inset 0 0 0 1px color-mix(in srgb,var(--surf) 35%,transparent),0 12px 28px -16px color-mix(in srgb,var(--shc) 45%,transparent)}
+/* 다크: 위 가장자리 빛은 글자색을 옅게 */
+.dk .fz.gls,.dk.fz.gls{--ghl:color-mix(in srgb,var(--ink) 24%,transparent)}
+/* 잡음 2%(Fluent Acrylic 레시피) — 넓은 반투명 면의 띠 무늬를 가림 */
+.fz.gls .fsht::after,.fz.gls .fdlg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--gn,.02);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fz.gls .ffld{background:color-mix(in srgb,var(--surf) 30%,transparent)}
 /* 화면 전환 초점 */
 .rk .rkB{opacity:0}
@@ -238,7 +253,7 @@ pre.cm{background:var(--surf);border:1px solid var(--line);border-radius:12px;pa
 
 def css():
     return (CSS.replace("__BL__", f"{BLUR_DP * DP:.1f}").replace("__RB__", f"{6 * DP:.1f}").replace("__FB__", f"{2 * DP:.1f}")
-            .replace("__GA__", str(round(GLASS_A * 100)))
+            .replace("__GA__", str(round(GLASS_A * 100))).replace("__GB__", str(GLASS_B))
             .replace("__STD__", EZ_STD).replace("__EMD__", EZ_EMD).replace("__EMA__", EZ_EMA))
 
 

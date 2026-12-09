@@ -140,7 +140,7 @@ void main(){
 
 # ───────── 밀랍 봉인(위에서 본 높이장 + 조명) ─────────
 SEAL = HEAD + r"""
-uniform vec2 uRes; uniform float uT; uniform float uB; uniform vec3 uAlb; uniform vec3 uSpec; uniform float uMet; uniform vec3 uPaper; uniform sampler2D uEmb; uniform float uZoom;
+uniform vec2 uRes; uniform float uT; uniform float uB; uniform vec3 uAlb; uniform vec3 uSpec; uniform float uMet; uniform vec3 uPaper; uniform sampler2D uEmb; uniform float uZoom; uniform float uQs;   // uQs = 그림자 표본 수(0이면 4)
 float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 float eo(float x){return 1.-pow(1.-clamp(x,0.,1.),3.);}
@@ -213,7 +213,7 @@ void main(){
   // 종이 그림자 — 밀랍 밖 픽셀 · 봉인 가까이만(빠르게)
   if(h<=.0005&&rr<1.95){
     float occ=0.;
-    for(int s=1;s<=4;s++){float fs=float(s)*.038;occ=max(occ,smoothstep(0.,.05,Hall(p+ld*fs)-fs*1.75));}
+    for(int s=1;s<=4;s++){if(uQs>.5&&float(s)>uQs)break;float fs=float(s)*.038*(uQs>.5?4./uQs:1.);occ=max(occ,smoothstep(0.,.05,Hall(p+ld*fs)-fs*1.75));}
     float near=Hall(p+vec2(.03,-.03));
     paper*=1.-.62*occ-.2*smoothstep(0.,.25,near)*(1.-occ);
   }
@@ -262,6 +262,9 @@ void main(){
 """
 
 JS = r"""
+// 6판 — 큰 연출 품질 셋(높음 = 기본 · 보통 · 낮음 = 발열 · 배터리 절약). res = 픽셀 예산 배율, ql = [레이마칭 걸음, 유리 안 굴절, 바닥 반사, 먼지 · 반짝임], sres · ss = 봉인 해상도 · 그림자 표본
+const CVQ = { tiers: { hi: { res: 1, ql: [100, 1, 1, 1], sres: 1, ss: 4 }, mid: { res: .7, ql: [80, 1, 0, 1], sres: .85, ss: 3 }, lo: { res: .45, ql: [56, 0, 0, .5], sres: .65, ss: 2 } },
+  get key() { return document.body.dataset.q || 'hi'; }, get cur() { return this.tiers[this.key] || this.tiers.hi; } };
 const GLX = (() => {
   const CV = document.createElement('canvas');
   CV.width = 8; CV.height = 8;
@@ -402,12 +405,12 @@ const GLX = (() => {
   const render = (v) => {
     if (!GLX || GLX.lost) return;
     const r = v.el.getBoundingClientRect(); if (r.width < 2) return;
-    const sc = v.kind === 'chrome' && !v.still ? .72 * q : (anim && anim.v === v ? .7 : 1);
+    const sc = v.kind === 'chrome' && !v.still ? .72 * q : (anim && anim.v === v ? .7 : 1) * (v.kind === 'seal' && !v.fixed ? CVQ.cur.sres : 1);
     const w = Math.max(2, Math.round(r.width * dpr() * sc)), h = Math.max(2, Math.round(r.height * dpr() * sc));
     if (v.el.width !== w || v.el.height !== h) { v.el.width = w; v.el.height = h; }
     let U;
     if (v.kind === 'chrome') U = { uT: v.t, uS: v.s, uK1: GLX.lin(T.glow), uK2: GLX.lin(T.markL) };
-    else { const wx = WAX[v.wax || wax]; U = { uT: v.t, uB: v.b, uAlb: GLX.lin(wx[0]), uSpec: GLX.lin(wx[1]), uMet: wx[2], uPaper: GLX.lin(paperOf(v.el)), uEmb: 1, uZoom: v.zoom || 1.45 }; }
+    else { const wx = WAX[v.wax || wax]; U = { uT: v.t, uB: v.b, uAlb: GLX.lin(wx[0]), uSpec: GLX.lin(wx[1]), uMet: wx[2], uPaper: GLX.lin(paperOf(v.el)), uEmb: 1, uZoom: v.zoom || 1.45, uQs: v.fixed ? 4 : CVQ.cur.ss }; }
     const cv = GLX.draw(v.kind, w, h, U); if (!cv) return false;
     const ctx = v.ctx || (v.ctx = v.el.getContext('2d'));
     ctx.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h);
@@ -488,6 +491,11 @@ const GLX = (() => {
       const n = document.getElementById('waxNote'); if (n) n.textContent = b.dataset.note || '';
     }
   });
+  // 6판 비용 재기: 봉인 무대를 품질마다 n번 그려 GPU 동기화까지 평균(ms)
+  window.SEALQ = { cost(tier, n = 6) { if (!se || !GLX) return null; const k = document.body.dataset.q; document.body.dataset.q = tier; const keep = [se.t, se.b];
+      se.t = .62; se.b = 0; render(se); GLX.sync(); const t0 = performance.now(); for (let i = 0; i < n; i++) { se.t = .62 + i * .01; render(se); GLX.sync(); } const ms = (performance.now() - t0) / n;
+      [se.t, se.b] = keep; if (k) document.body.dataset.q = k; else delete document.body.dataset.q; render(se); return { ms, w: se.el.width, h: se.el.height }; },
+    redraw() { views.forEach((v) => { if (v.kind === 'seal') v.drawn = false; }); kick(); } };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (GLX) { GLX.buildEmb(); views.forEach((v) => { if (v.kind === 'seal') v.drawn = false; }); kick(); } });
   kick();
 }

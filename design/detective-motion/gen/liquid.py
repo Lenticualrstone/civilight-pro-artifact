@@ -145,6 +145,14 @@ float part(vec2 p,vec4 r,vec4 k){
     vec2 c=p-r.xy;float cs=cos(k.w),sn=sin(k.w);c=vec2(cs*c.x+sn*c.y,-sn*c.x+cs*c.y);
     vec2 e=r.zw;float l=length(c/e);vec2 g=c/(e*e)/max(l,1e-3);return abs((l-1.)/max(length(g),1e-4))-k.z;
   }
+  if(t>11.5&&t<12.5){                                                                      // 6판 소용돌이: 로그 나선 팔 5개(극좌표 반복) · 덮는 정도 k.y · 비틀림 k.z · 돌림 k.w
+    vec2 c=p-r.xy;float rr=length(c)+1e-3,an=atan(c.y,c.x);                                // r.z = 바깥 반지름, r.w > 0이면 그 안은 비움(가장자리만)
+    float g=k.z*rr/(rr+16.),cs=inversesqrt(1.+g*g);
+    float f=fract((an-k.z*log(rr/16.+1.)+k.w)*5./TAU);
+    float d=rr*cs*(abs(f-.5)*TAU/5.-k.y*3.14159/5.);
+    d=min(d,rr-k.y*18.);d=max(d,rr-r.z);if(r.w>0.)d=max(d,r.w-rr);
+    return d;
+  }
   float w=wave(p.x,k);                                                                     // 물결 띠(y0..y1)
   return max(r.y+w-p.y,p.y-(r.z+w*.8))/sqrt(1.+k.y*k.y*k.z*k.z*1.3);
 }
@@ -276,7 +284,7 @@ const LQ2 = (() => {
     let t = x; for (let i = 0; i < 8; i++) { const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x; const d = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(d) < 1e-6) break; t -= cx / d; t = Math.min(1, Math.max(0, t)); }
     return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3;
   };
-  const EMD = bez(.05, .7, .1, 1), STD = bez(.2, 0, 0, 1), EMA = bez(.3, 0, .8, .15);
+  const EMD = bez(.05, .7, .1, 1), STD = bez(.2, 0, 0, 1), EMA = bez(.3, 0, .8, .15), SP = bez(.4, 0, .2, 1);   // SP = 가운데가 보이는 앞뒤 대칭 곡선(6판 전환 이동)
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, sg = (t, a, b) => cl((t - a) / (b - a));
   const hs = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // ── 부품(셰이더 한 칸) ──
@@ -290,6 +298,7 @@ const LQ2 = (() => {
   const SPH = (x, y, z, r, k = 0) => ({ r: [x, y, z, r], k: [11, 0, 0, 0], q: [0, k, 0, 0] });                 // 3D 구슬(무대)
   const RIB = (a, b, pa, pb, w, th, k = 0) => ({ r: [a[0], a[1], a[2], pa], k: [10, b[0], b[1], b[2]], q: [w, k, th, pb] });   // 3D 띠 조각
   const RAYS = (cx, cy, r0, L, n, th, ph, W) => ({ r: [cx, cy, r0, L], k: [8, n, th, ph], q: [W, 0, 0, 0] });   // 방사 바늘
+  const SWL = (cx, cy, R, cover, tw, ph, hole, W) => ({ r: [cx, cy, R, hole], k: [12, cover, tw, ph], q: [W, 0, 0, 0] });   // 6판 소용돌이 팔
   const ELL = (cx, cy, rx, ry, th, tl, W) => ({ r: [cx, cy, rx, ry], k: [9, 0, th, tl], q: [W, 0, 0, 3] });       // 기운 타원 철사(앞 반만 위로)
   const wave = (x, amp, fr, ph) => amp * (Math.sin(x * fr + ph) + .45 * Math.sin(x * fr * 2.3 - ph * 1.7));
   // ── 거리장 아틀라스 ──
@@ -352,7 +361,7 @@ const LQ2 = (() => {
   const hx = (h, d) => (/^#[0-9a-f]{6}$/i.test(h) ? h : d);
   const lumi = (h) => { const c = GLX.lin(h); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
   const add = (el, o) => { const v = Object.assign({ el, vis: false, drawn: false, dirty: true, an: {}, host: el.parentElement }, o); el.__lq = v; views.push(v); io.observe(el); return v; };
-  const slowK = () => (document.getElementById('lqSlow')?.getAttribute('aria-pressed') === 'true' ? 3 : 1);
+  const slowK = () => (document.querySelector('[data-lq2="slow:1"][aria-pressed="true"]') ? 3 : 1);   // 「3배 천천히」 단추는 여럿이어도 한 상태
   const play = (v, key, dur, o = {}) => { v.an[key] = { t0: performance.now(), dur: dur * slowK(), rev: !!o.rev }; v.dirty = true; kick(); };
   const pr = (v, key, now, rest = 1) => { if (v.freeze != null) return v.freeze; const a = v.an[key]; if (!a) return rest; const t = cl((now - a.t0) / a.dur); return a.rev ? 1 - t : t; };
   const running = (v, now) => Object.values(v.an).some((a) => now - a.t0 < a.dur + 40);
@@ -362,7 +371,7 @@ const LQ2 = (() => {
     const rc = v.el.getBoundingClientRect(); if (rc.width < 2) return true;
     if (v.atlas && !atlasOK) { buildAtlas(); if (!atlasOK) return false; }
     let S = scale || dpr() * (v.live && !v.still ? .85 : 1);
-    if (!scale && v.bud && v.live && !rmOn()) S = Math.min(S, Math.sqrt(v.bud / Math.max(1, rc.width * rc.height)));   // 늘 도는 3D 무대(리본 · 모래시계)만 픽셀 예산 — 모양 무대 · 정지 · 동작 줄이기는 원래 해상도
+    if (!scale && v.bud && v.live && !rmOn()) S = Math.min(S, Math.sqrt(v.bud * CVQ.cur.res / Math.max(1, rc.width * rc.height)));   // 6판: 품질 단계의 해상도 배율   // 늘 도는 3D 무대(리본 · 모래시계)만 픽셀 예산 — 모양 무대 · 정지 · 동작 줄이기는 원래 해상도
     const w = Math.max(2, Math.round(rc.width * S)), h = Math.max(2, Math.round(rc.height * S));
     const theme = v.theme || v.host; const bgc = hx(cssv(theme, '--bg'), T.ink);
     const st = v.build(now, rc, v); const [R, P, Q, N] = pack(st.parts);
@@ -372,7 +381,7 @@ const LQ2 = (() => {
       uN: N, uR: R, uP: P, uQ: Q, uRip: new Float32Array(st.rip || [0, 0, 0, 0]), uFloor: st.floor || 0 };
     if (v.kind === 'lq3') {
       // 3D 무대: 물체 돌림(yaw · pitch) · 바닥 px · 뒤 빛, 유리 · 고리 · 먼지, z 범위(px) — 돌림만큼 넓힘
-      const cam = st.cam || [0, 0]; U.uCam = new Float32Array([cam[0], cam[1], st.floor || 0, st.back || 0]);
+      const cam = st.cam || [0, 0]; U.uCam = new Float32Array([cam[0], cam[1], st.floor || 0, st.back || 0]); U.uQl = new Float32Array(v.bud ? CVQ.cur.ql : [100, 1, 1, 1]);
       U.uGl = new Float32Array(st.glass || [0, 0, 1, 0]); U.uOrb = new Float32Array(st.orbit || [0, 0, 0, 0]);
       U.uLt = new Float32Array(st.light || [0, 0, 0, 0]); U.uLA = new Float32Array(st.la || [0, 0, 0, 0]); U.uLB = new Float32Array(st.lb || [0, 0, 0, 0]);
       U.uB0 = new Float32Array(st.box ? [...st.box[0], 1] : [0, 0, 0, 0]); U.uB1 = new Float32Array(st.box ? [...st.box[1], 1] : [0, 0, 0, 0]);
@@ -447,6 +456,14 @@ const LQ2 = (() => {
   });
 
   // ═════ 2. 앱 화면 부품 ═════
+  // 노드 연결선 수은 줄기 — fix면 6판 굵기 상한(선 1.5 → 자라는 끝 · 머리 2.6 · 흐르는 구슬 2.2 + smin 2, 최대 1.8배), 아니면 5판(끝 4.1 · 구슬 3.4 + smin 5)
+  const linkParts = (x1, y1, x2, y2, t, fix) => {
+    const g = EMD(cl(t / .55)), ex = mix(x1, x2, g), ey = mix(y1, y2, g);
+    const out = fix ? [SEG(x1, y1, ex, ey, 1.5, 1.5 + 1.1 * (1 - g), 1.6, 0), CIR(x1, y1, 3.4, 2), CIR(ex, ey, 1.6 + 1.0 * (1 - g), 1)]
+      : [SEG(x1, y1, ex, ey, 1.5, 1.5 + 2.6 * (1 - g), 1.6, 0), CIR(x1, y1, 3.4, 3.5), CIR(ex, ey, 3.4 + 1.6 * (1 - g), 3.5)];
+    if (t > .5 && t < 1) { const u = EMD(sg(t, .5, 1)); out.push(fix ? CIR(mix(x1, x2, u), mix(y1, y2, u), 1.9 * Math.sin(Math.PI * u) + .3, 2) : CIR(mix(x1, x2, u), mix(y1, y2, u), 3.1 * Math.sin(Math.PI * u) + .3, 5)); }
+    return out;
+  };
   const PART = {
     btn(v, el, b, now, out) { const a = el.__a; let sq = 0; if (a) { const t = (now - a.t0) / 1000 / slowK(); sq = Math.exp(-t * 7) * Math.sin(t * 24); }
       out.push(BOX(b.cx, b.cy, b.w / 2, b.h / 2, Math.min(b.h / 2, +(el.dataset.rad || 999)), sq, +(el.dataset.bev || 4.2), 1)); },
@@ -499,8 +516,7 @@ const LQ2 = (() => {
       const x1 = ox + +ln.getAttribute('x1'), y1 = oy + +ln.getAttribute('y1'), x2 = ox + +ln.getAttribute('x2'), y2 = oy + +ln.getAttribute('y2');
       const a = el.__a, t = a ? cl((now - a.t0) / (900 * slowK())) : 1;
       const g = EMD(cl(t / .55)), ex = mix(x1, x2, g), ey = mix(y1, y2, g);
-      out.push(SEG(x1, y1, ex, ey, 1.5, 1.5 + 2.6 * (1 - g), 1.6, 0), CIR(x1, y1, 3.4, 3.5), CIR(ex, ey, 3.4 + 1.6 * (1 - g), 3.5));
-      if (a && t > .5 && t < 1) { const u = EMD(sg(t, .5, 1)); out.push(CIR(mix(x1, x2, u), mix(y1, y2, u), 3.1 * Math.sin(Math.PI * u) + .3, 5)); }
+      out.push(...linkParts(x1, y1, x2, y2, t, true));
     },
     star(v, el, b, now, out) {
       const on = el.classList.contains('on'), a = el.__a; let s = on ? 1 : 0, drop = 0;
@@ -561,7 +577,16 @@ const LQ2 = (() => {
       if (t < .42) { const y = mix(-20, L.cy - 8, EMA(f)), len = 6 + 22 * EMA(f); out.push(SEG(x, y - len, x, y, 3.4, 8, 8, 0)); }
       else { const e = EMD(u); if (u < .97) out.push(CIR(x, L.cy, 9 * (1 - e), 9 * (1 - e), 7), CIR(x - L.w * .5 * e, L.cy, 5 * (1 - u), 6 * (1 - u)), CIR(x + L.w * .36 * e, L.cy, 5 * (1 - u), 6 * (1 - u))); rip = [x, L.cy, (t - .42) * .9, 1.2]; }
       host.classList.toggle('done', t > .8); return { parts: out, rip }; } },
+    // 6판: 줄 굵기 상한 — 기본 반지름 2.2(굵기 4.4px), 자라는 끝 3.0(1.4배), 맞붙는 순간 smin 2로 부푸는 몫까지 약 1.6배
     solve: { dur: 900, rest: 1, build(t, rc, host) {
+      const A = rel(host.querySelector('[data-a=na]'), rc), B = rel(host.querySelector('[data-a=nb]'), rc);
+      const ax = A.x + A.w, ay = A.cy, bx = B.x, by = B.cy, mx = (ax + bx) / 2, my = (ay + by) / 2, L0 = 2.2, CAP = 3.0;
+      const g = EMD(sg(t, 0, .22)), r = EMD(sg(t, .12, .6)), s = EMD(sg(t, .55, 1)), out = [];
+      const nr = 3.6 + 1.2 * g * (1 - s), tip = mix(L0 + (CAP - L0) * Math.sin(Math.PI / 2 * r), L0, s);
+      out.push(CIR(ax, ay, nr, 2), CIR(bx, by, nr, 2));
+      if (r > 0) { const kk = 2 * (1 - s); out.push(SEG(ax, ay, mix(ax, mx, r), mix(ay, my, r), L0, tip, tip, kk), SEG(bx, by, mix(bx, mx, r), mix(by, my, r), L0, tip, tip, kk)); }   // 다 붙으면 이음매 부풂(smin)도 0으로
+      host.classList.toggle('done', t > .7); return { parts: out, rip: t > .58 && t < .95 ? [mx, my, (t - .58) * .9, .6] : null }; } },
+    solve0: { dur: 900, rest: 1, build(t, rc, host) {   // 5판(고치기 전) — 끝 반지름 7.5 + smin 9 + 가운데 방울 9
       const A = rel(host.querySelector('[data-a=na]'), rc), B = rel(host.querySelector('[data-a=nb]'), rc);
       const ax = A.x + A.w, ay = A.cy, bx = B.x, by = B.cy, mx = (ax + bx) / 2, my = (ay + by) / 2, out = [];
       const g = EMD(sg(t, 0, .25)), r = sg(t, .2, .62), s = EMD(sg(t, .58, 1));
@@ -569,6 +594,10 @@ const LQ2 = (() => {
         if (r > 0) out.push(SEG(ax, ay, mix(ax, mx, e), mix(ay, my, e), 3, 7.5, 7.5, 9), SEG(bx, by, mix(bx, mx, e), mix(by, my, e), 3, 7.5, 7.5, 9)); }
       else { out.push(SEG(ax, ay, bx, by, 2.2, 2.2, 2.2), CIR(ax, ay, 4.4 + 3.6 * (1 - s), 4), CIR(bx, by, 4.4 + 3.6 * (1 - s), 4)); if (s < .97) out.push(CIR(mx, my, 9 * (1 - s), 10 * (1 - s))); }
       host.classList.toggle('done', t > .7); return { parts: out, rip: t > .6 ? [mx, my, (t - .6) * .9, 1] : null }; } },
+    link: { dur: 900, rest: 1, build(t, rc, host) { const A = rel(host.querySelector('[data-a=na]'), rc), B = rel(host.querySelector('[data-a=nb]'), rc);
+      host.classList.toggle('done', t > .7); return { parts: linkParts(A.x + A.w, A.cy, B.x, B.cy, t, true) }; } },
+    link0: { dur: 900, rest: 1, build(t, rc, host) { const A = rel(host.querySelector('[data-a=na]'), rc), B = rel(host.querySelector('[data-a=nb]'), rc);
+      host.classList.toggle('done', t > .7); return { parts: linkParts(A.x + A.w, A.cy, B.x, B.cy, t, false) }; } },
     clue: { dur: 700, rest: 1, build(t, rc, host) {
       const B = rel(host.querySelector('[data-a=badge]'), rc), W = rc.width, out = [];
       const k = 1 - Math.exp(-t * 7.5) * Math.cos(t * 6.5), x = mix(W + 12, B.cx, k), vx = Math.abs(Math.exp(-t * 7.5) * 9);
@@ -590,11 +619,12 @@ const LQ2 = (() => {
         out.push(CIR(x0 + Math.cos(ang) * d, y0 + Math.sin(ang) * d, (3 + 4.5 * hs(i + 7)) * Math.pow(1 - u, .8), 8)); }
       host.classList.toggle('gone', t > .02); host.classList.toggle('done', t > .72); return { parts: out.slice(0, 12) }; } },
     splash: { dur: 1600, atlas: true, rest: 1, build(t, rc, host) {
-      const W = rc.width, H = rc.height, cx = W / 2, cy = H * .5, s1 = H * .5 / 192, s2 = Math.min(W * .86 / 768, H * .42 / 192);
+      const W = rc.width, H0 = rc.height, H = Math.min(H0, W * .62), cx = W / 2, cy = H0 * .5, s1 = H * .5 / 192,   // 6판: 세로로 긴 폰 화면에서는 폭 기준(카드 무대는 그대로)
+        s2 = Math.min(W * .86 / 768, H * .42 / 192);
       let a = 'blob', b = 'c', m = EMD(sg(t, .05, .45)), sc = s1; if (t > .5) { a = 'c'; b = 'word'; m = EMD(sg(t, .5, .92)); sc = mix(s1, s2, m); }
       const out = [ATL(cx, cy, sc, SID[a], SID[b], m, 13 * sc)], bo = Math.sin(Math.PI * m);
       for (let i = 0; i < 4; i++) { const an = t * 5 + i * 1.57; out.push(CIR(cx + Math.cos(an) * H * .3, cy + Math.sin(an) * H * .16, H * .016 * bo, H * .06)); }
-      return { parts: out }; } },
+      host.classList.toggle('done', t > .92); return { parts: out }; } },
   };
   // 참고 B — 실에 매달린 단서 카드가 내려와 흔들리다 멈춤(감쇠 진자)
   MO.hang = { dur: 1300, rest: 1, build(t, rc, host) {
@@ -613,49 +643,83 @@ const LQ2 = (() => {
     host.classList.toggle('done', t > .7);
     return { parts: out, gold: 1, dust: [cx, cy, W * .3, sg(t, .45, .9)], rip: t > .38 && t < .9 ? [cx, cy, (t - .38) * .9, 1] : null }; } };
   const moViews = [];
-  document.querySelectorAll('.lqm canvas.lqo').forEach((el) => {
-    const host = el.closest('.lqm'), id = host.dataset.mo, M = MO[id];
-    moViews.push(add(el, { host, atlas: !!M.atlas, id, build(now, rc, v) { const t = pr(v, 'm', now, M.rest); const r = M.build(t, rc, host); return Object.assign({ t: 2 + t }, r); } }));
+  document.querySelectorAll('.lqm canvas.lqo, .lqm6 canvas.lqo').forEach((el) => {
+    const host = el.closest('.lqm, .lqm6'), id = host.dataset.mo, M = MO[id];
+    moViews.push(add(el, { host, atlas: !!M.atlas, id, grp: host.dataset.grp || '', build(now, rc, v) { const t = pr(v, 'm', now, M.rest); const r = M.build(t, rc, host); return Object.assign({ t: 2 + t }, r); } }));
   });
-  const playMo = (id) => moViews.filter((v) => v.id === id).forEach((v) => {
+  const playMo = (id, grp = '') => moViews.filter((v) => v.id === id && v.grp === grp).forEach((v) => {
     if (rmOn()) { fade(v.host, () => { v.an.m = { t0: -1e9, dur: 1 }; v.dirty = true; kick(); }); return; }
     v.host.classList.remove('done', 'gone'); play(v, 'm', MO[v.id].dur);
   });
 
   // ═════ 4. 화면 전환 ═════
+  // 6판: 시간은 선형으로 받고 단계마다 따로 곡선을 준다(5판은 시간 전체에 강조 감속을 씌운 뒤 안에서 또 씌워 첫 두세 프레임에 대부분 끝남 → 점멸처럼 보임)
+  // steps = 「한 단계씩」에서 멈출 자리와 이름
   const TR = {
-    sweep: { fwd: 500, back: 400, build(t, rc, host) {
-      const W = rc.width, H = rc.height, Hb = 16, u = t, lead = H + 8 - u * (H + Hb + 24), tr = lead + Hb, ph = u * 7, amp = 9 * Math.sin(Math.PI * u) + 2;
+    sweep: { fwd: 760, back: 570, steps: [[0, '처음'], [.12, '막이 아래에서 올라옴'], [.5, '화면 가운데 — 위는 앞 화면, 아래는 다음 화면'], [.88, '막이 위로 빠져나감'], [1, '끝']],
+      build(t, rc, host) {
+      const W = rc.width, H = rc.height, Hb = 16, u = SP(t), lead = H + 8 - u * (H + Hb + 24), tr = lead + Hb, ph = t * 7, amp = 9 * Math.sin(Math.PI * t) + 2;
       const B = host.querySelector('.trB'); clipBelow(B, tr, W, H, amp * .8, .028, ph);
       const out = [BAND(lead, tr, amp, .028, ph, Hb * .62)];
-      for (let i = 0; i < 3; i++) { const x = W * (.2 + .3 * i), y = tr + wave(x, amp * .8, .028, ph) + 6 + 8 * Math.sin(u * 9 + i); out.push(CIR(x, y, 3.2 * Math.sin(Math.PI * u), 9)); }
+      for (let i = 0; i < 3; i++) { const x = W * (.2 + .3 * i), y = tr + wave(x, amp * .8, .028, ph) + 6 + 8 * Math.sin(t * 9 + i); out.push(CIR(x, y, 3.2 * Math.sin(Math.PI * t), 9)); }
       return { parts: out }; } },
-    melt: { fwd: 500, back: 400, build(t, rc, host) {
-      const W = rc.width, H = rc.height, C = rel(host.querySelector('.trA [data-a=card]'), rc), e = EMD(sg(t, .08, 1));
-      const x0 = mix(C.x, -10, e), y0 = mix(C.y, -10, e), x1 = mix(C.x + C.w, W + 10, e), y1 = mix(C.y + C.h, H + 10, e), rad = mix(16, 30, e);
-      const B = host.querySelector('.trB'); const ins = 6;
-      B.style.clipPath = t <= 0 ? 'inset(50% 50% 50% 50%)' : `inset(${(y0 + ins).toFixed(1)}px ${(W - x1 + ins).toFixed(1)}px ${(H - y1 + ins).toFixed(1)}px ${(x0 + ins).toFixed(1)}px round ${Math.max(0, rad - ins).toFixed(1)}px)`;
-      B.style.opacity = cl(sg(t, .08, .24)).toFixed(3);   // 은 방울이 덮고 있는 동안 바뀜
-      host.querySelector('[data-a=card]').style.visibility = t > .02 ? 'hidden' : '';
-      const th = 7 * (1 - sg(t, .55, 1)) + .01, cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2, hw = (x1 - x0) / 2 - th, hh = (y1 - y0) / 2 - th;
-      // 처음엔 카드 크기 방울(속이 찬 은), 펼쳐지며 속이 녹아 빠지고 은 테두리만 남아 화면 끝으로
-      const fill = 1 - sg(t, .06, .3), out = [];
-      if (t > .005) out.push(RING(cxm, cym, hw, hh, Math.max(0, rad - th), th, th, 0));
-      if (fill > 0 && t > .005) out.push(BOX(cxm, cym, hw * (.4 + .6 * fill), hh * (.4 + .6 * fill), rad * fill, 0, 7 * fill + .3, 0, 10));
-      return { parts: out, rip: t > 0 && t < .6 ? [C.cx, C.cy, t * .8, 1.6] : null }; } },
-    wave: { fwd: 600, back: 450, build(t, rc, host) {
-      const W = rc.width, H = rc.height, y = H + 16 - t * (H + 56), amp = 13 * Math.sin(Math.PI * t) + 2, ph = t * 9;
+    melt: { fwd: 1000, back: 750, steps: [[0, '처음'], [.15, '녹기 — 카드 테두리부터 은이 차오름'], [.3, '녹기 끝 — 카드가 은 방석'], [.5, '퍼짐 — 가운데가 녹아 뚫리며 커짐'], [.72, '퍼짐 끝 — 은 테 안에 다음 화면'], [.86, '드러남 — 테가 가장자리 밖으로'], [1, '끝']],
+      build(t, rc, host) {
+      const W = rc.width, H = rc.height, C = rel(host.querySelector('.trA [data-a=card]'), rc);
+      const m = EMD(sg(t, 0, .3)), e = SP(sg(t, .26, .74)), hol = EMD(sg(t, .3, .72)), rv = EMD(sg(t, .68, 1));
+      const pad = 12 + 26 * rv;   // 드러남: 테가 화면 밖으로 밀려남
+      const droop = C.h * .06 * Math.sin(Math.PI * m) * (1 - e);   // 녹을 때 아래로 살짝 처짐
+      const x0 = mix(C.x, -pad, e), y0 = mix(C.y, -pad, e), x1 = mix(C.x + C.w, W + pad, e), y1 = mix(C.y + C.h + droop, H + pad, e), rad = mix(14, 34, e);
+      const hw0 = (x1 - x0) / 2, hh0 = (y1 - y0) / 2, full = Math.max(2, Math.min(hw0, hh0) - 1);
+      // 테 두께: 녹기 = 테두리에서 안으로 차오름(2 → 가득), 퍼짐 = 가운데가 뚫려 가늘어짐(가득 → 7), 드러남 = 7 → 0
+      const th = t <= .005 ? 0 : Math.max(0, mix(mix(2, full, m), 7, hol) * (1 - rv));
+      const B = host.querySelector('.trB');
+      const ins = th + 1;
+      B.style.clipPath = hol <= 0 ? 'inset(50% 50% 50% 50%)' : `inset(${(y0 + ins).toFixed(1)}px ${(W - x1 + ins).toFixed(1)}px ${(H - y1 + ins).toFixed(1)}px ${(x0 + ins).toFixed(1)}px round ${Math.max(0, rad - ins).toFixed(1)}px)`;
+      B.style.opacity = hol > 0 ? '1' : '0';
+      host.querySelector('[data-a=card]').style.visibility = m > .45 ? 'hidden' : '';
+      const out = [];
+      if (th > .3) { const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2; out.push(RING(cxm, cym, hw0 - th, hh0 - th, Math.max(0, rad - th), th, Math.max(2, th * .85), 0)); }
+      return { parts: out, rip: t > 0 && t < .5 ? [C.cx, C.cy, t * .9, 1.3] : null }; } },
+    wave: { fwd: 820, back: 600, steps: [[0, '처음'], [.15, '경계가 아래에서 물결치며 올라옴'], [.5, '반쯤 — 경계 아래가 다음 장'], [.9, '경계가 위로 빠지며 방울이 떨어짐'], [1, '끝']],
+      build(t, rc, host) {
+      const W = rc.width, H = rc.height, y = H + 16 - SP(t) * (H + 56), amp = 13 * Math.sin(Math.PI * t) + 2, ph = t * 9;
       clipBelow(host.querySelector('.trB'), y, W, H, amp, .022, ph);
       const out = [BAND(y - 4.5, y + 4.5, amp, .022, ph, 4.5)];
       for (let i = 0; i < 4; i++) { const x = W * (.14 + .24 * i), d = (t * 3 + hs(i)) % 1; out.push(CIR(x, y + wave(x, amp, .022, ph) + 8 + 34 * d, 3.4 * (1 - d) * Math.sin(Math.PI * t), 7)); }
       return { parts: out }; } },
   };
-  // 참고 A — 검은 태양: 가운데서 둥근 문이 열리며 은 고리 둘레로 가는 은 바늘이 방사
-  TR.sun = { fwd: 700, back: 500, build(t, rc, host) {
-    const W = rc.width, H = rc.height, cx = W / 2, cy = H * .46, R = Math.hypot(W, H) * .62 * t, a = Math.sin(Math.PI * Math.min(1, t * 1.15));
-    host.querySelector('.trB').style.clipPath = `circle(${Math.max(0, R - 1).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+  // 참고 A — 검은 태양: 가운데 작은 문이 맺히고(바늘이 자람) → 열리며 커짐 → 바늘이 사라짐
+  TR.sun = { fwd: 900, back: 650, steps: [[0, '처음'], [.12, '문이 맺힘 — 은 고리 + 바늘'], [.24, '열리기 시작'], [.6, '열리는 중'], [.9, '바늘이 사라짐'], [1, '끝']],
+    build(t, rc, host) {
+    const W = rc.width, H = rc.height, cx = W / 2, cy = H * .46, f = EMD(sg(t, 0, .24)), o = SP(sg(t, .2, 1)), R = 6 + 16 * f + (Math.hypot(W, H) * .62 - 22) * o;
+    const a = Math.min(f, 1 - sg(t, .78, 1));
+    host.querySelector('.trB').style.clipPath = `circle(${Math.max(0, (R - 2) * o).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
     if (a < .01 || t <= 0) return { parts: [] };
     return { parts: [RING(cx, cy, R, R, R, 1.6 * a + .2, 2, 0), RAYS(cx, cy, R + 6, 34 * a + 6, 72, .7 * a + .15, t * .6, 1)] }; } };
+  // 6판 — 「누른 카드가 녹아 펼쳐짐」 길이 셋
+  TR.melt8 = Object.assign({}, TR.melt, { fwd: 800, back: 600 }); TR.melt10 = TR.melt; TR.melt12 = Object.assign({}, TR.melt, { fwd: 1200, back: 900 });
+  // 6판 — 은빛 액체 소용돌이: 감김(팔이 돌며 굵어져 화면을 덮음) → 덮인 순간 다음 화면으로 바뀜 → 풀림(같은 방향으로 돌며 가늘어짐)
+  const swirl = (o) => ({ fwd: o.dur, back: Math.round(o.dur * .75),
+    steps: [[0, '처음'], [.2, '감김 — 팔 다섯이 ' + (o.tap ? '누른 자리' : '가운데') + '에서 돌며 자람'], [.42, o.full ? '거의 덮음' : '둘레가 가장 두꺼움'], [.5, o.full ? '덮인 순간 — 아래 화면이 바뀜' : '가운데 글이 반쯤 바뀜(교차 페이드)'], [.7, '풀림 — 팔이 가늘어짐'], [1, '끝']],
+    build(t, rc, host) {
+      const W = rc.width, H = rc.height, C = o.tap ? rel(host.querySelector('.trA [data-a=card]'), rc) : null;
+      const cx = C ? C.cx : W / 2, cy = C ? C.cy : H * .47, Rm = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 40;
+      const wi = sg(t, 0, .5), un = sg(t, .5, 1), spin = -(o.full ? 2.4 : 1.6) * Math.PI * SP(t);
+      const B = host.querySelector('.trB');
+      let cover, R, hole = 0;
+      if (o.full) {
+        cover = t < .5 ? mix(.08, 1.18, SP(wi)) : mix(1.18, 0, SP(un));
+        R = t < .5 ? mix(30, Rm, EMD(wi)) : Rm;
+        B.style.clipPath = 'none'; B.style.opacity = t >= .5 ? '1' : '0';
+      } else {   // 가장자리만: 화면 둘레로만 팔이 돌고, 가운데는 교차 페이드
+        cover = .45 + .4 * Math.sin(Math.PI * t); R = Rm; hole = mix(Rm * .98, Math.min(W, H) * .62, Math.sin(Math.PI * t));
+        B.style.clipPath = 'none'; B.style.opacity = SP(sg(t, .3, .7)).toFixed(3);
+      }
+      const on = o.full ? (t > .004 && cover > .02) : Math.sin(Math.PI * t) > .02;
+      return { parts: on ? [SWL(cx, cy, R, cover, mix(1.6, 2.6, Math.sin(Math.PI * t)), spin, hole, 36)] : [], rip: C && t < .3 ? [cx, cy, t * .9, 1.4] : null };
+    } });
+  TR.swA = swirl({ tap: true, full: true, dur: 1100 }); TR.swB = swirl({ tap: false, full: true, dur: 1100 }); TR.swC = swirl({ tap: false, full: false, dur: 900 });
   const clipBelow = (el, y, W, H, amp, fr, ph) => {
     if (y >= H + 30) { el.style.clipPath = 'inset(100% 0 0 0)'; return; } if (y <= -60) { el.style.clipPath = 'none'; return; }
     const pts = []; for (let i = 0; i <= 24; i++) { const x = W * i / 24; pts.push(`${x.toFixed(1)}px ${(y + wave(x, amp, fr, ph)).toFixed(1)}px`); }
@@ -664,14 +728,19 @@ const LQ2 = (() => {
   const trViews = [];
   document.querySelectorAll('.lqt canvas.lqo').forEach((el) => {
     const host = el.closest('.lqt'), id = host.dataset.tr, X = TR[id];
-    trViews.push(add(el, { host, id, build(now, rc, v) { const a = v.an.m; const t = v.freeze != null ? v.freeze : a ? (a.rev ? 1 - EMD(cl((now - a.t0) / a.dur)) : EMD(cl((now - a.t0) / a.dur))) : 0; v.t = t; return Object.assign({ t: 3 + t }, X.build(t, rc, host)); } }));
+    trViews.push(add(el, { host, id, build(now, rc, v) { const a = v.an.m; const t = v.freeze != null ? v.freeze : a ? (a.rev ? 1 - cl((now - a.t0) / a.dur) : cl((now - a.t0) / a.dur)) : 0; v.t = t; return Object.assign({ t: 3 + t }, X.build(t, rc, host)); } }));
   });
   const playTr = (id, back) => trViews.filter((v) => v.id === id).forEach((v) => {
-    const X = TR[id]; const at = v.t || 0;
+    const X = TR[id]; v.freeze = null; v.stepI = 0; const lab = document.querySelector(`[data-trlab="${id}"]`); if (lab) lab.textContent = '';
+    const at = v.t || 0;
     if (back && at < .5) return; if (!back && at > .5) { v.an = {}; v.t = 0; }
     if (rmOn()) { const B = v.host.querySelector('.trB'); fade(v.host, () => { v.an.m = { t0: -1e9, dur: 1, rev: !!back }; v.dirty = true; kick(); }); return; }
     play(v, 'm', back ? X.back : X.fwd, { rev: !!back });
   });
+  // 6판 「한 단계씩」: 누를 때마다 다음 단계 자리에서 멈춤(라이트 · 다크 함께)
+  const stepTr = (id) => { const X = TR[id], st = X.steps || [[0, ''], [.5, ''], [1, '']]; let lab = '';
+    trViews.filter((v) => v.id === id).forEach((v) => { v.an = {}; v.stepI = ((v.stepI ?? 0) + 1) % st.length; v.freeze = st[v.stepI][0]; v.dirty = true; lab = `${v.stepI}/${st.length - 1} · ${Math.round(st[v.stepI][0] * X.fwd)}ms · ${st[v.stepI][1]}`; });
+    const el = document.querySelector(`[data-trlab="${id}"]`); if (el) el.textContent = lab; kick(); };
 
   // ═════ 5. 참고 그림 A · B에서 (사용자 제공, © Elementa) — 기법 · 분위기만 ═════
   const ribEl = document.querySelector('#lqRib canvas');
@@ -710,33 +779,89 @@ const LQ2 = (() => {
   const TOPL = (f) => { const r = Math.sqrt(f); return [[0, 8 + 26 * r, 22 * r], [0, 6 + 6 * r, 7 * r], [-14 * r, 22 + 30 * r, 15 * r], [14 * r, 22 + 30 * r, 15 * r]]; };
   const POOL = (g) => { const r = Math.sqrt(g); return [[0, -86 + 16 * r, 16 * r], [0, -86 + 24 * r, 9 * r], [-22 * r, -86 + 12 * r, 12 * r], [22 * r, -86 + 12 * r, 12 * r]]; };
   // 모래시계 장면(큰 무대 · 작은 칸이 같이 씀). 속 수은이 광원(참고 B): 빛줄기 · 블룸 · 렌즈 줄기, 둘레에 매달린 실 · 단서 조각
+  // 6판 — 기울기(자이로 · 끌기): 중력 각 grav(화면 아래 기준, 오른쪽 +), 앞뒤 pitch. 스프링(강성 60 · 감쇠비 0.7)으로 따라감, 동작 줄이기면 0
+  const TILT = { tg: { g: 0, p: 0 }, g: 0, p: 0, vg: 0, vp: 0, last: 0, src: '', drag: null };
+  const GMAX = .61, PMAX = .15;   // 중력 ±35° · 앞뒤 ±8.6°
+  const tiltStep = (now) => {
+    const dt = Math.min(.05, TILT.last ? (now - TILT.last) / 1000 : 0); TILT.last = now; if (!dt) return;
+    const k = 60, c = 2 * .7 * Math.sqrt(k);
+    for (const a of ['g', 'p']) { const tg = rmOn() ? 0 : TILT.tg[a]; const va = 'v' + a; TILT[va] += (k * (tg - TILT[a]) - c * TILT[va]) * dt; TILT[a] += TILT[va] * dt; }
+    if (rmOn()) { TILT.g = TILT.p = TILT.vg = TILT.vp = 0; }
+  };
   const hgBuild = (now, rc, v, hud) => {
       const W = rc.width, H = rc.height, cx = W / 2, cy = H * .47, Hh = Math.min(H * .34, W * .3), s = Hh / 100, FLOW = 5200 * slowK(), FLIP = 1000 * slowK();
       const ph = rmOn() ? FLOW * .55 : (now - v.t0) % (FLOW + FLIP), tt = rmOn() ? 3 : now / 1000;
       let L, th = 0, f = 1, flow = false;
-      if (ph < FLOW) { f = 1 - ph / FLOW; flow = f > .01 && f < .99; const T = TOPL(f), B = POOL(1 - f); L = T.map((c, i) => [c, B[i]]).flat(); }
+      if (v.tilt) tiltStep(now);
+      const grav = v.tilt ? TILT.g : 0, roll = grav * .5, al = grav - roll;   // 유리는 중력의 반만 기울고(매달린 그릇), 속 액체는 남은 각만큼 낮은 쪽으로 쏠림
+      const lean = (c, k) => [c[0] + Math.sin(al) * k * Math.sqrt(Math.max(c[2], 0) + 1), c[1], c[2]];
+      if (ph < FLOW) { f = 1 - ph / FLOW; flow = f > .01 && f < .99; const T = TOPL(f).map((c) => lean(c, 2.2)), B = POOL(1 - f).map((c) => lean(c, 5)); L = T.map((c, i) => [c, B[i]]).flat(); }
       else { const q = EMD((ph - FLOW) / FLIP); th = Math.PI * q; const B = POOL(1), T = TOPL(1); L = B.map((c, i) => [c[0] * (1 - q) - T[i][0] * q, c[1] * (1 - q) - T[i][1] * q, mix(c[2], T[i][2], q)]); }
-      const X = (x, y) => [cx + s * (x * Math.cos(th) - y * Math.sin(th)), cy - s * (x * Math.sin(th) + y * Math.cos(th))];
+      const thR = th + roll;   // 매달린 그릇처럼 아래가 중력 쪽(오른쪽이면 아래가 오른쪽)으로
+      const X = (x, y) => [cx + s * (x * Math.cos(thR) - y * Math.sin(thR)), cy - s * (x * Math.sin(thR) + y * Math.cos(thR))];
       const parts = L.map(([x, y, r]) => { const [a, b] = X(x, y); return CIR(a, b, r * s, 10 * s); });
-      if (flow) { const top = -86 + 32 * Math.sqrt(1 - f), [a1, b1] = X(0, 5), [a2, b2] = X(0, top); parts.push(SEG(a1, b1, a2, b2, 1.4 * s, 1.4 * s, 1.4 * s, 4 * s));
-        for (let i = 0; i < 2; i++) { const d = (tt * 1.6 + i * .5) % 1, [a, b] = X(0, mix(4, top, d)); parts.push(CIR(a, b, 2.6 * s, 4 * s)); } }
+      if (flow) { const top = -86 + 32 * Math.sqrt(1 - f), [a1, b1] = X(0, 5), len = (5 - top) * s, a2 = a1 + Math.sin(grav) * len, b2 = b1 + Math.cos(grav) * len;   // 줄기는 화면의 중력 방향으로 떨어짐
+        parts.push(SEG(a1, b1, a2, b2, 1.4 * s, 1.4 * s, 1.4 * s, 4 * s));
+        for (let i = 0; i < 2; i++) { const d = (tt * 1.6 + i * .5) % 1; parts.push(CIR(mix(a1, a2, d), mix(b1, b2, d), 2.6 * s, 4 * s)); } }
       // 매달린 실 넷 + 끝의 단서 조각(종이 쪽 둘 · 수정 둘) — 3D 은 철사, 속 빛을 받아 반짝임
       const HANG = [[-.4, .52, -.5, 0], [-.27, .3, .35, 1], [.29, .42, -.3, 1], [.41, .24, .45, 0]];
       HANG.forEach(([ox, ey, oz, kind], i) => {
-        const sw = rmOn() ? 0 : Math.sin(tt * .6 + i * 1.9) * 3 * s, x = cx + ox * W, y1 = H * ey, z = oz * Hh;
-        parts.push(RIB([x, -6, z], [x + sw, y1, z], 0, 0, .7, .7, 0));
-        if (kind === 0) { const r = (rmOn() ? .4 : tt * .5) + i; parts.push(RIB([x + sw, y1, z], [x + sw, y1 + 16 * s, z], r, r + .2, 7 * s, .8, 0)); }
-        else parts.push(SPH(x + sw, y1 + 4 * s, z, 3.6 * s, 0));
+        const sw = rmOn() ? 0 : Math.sin(tt * .6 + i * 1.9) * 3 * s, x = cx + ox * W, Lh = H * ey + 6, z = oz * Hh;
+        const ex = x + sw + Math.sin(grav) * Lh, y1 = -6 + Math.cos(grav) * Lh, gx = Math.sin(grav), gy = Math.cos(grav);   // 실은 중력 방향으로 늘어짐
+        parts.push(RIB([x, -6, z], [ex, y1, z], 0, 0, .7, .7, 0));
+        if (kind === 0) { const r = (rmOn() ? .4 : tt * .5) + i; parts.push(RIB([ex, y1, z], [ex + gx * 16 * s, y1 + gy * 16 * s, z], r, r + .2, 7 * s, .8, 0)); }
+        else parts.push(SPH(ex + gx * 4 * s, y1 + gy * 4 * s, z, 3.6 * s, 0));
       });
       if (hud) { const rd = document.getElementById('lqHgS'); if (rd) rd.textContent = (th > 0 ? 'FLIP ' + (th / Math.PI).toFixed(2) : 'FLOW ' + (1 - f).toFixed(2)) + ' · IOR 1.47/1.50/1.535'; }
+      if (v.tilt) { const rd = v.onEl.querySelector('.tiltS'); if (rd) rd.textContent = `TILT ${(grav * 57.3).toFixed(1)}° · GLASS ${(roll * 57.3).toFixed(1)}° · ${TILT.src || 'IDLE'}`; }
       const ta = X(0, 30), tb = X(0, -76);
-      return { parts: parts.slice(0, 22), t: tt, cam: [.3 * Math.sin(tt * .27) + .08, .06 * Math.sin(tt * .2) + .03], zb: Hh * 1.45, back: 1,
-        glass: [1, th, Hh, cy - H / 2], orbit: [1, .42, Hh * 1.32, tt * 1.4], dust: [1, 0, Hh * 1.3, 0], ir: .7,
-        light: [1, 1, 1, 0], la: [ta[0], ta[1], th > 0 ? 1 : f, 0], lb: [tb[0], tb[1], th > 0 ? 1 : 1 - f, 0] };
+      return { parts: parts.slice(0, 22), t: tt, cam: [.3 * Math.sin(tt * .27) + .08, .06 * Math.sin(tt * .2) + .03 + (v.tilt ? TILT.p : 0)], zb: Hh * 1.45, back: 1,
+        glass: [1, thR, Hh, cy - H / 2], orbit: [1, .42, Hh * 1.32, tt * 1.4], dust: [1, 0, Hh * 1.3, 0], ir: .7,
+        light: [1, 1, 1, grav], la: [ta[0], ta[1], th > 0 ? 1 : f, 0], lb: [tb[0], tb[1], th > 0 ? 1 : 1 - f, 0] };
   };
   const hg = hgEl ? add(hgEl, { kind: 'lq3', stage: true, live: true, bud: 3.6e5, onEl: hgEl.parentElement, t0: performance.now(), build: (now, rc, v) => hgBuild(now, rc, v, true) }) : null;
   const hgmEl = document.querySelector('#lqHgM canvas');
   const hgm = hgmEl ? add(hgmEl, { kind: 'lq3', stage: true, live: true, bud: 1.2e5, onEl: hgmEl.parentElement, t0: performance.now() - 1800, build: (now, rc, v) => hgBuild(now, rc, v, false) }) : null;
+  // ═════ 6판 — 반영안 절의 무대: 모래시계(기울기) · 금 리본 · 펼친 화면 폭 무대 ═════
+  document.querySelectorAll('.st6 canvas').forEach((el) => {
+    const host = el.parentElement, kind6 = host.dataset.st6;
+    if (kind6 === 'hg') add(el, { kind: 'lq3', stage: true, live: true, bud: +(host.dataset.bud || 3.6e5), onEl: host, t0: performance.now() - 2400, tilt: true, build: (now, rc, v) => hgBuild(now, rc, v, false) });
+    if (kind6 === 'rib' && rib) add(el, { kind: 'lq3', stage: true, live: true, bud: +(host.dataset.bud || 3e5), gold: 1, onEl: host, build: (now, rc, v) => rib.build(now, rc, v) });
+    // 끌어서 기울이기(센서가 없거나 꺼져 있을 때) — 놓으면 스프링으로 돌아옴
+    if (kind6 === 'hg') {
+      host.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; TILT.drag = { x: e.clientX, y: e.clientY, w: host.clientWidth, h: host.clientHeight }; host.setPointerCapture?.(e.pointerId); if (TILT.src !== '센서') TILT.src = '끌기'; });
+      host.addEventListener('pointermove', (e) => { const d = TILT.drag; if (!d) return; TILT.tg.g = cl((e.clientX - d.x) / d.w * 2.2, -GMAX, GMAX); TILT.tg.p = cl((e.clientY - d.y) / d.h * .6, -PMAX, PMAX); });
+      const up = () => { if (!TILT.drag) return; TILT.drag = null; if (TILT.src !== '센서') { TILT.tg.g = 0; TILT.tg.p = 0; } };
+      host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    }
+  });
+  // 기울기 센서 켜기 — iOS Safari는 사용자가 누를 때 권한을 물어야 함(requestPermission). 2초 안에 값이 안 오면 끌기만
+  const onOri = (e) => { if (e.gamma == null) return; TILT.src = '센서'; TILT.tg.g = cl(e.gamma / 57.3, -GMAX, GMAX); TILT.tg.p = cl(((e.beta ?? 45) - 45) / 57.3 * .3, -PMAX, PMAX);
+    const st = document.getElementById('tiltSt'); if (st) st.textContent = `센서 켜짐 · 좌우 ${e.gamma.toFixed(0)}° · 앞뒤 ${(e.beta ?? 0).toFixed(0)}°`; };
+  const tiltOn = async (b) => {
+    const st = document.getElementById('tiltSt'); const say = (t) => { if (st) st.textContent = t; };
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') { say('권한을 받지 못했어요 — 끌어서 기울여 보세요'); return; } }
+      if (typeof DeviceOrientationEvent === 'undefined') { say('이 브라우저엔 기울기 센서가 없어요 — 끌어서 기울여 보세요'); return; }
+      window.addEventListener('deviceorientation', onOri); say('센서 기다리는 중…'); b.setAttribute('aria-pressed', 'true');
+      setTimeout(() => { if (TILT.src !== '센서') say('센서 값이 오지 않아요(데스크톱 · 권한 없는 화면) — 끌어서 기울여 보세요'); }, 2000);
+    } catch (err) { say('센서를 켜지 못했어요 — 끌어서 기울여 보세요'); }
+  };
+  // 품질 단계 바꾸기 — 6판 무대 · 4판 무대(금 리본 · 모래시계) · 밀랍 봉인이 함께 바뀜
+  const setQ = (q) => { document.body.dataset.q = q; document.querySelectorAll('[data-lq2^="q:"]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.lq2 === 'q:' + q ? 'true' : 'false'));
+    redraw(); window.SEALQ?.redraw(); };
+  // 품질 단계마다 한 프레임 비용 — 무대를 그 단계로 21번 그리고(GPU 동기화까지) 가운데값
+  const cost6 = (btn) => {
+    const keep = document.body.dataset.q, out = {}; const pick = { hg: views.find((v) => v.tilt), rib: views.find((v) => v.onEl?.dataset?.st6 === 'rib'), wide: views.find((v) => v.onEl?.dataset?.st6 === 'hg' && v.onEl.classList.contains('wide6')) };
+    for (const q of ['hi', 'mid', 'lo']) { document.body.dataset.q = q; out[q] = {};
+      for (const k in pick) { const v = pick[k]; if (!v) continue; const now = performance.now(); render(v, now); GLX.sync(); const ts = [];
+        for (let i = 0; i < 21; i++) { const t0 = performance.now(); render(v, now + i * 16); GLX.sync(); ts.push(performance.now() - t0); }
+        ts.sort((x, y) => x - y); out[q][k] = { ms: ts[10], px: v.el.width * v.el.height }; }   // 21번 그린 값의 가운데값
+      const sq = window.SEALQ?.cost(q, 21); if (sq) out[q].seal = { ms: sq.ms, px: sq.w * sq.h }; }
+    if (keep) document.body.dataset.q = keep; else delete document.body.dataset.q; redraw(); window.SEALQ?.redraw();
+    document.querySelectorAll('[data-c6]').forEach((el) => { const [q, k] = el.dataset.c6.split(':'); const r = out[q]?.[k]; if (r) el.textContent = `${r.ms.toFixed(1)} ms · ${(r.px / 1e4).toFixed(0)}만 px`; });
+    if (btn) btn.textContent = '다시 재기(이 기기)'; window.__cost6 = out; return out;
+  };
   const ribGold = (b) => { if (!rib) return; rib.gold = rib.gold ? 0 : 1; b.setAttribute('aria-pressed', rib.gold ? 'true' : 'false'); b.textContent = rib.gold ? '금 → 은' : '은 → 금'; rib.dirty = true; kick(); };
 
   // ═════ 단추 ═════
@@ -750,7 +875,13 @@ const LQ2 = (() => {
     if (k === 'demo') demo(a);
     if (k === 'rib' && rib) { if (a === 'gold') ribGold(b); else if (!rmOn()) play(rib, 'm', 1800); }
     if (k === 'hg' && hg && !rmOn()) { hg.t0 = performance.now() - 5200 * slowK(); kick(); }
-    if (k === 'slow') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (k === 'slow') { const on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('[data-lq2="slow:1"]').forEach((x) => x.setAttribute('aria-pressed', on ? 'true' : 'false')); }
+    if (k === 'step') stepTr(a);
+    if (k === 'mo6') playMo(a, '6');
+    if (k === 'mo6c') a.split(',').forEach((id) => playMo(id, '6c'));
+    if (k === 'q') setQ(a);
+    if (k === 'tilt') tiltOn(b);
+    if (k === 'cost6') cost6(b);
     if (k === 'cost') cost(b);
   });
   // 비용 재기 — 이 기기에서 한 프레임(그리기 + 읽어 들이기) 평균
@@ -799,9 +930,9 @@ ITEMS = [
     ("순간", "기밀 서고 열기", "잠금을 풀었을 때", "1100ms", "강조 감속", "mo", "열쇠 구멍 봉인 모양을 반쪽씩 잘라 밀고, 가운데 수은 줄 셋이 늘어나다 끊김", "밀랍 봉인 풀기 또는 페이드"),
     ("순간", "삭제 — 흩어져 증발", "목록에서 지울 때(드물게)", "800ms", "강조 감속", "mo", "줄 → 은 상자 → 방울 10개가 위로 흩어지며 작아짐", "줄 접힘 200ms"),
     ("순간", "스플래시", "앱 첫 실행", "1600ms + 서재로 교차 페이드", "강조 감속", "mo", "물방울 → 「C」 → Civilight 글자(아틀라스)", "끝 프레임 정지 그림"),
-    ("전환", "수은 막이 쓸고 지나감", "같은 높이 화면끼리(서재 → 조사 수첩)", "앞 500ms · 뒤 400ms", "강조", "tr", "물결 띠 + 매달린 방울, 다음 화면은 같은 물결로 잘라 보임(clipPath)", "공유 축 전환(M3)"),
-    ("전환", "누른 카드가 녹아 펼쳐짐", "카드 → 상세(서재 → 개요)", "앞 500ms · 뒤 400ms (container transform 기본값)", "강조", "tr", "둥근 상자가 화면 크기로, 은 테 6px 안쪽에 다음 화면", "Material container transform"),
-    ("전환", "장 넘기기 — 액체 경계가 물결치며 올라감", "원고에서 다음 장으로", "앞 600ms · 뒤 450ms", "강조", "tr", "얇은 물결 띠 + 떨어지는 방울, 경계 아래가 다음 장", "공유 축 Y"),
+    ("전환", "수은 막이 쓸고 지나감", "같은 높이 화면끼리(서재 → 조사 수첩)", "앞 760ms · 뒤 570ms(6판, 5판 500 · 400)", "가운데가 보이는 표준 곡선", "tr", "물결 띠 + 매달린 방울, 다음 화면은 같은 물결로 잘라 보임(clipPath)", "공유 축 전환(M3)"),
+    ("전환", "누른 카드가 녹아 펼쳐짐", "카드 → 상세(서재 → 개요)", "앞 1000ms · 뒤 750ms(6판 — 녹기 → 퍼짐 → 드러남, 5판 500 · 400)", "단계마다 강조 감속", "tr", "둥근 상자가 화면 크기로, 은 테 6px 안쪽에 다음 화면", "Material container transform"),
+    ("전환", "장 넘기기 — 액체 경계가 물결치며 올라감", "원고에서 다음 장으로", "앞 820ms · 뒤 600ms(6판, 5판 600 · 450)", "가운데가 보이는 표준 곡선", "tr", "얇은 물결 띠 + 떨어지는 방울, 경계 아래가 다음 장", "공유 축 Y"),
     ("참고 A", "금 액체 리본 — 녹은 금 띠가 비틀리며 휘감음", "스플래시 · 사건 해결 그림 · 표지(한 번)", "감기 1800ms · 머무는 동안 천천히 흐름", "강조 감속", "rib",
      "3D 띠 조각 46개(평행 이동 틀 + 축 둘레 비틀림, 끝을 평평하게 잘라 이음)를 레이마칭. 금 반사율 F0(1.00, .77, .33) + 따뜻한 소프트박스 · 호박색 테두리 빛", "금빛 정지 그림(사전 렌더 WebP)"),
     ("참고 B", "유리 속 액체 — 속에서 빛이 쏟아지는 수정 모래시계 + 빛 고리 · 금 먼지 · 매달린 실", "기다림 · 불러오기 · 마감 시간", "흐름 5.2초 + 뒤집기 1000ms 반복 · 고리 한 바퀴 4.5초 · 빛줄기는 늘 천천히 흔들림(동작 줄이기면 멈춤)", "뒤집기 강조 감속",
@@ -810,7 +941,7 @@ ITEMS = [
      "실 = 둥근 은 철사(선분 부풀림) + 매듭 구슬, 카드는 Compose graphicsLayer(translation · rotationZ)", "카드가 위치만 내려옴 300ms"),
     ("참고 B", "사건 해결 — 금 방울 둘이 합쳐지고 빛 고리 · 금 먼지", "사건 해결(마지막 빈 자리를 채움)", "1600ms", "강조 감속", "mo",
      "금 반사율 + 기운 타원 철사(앞 반만 물체 위로) + 환경을 비추는 금 구슬 22개", "선 그리기 + 「사건 해결」"),
-    ("참고 A", "검은 태양 — 둥근 문이 열리고 가는 바늘이 방사", "장 넘기기 · 기밀 서고 열기", "앞 700ms · 뒤 500ms", "강조", "tr",
+    ("참고 A", "검은 태양 — 둥근 문이 열리고 가는 바늘이 방사", "장 넘기기 · 기밀 서고 열기", "앞 900ms · 뒤 650ms(6판, 5판 700 · 500)", "강조", "tr",
      "원 clipPath + 은 고리 + 은 바늘 72개(극좌표 반복 거리 함수 하나)", "원형 드러냄(circular reveal) 300ms"),
 ]
 

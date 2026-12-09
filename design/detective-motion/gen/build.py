@@ -16,6 +16,7 @@ import gl as glx  # noqa: E402
 import liquid  # noqa: E402
 import credits  # noqa: E402
 import material  # noqa: E402
+import apply6  # noqa: E402
 import html as _html  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "index.html"
@@ -554,7 +555,7 @@ def focus_section():
 {focus.spec_html()}
 <p class="note" style="margin-top:8px">흐림 16dp는 AOSP 창 블러 지침의 「피사계 심도 ≈ 20px」보다 조금 약하게(종이가 비쳐 보이는 정도). 시안 폰은 380dp를 300px로 줄여 그려 실제 흐림은 {focus.BLUR_DP * focus.DP:.1f}px입니다. Compose <code>Modifier.blur</code>는 Android 12(API 31) 미만에서 무시되고, 창 블러는 배터리 절약 · 일부 영상 재생 중에 꺼집니다 → 위 「API 31 미만 · 배터리 절약」 단추로 대체(흐림 없이 스크림 40%)를 볼 수 있습니다. 동작 줄이기면 흐림은 바로 끝 값, 면은 150ms 페이드만.</p>
 <h3 class="serif" style="font-size:20px;margin:26px 0 8px">(나) 서리유리 대비 — WCAG 1.4.3</h3>
-<p class="note">반투명 면의 글자 대비는 뒤에 무엇이 오느냐에 따라 바뀝니다. 서리유리 면 = 종이 {round(focus.GLASS_A * 100)}% + 뒤 화면. 블러가 뒤를 고르게 펴도 넓은 면(+ 단추 · 이어 쓰기 단추 · 반대 색 띠)이 바로 뒤에 오면 그 색이 그대로 비칩니다. 아래는 토큰 색을 합성해 계산한 값(본문 기준 4.5:1, ✕ = 미달).</p>
+<p class="note"><b>6판</b>: 5판 서리유리(종이 58% · 흐림 18px)는 너무 비쳐 종이 {round(focus.GLASS_A * 100)}% · 흐림 {focus.GLASS_B}px · 채도 1.15 · 잡음 2%로 바꿨습니다(비교는 맨 앞 「앱 반영안」 1절). 반투명 면의 글자 대비는 뒤에 무엇이 오느냐에 따라 바뀝니다. 서리유리 면 = 종이 {round(focus.GLASS_A * 100)}% + 뒤 화면(스크림 10%). 블러가 뒤를 고르게 펴도 넓은 면(+ 단추 · 이어 쓰기 단추 · 반대 색 띠)이 바로 뒤에 오면 그 색이 그대로 비칩니다. 아래는 토큰 색을 합성해 계산한 값(본문 기준 4.5:1, ✕ = 미달).</p>
 {focus.contrast_html()}
 <h3 class="serif" style="font-size:20px;margin:26px 0 8px">Compose 구현 메모 (가)</h3>
 <pre class="cm"><code>{_html.escape(focus.COMPOSE)}</code></pre>
@@ -602,15 +603,15 @@ def seal_section():
 
 def page():
     css = (CSS.replace("__L__", vars_css(L)).replace("__D__", vars_css(D))
-           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + material.css(glx.TOK) + credits.CSS
-    nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
+           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + material.css(glx.TOK) + credits.CSS + apply6.CSS
+    nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("apply6", "앱 반영안 6판"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
                                                          ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("liquid2", "액체 은 · 넓힘"), ("seal", "밀랍 봉인"), ("kit", "재질 키트"), ("beyond", "그 밖의 규칙 예외"), ("sources", "출처 · 영감"), ("questions", "질문")))
     tog = ('<button type="button" class="tg" id="tgDark" aria-pressed="false">시안 화면 모두 다크</button>'
            '<button type="button" class="tg" id="tgRm" aria-pressed="false">동작 줄이기 미리보기</button>'
            f'<button type="button" class="tg" id="tgAll">{ic("motion", 14)}모션 모두 재생</button>')
     scr_nav = " · ".join(f'<a href="#s-{sid}">{name}</a>' for sid, name, *_ in SCREENS)
     beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p>{credits.line(t)}</div>' for t, src, why, svg in REF) + "</div>"
-    focus_js = focus.JS
+    focus_js = focus.JS + "\n" + apply6.JS
     gl_js = glx.js() + "\n" + material.js(glx.TOK)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -635,6 +636,7 @@ def page():
 <p class="note">실버 팰리스에서 가장 크게 가져온 것은 반짝이는 은이 아니라 <b>탐정 화면일수록 색을 빼는 태도</b>입니다 — 단서판은 거의 흑백, 사고 공간은 탈색 뒤 보라 한 점. Civilight의 「흑백 먼저, 강조는 작은 표식」과 같은 방향이라 탐정다움을 색이 아니라 선 · 표식 · 순서 · 움직임으로 냅니다.
 태그: <span class="tagin">규칙 안</span> 브리프를 지킴 · <span class="taggen">장르 관습</span> 실버 팰리스가 아니라 탐정물 일반에서 · <span class="rx">(규칙 예외)</span> 브리프 0절을 넘는 안(사용자 허락, 어떤 규칙에 걸리는지 함께 적음).</p>
 {principles()}</section>
+{apply6.section(medal)}
 <section class="blk" id="vocab"><h2 class="sh2">모션 어휘 열둘</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">값은 앱의 <code>CvMotion</code>(표준 · 강조 감속 · 강조 가속, 150 · 300 · 450 · 900ms)만 씁니다. 모두 한 번만 움직이고 반복하지 않으며, 발광은 저장 순간(M7)과 기존 화자 전환 링뿐입니다. 시스템 「애니메이션 삭제」(동작 줄이기)면 각 효과의 대체 동작으로 — 위 「동작 줄이기 미리보기」를 켜고 재생해 보세요.</p>
 {motion_table()}</section>

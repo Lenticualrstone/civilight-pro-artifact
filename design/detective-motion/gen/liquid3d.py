@@ -18,6 +18,7 @@ COMMON = liquid.LIQ[: liquid.LIQ.index("vec3 scene(vec2 p)")]
 
 LQ3 = COMMON + r"""
 uniform vec4 uCam; uniform vec4 uGl; uniform vec4 uOrb; uniform float uZb;
+uniform vec4 uQl; vec4 Q4;   // 6판 품질: 걸음 수 · 유리 안 굴절 · 바닥 반사 · 먼지 · 반짝임(0이면 높음)
 uniform vec4 uLt; uniform vec4 uLA; uniform vec4 uLB; uniform vec4 uB0; uniform vec4 uB1;   // uB0 · uB1 = 물체를 감싸는 상자(px, w>0이면 씀)
    // 속 광원: x 세기 · y 빛줄기 세기 · z 렌즈 줄기 / 위 · 아래 수은 덩어리 px(x,y) · 무게   // uGold · uDust는 공통 부분에
 vec2 CC; float KK;
@@ -91,7 +92,7 @@ vec2 march(vec3 ro,vec3 rd,float tm){
     r.x=max(r.x,max(max(lo.x,lo.y),lo.z));r.y=min(r.y,min(min(hi.x,hi.y),hi.z));}
   if(r.x>=r.y)return vec2(-1.,0.);
   float t=r.x;
-  for(int i=0;i<100;i++){vec2 h=map3(ro+rd*t);if(h.x<.0007+.0009*t)return vec2(t,h.y);t+=h.x*.72;if(t>r.y)break;}
+  for(int i=0;i<100;i++){if(float(i)>=Q4.x)break;vec2 h=map3(ro+rd*t);if(h.x<.0007+.0009*t)return vec2(t,h.y);t+=h.x*.72;if(t>r.y)break;}
   return vec2(-1.,0.);
 }
 // 스튜디오 환경 — 「액체 은 모핑」(gl.CHROME env)과 같은 구성. 금일 때 위 소프트박스 · 테두리 띠 · 바닥 되비침을 따뜻하게
@@ -144,8 +145,10 @@ vec3 glass(vec3 p,vec3 rd,vec3 n){
   vec3 col=env(reflect(rd,n))*Fr;
   vec3 ri=refract(rd,n,1./1.5);
   vec3 pi=p-n*(1.2/KK);float ti=0.;                     // 맞은 점은 겉면 살짝 밖일 수 있어 안으로 들인 뒤 벽 안을 걷는다
-  for(int i=0;i<40;i++){float g=-gl3(pi+ri*ti);if(g<.0004&&ti>.3/KK)break;ti+=max(g*.9,.3/KK);}
-  vec3 pe=pi+ri*ti,ne=nrmG(pe);
+  vec3 pe,ne;
+  if(Q4.y>.5){for(int i=0;i<40;i++){float g=-gl3(pi+ri*ti);if(g<.0004&&ti>.3/KK)break;ti+=max(g*.9,.3/KK);}
+    pe=pi+ri*ti;ne=nrmG(pe);}
+  else{ti=(uGl.z*.048/KK)/max(dot(ri,-n),.35);pe=pi+ri*ti;ne=-n;}   // 보통 · 낮음: 벽 두께를 식으로(벽 안 걷기 · 법선 생략)
   vec3 ab=exp(-vec3(1.6,.95,.5)*ti*KK*.03);
   vec3 o=refract(ri,-ne,1.5);float tir=dot(o,o)<.5?1.:0.;if(tir>.5)o=reflect(ri,-ne);
   vec3 oR=refract(ri,-ne,1.47),oB=refract(ri,-ne,1.535);
@@ -178,8 +181,9 @@ float angN(float a,float n,float sp){float x=a/TAU*n;float i=floor(x),f=fract(x)
   float h0=h21(vec2(i,3.1)),h1=h21(vec2(mod(i+1.,n),3.1));
   return mix(.5+.5*sin(h0*TAU+uT*sp*(.6+h0)),.5+.5*sin(h1*TAU+uT*sp*(.6+h1)),f);}
 float rays(vec2 d){float r=length(d);if(r<1e-4)return 1.;float a=atan(d.y,d.x);
+  float gb=1.+.45*dot(d/r,vec2(sin(uLt.w),-cos(uLt.w)));   // 6판: 빛줄기가 중력 쪽으로 길어짐
   float s1=pow(angN(a,72.,.9),10.),s2=pow(angN(a+.37,27.,.5),7.),ln=.16+.6*pow(angN(a+1.3,13.,.35),2.);
-  return (s1*.9+s2*.8)*exp(-r/ln)*smoothstep(0.,.03,r)+.05*exp(-r*3.);}
+  return (s1*.9+s2*.8)*exp(-r/(ln*gb))*smoothstep(0.,.03,r)+.05*exp(-r*3.);}
 // 렌즈 줄기(아나모픽 가로 줄) + 네 갈래 · 여덟 갈래 별 글린트
 float strk(vec2 d,float s){d/=s;return exp(-abs(d.y)*140.)*exp(-abs(d.x)*1.6)+.35*exp(-abs(d.y)*40.)*exp(-abs(d.x)*4.);}
 float star(vec2 d,float s){d/=s;float a=exp(-abs(d.x)*160.)*exp(-abs(d.y)*14.)+exp(-abs(d.y)*160.)*exp(-abs(d.x)*14.);
@@ -199,10 +203,10 @@ vec3 orbit(vec3 ro,vec3 rd,float th){
 }
 // 금 먼지: 28개 작은 금 구슬, 도는 면이 위 소프트박스 · 점광을 받아 반짝임(빛을 받는 입자)
 vec3 dust(vec3 col,vec3 ro,vec3 rd,float th){
-  if(uDust.x<=0.)return col;
+  if(uDust.x<=0.||Q4.w<=0.)return col;
   float sp=uDust.z/KK;vec3 c0=vec3(0.,-uGl.w/KK,0.);
   for(int i=0;i<28;i++){
-    float fi=float(i);vec3 h=vec3(h21(vec2(fi,1.3)),h21(vec2(fi,7.1)),h21(vec2(fi,3.7)));
+    float fi=float(i);if(fi>=28.*Q4.w)break;vec3 h=vec3(h21(vec2(fi,1.3)),h21(vec2(fi,7.1)),h21(vec2(fi,3.7)));
     vec3 P=c0+vec3((h.x-.5)*2.4,(fract(h.y+uT*.018*(.6+h.z))-.5)*1.5,(h.z-.5)*1.4)*sp;
     vec3 op=P-ro;float tp=dot(op,rd);if(tp<0.||(th>0.&&th<tp))continue;
     float dd=length(op-rd*tp)*KK;float sz=.8+1.6*h.x;
@@ -219,6 +223,7 @@ vec3 dust(vec3 col,vec3 ro,vec3 rd,float th){
 float h31(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
 void main(){
   CC=uRes/uScale*.5;
+  Q4=uQl.x<1.?vec4(100.,1.,1.,1.):uQl;
   float nr=min(uRes.x*.62,uRes.y);
   KK=CC.y/(6.2*.5*uRes.y/nr/2.05);
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/nr;
@@ -235,7 +240,7 @@ void main(){
   else if(tp>0.){
     vec3 pf=ro+rd*tp;vec2 q=pf.xz;vec3 fc=bg;
     vec3 r2=reflect(rd,vec3(0.,1.,0.));
-    vec2 h2=march(pf+r2*.01,r2,5.);
+    vec2 h2=Q4.z>.5?march(pf+r2*.01,r2,5.):vec2(-1.,0.);   // 보통 · 낮음: 바닥 되비침 생략
     if(h2.x>0.){vec3 p2=pf+r2*.01+r2*h2.x;vec3 n2=nrm(p2);fc+=(h2.y<.5?liqE(p2,r2,n2):h2.y>1.5?chrome(p2,r2,n2):glass(p2,r2,n2))*.3*exp(-h2.x*.9);}
     else fc+=env(r2)*.035;
     vec2 qq=q*vec2(1.,1.4)-vec2(.12,-.05);
@@ -262,7 +267,7 @@ void main(){
     col+=vec3(.6,.78,1.)*uLt.z*(strk(d,su*1.6)*.55+star(d,su*1.4)*.5)*fl;
     // 각진 판 모서리 글린트: 위 · 아래 육각 판 꼭짓점 12개가 번갈아 반짝
     float H=uGl.z,Pr=H*.55*1.1547,yy=H*.9+H*.045;float c=cos(uGl.y),s0=sin(uGl.y);
-    for(int i=0;i<12;i++){float fi=float(i);float k=mod(fi,6.),sg=fi<6.?1.:-1.;float aa=k*1.0472+uCam.x*.0;
+    for(int i=0;i<12;i++){if(Q4.w<.5)break;float fi=float(i);float k=mod(fi,6.),sg=fi<6.?1.:-1.;float aa=k*1.0472+uCam.x*.0;
       vec3 q=vec3(Pr*cos(aa),sg*yy,Pr*sin(aa));
       vec2 qq=vec2(c*q.x-s0*q.y,s0*q.x+c*q.y);   // GLQ 역회전
       vec3 px=vec3(CC.x+qq.x,CC.y+uGl.w-qq.y,q.z);
