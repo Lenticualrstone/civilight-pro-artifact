@@ -16,7 +16,8 @@ import gl as glx  # noqa: E402
 import liquid  # noqa: E402
 import credits  # noqa: E402
 import material  # noqa: E402
-import apply6  # noqa: E402
+import apply6
+import home  # noqa: E402
 import html as _html  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "index.html"
@@ -273,11 +274,12 @@ __ANIM__
 .scene{background:var(--inv);color:var(--onInv);padding:8px 12px;font:13px/1.55 'Noto Serif KR',serif;margin:0 -14px}
 .sct{display:block;font:600 10px 'Noto Sans KR',sans-serif;color:var(--markB);margin-bottom:1px}
 .noteb{border:1.2px dashed var(--line2);border-radius:14px;padding:6px 10px;font-size:12px;color:var(--ink2)}
+/* 원고 — 확정 시안 2(채팅형 에디터)를 따름: 대사 = 프로필 + 이름 + 맨 텍스트(말풍선 · 테두리 · 바탕 없음) · 폰 폭 300 = 확정 시안의 0.83배 */
 .ln{display:flex;gap:8px;align-items:flex-start}
 .av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink);flex:none}
-.ln>div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:5px 11px 6px;flex:1}
-.who{font-size:11px;color:var(--ink2);font-weight:600;display:block}
-.ln p{margin:0;font-size:12.5px;line-height:1.5}
+.ln>div{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.who{font-size:11px;color:var(--ink);font-weight:700;display:block}
+.ln p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink)}
 .ln.da{flex-direction:column;gap:0}
 .ln.da .who{color:var(--sub);letter-spacing:.02em}
 .ln.da p{font-size:13px}
@@ -287,11 +289,20 @@ __ANIM__
 .rcd{display:flex;gap:6px;align-items:flex-start;position:relative}
 .rn{font-size:10px;color:var(--meta);font-variant-numeric:tabular-nums;width:22px;flex:none;margin-left:-11px;background:var(--bg);text-align:center;margin-top:4px;line-height:14px}
 .rb{flex:1}.rb .scene{margin:0}
-.comp{flex:none;margin-top:auto;padding:6px 10px 18px;border-top:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px}
-.modes{display:flex}
-.cin{display:flex;align-items:center;gap:8px;height:46px;border-radius:999px;background:var(--surf);box-shadow:0 0 0 1px var(--line2);padding:0 6px}
-.cph{flex:1;color:var(--ink2);font-size:12.5px}
-.send{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--onAcc);display:inline-flex;align-items:center;justify-content:center}
+/* 입력바 — 확정 시안 2: 모드 막대(왼쪽에 짧게) 아래에 화자 프로필 버튼 · 입력란 · 보내기가 따로 떨어진 셋. 입력란 모양은 모드를 따름(대사 알약 · 지침 점선 둥근 상자 · 장면 각진 먹 선) */
+.comp{flex:none;margin-top:auto;padding:7px 10px 18px;background:var(--surf);display:flex;flex-direction:column;gap:9px}
+.cmpstrip{display:grid;grid-template-columns:repeat(3,300px);gap:10px}@media (max-width:1000px){.cmpstrip{grid-template-columns:300px}}
+.cmpstrip .comp{margin-top:0}
+.modes{display:flex}.modes .seg{width:152px}.modes .seg span{flex:1;text-align:center;padding:4px 0}
+.cin{display:flex;align-items:center;gap:7px}
+.cbtn{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.cbtn.att{box-shadow:inset 0 0 0 1px var(--line2);background:var(--surf);color:var(--ink)}
+.cfld{flex:1;min-width:0;min-height:36px;display:flex;align-items:center;gap:1px;padding:0 12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);border-radius:18px}
+.cfld.note{box-shadow:none;border:1.25px dashed var(--line2);border-radius:12px}
+.cfld.scn{box-shadow:inset 0 0 0 1.25px var(--ink);border-radius:3px}
+.cfld i{display:inline-block;width:1.5px;height:15px;background:var(--ink)}
+.cph{flex:1;color:var(--ink2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.send{width:36px;height:36px;flex:none;border-radius:50%;background:var(--acc);color:var(--onAcc);display:inline-flex;align-items:center;justify-content:center}
 .wh{display:flex;gap:12px;align-items:center}
 .wh>div,.fh>div{display:flex;flex-direction:column;min-width:0}
 .portrait{display:inline-flex;align-items:center;justify-content:center;background:var(--sc);font:600 22px 'Noto Serif KR',serif;color:var(--ink2);flex:none;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
@@ -510,6 +521,10 @@ def screens_html():
         extra = f'<figure>{phone(rec_fn(), "dk")}<figcaption>{rec} · 다크</figcaption></figure>'
         if sid in WIDE:
             extra += f'<figure>{wide(WIDE[sid](), "lt")}<figcaption>{rec} · 펼친 화면(840dp 기준을 줄여 그림) · 사이드 패널 = 반대 색 띠</figcaption></figure>'
+        if sid == "editor":   # 확정 시안 2 「구성 요소」처럼 입력바 세 모드를 나란히
+            import screens as _sc
+            strip = "".join(f'<div class="ph {th}" style="width:300px;height:auto;border-radius:16px">{_sc.composer(m)}</div>' for th in ("lt", "dk") for m in ("대사", "지침", "장면"))
+            extra += f'<figure><div class="cmpstrip">{strip}</div><figcaption>입력바 세 모드(라이트 · 다크) — 확정 시안 2: 왼쪽 버튼 대사 = 프로필 · 지침 = 첨부 · 장면 = 없음, 입력란 대사 알약 · 지침 점선 둥근 상자 · 장면 각진 먹 선</figcaption></figure>'
         out.append(f'<div class="scr" id="s-{sid}"><div class="scrh"><h3>{name}</h3><small>{lead}</small></div>'
                    f'<div class="vrow">{cols}</div><div class="verdict"><b>추천 {rec}</b><span>{why}</span></div><div class="extra">{extra}</div></div>')
     return "".join(out)
@@ -555,7 +570,7 @@ def focus_section():
 {focus.spec_html()}
 <p class="note" style="margin-top:8px">흐림 16dp는 AOSP 창 블러 지침의 「피사계 심도 ≈ 20px」보다 조금 약하게(종이가 비쳐 보이는 정도). 시안 폰은 380dp를 300px로 줄여 그려 실제 흐림은 {focus.BLUR_DP * focus.DP:.1f}px입니다. Compose <code>Modifier.blur</code>는 Android 12(API 31) 미만에서 무시되고, 창 블러는 배터리 절약 · 일부 영상 재생 중에 꺼집니다 → 위 「API 31 미만 · 배터리 절약」 단추로 대체(흐림 없이 스크림 40%)를 볼 수 있습니다. 동작 줄이기면 흐림은 바로 끝 값, 면은 150ms 페이드만.</p>
 <h3 class="serif" style="font-size:20px;margin:26px 0 8px">(나) 서리유리 대비 — WCAG 1.4.3</h3>
-<p class="note"><b>6판</b>: 5판 서리유리(종이 58% · 흐림 18px)는 너무 비쳐 종이 {round(focus.GLASS_A * 100)}% · 흐림 {focus.GLASS_B}px · 채도 1.15 · 잡음 2%로 바꿨습니다(비교는 맨 앞 「앱 반영안」 1절). 반투명 면의 글자 대비는 뒤에 무엇이 오느냐에 따라 바뀝니다. 서리유리 면 = 종이 {round(focus.GLASS_A * 100)}% + 뒤 화면(스크림 10%). 블러가 뒤를 고르게 펴도 넓은 면(+ 단추 · 이어 쓰기 단추 · 반대 색 띠)이 바로 뒤에 오면 그 색이 그대로 비칩니다. 아래는 토큰 색을 합성해 계산한 값(본문 기준 4.5:1, ✕ = 미달).</p>
+<p class="note"><b>7판</b>: 사용자 — 5판 서리유리(종이 58% · 흐림 18px)는 「너무 안 비치는 게 문제」. 세기 셋(강하게 44% · 10px / 적당히 34% · 6px / 약하게 24% · 4px, 캡슐바)으로 바꾸고, 글자 뒤 종이색 halo와 메타 → 보조색으로 대비를 지킵니다(비교는 맨 앞 「앱 반영안」 1절). 아래 (나) 폰은 처음 값 제안인 적당히(종이 {round(focus.GLASS_A * 100)}% · 흐림 {focus.GLASS_B}px)입니다. 반투명 면의 글자 대비는 뒤에 무엇이 오느냐에 따라 바뀝니다. 블러가 뒤를 고르게 펴도 넓은 면(+ 단추 · 이어 쓰기 단추 · 반대 색 띠)이 바로 뒤에 오면 그 색이 그대로 비칩니다. 아래는 토큰 색을 합성해 계산한 값(본문 기준 4.5:1, ✕ = 미달).</p>
 {focus.contrast_html()}
 <h3 class="serif" style="font-size:20px;margin:26px 0 8px">Compose 구현 메모 (가)</h3>
 <pre class="cm"><code>{_html.escape(focus.COMPOSE)}</code></pre>
@@ -603,15 +618,15 @@ def seal_section():
 
 def page():
     css = (CSS.replace("__L__", vars_css(L)).replace("__D__", vars_css(D))
-           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + material.css(glx.TOK) + credits.CSS + apply6.CSS
-    nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("apply6", "앱 반영안 6판"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
+           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + material.css(glx.TOK) + credits.CSS + apply6.CSS + home.CSS
+    nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("apply6", "앱 반영안 7판"), ("home", "홈 (새)"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
                                                          ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("liquid2", "액체 은 · 넓힘"), ("seal", "밀랍 봉인"), ("kit", "재질 키트"), ("beyond", "그 밖의 규칙 예외"), ("sources", "출처 · 영감"), ("questions", "질문")))
     tog = ('<button type="button" class="tg" id="tgDark" aria-pressed="false">시안 화면 모두 다크</button>'
            '<button type="button" class="tg" id="tgRm" aria-pressed="false">동작 줄이기 미리보기</button>'
            f'<button type="button" class="tg" id="tgAll">{ic("motion", 14)}모션 모두 재생</button>')
     scr_nav = " · ".join(f'<a href="#s-{sid}">{name}</a>' for sid, name, *_ in SCREENS)
     beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p>{credits.line(t)}</div>' for t, src, why, svg in REF) + "</div>"
-    focus_js = focus.JS + "\n" + apply6.JS
+    focus_js = focus.JS + "\n" + apply6.JS + "\n" + home.js()
     gl_js = glx.js() + "\n" + material.js(glx.TOK)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -637,6 +652,7 @@ def page():
 태그: <span class="tagin">규칙 안</span> 브리프를 지킴 · <span class="taggen">장르 관습</span> 실버 팰리스가 아니라 탐정물 일반에서 · <span class="rx">(규칙 예외)</span> 브리프 0절을 넘는 안(사용자 허락, 어떤 규칙에 걸리는지 함께 적음).</p>
 {principles()}</section>
 {apply6.section(medal)}
+{home.section(medal)}
 <section class="blk" id="vocab"><h2 class="sh2">모션 어휘 열둘</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">값은 앱의 <code>CvMotion</code>(표준 · 강조 감속 · 강조 가속, 150 · 300 · 450 · 900ms)만 씁니다. 모두 한 번만 움직이고 반복하지 않으며, 발광은 저장 순간(M7)과 기존 화자 전환 링뿐입니다. 시스템 「애니메이션 삭제」(동작 줄이기)면 각 효과의 대체 동작으로 — 위 「동작 줄이기 미리보기」를 켜고 재생해 보세요.</p>
 {motion_table()}</section>

@@ -12,9 +12,12 @@ from screens import lib_ga, nt_ga, bd_ga, ov_ga
 # 시안 폰은 380dp를 300px로 줄여 그린다 → 1dp = 0.79px
 DP = 300 / 380
 BLUR_DP = 16
-GLASS_A0, GLASS_B0 = 0.58, 18  # 5판 서리유리(너무 비침 — 사용자 2026-12-09)
-GLASS_A, GLASS_B = 0.88, 32    # 6판 추천: 종이 88% · 흐림 32px · 채도 1.15 · 밝기 1.04 · 잡음 2% · 위 가장자리 빛 1px (research/detective-apply-v6.md 1절)
-GLASS_STEPS = [(0.58, 18, "5판"), (0.78, 28, "78%"), (0.88, 32, "88% · 추천"), (0.94, 40, "94%")]
+GLASS_A0, GLASS_B0 = 0.58, 18  # 5판 서리유리 — 사용자(2026-12-09): 「너무 안 비치는 게 문제」(6판은 이 말을 거꾸로 읽어 88%로 올렸다가 7판에서 되돌림)
+# 7판 서리유리 세기 셋(캡슐바) — (키, 이름, 종이 비율, 흐림 px, 채도, 밝기). 글자 대비는 글자 뒤 종이색 halo로 지킨다(HALO)
+GLASS_LV = [("strong", "강하게", 0.44, 10, 1.2, 1.04), ("mid", "적당히", 0.34, 6, 1.15, 1.02), ("weak", "약하게", 0.24, 4, 1.1, 1.0)]
+GLASS_DEF = "mid"   # 처음 값 제안(사용자가 고름)
+GLASS_A, GLASS_B = 0.34, 6    # = 적당히(CSS 기본값)
+HALO = 0.85   # 글자 둘레에 종이색이 85% 깔린 것으로 계산(text-shadow 네 겹의 근사)
 
 EZ_STD, EZ_EMD, EZ_EMA = "cubic-bezier(.2,0,0,1)", "cubic-bezier(.05,.7,.1,1)", "cubic-bezier(.3,0,.8,.15)"
 
@@ -149,16 +152,21 @@ def contrast_rows():
     for mode, m in (("라이트", L), ("다크", D)):
         ref = {t: _cr(m[t], m["surf"]) for t, _ in TEXTS}
         rows.append((mode, "(가) 불투명 종이", m["surf"], ref))
-        for a, lab, mt in ((GLASS_A0, "5판 58%", "meta"), (GLASS_A, "6판 88% · 메타는 보조색", "ink2")):
+        sets = [(GLASS_A0, "5판 58%", "meta", 0)] + [(a, f"7판 {n} {round(a * 100)}% · 글자 halo · 메타는 보조색", "ink2", HALO) for _, n, a, *_ in GLASS_LV]
+        for a, lab, mt, h in sets:
             for k, name in BACKS:
                 panel = _mix(m["surf"], _mix(m["shc"], m[k], .10), a)
-                rows.append((mode, f"(나) {lab} · 뒤 = {name}", panel, {t: _cr(m[mt if t == "meta" else t], panel) for t, _ in TEXTS}))
+                near = _mix(m["surf"], panel, h)   # 글자 바로 뒤(halo가 있으면 종이색 쪽으로)
+                rows.append((mode, f"(나) {lab} · 뒤 = {name}", panel, {t: _cr(m[mt if t == "meta" else t], near) for t, _ in TEXTS}))
     return rows
 
 
-def min_by_alpha(a):
-    """알파 하나에서 글자 역할마다 가장 낮은 대비(라이트 · 다크 · 모든 뒤)."""
-    return {t: min(_cr(m[t], _mix(m["surf"], _mix(m["shc"], m[k], .10), a)) for m in (L, D) for k, _ in BACKS) for t, _ in TEXTS}
+def min_by_alpha(a, halo=0.0, meta_as="meta"):
+    """알파 하나에서 글자 역할마다 가장 낮은 대비(라이트 · 다크 · 모든 뒤). halo = 글자 둘레 종이색 비율, meta_as = 메타 자리에 쓰는 색."""
+    def near(m, k):
+        p = _mix(m["surf"], _mix(m["shc"], m[k], .10), a)
+        return _mix(m["surf"], p, halo)
+    return {t: min(_cr(m[meta_as if t == "meta" else t], near(m, k)) for m in (L, D) for k, _ in BACKS) for t, _ in TEXTS}
 
 
 def contrast_html():
@@ -194,7 +202,14 @@ CSS = """
 .fz.fb .bgl{filter:none!important}
 .fz.fb .scrm{background:color-mix(in srgb,var(--shc) 40%,transparent)}
 .fz.gls .scrm{background:color-mix(in srgb,var(--shc) 10%,transparent)}
-.fz.gls .meta,.fz.gls small.meta{color:var(--ink2)}   /* 6판: 서리유리 위 메타 글자는 보조 글자색 — 반투명이면 메타는 어느 알파에서도 4.5 미달 */
+.fz.gls .meta,.fz.gls small.meta{color:var(--ink2)}   /* 서리유리 위 메타 글자는 보조 글자색 — 반투명이면 메타는 어느 알파에서도 4.5 미달 */
+/* 7판: 서리유리 세기 셋 — 종이 비율 · 흐림 · 채도 · 밝기 */
+.fz[data-gl=strong]{--ga:44%;--gb:10px;--gs:1.2;--gl:1.04}
+.fz[data-gl=mid]{--ga:34%;--gb:6px;--gs:1.15;--gl:1.02}
+.fz[data-gl=weak]{--ga:24%;--gb:4px;--gs:1.1;--gl:1}
+/* 7판: 글자 뒤 은은한 종이색 halo — 면에 걸면 모든 글자가 물려받음. 뒤가 비쳐도 글자 둘레만 종이색으로 받쳐 대비를 지킴(먹 단추 안 글자는 제외) */
+.fz.gls .fsht,.fz.gls .fdlg{text-shadow:0 0 1px var(--surf),0 0 2px var(--surf),0 0 4px var(--surf),0 0 8px color-mix(in srgb,var(--surf) 70%,transparent)}
+.fz.gls .btn,.fz.gls .btn *,.fz.gls .on,.fz.gls .on *{text-shadow:none!important}
 .fsht{position:absolute;left:0;right:0;bottom:0;background:var(--surf);border-radius:22px 22px 0 0;padding:6px 18px 22px;display:flex;flex-direction:column;gap:8px;
  box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent),0 -8px 20px -14px color-mix(in srgb,var(--shc) 50%,transparent);transform:translateY(106%);transition:transform 150ms __EMA__}
 .fz.open .fsht{transform:none;transition:transform 200ms __EMD__}
@@ -226,6 +241,9 @@ CSS = """
 .fz.gls .fsht::after,.fz.gls .fdlg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--gn,.02);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fz.gls .ffld{background:color-mix(in srgb,var(--surf) 30%,transparent)}
+.fz.old58{--ga:58%;--gb:18px;--gs:1.6;--gl:1;--gn:0}
+.fz.old58 .fsht,.fz.old58 .fdlg{text-shadow:none}
+.fz.old58 .meta{color:var(--meta)}
 /* 화면 전환 초점 */
 .rk .rkB{opacity:0}
 .rk.go .rkA{animation:rkOut 110ms __EMA__ both}
