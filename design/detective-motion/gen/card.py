@@ -12,7 +12,7 @@ precision highp float;
 // 8판 다시 — 사용자 제공 스크린숏 3장으로 확인한 재질: 맑은 아크릴 판 두 장(앞판 = 그림을 품은 판, 뒤판 = 어긋나 놓인 빈 판).
 // 판은 거의 투명하고 두께가 있는 가장자리만 가늘게 빛남(빛 받는 변은 밝고 반대 변은 어둡게, 기울이면 빛이 변을 따라 흐름).
 // 한쪽 위 모서리에서 번지는 옅은 서리 반사 · 모서리 분산 한 점 · 앞판의 은은한 무지개 띠(우리가 더한 것 — 빛 받는 각도에서만, 세기 uShp.w).
-// 모서리 모양은 원본(대각 두 모서리 45°)을 따르지 않음(uShp.x).
+// 모서리: 네 꼭지점 모두 45°로 깎은 직사각형(사용자 확정). 원본의 「대각 두 모서리만」과는 다름.
 // 무대는 그리지 않음 — 바탕은 투명(알파)이라 뒤의 모래시계 무대(실 · 빛 고리 · 빛줄기 · 먼지)가 그대로 비침. 모래시계 몸만 이 카드로 바뀜.
 uniform vec2 uRes; uniform float uScale; uniform float uT; uniform float uOff;
 uniform vec4 uRot;    // x 세로축(yaw) · y 가로축(pitch) · z 쉬는 자세로 가는 정도 0–1 · w 쓰지 않음
@@ -22,7 +22,7 @@ uniform vec4 uMt;     // (이 카드에서는 쓰지 않음 — 아크릴은 무
 uniform vec3 uBg;     // (쓰지 않음 — 바탕은 투명)
 uniform sampler2D uImgA; uniform sampler2D uImgB; uniform float uMix;
 uniform vec4 uKnd;    // x/y = A/B가 아이콘 각인(1)인지 · z = 모래시계 영역 폭 비율 · w = 카드 크기
-uniform vec4 uShp;    // x 모서리 안(0 네 모서리 45° · 1 정육각형 각 · 2 둥근 모서리만) · y 그림 안쪽 테(0 없음 · 1 흰 선 + 아래 금선) · z 동작 줄이기 · w 무지개 세기(0 없음 · 1 아주 약하게 · 2 약하게 · 3 보통)
+uniform vec4 uShp;    // x 안 씀(모서리는 네 꼭지점 45° 하나로 확정) · y 그림 안쪽 테(0 없음 · 1 흰 선 + 아래 금선) · z 동작 줄이기 · w 무지개 세기(0 없음 · 1 아주 약하게 · 2 약하게 · 3 보통)
 uniform vec4 uFx;     // 녹아 다시 굳음: x 굳음 0–1 · y 무지개 한 번 지나감 0–1 · w 1이면 씀(0이면 다 굳은 카드)
 mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
@@ -30,11 +30,12 @@ mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
 mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float CF=1.;   // 깎인 모서리가 서는 정도(굳는 동안 0 → 1)
 // 판 모양 — 둥근 네모에서 모서리를 깎음. 나(추천)는 위 변에서 30° 기운 선으로 넓고 얕게 깎아 옆 변과 120°(정육각형 내각, 모래시계 판과 같음)로 만남
-float sdPlate(vec2 p,vec2 b){
-  float r=mix(.12,uShp.x>1.5?.075:.03,CF);vec2 q=abs(p)-b+r;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
-  if(uShp.x<.5){vec2 n=vec2(.70711);d=max(d,dot(abs(p),n)-dot(vec2(b.x-.075*CF,b.y),n));}
-  else if(uShp.x<1.5){vec2 n=vec2(.5,.86603);d=max(d,dot(abs(p),n)-dot(vec2(b.x-.22*CF,b.y),n));}
-  return d;}
+// 판 · 그림 모양(사용자 확정, 2026-12-09 「네 꼭지점이 직각이등변삼각형 형태로 잘려있는 직사각형」): 네 꼭지점을 45°로 똑같이 깎은 직사각형(팔각형).
+// c = 깎는 다리 길이. 판은 짧은 변의 8%(CP), 그림은 여백과 평행하게 CP − 여백·(2−√2). 굳는 동안 CF로 둥근 판에서 깎인 판으로 섬.
+const float CP=.105,PM=.08;
+float sdPlate(vec2 p,vec2 b,float c){
+  float r=mix(.12,.02,CF);vec2 q=abs(p)-b+r;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
+  return max(d,(abs(p.x)+abs(p.y)-(b.x+b.y-c*CF))*.70711);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 L(vec3 c){return pow(c,vec3(2.2));}
 float lum(vec3 c){return dot(c,vec3(.3,.6,.1));}
@@ -72,8 +73,8 @@ void main(){
     bool back=pl==0;float zp=back?-zs:zs;vec2 bb=back?B*1.015:B;
     float t1=(zp-lo.z)/ld.z,t2=(zp-th-lo.z)/ld.z;vec2 q1=(lo+ld*t1).xy,q2=(lo+ld*t2).xy;
     if(back){q1=r2(-BR)*(q1-BO);q2=r2(-BR)*(q2-BO);}
-    float d1=sdPlate(q1,bb),d2=sdPlate(q2,bb);
-    vec2 e=vec2(.004,0.);vec2 gn=normalize(vec2(sdPlate(q1+e.xy,bb)-sdPlate(q1-e.xy,bb),sdPlate(q1+e.yx,bb)-sdPlate(q1-e.yx,bb))+1e-6);
+    float d1=sdPlate(q1,bb,CP),d2=sdPlate(q2,bb,CP);
+    vec2 e=vec2(.004,0.);vec2 gn=normalize(vec2(sdPlate(q1+e.xy,bb,CP)-sdPlate(q1-e.xy,bb,CP),sdPlate(q1+e.yx,bb,CP)-sdPlate(q1-e.yx,bb,CP))+1e-6);
     float an=atan(q1.y,q1.x),la=atan(L2.y,L2.x);
     float lit=(.18+.82*smoothstep(-.2,1.,dot(gn,L2))+.9*pow(.5+.5*cos(an-la),14.))*(.25+.75*CF);   // 빛 받는 변 + 흐르는 한 점(굳으며 섬)
     vec3 tint=ec*(1.+.07*vec3(sin(an*2.+1.),0.,-sin(an*2.+1.)));                                // 아주 옅은 청록 · 분홍 기운
@@ -82,7 +83,7 @@ void main(){
       float fr=exp(-fs*fs*5.)*smoothstep(1.6,.2,length(fq))*(back?.35:1.)*hd;
       T*=.93-.05*F;E=E*(.93-.05*F)+vec3(.9,.92,.95)*(back?F*.05+fr*.05:.012);
       if(!back){   // 앞판: 그림을 품음 — 맑은 아크릴 여백(폭의 약 6%) 안쪽에 꽉 참, 굳는 면 아래로 비쳐 올라옴
-        vec2 pb=bb-vec2(.08);float t3=(zp-th*.5-lo.z)/ld.z;vec2 q3=(lo+ld*t3).xy;float dp=sdPlate(q3,pb);
+        vec2 pb=bb-vec2(PM);float t3=(zp-th*.5-lo.z)/ld.z;vec2 q3=(lo+ld*t3).xy;float dp=sdPlate(q3,pb,CP-PM*.5858);
         float pl3=0.;
         if(dp<0.){vec2 u=q3/(2.*pb)+.5;vec4 pc=pic(u,L2);float pa=pc.a*smoothstep(.1,.9,hd);pl3=lum(pc.rgb)*pa;
           T*=1.-pa;E=E*(1.-pa)+pc.rgb*pa*(.6+.4*hd);
@@ -229,6 +230,7 @@ const cardPaint = () => {
   };
   icon('p2', '#24212E', '#111111', '#BDB6CF', 'M12 3C6 8 5 14 8 20c6 0 10-5 10-11 0-2-1-4-6-6zM8 20l7-10');
   icon('p3', '#251F3D', '#111111', '#8F72E6', 'M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9');
+  icon('p4', '#111111', '#111111', '#111111', 'M0 0');   // 끝 칸(현상 액자 보기): 그림 없는 빈 아크릴 — 새긴 선 없음, 가운데 「+」는 화면 단추
   out.forEach(([k, c]) => GLX.tex(k, c));
   return out;
 };

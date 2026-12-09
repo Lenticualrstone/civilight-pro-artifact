@@ -172,7 +172,9 @@ vec3 scene(vec2 p){
   }
   return vec3(d,W,F);
 }
-float rip(vec2 p){if(uRip.w<=0.)return 0.;float r=length(p-uRip.xy),a=uRip.z;return uRip.w*exp(-a*3.4)*sin(r*.42-a*17.)*exp(-r/40.)*smoothstep(0.,.06,a);}
+float rip(vec2 p){if(uRip.w<=0.)return 0.;
+  if(uRip.w>=10.){float a=uRip.z,A=uRip.w-10.;return A*(sin(p.x*.02+p.y*.03-a*6.)+.6*sin(p.x*.034-p.y*.016+a*4.)+.4*sin(length(p-uRip.xy)*.03-a*8.));}   // 9판: 화면 가득 덮인 액체 은의 너울(넓게 출렁 · 반사가 흐름) — w = 10 + 세기
+  float r=length(p-uRip.xy),a=uRip.z;return uRip.w*exp(-a*3.4)*sin(r*.42-a*17.)*exp(-r/40.)*smoothstep(0.,.06,a);}
 float sbox(vec3 r,vec3 dir,vec2 sz,float sf){float d=dot(r,dir);if(d<=0.)return 0.;vec3 rp=r/d;
   vec3 rt=normalize(cross(dir,vec3(.001,0.,1.)));vec3 up=cross(rt,dir);vec2 q=vec2(dot(rp,rt),dot(rp,up));vec2 e=abs(q)-sz;return 1.-smoothstep(-sf,sf,max(e.x,e.y));}
 // 밝은 종이용 스튜디오: 흰 벽 · 먹색 수평선 띠 하나 · 회색 바닥 · 위 소프트박스 · 왼쪽 띠 · 오른쪽 보라 테 (research 6.4)
@@ -690,13 +692,18 @@ const LQ2 = (() => {
       const out = [];
       if (th > .3) { const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2; out.push(RING(cxm, cym, hw0 - th, hh0 - th, Math.max(0, rad - th), th, Math.max(2, th * .85), 0)); }
       return { parts: out, rip: t > 0 && t < .5 ? [C.cx, C.cy, t * .9, 1.3] : null }; } },
-    wave: { fwd: 820, back: 600, steps: [[0, '처음'], [.15, '경계가 아래에서 물결치며 올라옴'], [.5, '반쯤 — 경계 아래가 다음 장'], [.9, '경계가 위로 빠지며 방울이 떨어짐'], [1, '끝']],
+    // 9판(사용자, 2026-12-09): 「은빛 액체가 쓸고 지나가며 화면 전역을 은빛 액체로 뒤덮고, 거기서 한번더 밀려올라가며(혹은 밀려내려가며) 다음 기능이 열리는거지」
+    // 세 박자 — ① 쓸고 들어옴 0–.36 · ② 가득 덮고 너울 .36–.5 · ③ 밀려 올라가며 다음 장 .5–1. 거꾸로 재생 = 위에서 밀려 내려와 덮고 → 내려가며 이전 장
+    wave: { fwd: 960, back: 700, steps: [[0, '처음'], [.18, '① 물결이 아래에서 쓸고 들어옴'], [.36, '② 화면 가득 덮음'], [.43, '② 덮인 채 너울 — 반사가 흐름'], [.5, '③ 밀려 올라가기 시작'], [.75, '③ 아래에서 다음 장이 드러남'], [1, '끝']],
       build(t, rc, host) {
-      const W = rc.width, H = rc.height, y = H + 16 - SP(t) * (H + 56), amp = 13 * Math.sin(Math.PI * t) + 2, ph = t * 9;
-      clipBelow(host.querySelector('.trB'), y, W, H, amp, .022, ph);
-      const out = [BAND(y - 4.5, y + 4.5, amp, .022, ph, 4.5)];
-      for (let i = 0; i < 4; i++) { const x = W * (.14 + .24 * i), d = (t * 3 + hs(i)) % 1; out.push(CIR(x, y + wave(x, amp, .022, ph) + 8 + 34 * d, 3.4 * (1 - d) * Math.sin(Math.PI * t), 7)); }
-      return { parts: out }; } },
+      const W = rc.width, H = rc.height, a = sg(t, 0, .36), b = sg(t, .5, 1), ph = t * 9;
+      const yT = t <= 0 ? H + 60 : H + 16 - SP(a) * (H + 70), yB = H + 60 - SP(b) * (H + 130);
+      const amp = 13 * Math.sin(Math.PI * a) * (1 - b) + 13 * Math.sin(Math.PI * b) + 2;
+      clipBelow(host.querySelector('.trB'), yB, W, H, amp, .022, ph);
+      const sw = Math.sin(Math.PI * sg(t, .3, .62));   // 너울: 가득 덮인 동안 가장 셈
+      const out = t <= 0 || yB < -40 ? [] : [BAND(yT, yB, amp, .022, ph, 9)];
+      if (b > 0 && b < 1) for (let i = 0; i < 4; i++) { const x = W * (.14 + .24 * i), d = (t * 3 + hs(i)) % 1; out.push(CIR(x, yB + wave(x, amp, .022, ph) + 8 + 34 * d, 3.4 * (1 - d) * Math.sin(Math.PI * b), 7)); }
+      return { parts: out, rip: sw > .02 ? [W / 2, H * .45, t * 2.2, 10 + 1.8 * sw] : null }; } },
   };
   // 참고 A — 검은 태양: 가운데 작은 문이 맺히고(바늘이 자람) → 열리며 커짐 → 바늘이 사라짐
   TR.sun = { fwd: 900, back: 650, steps: [[0, '처음'], [.12, '문이 맺힘 — 은 고리 + 바늘'], [.24, '열리기 시작'], [.6, '열리는 중'], [.9, '바늘이 사라짐'], [1, '끝']],
@@ -706,6 +713,21 @@ const LQ2 = (() => {
     host.querySelector('.trB').style.clipPath = `circle(${Math.max(0, (R - 2) * o).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
     if (a < .01 || t <= 0) return { parts: [] };
     return { parts: [RING(cx, cy, R, R, R, 1.6 * a + .2, 2, 0), RAYS(cx, cy, R + 6, 34 * a + 6, 72, .7 * a + .15, t * .6, 1)] }; } };
+  // 9판 — 홈에서 「열기」(사용자, 2026-12-09): 모래시계가 녹아(녹아 다시 굳음의 녹기) → 녹은 은이 화면 전체로 퍼져 가득 덮고 → 너울 → 밀려 올라가며 프로젝트가 열림. 거꾸로 = 위에서 내려와 덮고 → 모여 모래시계로 굳음
+  TR.hmopen = { fwd: 1150, back: 900, steps: [[0, '처음 — 홈'], [.15, '① 모래시계가 녹음'], [.3, '① 녹은 덩이(모래시계 색)'], [.42, '② 덩이가 화면으로 퍼짐(은으로)'], [.56, '② 화면 가득'], [.62, '② 덮인 채 너울'], [.68, '③ 밀려 올라가기 시작'], [.85, '③ 아래에서 프로젝트가 드러남'], [1, '끝 — 프로젝트']],
+    build(t, rc, host) {
+      const W = rc.width, H = rc.height, st = host.querySelector('.trA .lqst');
+      if (st) st.dataset.flip = (.3 * EMD(sg(t, 0, .3))).toFixed(3);   // 무대의 녹기(0–.3)를 그대로 씀
+      const sr = st ? st.getBoundingClientRect() : rc, sx = sr.left - rc.left + sr.width / 2, sy = sr.top - rc.top + sr.height * .56;   // 녹은 덩이 자리(무대 가운데보다 조금 아래)
+      const e = sg(t, .26, .56), b = sg(t, .66, 1), Rm = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)) + 30, ph = t * 9;
+      const yB = H + 60 - SP(b) * (H + 130), amp = 12 * Math.sin(Math.PI * b) + 2;
+      clipBelow(host.querySelector('.trB'), yB, W, H, amp, .022, ph);
+      const out = [];
+      if (t > .26 && t < .58) out.push(CIR(sx, sy, mix(Math.min(W, H) * .09, Rm, EMA(e)), 14));   // 퍼짐: 덩이 → 화면(가장자리가 물결)
+      else if (t >= .58 && yB > -40) out.push(BAND(-60, yB, amp, .022, ph, 9));
+      const sw = Math.sin(Math.PI * sg(t, .5, .72));
+      return { parts: out, rip: t > .26 && t < .5 ? [sx, sy, (t - .26) * 1.4, 1.6] : sw > .02 ? [W / 2, H * .45, t * 2.2, 10 + 1.8 * sw] : null };
+    } };
   // 6판 — 「누른 카드가 녹아 펼쳐짐」 길이 셋
   TR.melt8 = Object.assign({}, TR.melt, { fwd: 800, back: 600 }); TR.melt10 = TR.melt; TR.melt12 = Object.assign({}, TR.melt, { fwd: 1200, back: 900 });
   // 6판 — 은빛 액체 소용돌이: 감김(팔이 돌며 굵어져 화면을 덮음) → 덮인 순간 다음 화면으로 바뀜 → 풀림(같은 방향으로 돌며 가늘어짐)
@@ -802,7 +824,7 @@ const LQ2 = (() => {
       const ph = rmOn() ? FLOW * .55 : v.hold != null ? v.hold : (now - v.t0) % (FLOW + FLIP), tt = rmOn() ? 3 : now / 1000;   // v.hold = 홈의 꺼진 모래시계(모래가 멈춤)
       let L, th = 0, f = 1, flow = false;
       if (v.tilt) tiltStep(now);
-      const grav = v.tilt ? TILT.g : 0, roll = grav * .5, al = grav - roll;   // 유리는 중력의 반만 기울고(매달린 그릇), 속 액체는 남은 각만큼 낮은 쪽으로 쏠림
+      const grav = (v.tilt ? TILT.g : 0) + (v.nud || 0), roll = grav * .5, al = grav - roll;   // v.nud = 누르면 살짝 기울었다 돌아옴(홈 보기 반응)   // 유리는 중력의 반만 기울고(매달린 그릇), 속 액체는 남은 각만큼 낮은 쪽으로 쏠림
       const lean = (c, k) => [c[0] + Math.sin(al) * k * Math.sqrt(Math.max(c[2], 0) + 1), c[1], c[2]];
       if (ph < FLOW) { f = 1 - ph / FLOW; flow = f > .01 && f < .99; const T = TOPL(f).map((c) => lean(c, 2.2)), B = POOL(1 - f).map((c) => lean(c, 5)); L = T.map((c, i) => [c, B[i]]).flat(); }
       else { const q = EMD((ph - FLOW) / FLIP); th = Math.PI * q; const B = POOL(1), T = TOPL(1); L = B.map((c, i) => [c[0] * (1 - q) - T[i][0] * q, c[1] * (1 - q) - T[i][1] * q, mix(c[2], T[i][2], q)]); }
@@ -838,12 +860,14 @@ const LQ2 = (() => {
     const CYC = (5200 + 1000) * slowK();
     if (lit <= .02 && v.hold == null) v.hold = (now - v.t0) % CYC;              // 다 꺼지면 모래가 그 자리에서 멈춤
     if (lit > .02 && v.hold != null) { v.t0 = now - v.hold; v.hold = null; }     // 다시 켜지면 멈춘 자리에서 흐름
-    // 녹아 다시 굳음(8판 · 사용자 고름 「3번」): 뒤집기 진행 fl 0–1 = 녹기 0–.3 · 퍼짐 .3–.62 · 굳음 .62–1. 주변 장식(실 · 빛줄기 · 번짐 · 먼지 · 무대)은 그대로, 빛 고리만 녹으며 사라짐
+    // 녹아 다시 굳음(8판 · 사용자 고름 「3번」): 뒤집기 진행 fl 0–1 = 녹기 0–.3 · 퍼짐 .3–.62 · 굳음 .62–1. 주변 장식(실 · 번짐 · 먼지 · 무대)은 그대로, 빛 고리 · 빛줄기는 녹으며 사라짐
     const fl = +(h.dataset.flip || 0), rmM = rmOn(), sgm = (x, a, b) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
     const mlM = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, 0, .3), mlS = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .3, .62), mlH = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .62, 1);
     v.ml = fl > 0 ? mlM : 0;
+    // 누르면 살짝 반응(사용자, 2026-12-09 — 뒤집기 대신): 모래시계 보기 = 340ms 동안 살짝 기울었다 돌아오며 속 모래가 출렁임(감쇠 진동 1.5번)
+    { const nd = +(h.dataset.nudge || 0), u = nd && !rmM ? (now - nd) / (340 * slowK()) : 1; v.nud = u > 0 && u < 1 ? .2 * Math.sin(Math.PI * 1.5 * u) * Math.pow(1 - u, 1.4) : 0; if (u > 0 && u < 1) v.dirty = true; }
     const st = hgBuild(now, rc, v, false);
-    st.light = [lit, lit, lit, st.light[3]]; st.la = [st.la[0], st.la[1], st.la[2] * lit, 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * lit, 0];
+    st.light = [lit, lit * (1 - mlM), lit * (1 - mlM), st.light[3]];   // 카드 면 = 빛줄기 · 렌즈 줄기도 없음(사용자 「둘다 빼기」, 2026-12-09) — 빛 고리와 같이 녹기 구간에서 옅어지고 돌아갈 때 다시 굳는 구간에서 나타남. 번짐(x)은 남김 st.la = [st.la[0], st.la[1], st.la[2] * lit, 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * lit, 0];
     st.orbit = [st.orbit[0] * (.25 + .75 * lit) * (1 - mlM), st.orbit[1], st.orbit[2], st.orbit[3]];   // 카드 면 = 빛 고리 없음(사용자, 2026-12-09) — 녹기 구간에서 옅어져 사라지고, 돌아갈 때 마지막 구간(다시 굳어 모래시계)에서 나타남. 0이면 셰이더에서 고리를 아예 안 그림 st.dust = [st.dust[0] * lit, st.dust[1], st.dust[2], st.dust[3]]; st.hue = hue;
     if (h.dataset.bgc) { st.bgc = h.dataset.bgc; st.light = st.light.map((x, i) => i < 3 ? x * .75 : x); }   // 밝은 무대(종이빛) — 빛은 조금 낮춤
     // 모래시계 색 네 칸(8판 보충) — 시계(금속) · 유리 · 액체 · 광원. 처음 값은 프로젝트 색에서 자동 배분, 칸마다 직접 고른 색(data-cm/cg/cl/cx)이 있으면 그것
@@ -876,6 +900,12 @@ const LQ2 = (() => {
   const rot3 = (c, deg) => { const a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a), k = 1 / Math.sqrt(3), m = (c[0] + c[1] + c[2]) / 3;
     const d = c.map((x) => x - m), cr = [k * (d[2] - d[1]), k * (d[0] - d[2]), k * (d[1] - d[0])]; return d.map((x, i) => m + x * co + cr[i] * si); };
   const hex3 = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255);
+  // ② 여러 빛 — 대표색끼리 너무 멀면 당김(사용자 확정, 2026-12-09): 대표색과 색상 차이가 PULL_DEG(90°)를 넘으면 넘은 만큼의 PULL_K(40%)를 대표색 쪽으로 돌림. 채도 낮은 회색 계열(크로마 < .06)은 색상이 불안정해 그대로
+  const PULL_DEG = 90, PULL_K = .4;
+  const hue3 = (c) => { const x = 2 * c[0] - c[1] - c[2], y = Math.sqrt(3) * (c[1] - c[2]); return [Math.atan2(y, x) * 180 / Math.PI, Math.hypot(x, y) / 2]; };
+  const hdif = (a, b) => { let d = a - b; while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+  const pull3 = (p, c) => { const [hp, cp] = hue3(p), [hc] = hue3(c), d = Math.abs(hdif(hp, hc)); if (cp < .06 || d <= PULL_DEG) return p;
+    const amt = (d - PULL_DEG) * PULL_K, A = rot3(p, amt), B = rot3(p, -amt); return Math.abs(hdif(hue3(A)[0], hc)) < Math.abs(hdif(hue3(B)[0], hc)) ? A : B; };
   const hueOfHex = (x) => { const c = hex3(x), l = Math.max(lum3(c), .05); return [...c.map((v) => 1 + (v / l - 1) * 1.9), 1]; };   // 빛 · 액체: 밝기 1, 채도 1.9배(HDR 빛이라)
   const tintOfHex = (x, keep) => { const c = hex3(x), l = Math.max(lum3(c), .05); return [...c.map((v) => (1 + (v / l - 1) * keep) * (.55 + .45 * Math.min(1, l * 1.6))), 1]; };   // 금속 · 유리: 곱하는 색, 어두운 색일수록 어둡게
   const blend = (c, k, dk) => [...c.map((x) => (1 + (x - 1) * k) * dk), 1];
@@ -883,7 +913,7 @@ const LQ2 = (() => {
     const md = h.dataset.cmode || 'ga', w = (hue[3] || 0) * Math.max(0, Math.min(1, lit)), c = hue.slice(0, 3);
     if (md === 'old') return { mt: [1, 1, 1, 0], gt: [1, 1, 1, 0], lq: [1, 1, 1, 0], lt: hue };
     // 프리셋(8판 보충, 사용자 「갤럭시의 컬러팔레트처럼」): ga ① 한 빛 · ra ② 여러 빛(사진 대표색 넷 — data-pal = 짙은 선명 · 은은한 · 선명 · 밝은 선명) · na ③ 짙은 유리 · da ④ 짙은 시계. 금속 물들임 75% → 50%(사용자 「더 약하게」)
-    const pal = md === 'ra' && h.dataset.pal ? h.dataset.pal.split(',').map((x) => hex3('#' + x)) : null;
+    const pal = md === 'ra' && h.dataset.pal ? h.dataset.pal.split(',').map((x) => pull3(hex3('#' + x), c)) : null;
     const km = (md === 'da' ? .73 : .5) * w, kg = (md === 'na' ? .85 : .35) * w;
     let mt = blend(norm3(desat3(pal ? pal[0] : c, .8)), km, 1 - (md === 'da' ? .34 : .24) * Math.min(km, 1));
     let gt = blend(norm3(desat3(pal ? pal[1] : md === 'na' ? rot3(c, 28) : c, md === 'na' ? .9 : .55)), kg, 1);
@@ -899,11 +929,13 @@ const LQ2 = (() => {
     const g = (v.tilt ? TILT.g : 0) + +(h.dataset.tx || 0), p = (v.tilt ? TILT.p : 0) + +(h.dataset.ty || 0), still = rmOn();
     const sgm = (x, a, b) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, hd = still ? (fl > .5 ? 1 : 0) : sgm(fl, .62, 1), k = hd, yaw = 0;   // 녹아 다시 굳음: 굳는 동안 정면 → 쉬는 자세
     const idle = still ? 0 : 1;
+    // 누르면 살짝 반응 — 현상 액자 보기: 320ms 동안 판이 살짝 눌렸다(3.5%) 돌아오며 무지개 띠가 한 번 지나감
+    const nd = +(h.dataset.nudge || 0), nu = nd ? (now - nd) / (320 * slowK()) : 1, nk = nu > 0 && nu < 1 ? nu : 0, press = nk ? 1 - .035 * Math.sin(Math.PI * Math.min(1, nk * 1.6)) * (still ? 0 : 1) : 1; if (nk) v.dirty = true;
     const ax = v.aw ? rc.width * ((v.ax ?? .5) - .5) : 0;
-    return { parts: [], t: still ? 7 : tt, U: { uShp: new Float32Array([+(h.dataset.shape ?? 1), +(h.dataset.frame || 0), still ? 1 : 0, +(h.dataset.irid ?? 2)]), uFx: new Float32Array([hd, still ? 1 : cl((fl - .8) / .2), 0, 1]),   /* y: 굳기 끝 무렵 무지개 띠가 한 번 지나감 */ uRot: new Float32Array([yaw + (still ? 0 : g * .55) + idle * .06 * Math.sin(tt * .45), (still ? 0 : p * .9) + idle * .045 * Math.sin(tt * .33 + 1), k, 1]),
+    return { parts: [], t: still ? 7 : tt, U: { uShp: new Float32Array([+(h.dataset.shape ?? 0), +(h.dataset.frame || 0), still ? 1 : 0, +(h.dataset.irid ?? 2)]), uFx: new Float32Array([hd, nk ? (still ? 1 : nk) : still ? 1 : cl((fl - .8) / .2), 0, 1]),   /* y: 굳기 끝 무렵 무지개 띠가 한 번 지나감 */ uRot: new Float32Array([yaw + (still ? 0 : g * .55) + idle * .06 * Math.sin(tt * .45), (still ? 0 : p * .9) + idle * .045 * Math.sin(tt * .33 + 1), k, 1]),
       ...(() => { const c = chOf(h, hue, 1); return { uHue: new Float32Array(c.lt), uMt: new Float32Array(c.mt), uGt: new Float32Array(c.gt) }; })(), uBg: GLX.lin(T.night), uOff: ax,
       uImgA: { tex: h.dataset.ta || 'p0' }, uImgB: { tex: h.dataset.tb || 'p0', unit: 3 }, uMix: +(h.dataset.tm || 0),
-      uKnd: new Float32Array([+(h.dataset.ka || 0), +(h.dataset.kb || 0), v.aw || 0, +(h.dataset.cs || (v.kind === 'card0' ? .72 : .64))]) } };
+      uKnd: new Float32Array([+(h.dataset.ka || 0), +(h.dataset.kb || 0), v.aw || 0, +(h.dataset.cs || (v.kind === 'card0' ? .72 : .64)) * press]) } };
   };
   document.querySelectorAll('.hm6 canvas.cardcv').forEach((el) => { const host = el.parentElement;
     add(el, { kind: host.dataset.cardv === '0' ? 'card0' : 'card', stage: true, live: true, cap60: true, bud: +(host.dataset.bud || 1.1e5), onEl: host, tilt: true, aw: host.dataset.aw ? +host.dataset.aw : 0, ax: host.dataset.ax ? +host.dataset.ax : .5, build: cardB }); });
@@ -1020,7 +1052,7 @@ ITEMS = [
     ("순간", "스플래시", "앱 첫 실행", "1600ms + 서재로 교차 페이드", "강조 감속", "mo", "물방울 → 「C」 → Civilight 글자(아틀라스)", "끝 프레임 정지 그림"),
     ("전환", "수은 막이 쓸고 지나감", "같은 높이 화면끼리(서재 → 조사 수첩)", "앞 760ms · 뒤 570ms(6판, 5판 500 · 400)", "가운데가 보이는 표준 곡선", "tr", "물결 띠 + 매달린 방울, 다음 화면은 같은 물결로 잘라 보임(clipPath)", "공유 축 전환(M3)"),
     ("전환", "누른 카드가 녹아 펼쳐짐 — 쓰지 않음", "카드 → 상세(서재 → 개요)", "앞 1000ms · 뒤 750ms(6판 — 녹기 → 퍼짐 → 드러남, 5판 500 · 400)", "단계마다 강조 감속", "tr", "둥근 상자가 화면 크기로, 은 테 6px 안쪽에 다음 화면", "Material container transform"),
-    ("전환", "장 넘기기 — 액체 경계가 물결치며 올라감", "원고에서 다음 장으로", "앞 820ms · 뒤 600ms(6판, 5판 600 · 450)", "가운데가 보이는 표준 곡선", "tr", "얇은 물결 띠 + 떨어지는 방울, 경계 아래가 다음 장", "공유 축 Y"),
+    ("전환", "장 넘기기 — 쓸고 들어와 가득 덮고 밀려 올라감(9판 세 박자)", "원고에서 다음 장으로", "앞 960ms · 뒤 700ms(9판, 6판 820 · 600)", "가운데가 보이는 표준 곡선", "tr", "얇은 물결 띠 + 떨어지는 방울, 경계 아래가 다음 장", "공유 축 Y"),
     ("참고 A", "금 액체 리본 — 녹은 금 띠가 비틀리며 휘감음", "스플래시 · 사건 해결 그림 · 표지(한 번)", "감기 1800ms · 머무는 동안 천천히 흐름", "강조 감속", "rib",
      "3D 띠 조각 46개(평행 이동 틀 + 축 둘레 비틀림, 끝을 평평하게 잘라 이음)를 레이마칭. 금 반사율 F0(1.00, .77, .33) + 따뜻한 소프트박스 · 호박색 테두리 빛", "금빛 정지 그림(사전 렌더 WebP)"),
     ("참고 B", "유리 속 액체 — 속에서 빛이 쏟아지는 수정 모래시계 + 빛 고리 · 금 먼지 · 매달린 실", "기다림 · 불러오기 · 마감 시간", "흐름 5.2초 + 뒤집기 1000ms 반복 · 고리 한 바퀴 4.5초 · 빛줄기는 늘 천천히 흔들림(동작 줄이기면 멈춤)", "뒤집기 강조 감속",

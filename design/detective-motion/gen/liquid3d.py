@@ -283,8 +283,9 @@ void main(){
     // 속 광원: 매질 산란 블룸(목 + 위 · 아래 덩어리) → 방사형 빛줄기 → 렌즈 줄기 · 별 글린트
     float t1=th>0.?th:20.,sc=uGl.z/KK;
     vec3 la=W2(uLA.xy),lb=W2(uLB.xy);
-    float g=glw(LC,t1,sc*.05)*(1.-.4*(uMl.w>0.?uMl.z:0.)),gb=glw(la,t1,sc*.12)*uLA.z*.35+glw(lb,t1,sc*.12)*uLB.z*.35;
-    col+=(TN(vec3(.5,.7,1.))*g+TL(vec3(.5,.7,1.))*gb*(1.+.45*uFoc.z))*uLt.x*sc*.009;   // 목 빛 = 광원 색, 위 · 아래 액체 덩어리 번짐 = 액체 색
+    float g=glw(LC,t1,sc*.05)*(1.-.2*(uMl.w>0.?uMl.z:0.)),gb=glw(la,t1,sc*.12)*uLA.z*.35+glw(lb,t1,sc*.12)*uLB.z*.35;
+    col+=(TN(vec3(.5,.7,1.))*g+TL(vec3(.5,.7,1.))*gb*(1.+.45*uFoc.z))*uLt.x*sc*.009;
+    if(uMl.w>0.&&uMl.z>0.)col+=TN(vec3(.5,.7,1.))*glw(LC,t1,sc*.45)*uMl.z*1.3*uLt.x*sc*.009;   // 카드 면: 빛줄기를 뺀 대신 카드 뒤 넓고 옅은 번짐 — 가장자리로 새어 나와 카드가 허공에 뜨지 않게   // 목 빛 = 광원 색, 위 · 아래 액체 덩어리 번짐 = 액체 색
     vec2 lc=S2(LC),d=uv-lc;float su=sc*.33;/* 화면 uv에서 유리 반높이 */float fl=.85+.15*sin(uT*2.3)*sin(uT*1.37);
     float rv=rays(d/(su*1.7))*uLt.y*fl;
     col+=TN(vec3(.42,.6,1.))*rv*.3+TN(vec3(.85,.92,1.))*rv*rv*.4;
