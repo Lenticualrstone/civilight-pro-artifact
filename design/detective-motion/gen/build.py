@@ -280,6 +280,7 @@ __ANIM__
 .ln>div{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
 .who{font-size:11px;color:var(--ink);font-weight:700;display:block}
 .ln p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.ln .av,.cin .av{background:var(--surf)!important;border:1.5px solid var(--ink);box-sizing:border-box;font-family:'Noto Serif KR',serif;font-weight:600}   /* 확정 시안 2: 프로필은 테두리 원(먹 1.5 선 · 흰 바탕). 화자 링(box-shadow)은 그대로 */
 .ln.da{flex-direction:column;gap:0}
 .ln.da .who{color:var(--sub);letter-spacing:.02em}
 .ln.da p{font-size:13px}

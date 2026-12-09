@@ -54,8 +54,15 @@ def _sw(on, label):
 def fx_preview(th="lt"):
     """위쪽 미리보기. 뒤 배경 처리 · 서리유리 세기를 고르면 「서재 위 확인 창」, 연결 줄 두께를 고르면 「추리 보드 연결」로 바뀐다(실제 CSS 블러 · 액체 은)."""
     lk = (f'<div class="pvB lqm {th}" data-mo="solve" data-grp="set">{_nodes("연결됨 · 스승")}<canvas class="lqo" aria-hidden="true"></canvas></div>')
-    return (f'<div class="pv6 fz open bl fb" data-gl="{focus.GLASS_DEF}" data-fxpv aria-live="polite"><div class="bgl"><div class="pv6s">{screens.lib_ga()}</div></div><div class="scrm"></div>'
-            f'{focus.dlg_lib()}{lk}<span class="pv6cap"><span class="pvc1">미리보기 · 서재 위 확인 창</span><span class="pvc2">미리보기 · 추리 보드 연결</span></span></div>')
+    return (f'<div class="pv6 fz open bl fb" data-hl="full" data-gl="{focus.GLASS_DEF}" data-fxpv aria-live="polite"><div class="bgl"><div class="pv6s">{screens.lib_ga()}</div></div><div class="scrm"></div>'
+            f'{focus.dlg_lib()}{lk}{_home_pv()}<span class="pv6cap"><span class="pvc1">미리보기 · 서재 위 확인 창</span><span class="pvc2">미리보기 · 추리 보드 연결</span><span class="pvc3">미리보기 · 홈 배치</span></span></div>')
+
+
+def _home_pv():
+    """홈 배치 미리보기 — 작은 폰 하나: 전체 화면(무대가 끝까지) / 무대 안(앱 막대 아래 먹 카드)."""
+    hg = '<svg viewBox="-60 -100 120 200" aria-hidden="true"><path d="M-50-90H50L45-56 5-6V6L45 56 50 90H-50L-45 56-5 6V-6L-45-56Z" fill="none" stroke="currentColor" stroke-width="5"/></svg>'
+    return (f'<div class="pvH" aria-hidden="true"><div class="hpm"><span class="hpbar"><i></i><b>홈</b></span><span class="hps"><span class="hpg"></span>{hg}</span>'
+            '<span class="hpt"><i></i><i></i></span><span class="hpc"></span></div></div>')
 
 
 def fx_sub(th="lt"):
@@ -63,6 +70,7 @@ def fx_sub(th="lt"):
     gls = _cap("data-gs6", [(k, n) for k, n, *_ in focus.GLASS_LV], focus.GLASS_DEF, "서리유리 세기")
     lk = _cap("data-lq2", [(f"lk:{k}", n) for k, n in LK], f"lk:{LK_DEF}", "연결 줄 두께")
     q = _cap("data-q6", [("hi", "높음"), ("mid", "보통"), ("lo", "낮음")], "hi", "연출 품질")
+    hl = _cap("data-hl6", [("full", "전체 화면"), ("stage", "무대 안")], "full", "홈 배치")
     body = (top("화면 효과", left="back", sub="설정") + fx_preview(th)
             + '<div class="pad" style="gap:2px"><span class="lab6">뒤 배경 처리 — 창 · 시트를 열 때</span>'
             + f'<div role="radiogroup" aria-label="뒤 배경 처리" class="rg6">{radios}</div>'
@@ -71,6 +79,7 @@ def fx_sub(th="lt"):
             + f'<div class="row6"><span class="rtx"><b>큰 연출</b><small>봉인 · 모래시계 · 금 리본 · 액체 은</small></span>{_sw(True, "큰 연출")}</div>'
             + f'<div class="row6"><span class="rtx"><b>연출 품질</b><small>낮음 = 발열 · 배터리 절약</small></span>{q}</div>'
             + f'<div class="row6"><span class="rtx"><b>기울이면 따라 움직임</b><small>모래시계가 기울기를 따라가요</small></span>{_sw(True, "기울이면 따라 움직임")}</div>'
+            + f'<div class="row6"><span class="rtx"><b>홈 배치</b><small>무대를 끝까지 · 카드 안</small></span>{hl}</div>'
             + '<p class="foot6">시스템 「애니메이션 삭제」가 켜져 있으면 끝 그림만 보여요.</p></div>')
     return body
 
@@ -370,6 +379,7 @@ DECIDED = [
     ("플렉스 모드", "「플렉스 미지원기기라서, 굳이 플렉스모드는 필요없어」", "테이블 · 책 자세는 뺌 — 커버 화면 · 펼친 화면만"),
     ("기울이면 따라 움직임", "줄은 따로 둠", "화면 효과 설정의 독립된 줄"),
     ("순간 효과 · 큰 연출(6판 답)", "순간 효과 넷 다 · 큰 연출 셋 다", "그대로"),
+    ("홈 배치(8판)", "「(라)의 ㄱ. 그리고 (다)는 옵션으로 선택가능하게 해두면 좋을 것 같네.」", "<b>전체 화면 + 투명 시스템 바</b>가 기본, 화면 효과에 「홈 배치: 전체 화면 / 무대 안」 줄(처음 값 전체 화면). 자세히는 홈 절 확정 요약"),
     ("홈 전체 화면(라) 무대", "「근데 전역이면 그냥 검은 배경이 맞지 않나? 굳이 하얀 배경을 채택할 이유가 없는 것 같은데」", "<b>라이트 · 다크 모두 늘 먹 무대</b>(규칙 예외). 라이트에서도 상태 표시줄 · 내비게이션 아이콘은 밝은 색. 밝은 무대 ②는 <b>쓰지 않음</b>(접어 둠)"),
 ]
 
@@ -471,6 +481,23 @@ CSS = """
 .gsrow.dis .cap6{opacity:.38;pointer-events:none}.gsrow:not(.dis) .gsh{display:none}.gsrow.dis .gsh{display:inline}
 .pvB{position:absolute!important;inset:0;height:auto!important;border-radius:0!important;box-shadow:none!important;opacity:0;pointer-events:none;transition:opacity .2s linear}
 .pv6.th .pvB{opacity:1}.pv6 .pvc2{display:none}.pv6.th .pvc2{display:inline}.pv6.th .pvc1{display:none}
+.pv6 .pvc3{display:none}.pv6.hm .pvc3{display:inline}.pv6.hm .pvc1,.pv6.hm .pvc2{display:none}
+.pvH{position:absolute;inset:0;background:var(--sc);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s linear}
+.pv6.hm .pvH{opacity:1}.pv6.hm .pvB{opacity:0}
+.hpm{position:relative;width:84px;height:138px;border-radius:14px;background:var(--bg);overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
+.hpbar{position:absolute;left:0;right:0;top:0;height:24px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:9px;color:var(--ink);z-index:2;transition:color .3s}
+.hpbar i{width:9px;height:6px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.hps{position:absolute;left:6px;right:6px;top:26px;height:66px;border-radius:9px;background:var(--inv);color:var(--glow);display:grid;place-items:center;overflow:hidden;transition:all .32s cubic-bezier(.2,0,0,1)}
+.hps svg{height:52%;position:relative}
+.hpg{position:absolute;inset:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 55%,transparent),transparent 75%)}
+.hpt{position:absolute;left:12px;right:12px;top:98px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.hpt i{display:block;height:5px;border-radius:3px;background:var(--line2);width:70%}.hpt i+i{width:45%}
+.hpc{position:absolute;left:20px;right:20px;bottom:9px;height:10px;border-radius:6px;background:var(--ink);z-index:2}
+.pv6[data-hl="full"] .hps{left:0;right:0;top:0;height:100%;border-radius:0}
+.pv6[data-hl="full"] .hpbar{color:var(--onInv)}.pv6[data-hl="full"] .hpbar b{display:none}
+.pv6[data-hl="full"] .hpt i{background:color-mix(in srgb,var(--onInv) 45%,transparent)}.pv6[data-hl="full"] .hpc{background:var(--onInv)}
+.dk .hps{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2)}.dk .pv6[data-hl="full"] .hps{box-shadow:none}
+.pvH{padding-top:30px;box-sizing:border-box}.dk .pv6[data-hl="full"] .hpbar{color:var(--ink)}
 .pv6 .pvB .mfr{padding:10px 14px}.pv6 .pvB .nc{top:58px!important}.pv6 .pvB .mst{top:122px!important}
 .off6{font:600 12px 'Noto Sans KR',sans-serif;color:var(--ink2);background:var(--sc);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:4px}
 details.off6d{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}details.off6d>summary{cursor:pointer;font-size:14px;color:var(--ink2)}
@@ -495,16 +522,21 @@ document.addEventListener('click', (e) => {
       p.classList.remove('open'); void p.offsetWidth; p.classList.add('open'); });
     const row = g.querySelector('.hl6 small'); if (row) row.textContent = { dim: '어둡게만', bl: '배경 블러', gls: '서리유리' }[k] + ' · 큰 연출 켬';
     g.querySelectorAll('.gsrow').forEach((x) => x.classList.toggle('dis', k !== 'gls'));
-    g.querySelectorAll('[data-fxpv]').forEach((p) => p.classList.remove('th'));
+    g.querySelectorAll('[data-fxpv]').forEach((p) => p.classList.remove('th', 'hm'));
   }
+  // 8판 홈 배치(캡슐바) — 미리보기를 「홈 배치」로 바꾸고 전체 화면 / 무대 안을 바로 보여 줌
+  const hl = e.target.closest('[data-hl6]');
+  if (hl) { const g = hl.closest('[data-fxg]'), k = hl.dataset.hl6;
+    g.querySelectorAll('[data-hl6]').forEach((x) => { const on = x.dataset.hl6 === k; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    g.querySelectorAll('[data-fxpv]').forEach((p) => { p.dataset.hl = k; p.classList.remove('th'); p.classList.add('hm'); }); }
   // 7판 서리유리 세기(캡슐바) — 미리보기의 data-gl을 바꿈
   const gs = e.target.closest('[data-gs6]');
   if (gs) { const g = gs.closest('[data-fxg]'), k = gs.dataset.gs6;
     g.querySelectorAll('[data-gs6]').forEach((x) => { const on = x.dataset.gs6 === k; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    g.querySelectorAll('[data-fxpv]').forEach((p) => { p.dataset.gl = k; p.classList.remove('th'); }); }
+    g.querySelectorAll('[data-fxpv]').forEach((p) => { p.dataset.gl = k; p.classList.remove('th', 'hm'); }); }
   // 연결 줄 두께(캡슐바, 페이지 전체 상태는 LQ2가 맡음) — 설정 시안 안에서 누르면 미리보기를 「추리 보드 연결」로
   const lk = e.target.closest('[data-lq2^="lk:"]');
-  if (lk && lk.closest('[data-fxg]')) lk.closest('[data-fxg]').querySelectorAll('[data-fxpv]').forEach((p) => p.classList.add('th'));
+  if (lk && lk.closest('[data-fxg]')) lk.closest('[data-fxg]').querySelectorAll('[data-fxpv]').forEach((p) => { p.classList.add('th'); p.classList.remove('hm'); });
   const s = e.target.closest('.sw6');
   if (s) { const on = !s.classList.contains('on'); const lab = s.getAttribute('aria-label');
     s.closest('[data-fxg]').querySelectorAll(`.sw6[aria-label="${lab}"]`).forEach((x) => { x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); }); }

@@ -288,7 +288,7 @@ const GLX = (() => {
     // 확장이 없으면 한 프레임 뒤에 확인(대체 그림이 먼저 그려지도록)
     if (PX ? !gl.getProgramParameter(o.p, PX.COMPLETION_STATUS_KHR) : o.n++ < 1) return;
     delete pend[kind];
-    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; if (!kind.startsWith('mk_')) fail(); return; }   // 재질 키트는 그 재질만 정지 음영으로
+    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; if (!kind.startsWith('mk_') && kind !== 'card') fail(); return; }   // 홈 유리 카드도 실패하면 그 칸만 대체 그림   // 재질 키트는 그 재질만 정지 음영으로
     const u = {}; const n = gl.getProgramParameter(o.p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(o.p, i); u[a.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(o.p, a.name); }
     P[kind] = { p: o.p, u }; stat[kind] = Math.round(performance.now() - o.t0);
@@ -359,6 +359,13 @@ const GLX = (() => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     atlW = w; atlH = h;
   };
+  // 홈 유리 카드 — 표지 그림 텍스처(키별), 장치 2 · 3번에 묶음. 문맥을 잃으면 다시 올림
+  const TX = {}, TXS = {};
+  const tex = (key, c) => { TXS[key] = c; const t = TX[key] || (TX[key] = gl.createTexture()); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
+  const addKind = (k, src) => { if (!SRC[k]) SRC[k] = src; };
   const draw = (kind, w, h, U) => {
     if (lost) return null;
     const rd = ready(kind); if (!rd) return null;
@@ -370,6 +377,7 @@ const GLX = (() => {
       const v = U[k], l = pr.u[k]; if (l == null) continue;
       if (v instanceof Float32Array) gl.uniform4fv(l, v);
       else if (Array.isArray(v)) (v.length === 2 ? gl.uniform2fv : gl.uniform3fv).call(gl, l, v);
+      else if (v && v.tex != null) { if (!TX[v.tex]) continue; gl.activeTexture(v.unit === 3 ? gl.TEXTURE3 : gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TX[v.tex]); gl.uniform1i(l, v.unit === 3 ? 3 : 2); }
       else if (k === 'uEmb') { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, emb); gl.uniform1i(l, 0); }
       else gl.uniform1f(l, v);
     }
@@ -377,7 +385,7 @@ const GLX = (() => {
     return CV;
   };
   const px1 = new Uint8Array(4); const sync = () => { if (!lost) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1); };   // 비용 잴 때만: GPU가 끝날 때까지 기다림
-  return { draw, lin, buildEmb, setAtlas, ready, stat, sync, get lost() { return lost; } };
+  return { draw, lin, buildEmb, setAtlas, ready, stat, sync, tex, addKind, retex: () => { for (const k in TXS) { delete TX[k]; tex(k, TXS[k]); } }, get lost() { return lost; } };
 
 })();
 

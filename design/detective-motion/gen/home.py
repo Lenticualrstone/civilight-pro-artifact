@@ -22,21 +22,25 @@ HP = [("유리등 항로", "등대섬 항해사들이 꺼진 등을 쫓는 이�
       ("등대지기 노트", "조사 수첩에서 시작한 짧은 기록", "단서 9 · 11월 28일", "#6C46C4", "#8F72E6", "보라 발광")]
 NEW = ("새 프로젝트", "여기서 새 사건을 시작해요", "")
 
-NAMES = [("표준", "홈", "—", "일반 앱의 첫 화면 이름 그대로(Android · iOS 「홈」)"),
-         ("탐정", "사무소", "책상", "베이커가 탐정 「사무소」 — 사건을 받아 들고 나가는 곳. 서재(책장 · 정리)와 겹치지 않음. 두 글자 「책상」도 후보"),
-         ("탐정 몰입", "수사 본부", "응접실", "사건부(프로젝트)를 고르고 출동하는 곳. 「응접실」은 의뢰인을 맞는 방 — 더 조용한 쪽")]
+NAMES = [("표준", "홈", "—", "일반 앱의 첫 화면 이름 그대로(Android · iOS 「홈」) — 확정"),
+         ("탐정", "사무소", "—", "<b>확정(사용자, 2026-12-09: 「사무소로 하자.」)</b> — 사건을 받아 들고 나가는 곳. 서재(책장 · 정리)와 겹치지 않음"),
+         ("탐정 몰입", "수사 본부(제안)", "응접실", "사건부(프로젝트)를 고르고 출동하는 곳. 「응접실」은 의뢰인을 맞는 방 — 더 조용한 쪽. 사용자 답 없음 → 질문")]
 
-TASKS = [("지금 프로젝트 열기", "가 · 다: 「이어 쓰기」 단추(이름 아래) / 나: 모래시계 누르기", "TalkBack 동작 「열기」 · 두 번 누르기", "모래시계 누르기는 가 · 다에서도 열림(덤) — 주 경로는 글자 단추"),
+TASKS = [("지금 프로젝트 열기", "「이어 쓰기」 단추(이름 아래 · 펼친 화면은 요약 판 안)", "TalkBack 동작 「열기」 · Enter", "누르기는 이제 뒤집기 — 열기는 단추 하나로"),
          ("다른 프로젝트로", "모래시계 · 글자 위를 좌우로 쓸기", "‹ › 단추(48dp) · 키보드 ← → · TalkBack 동작 「다음 · 이전 프로젝트」", "쓸기 영역은 화면 가장자리 24dp 안쪽(시스템 뒤로 가기와 겹치지 않게)"),
-         ("몇 번째인지", "가: 점(끝에 작은 +) / 나: 「2 / 4」 숫자 / 다: 짧은 막대", "읽는 말 「소금 공국 연대기, 4개 가운데 2번째」", "점은 7개까지 — 넘으면 숫자로"),
+         ("표지 그림 보기", "모래시계를 누름 → 뒤집혀 유리 카드 / 다시 누르거나 뒤로 가기 → 모래시계", "TalkBack 동작 「표지 그림 보기 / 모래시계로」 · Space · Esc", "그림 면에서 쓸면 그림 면 그대로 다음 프로젝트"),
+         ("몇 번째인지", "점(끝에 작은 +) · 다(무대 안)는 짧은 막대", "읽는 말 「소금 공국 연대기, 4개 가운데 2번째」", "점은 7개까지 — 넘으면 숫자로"),
          ("새 프로젝트", "끝까지 넘겨 회색 모래시계 가운데 + / 프로젝트가 없으면 처음부터", "+ 단추 이름 「새 프로젝트」", "서재의 + 와 같은 흐름(이름 · 표지)"),
-         ("서재로(전체 · 정리 · 보관)", "사이드 패널 「서재」 · 홈 안의 서재 단추 하나", "패널 · 단추 둘 다 이름 있음", "정리 · 보관 · 기밀 서고는 서재에서만")]
+         ("서재로(전체 · 정리 · 보관)", "위 반투명 서재 단추 · 사이드 패널 「서재」", "둘 다 이름 있음", "정리 · 보관 · 기밀 서고는 서재에서만")]
 
 MOTION = [("손가락을 따라", "글자: 나가는 이름은 처음 절반에 사라지고 들어오는 이름은 나머지 절반에 나타남(건너뛰는 페이드 · 겹치지 않음, + 4px 흐름) · 빛 색: 두 색을 밝기 1로 맞춘 RGB 선형 보간", "손가락 그대로(지연 없음)", "—"),
           ("놓은 뒤 자리 잡기", "가까운 쪽(빠르게 튕기면 다음 쪽)으로", "320ms · 강조 감속 (0.05, 0.7, 0.1, 1)", "동작 줄이기: 바로 그 쪽, 글자만 150ms 페이드"),
           ("‹ › · 키보드", "한 쪽 이동", "420ms · 표준 (0.2, 0, 0, 1)", "같음(150ms 페이드)"),
           ("빛 끄기(회색 + 칸으로)", "빛 세기 1 → 0, 빛 색 → 은회색, 다 꺼지면 모래가 멈춤. + 단추는 빛이 반쯤 꺼진 뒤 0.92배 → 1배 + 페이드", "빛 700ms · 강조 감속 / + 단추 200ms(250ms 뒤)", "바로 꺼진 그림 + 단추"),
           ("빛 켜기(+ 칸에서 돌아옴)", "빛 세기 0 → 1, 모래가 멈춘 자리에서 다시 흐름", "400ms · 표준 감속", "바로 켜진 그림"),
+          ("뒤집기(모래시계 → 그림)", "모래시계가 세로축으로 반 바퀴(옆모습에서 빛이 한 번 부풂) → 유리판 셋이 옆모습에서 정면으로", "모래시계 0–500ms 강조 가속 · 카드 400–1000ms 강조 감속", "돌지 않고 150ms 교차 페이드"),
+          ("돌아가기(그림 → 모래시계)", "거꾸로", "800ms", "150ms 교차 페이드"),
+          ("그림 면에서 넘기기", "그림만 교차 페이드(색 네 칸은 위치를 따라)", "손가락 그대로", "같음"),
           ("3배 천천히", "위 시간 모두 3배(페이지 전체 한 상태 — 앱 반영안 절의 단추와 같음)", "—", "—")]
 
 
@@ -49,13 +53,13 @@ def _texts(layer_cls=""):
     return f'<div class="hmts {layer_cls}">{out}</div>'
 
 
-def _stage(cls="", bud=110000, arrows=True):
+def _stage(cls="", bud=110000, arrows=True, card=False):
     arr = (f'<button type="button" class="hma l" data-hm="prev" aria-label="이전 프로젝트">{ic("chev", 18, 2, "transform:rotate(90deg)")}</button>'
            f'<button type="button" class="hma r" data-hm="next" aria-label="다음 프로젝트">{ic("chevr", 18, 2)}</button>') if arrows else ""
     return (f'<div class="lqst hm6 {cls}" data-bud="{bud}" data-lit="1" data-hue="1,1,1,0">'
             f'<div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
-            '<canvas role="img" aria-label="빛나는 수정 모래시계 — 빛 색이 지금 프로젝트의 색"></canvas>'
-            f'<button type="button" class="hmplus" data-hm="new" aria-label="새 프로젝트" tabindex="-1">{ic("plus", 26, 2)}</button>{arr}</div>')
+            '<canvas role="img" aria-label="빛나는 수정 모래시계 — 빛 색이 지금 프로젝트의 색"></canvas>' + ('<canvas class="cardcv" aria-hidden="true"></canvas>' if card else '')
+            + f'<button type="button" class="hmplus" data-hm="new" aria-label="새 프로젝트" tabindex="-1">{ic("plus", 26, 2)}</button>{arr}</div>')
 
 
 FB = ('<svg viewBox="-60 -100 120 200" height="56%" aria-hidden="true"><path d="M-50-90H50L45-56 5-6V6L45 56 50 90H-50L-45 56-5 6V-6L-45-56Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/></svg>')
@@ -99,7 +103,7 @@ def lay_na(th):
 def lay_da(th):
     """다 — 꽉 찬 먹 무대 · 글은 무대 안 · 막대."""
     body = (top("홈", right=("book",), serif=True, size=20)
-            + f'<div {_sw_attrs()}><div class="hmcard">{_bars()}{_stage("da")}{_texts("on")}'
+            + f'<div {_sw_attrs()}><div class="hmcard">{_bars()}{_stage("da", card=True)}{_texts("on")}'
             f'<div class="hmgo on"><span class="hmcta2" data-hm="open">이어 쓰기 {ic("chevr", 14, 2)}</span></div></div></div>{_toast()}')
     return phone(body, th).replace('<div class="ph ', '<div data-hmp="da" class="ph hm ', 1)
 
@@ -130,11 +134,14 @@ def _safe(wide_=False):
             + ('<i class="s-udc"></i>' if wide_ else "") + '</div>')
 
 
-def lay_fb(th, immersive=False, bright=False):
-    """라 — 전체 화면(엣지 투 엣지). 무대만 끝까지, 글자 · 단추 · 표시는 안전 영역 안."""
+CMODE_DEF = "ga"   # 모래시계 색 네 칸 자동 배분 규칙 추천(8판 보충)
+
+
+def lay_fb(th, immersive=False, bright=False, start=0, face=0, cmode=CMODE_DEF):
+    """라 — 전체 화면(엣지 투 엣지). 무대만 끝까지, 글자 · 단추 · 표시는 안전 영역 안. 모래시계를 누르면 뒤집혀 유리 카드(표지 그림)."""
     bg = f' data-bgc="{PAPER}"' if bright else ""
-    stage = (f'<div class="lqst hm6 fb" data-bud="160000" data-lit="1" data-hue="1,1,1,0"{bg}><div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
-             '<canvas role="img" aria-label="빛나는 수정 모래시계 — 화면 끝까지 꽉 찬 무대"></canvas>'
+    stage = (f'<div class="lqst hm6 fb" data-bud="160000" data-lit="1" data-hue="1,1,1,0" data-cmode="{cmode}"{bg}><div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
+             '<canvas role="img" aria-label="빛나는 수정 모래시계 — 화면 끝까지 꽉 찬 무대"></canvas><canvas class="cardcv" aria-hidden="true"></canvas>'
              f'<button type="button" class="hmplus" data-hm="new" aria-label="새 프로젝트" tabindex="-1">{ic("plus", 26, 2)}</button></div>')
     ctl = (f'<div class="fbtop"><span class="fbi" role="button" tabindex="0" aria-label="메뉴">{ic("menu", 20)}</span>'
            f'<span class="fbi" role="button" tabindex="0" aria-label="서재">{ic("book", 19)}</span></div>'
@@ -143,7 +150,7 @@ def lay_fb(th, immersive=False, bright=False):
            f'<button type="button" class="fba" data-hm="next" aria-label="다음 프로젝트">{ic("chevr", 18, 2)}</button></div>{_dots()}</div>')
     cls = f'fbm{" imm" if immersive else ""}{" bright" if bright else ""}'
     body = f'<div {_sw_attrs().replace("class=" + chr(34) + "hmsw" + chr(34), "class=" + chr(34) + "hmsw fbsw" + chr(34))}>{stage}</div>{_fb_sb(immersive)}{ctl}{_safe()}{_toast()}'
-    return phone(body, th, sb=False).replace('<div class="ph ', f'<div data-hmp="fb" class="ph hm {cls} ', 1)
+    return phone(body, th, sb=False).replace('<div class="ph ', f'<div data-hmp="fb" data-start="{start}" data-face="{face}" class="ph hm {cls} ', 1)
 
 
 def wide_fb(th, bright=False):
@@ -167,6 +174,100 @@ def wide_fb(th, bright=False):
     inner = f'<div {sw}>{stage}</div>{_fb_sb(False)}{ctl}{_safe(True)}{_toast()}'
     cls = f'fbm wfbm{" bright" if bright else ""}'
     return (f'<div data-hmp="fbw" class="ph hm wide {cls} {th}" style="width:760px;height:470px"><div class="pin">{inner}</div><div class="gbar"></div></div>')
+
+
+def wide_fbs(th, start=0, face=0):
+    """펼친 화면(8판 확정) — 옆 요약. 사이드 패널은 따로, 그 오른쪽은 위아래 · 좌우 끝까지 먹 무대.
+    모래시계 · 빛줄기 · 고리 · 실 · 먼지는 패널과 요약 사이 「모래시계 영역」 안, 무대 바탕은 요약 뒤까지 끊김 없이 이어지고 요약은 그 위에 뜬 판."""
+    items = [("hour", "홈"), ("book", "서재"), ("star", "즐겨찾기"), ("note", "조사 수첩"), ("lock", "기밀 서고")]
+    rows = "".join(f'<div class="spi{" on" if t == "홈" else ""}">{ic(i, 16)}<span>{t}</span></div>' for i, t in items)
+    sp = (f'<div class="sp wfsp"><b class="serif spn">Civilight</b>{cap_rule("80%", "var(--markB)", "cap band")}{rows}'
+          f'<div class="spi set">{ic("set", 16)}<span>앱 설정</span></div></div>')
+    sums = ""
+    for k, (n, intro, meta, lt, dk, _) in enumerate(HP + [NEW + ("", "", "")]):
+        last = k == len(HP)
+        chs = "" if last else "".join(f'<div class="hmch">{ic("pen", 13)}<span>{c}</span></div>' for c in (("3장 · 첫 번째 등", "2장 · 여름별", "1장 · 북항") if k == 0 else ("최근 문서 · 하나", "최근 문서 · 둘")))
+        sums += (f'<div class="hmsum{" new" if last else ""}" data-k="{k}" aria-hidden="{"false" if k == 0 else "true"}"><b class="serif">{_e(n)}</b><span>{_e(intro)}</span>'
+                 + (f'<small>{_e(meta)}</small><small class="hmsh">최근에 쓴 곳</small>{chs}<span class="fbcta" data-hm="open">{ic("pen", 15)}이어 쓰기</span>' if not last
+                    else f'<span class="fbcta" data-hm="new">{ic("plus", 15)}새 프로젝트</span>') + '</div>')
+    jump = "".join(f'<button type="button" class="hmj" data-hm="go:{k}"><i class="hmdot" style="--pc:{lt};--pd:{dk}"></i>{_e(n)}</button>' for k, (n, _, _, lt, dk, _) in enumerate(HP))
+    stage = (f'<div class="lqst hm6 fb wfs" data-bud="230000" data-hs=".64" data-aw=".577" data-ax=".2885" data-cs=".86" data-lit="1" data-hue="1,1,1,0" data-cmode="{CMODE_DEF}"><div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
+             '<canvas role="img" aria-label="빛나는 수정 모래시계 — 패널 오른쪽 끝까지 꽉 찬 무대"></canvas><canvas class="cardcv" aria-hidden="true"></canvas>'
+             f'<button type="button" class="hmplus" data-hm="new" aria-label="새 프로젝트" tabindex="-1">{ic("plus", 26, 2)}</button></div>')
+    area = (f'<div class="wfarea"><button type="button" class="fba" data-hm="prev" aria-label="이전 프로젝트">{ic("chev", 18, 2, "transform:rotate(90deg)")}</button>'
+            f'{_dots()}<button type="button" class="fba" data-hm="next" aria-label="다음 프로젝트">{ic("chevr", 18, 2)}</button></div>')
+    side = f'<div class="wfsum" data-sumfx="dim"><div class="hmsums">{sums}</div><small class="hmsh">프로젝트 바로 가기</small><div class="hmjs">{jump}</div></div>'
+    sw = _sw_attrs().replace('class="hmsw"', 'class="hmsw fbsw wfsw"')
+    inner = f'<div {sw}>{stage}{area}</div>{sp}{_fb_sb(False)}{side}{_safe(True)}{_toast()}'
+    return (f'<div data-hmp="fbs" data-start="{start}" data-face="{face}" class="ph hm wide fbm wfbs {th}" style="width:760px;height:470px"><div class="pin">{inner}</div><div class="gbar"></div></div>')
+
+
+RULES = [("old", "예전 — 하늘색 고정", "비교용 · 프로젝트와 상관없이 푸른 은 금속"),
+         ("ga", "가 — 한 계열, 깊이만 다르게", "시계 = 같은 색조 · 채도 낮게 · 어둡게 / 유리 = 옅게 / 액체 · 광원 = 밝고 맑게 — 추천"),
+         ("na", "나 — 유리도 진하게 · 색상 비켜", "가와 같고 유리를 진하게(85%) · 색상 28° 비킴(남 → 보라 쪽)"),
+         ("da", "다 — 시계 짙게 · 액체 옅게", "시계를 더 짙고 어둡게, 액체는 빛보다 희게(채도 45%)")]
+BCOL = [("보라", "#8F72E6"), ("남", "#8FB2F2"), ("금", "#C2AE98"), ("라일락", "#BDB6CF")]
+
+
+def _hue_of(hx, k=1.9):
+    c = [int(hx[i:i + 2], 16) for i in (1, 3, 5)]
+    l = (.299 * c[0] + .587 * c[1] + .114 * c[2]) / 255
+    return ",".join(f"{1 + (x / 255 / l - 1) * k:.3f}" for x in c) + ",1"
+
+
+def body_grid():
+    """모래시계 색 네 칸 자동 배분 규칙 — 열 = 규칙, 줄 = 프로젝트 색. 정지 그림 한 장씩(같은 시각)."""
+    head = "".join(f'<div class="bgh"><b>{n}</b><small>{d}</small></div>' for _, n, d in RULES)
+    rows = ""
+    for cn, hx in BCOL:
+        rows += f'<div class="bgr"><span class="bgl"><i class="hmdot" style="--pc:{hx};--pd:{hx}"></i>{cn}</span>'
+        rows += "".join(f'<div class="lqst hm6 hmb{" rec" if k == CMODE_DEF else ""}" data-bud="30000" data-hs="1.3" data-lit="1" data-hue="{_hue_of(hx)}" data-cmode="{k}"><div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
+                        f'<canvas role="img" aria-label="{cn} 프로젝트 · {n}"></canvas></div>' for k, n, _ in RULES)
+        rows += '</div>'
+    return f'<div class="bgrid"><div class="bgr bghr"><span class="bgl"></span>{head}</div>{rows}</div>'
+
+
+CH = [("m", "시계 색상", "금속 — 육각 테 · 위아래 판", "#6D788C"), ("g", "유리 색상", "유리 몸 · 가장자리 빛", "#D9E3F7"),
+      ("l", "액체 색상", "흐르는 모래 · 액체", "#8FB2F2"), ("x", "광원 색상", "빛줄기 · 고리 · 번짐 · 먼지 빛", "#8FB2F2")]
+PHOTO = ["#8FB2F2", "#C2AE98", "#BDB6CF", "#ADB0B7", "#8F72E6"]   # 표지 사진(밤바다 등대)에서 뽑은 색 — 첫 칩이 대표색
+
+
+def colorpick(chips=PHOTO, val="#8FB2F2", label="사진에서 뽑은 색"):
+    """색 고르기 — 시안 19 공용 부품 구조: 칩 줄 + 색상 · 채도 · 밝기 막대 + 헥스 + 자동으로 되돌리기. 단독으로도 씀."""
+    ch = "".join(f'<button type="button" class="cpchip" data-hex="{c}" style="--sw:{c}" aria-label="{c}{" — 대표색" if k == 0 else ""}"></button>' for k, c in enumerate(chips))
+    bar = lambda k, t: (f'<div class="cpbar"><div class="cpbt"><span>{t}</span><span class="cpbv" data-v="{k}"></span></div>'
+                        f'<div class="cptr" data-bar="{k}" role="slider" tabindex="0" aria-label="{t}"><i class="cpth"></i></div></div>')
+    return (f'<!--rx:begin--><div class="cpk" data-val="{val}" data-auto="{val}" role="group" aria-label="색 고르기">'
+            f'<span class="lab6">{label}</span><div class="cpchips">{ch}</div>'
+            + bar("h", "색상") + bar("s", "채도") + bar("v", "밝기")
+            + f'<div class="cprow"><span class="cpsw"></span><span class="cpv"></span><span class="cpauto" role="button" tabindex="0">{ic("back", 13)}자동으로 되돌리기</span></div></div><!--rx:end-->')
+
+
+def _pv(cls=""):
+    """작은 실시간 모래시계 미리보기(진짜 무대 — 고르는 색이 바로 보임)."""
+    return (f'<div class="lqst hm6 hmpv{cls}" data-bud="60000" data-hs="1" data-lit="1" data-hue="{_hue_of("#8FB2F2")}" data-cmode="{CMODE_DEF}"><div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div>'
+            '<canvas role="img" aria-label="모래시계 색 미리보기"></canvas></div>')
+
+
+def light_screens(th, open_k=None):
+    """모래시계 색 — 프로젝트 설정 › 표지 › 「모래시계 색」. 네 칸(시계 · 유리 · 액체 · 광원), 처음 값 모두 자동."""
+    mini = "".join(f'<i class="lcsw" style="--sw:{c}"></i>' for _, _, _, c in CH)
+    s1 = (top("표지", left="back", sub="프로젝트 설정") + '<div class="pad lc1">'
+          '<div class="lcov"><canvas class="cvthumb" data-tex="p0" width="120" height="180" aria-label="표지 사진 — 밤바다 등대"></canvas>'
+          '<div class="lcovt"><b>표지 사진</b><small>바꾸기 · 자르기 · 다듬기</small></div></div>'
+          f'<div class="lr"><span class="lic">{ic("palette", 16)}</span><span>아이콘 · 바탕색</span><small>사진이 없을 때 표지</small>{ic("chevr", 14)}</div>'
+          f'<div class="lr hl6"><span class="lic">{ic("hour", 16)}</span><span>모래시계 색</span><small class="lcm"><!--rx:begin-->{mini}<!--rx:end--> 자동</small>{ic("chevr", 14)}</div>'
+          '<p class="foot6">홈 모래시계 · 유리 카드의 색이에요. 처음엔 표지 사진에서 자동으로 나눠 칠해요.</p></div>')
+    rows = "".join(f'<button type="button" class="lcrow" data-ch="{k}"><span class="lct"><b>{n}</b><small>{d}</small></span>'
+                   f'<!--rx:begin--><i class="lcsw lg" style="--sw:{c}" data-auto="{c}"></i><!--rx:end--><em class="lcbadge">자동</em>{ic("chevr", 14)}</button>' for k, n, d, c in CH)
+    k0 = open_k or "g"
+    n0 = next(n for k, n, _, _ in CH if k == k0); c0 = next(c for k, _, _, c in CH if k == k0)
+    sheet = (f'<div class="lcpk"><div class="lcph"><button type="button" class="lcclose" aria-label="네 칸으로 돌아가기">{ic("back", 16)}</button><b class="lcpn">{n0}</b>'
+             f'<span class="btn ink sm lcdone" role="button" tabindex="0">완료</span></div>{colorpick(val=c0)}</div>')
+    s2 = (top("모래시계 색", left="back", sub="유리등 항로") + f'<div class="pad lc2{" open" if open_k else ""}" data-open="{k0 if open_k else ""}">{_pv()}'
+          f'<div class="lclist">{rows}<span class="lcall" role="button" tabindex="0">{ic("back", 13)}모두 자동으로</span></div>{sheet}</div>')
+    ph = lambda b: phone(b, th).replace('<div class="ph ', '<div class="ph lcs ', 1)
+    return ph(s1), ph(s2)
 
 
 def panel_phone(th):
@@ -202,75 +303,98 @@ def _tbl(head, rows):
             + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
+DECIDED_H = [
+    ("홈 배치", "「(라)의 ㄱ. 그리고 (다)는 옵션으로 선택가능하게 해두면 좋을 것 같네.」", "<b>라 전체 화면 + (ㄱ) 투명 시스템 바</b>가 기본. 다(꽉 찬 먹 무대)는 「설정 › 화면 효과 › 홈 배치」에서 고르는 선택지. 가 · 나 · (ㄴ) 몰입 모드는 쓰지 않음"),
+    ("전체 화면 무대 색", "「근데 전역이면 그냥 검은 배경이 맞지 않나? …」", "라이트 · 다크 모두 <b>늘 먹 무대</b>(규칙 예외). 밝은 무대 ②는 쓰지 않음"),
+    ("펼친 화면", "「펼친화면 - 옆 요약 형태로 나오는게 맞을 것 같아. …」", "<b>사이드 패널 + 끝까지 찬 무대 + 무대 위에 뜬 요약 판</b>. 주 렌더 요소는 모래시계 영역 안, 무대 바탕은 요약 뒤까지 이어짐. 요약 판은 「뒤 배경 처리」를 따름(처음 값 어둡게만 = 반투명 먹)"),
+    ("홈 이름", "「사무소로 하자.」", "표준 = 홈, <b>탐정 = 사무소</b>(확정), 탐정 몰입 = 수사 본부(제안 — 답 없음)"),
+    ("모래시계 색", "「아니 모래 시계의 금속 색상 말이야. 그게 계속 하늘색? 금속으로 유지되고 있잖아」 · 「…시계 색상 / 유리 색상 / 액체 색상 / 광원 색상 이런 식으로 나눠서」", "<b>네 칸 — 시계(금속) · 유리 · 액체 · 광원</b>. 하늘색 고정이던 금속은 <b>중립 은</b>으로(끝 칸도 중립 은). 처음 값은 넷 다 <b>자동</b>(표지 사진 대표색 → 규칙대로 배분, 추천 가), 칸마다 직접 조정. 자리: 프로젝트 설정 › 표지 › 「모래시계 색」"),
+    ("누르면", "「…시계를 누르면, 시계가 뒤집어지고 … 홀로그램 유리패널 2장 사이에 나타나는 그림(사용자 지정)…」", "모래시계를 누르면 뒤집혀 <b>유리판 두 장 사이의 표지 그림</b>(컨펌 대기). 판 테 = 시계 색, 판 = 유리 색, 광택 = 광원 색. 프로젝트 열기는 「이어 쓰기」 단추만"),
+]
+
+
 def section(medal):
-    lays = [("ga", "가 — 글은 아래 · 「이어 쓰기」 단추 · 점", lay_ga, "홈 가",
-             "모래시계 → 이름 · 한 줄 소개 · 메타 → 점(끝에 작은 +) → 이어 쓰기. 위 막대 오른쪽 「서재」 글자 단추. 가장 익숙한 순서(날씨 앱처럼 넘기기 + 목록 단추). 규칙 안에서는 이 안이 좋음 — 글 순서 · 단추는 라가 그대로 이어받음"),
-            ("na", "나 — 이름은 위 · 모래시계를 누르면 열림 · 숫자", lay_na, "홈 나",
-             "이름을 먼저 읽고 아래 큰 모래시계를 누르면 열림. 이어 쓰기 단추가 없어 가장 조용함. 위치는 「‹ 2 / 4 ›」 한 줄 — 누르는 게 열기라는 걸 처음엔 알기 어려워 작은 안내 글자를 둠"),
-            ("da", "다 — 꽉 찬 먹 무대 · 글은 무대 안 · 막대", lay_da, "홈 다",
-             "화면 대부분이 먹 무대(넓은 면 먹) — 모래시계 빛이 가장 크게 보임. 막대 표시는 위에, 이름 · 이어 쓰기는 무대 아래쪽에 흰 글자. ‹ › 는 무대 양옆")]
-    figs = ""
-    for key, name, fn, ck, note in lays:
-        figs += (f'<h4 class="serif" style="font-size:17px;margin:22px 0 4px">{name}</h4><p class="note" style="margin:0 0 8px">{note}</p>'
-                 f'<div class="lqphr hmrow">'
-                 + "".join(f'<figure style="margin:0">{fn(th)}<figcaption class="note" style="margin:6px 0 0">{"흰 종이(라이트)" if th == "lt" else "먹(다크)"}</figcaption></figure>' for th in ("lt", "dk"))
-                 + f'</div>{credits.line(ck)}')
-    names = _tbl(["용어 셋", "홈 이름(제안)", "다른 후보", "까닭"], [(a, f"<b>{b}</b>", c, d) for a, b, c, d in NAMES])
-    fbg = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (lay_fb("lt"), "라이트 · 먹 무대(확정) <span class=\"rx\">(규칙 예외)</span>"), (lay_fb("dk"), "다크 · 먹 무대(확정)")))
-    fboff = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (lay_fb("lt", bright=True), "라이트 · 밝은 무대 ② — 쓰지 않음"), (wide_fb("lt", bright=True), "펼친 화면 · 밝은 무대 ② — 쓰지 않음")))
-    fbn = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (lay_fb("lt", immersive=True), "라이트 · 먹 무대 · 몰입"), (lay_fb("dk", immersive=True), "다크 · 몰입")))
-    fbw = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (wide_fb("dk"), "다크 · (ㄱ) 투명 시스템 바"), (wide_fb("lt"), "라이트 · 먹 무대(확정)")))
+    figs_off = ""
+    for key, name, fn, ck, note in [("ga", "가 — 글은 아래 · 「이어 쓰기」 단추 · 점 (카드 무대)", lay_ga, "홈 가", "모래시계 → 이름 · 한 줄 소개 · 메타 → 점 → 이어 쓰기."),
+                                    ("na", "나 — 이름은 위 · 모래시계를 누르면 열림 · 숫자", lay_na, "홈 나", "누르면 열기였던 안 — 이제 누르기는 뒤집기라 맞지 않음.")]:
+        figs_off += (f'<h4 class="serif" style="font-size:16px;margin:16px 0 4px">{name}</h4><p class="note" style="margin:0 0 8px">{note}</p><div class="lqphr hmrow">'
+                     + "".join(f'<figure style="margin:0">{fn(th)}<figcaption class="note" style="margin:6px 0 0">{"라이트" if th == "lt" else "다크"}</figcaption></figure>' for th in ("lt", "dk"))
+                     + f'</div>{credits.line(ck)}')
+    names = _tbl(["용어 셋", "홈 이름", "다른 후보", "까닭"], [(a, f"<b>{b}</b>", c, d) for a, b, c, d in NAMES])
+    fig = lambda x, c: f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>'
+    fbg = fig(lay_fb("lt"), "라이트 · 먹 무대 <span class=\"rx\">(규칙 예외)</span>") + fig(lay_fb("dk"), "다크")
+    fcard = fig(lay_fb("dk", start=0, face=1), "사진 표지 — 유리등 항로") + fig(lay_fb("lt", start=2, face=1), "아이콘만 — 잿빛 정원의 아이들(아이콘 각인)")
+    fboff = fig(lay_fb("lt", bright=True), "라이트 · 밝은 무대 ② — 쓰지 않음") + fig(wide_fb("lt", bright=True), "펼친 화면 · 밝은 무대 ② — 쓰지 않음")
+    fbn = fig(lay_fb("lt", immersive=True), "라이트 · 몰입 — 쓰지 않음") + fig(lay_fb("dk", immersive=True), "다크 · 몰입 — 쓰지 않음")
+    fwold = fig(wide_fb("dk"), "펼친 화면 전체 화면(패널 접음) — 쓰지 않음") + fig(wide_home("lt"), "옆 요약 처음 모양(무대 틀 안) — 쓰지 않음")
+    fws = fig(wide_fbs("dk"), "다크 · 요약 판 = 어둡게만(처음 값)") + fig(wide_fbs("lt"), "라이트 · 무대는 먹(규칙 예외) · 패널은 테마대로")
+    fwc = fig(wide_fbs("dk", start=0, face=1), "펼친 화면 · 유리 카드(사진 표지)")
+    fda = fig(lay_da("lt"), "라이트") + fig(lay_da("dk"), "다크")
+    l1, l2 = light_screens("lt")
+    _, d2 = light_screens("dk", open_k="g")
     edge = _e(EDGE_MEMO)
     tasks = _tbl(["할 일", "보이는 방법", "쓸기 말고(접근성)", "메모"], TASKS)
     mot = _tbl(["움직임", "무엇이", "길이 · 곡선", "동작 줄이기"], MOTION)
-    return f"""<section class="blk" id="home"><div class="rxh"><h2 class="sh2">홈 — 프로젝트 넘기기 (새 화면 · 컨펌용)</h2><span class="rx">(규칙 예외 포함)</span></div><div class="sh2cap"><i></i>{medal(11)}</div>
-<p class="note">사용자: 「홈(서재)에서, 좌우 슬라이드로 프로젝트를 바꿀 수 있으면 좋을 것 같은데, 저 유리시계가 떠있고, 좌우 스와이프하면 색상과 프로젝트 텍스트만 은은하게 바뀌는거야. 끝까지 넘겼는데도 안나오면, 그건 회색빛(빛나지 않음)이 되어 가운데 + 버튼을 띄우는거지. 뭐, 프로젝트가 많아지면 관리하기 힘들 수 있으니까, 지금의 서재 항목을 '서재'로 빼고, 새로 구축할걸 '홈'으로 만들면 되겠네.」</p>
-<p class="note">그래서: <b>홈 = 앱의 첫 화면</b>(새로), <b>서재 = 지금 서재 그대로</b>(전체 목록 · 정리 · 보관). 가운데 6판 모래시계는 제자리에서 실시간으로 돌고(기울기 따라감), 넘기면 <b>빛 색과 이름 · 한 줄 소개만</b> 바뀝니다 — 쪽이 옆으로 밀리지 않습니다. 순서는 최근 수정순, 보관 · 기밀 서고 프로젝트는 나오지 않습니다. 빛 색 = 표지 바탕색(탐정 테마 강조 계열 — 남보라 · 금 · 라일락 · 보라 발광 · 은). 마지막 다음 칸은 빛이 꺼진 회색 모래시계 + 가운데 「+」. 각 폰은 <b>모래시계 · 글자 위를 끌어</b> 넘기거나 ‹ › · 키보드 ← → 로 넘길 수 있습니다. 조사: <code>research/home-carousel.md</code>.</p>
+    dec = _tbl(["항목", "사용자 답", "결정"], DECIDED_H)
+    return f"""<section class="blk" id="home"><div class="rxh"><h2 class="sh2">홈 — 프로젝트 넘기기 (8판 · 앱 반영 전 마지막 컨펌)</h2><span class="rx">(규칙 예외 포함)</span></div><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="note">사용자: 「홈(서재)에서, 좌우 슬라이드로 프로젝트를 바꿀 수 있으면 좋을 것 같은데, 저 유리시계가 떠있고, 좌우 스와이프하면 색상과 프로젝트 텍스트만 은은하게 바뀌는거야. …」 — <b>홈 = 앱의 첫 화면</b>(새로), <b>서재 = 지금 서재 그대로</b>(전체 목록 · 정리 · 보관). 순서는 최근 수정순, 보관 · 기밀 서고 프로젝트는 나오지 않습니다. 마지막 다음 칸은 빛이 꺼진 회색 모래시계 + 가운데 「+」. 조사: <code>research/home-carousel.md</code> · <code>research/home-glass-card.md</code>.</p>
+<h3 class="serif" style="font-size:20px;margin:16px 0 6px">확정 요약</h3>
+{dec}
 {credits.line("홈")}
-<div class="btns" style="margin:10px 0 0"><button type="button" class="play" data-lq2="slow:1" aria-pressed="false">3배 천천히(이 페이지 전체)</button><button type="button" class="play" data-hmall="end">모두 끝 칸(회색 +)으로</button><button type="button" class="play" data-hmall="0">모두 처음으로</button></div>
+<div class="btns" style="margin:10px 0 0"><button type="button" class="play" data-lq2="slow:1" aria-pressed="false">3배 천천히(이 페이지 전체)</button><button type="button" class="play" data-hmall="end">모두 끝 칸(회색 +)으로</button><button type="button" class="play" data-hmall="0">모두 처음으로</button><button type="button" class="play" data-hmflip="1">모두 뒤집기(모래시계 ↔ 그림)</button><button type="button" class="play" data-hmsafe="1" aria-pressed="false">안전 영역 보기</button></div>
 <h3 class="serif" style="font-size:20px;margin:18px 0 6px">1. 꼭 되어야 하는 일 — 사용성 먼저</h3>
 {tasks}
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">2. 배치 셋 — 커버 화면 · 라이트 · 다크 <span class="rx">(규칙 예외)</span></h3>
-<p class="note">셋 다 같은 모래시계 · 같은 넘기기. 다른 것은 글자 자리 · 「이어 쓰기」 단추 · 위치 표시입니다. 라이트에서는 흰 종이 위 먹 무대(넓은 면 먹), 다크에서는 먹 위 무대. 규칙 예외: 모래시계의 유리 · 발광 · 빛줄기(0절 1 · 3 · 6) — 6판 큰 연출과 같음.</p>
-{figs}
-<h4 class="serif" style="font-size:17px;margin:26px 0 4px">라 — 전체 화면(엣지 투 엣지) · 무대가 화면 끝까지 <span class="rec">추천</span> <span class="rx">(규칙 예외)</span></h4>
-<p class="note"><b>추천 라 = 가의 글 순서 · 단추를 그대로 두고 무대만 화면 끝까지.</b> 사용자가 고른 방향(「그래도 멋있을 것 같은데」). 규칙을 지켜야 하면 가.</p>
-<p class="note">사용자: 「그 홈화면 말인데, 세이브마진 없이 전역으로 확장해도 안되려나? 그래도 멋있을 것 같은데.」 — 모래시계 무대(어둠 · 빛줄기 · 빛 고리 · 금 먼지 · 매달린 실)가 상태 표시줄 · 내비게이션 바 · 둥근 모서리까지 꽉 찹니다. 여백 · 카드 틀 · 위 앱 막대 면이 없습니다. <b>무대만 끝까지, 글자 · 단추 · 표시는 안전 영역 안</b> — 위 「안전 영역 보기」를 누르면 점선으로 보입니다(상태 표시줄 · 카메라 구멍 · 옆 뒤로 가기 제스처 띠 · 아래 제스처 띠). 쓸기는 화면 어디서나 되지만 옆 가장자리 띠(24dp)에서 시작한 쓸기는 시스템 뒤로 가기에 양보합니다. 메뉴(☰)와 서재는 위 안전 영역 안의 반투명 작은 단추.</p>
-<div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmsafe="1" aria-pressed="false">안전 영역 보기</button></div>
-<p class="note" style="margin:10px 0 4px"><b>(ㄱ) 시스템 바는 보이되 투명</b> — 무대가 늘 먹이라 상태 표시줄 글자 · 아이콘과 아래 제스처 막대는 라이트 · 다크 모두 밝은 색.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">2. 기본 — 라 전체 화면 · (ㄱ) 투명 시스템 바 <span class="rec">확정</span> <span class="rx">(규칙 예외)</span></h3>
+<p class="note">무대(어둠 · 빛줄기 · 빛 고리 · 금 먼지 · 매달린 실)가 상태 표시줄 · 내비게이션 바 · 둥근 모서리까지 꽉 찹니다. <b>무대만 끝까지, 글자 · 단추 · 표시는 안전 영역 안</b>(「안전 영역 보기」). 무대가 늘 먹이라 상태 표시줄 · 제스처 막대는 라이트 · 다크 모두 밝은 색. 메뉴(☰)와 서재는 위 안전 영역 안의 반투명 작은 원 단추. 쓸기는 옆 가장자리 띠(24dp) 안쪽에서만 — 띠에서 시작한 쓸기는 시스템 뒤로 가기. <b>모래시계를 누르면 뒤집혀 표지 그림</b>(5절).</p>
 <div class="lqphr hmrow">{fbg}</div>
-<p class="note" style="margin:14px 0 4px"><b>(ㄴ) 몰입 모드 — 시스템 바를 숨김</b>, 위 · 아래 가장자리에서 쓸면 잠깐 나왔다가 사라집니다(투명 · 겹쳐서). 아래 제스처 띠가 비어 글자 · 단추를 조금 더 내릴 수 있지만, 시계 · 배터리가 안 보여 「앱 첫 화면」으로는 낯섭니다 — 그래서 (ㄱ)을 추천.</p>
-<div class="lqphr hmrow">{fbn}</div>
-<p class="note" style="margin:14px 0 4px"><b>확정(사용자, 2026-12-09): 전체 화면 홈은 라이트 · 다크 모두 늘 먹 무대</b> <span class="rx">(규칙 예외 — 라이트에서 화면 전체가 먹이라 「반대 색 면 두 곳까지」에 걸림)</span>. 사용자: 「근데 전역이면 그냥 검은 배경이 맞지 않나? 굳이 하얀 배경을 채택할 이유가 없는 것 같은데」. 라이트 테마에서도 상태 표시줄 · 내비게이션 아이콘은 밝은 색.</p>
-<details class="off6d"><summary>밝은 무대 ② — 쓰지 않음(사용자, 2026-12-09)</summary>
-<p class="note" style="margin:8px 0 4px"><b>(비교했던 글)</b> ① <b>홈만 늘 먹 무대</b>(위 (ㄱ) 첫 폰): 빛이 가장 잘 보임. 라이트에서 화면 전체가 먹이 되므로 탐정 테마 「반대 색 면은 장면 블록 · 내비게이션 두 곳까지」 규칙에 걸림 → <span class="rx">(규칙 예외)</span>. ② <b>밝은 무대</b>(위 (ㄱ) 둘째 폰 — 종이빛 실내, 금 옅은 면 <code>#F4F1EA</code>): 규칙 안. 다만 밝은 바탕에서는 빛줄기 · 빛 고리가 거의 안 보이고 유리가 차갑게 떠 보여 「빛나는 모래시계」 느낌이 약합니다. 추천 ①.</p>
-<div class="lqphr hmrow hmwide">{fboff}</div>
-</details>
-<h4 class="serif" style="font-size:17px;margin:22px 0 4px">라 · 펼친 화면 — 전체 화면 <span class="rx">(규칙 예외)</span></h4>
-<p class="note">무대가 펼친 화면 끝까지. 넓어진 무대에 맞춰 매달린 실 넷은 화면 폭을 따라 양쪽으로 넓게 벌어지고(폭 비율 자리), 빛줄기는 화면 대각선까지 뻗습니다. 이름 · 이어 쓰기는 왼쪽 아래, 최근에 쓴 곳 · 프로젝트 바로 가기는 오른쪽 — 둘 다 안전 영역 안. 언더 디스플레이 카메라 자리(오른쪽 위, 점선)는 글자를 비워 둡니다. 펼친 화면의 사이드 패널은 홈에서만 접고 ☰로 엽니다(다른 화면은 늘 보임 — 범위 문서와 다름, 질문). 해상도는 픽셀 상한(23만 px) · 60fps.</p>
-<div class="lqphr hmrow hmwide">{fbw}</div>
-<p class="note"><b>비용(이 데스크톱 · 높음 · 21프레임 가운데값)</b>: <span data-fbcost>2026-12-09에 잰 값 — 커버 전체 화면 8.8ms(16만 px) · 펼친 화면 전체 화면 9.5ms(23만 px) · 카드 무대(가) 8.4ms(11만 px). 모두 60fps 한 프레임(16.7ms) 안</span> <button type="button" class="play" data-hmcost="1">이 기기에서 재기</button> — 폰에서는 앱에 넣은 뒤 실제 기기로 확인. 전체 화면은 그리는 픽셀이 카드 무대(가, 11만 px)보다 커버 약 1.45배(16만) · 펼침 약 2.1배(23만)라 픽셀 상한으로 묶고, 늘 도는 연출이라 60fps.</p>
 <pre class="cm">{edge}</pre>
 {credits.line("홈 라")}
-<h4 class="serif" style="font-size:17px;margin:22px 0 4px">끝 칸 — 빛이 꺼진 모래시계 + 새 프로젝트</h4>
-<p class="note">마지막 프로젝트에서 한 번 더 넘기면 빛이 700ms에 걸쳐 꺼지고(빛 색 → 은회색, 빛줄기 · 먼지 · 반짝임 없음, 속 액체는 굳은 은회색 수은), 모래가 그 자리에서 멈춥니다. 빛이 반쯤 꺼지면 가운데 + 단추가 떠오릅니다. 돌아가면 멈춘 자리에서 다시 흐릅니다. 위 「모두 끝 칸으로」로 한꺼번에 볼 수 있습니다. 같은 렌더 품질(6판 높음) — 꺼진 유리도 굴절 · 분산 · 겉 반사는 그대로입니다.</p>
-{credits.line("홈 끝")}
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">3. 펼친 화면 — 옆 요약</h3>
-<p class="note">넓은 화면은 사이드 패널이 늘 보이고(범위 문서), 가운데 무대 오른쪽에 <b>지금 프로젝트 요약</b> — 이름 · 소개 · 메타 · 최근에 쓴 곳 셋 · 이어 쓰기. 아래 「프로젝트 바로 가기」는 홈에 나오는 프로젝트 이름 목록(누르면 그 프로젝트로 넘어감 — 쓸기 없이도 바로). 무대 해상도는 펼친 화면 상한(6판)을 따릅니다.</p>
-<div class="lqphr hmrow hmwide">{"".join(f'<figure style="margin:0">{wide_home(th)}<figcaption class="note" style="margin:6px 0 0">{"라이트" if th == "lt" else "다크"}</figcaption></figure>' for th in ("lt", "dk"))}</div>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">3. 모래시계 색 — 네 칸 자동 배분 규칙 <span class="rx">(규칙 예외)</span></h3>
+<p class="note">사용자: 「아니 모래 시계의 금속 색상 말이야. 그게 계속 하늘색? 금속으로 유지되고 있잖아」 · 「그러니까, 저 색상을 조절하게 하는데, 시계 색상 / 유리 색상 / 액체 색상 / 광원 색상 이런 식으로 나눠서」 — 예전에는 금속(육각 테 · 위아래 판)이 환경 반사 · 뒤 빛 · 테 산란에 박힌 푸른 기운 때문에 프로젝트와 상관없이 <b>하늘색 은</b>이었습니다. 이제 바탕은 <b>중립 은</b>(무채)이고, 네 칸이 표지 대표색에서 따로 나뉩니다 — <b>시계</b> = 같은 색조 · 채도 낮게 · 어둡게(양극산화 금속), <b>유리</b> = 옅게(흡수색 · 가장자리 빛), <b>액체 · 광원</b> = 밝고 맑게. 금속은 깊고 차분하게, 빛은 밝고 맑게 — 같은 계열 안에서 구분됩니다. 넘기면 네 칸이 함께 은은하게 바뀌고, 끝 칸(빛 꺼짐)은 중립 은. 아래는 자동 배분 규칙 비교(열) × 프로젝트 색 넷(줄). 청록은 테마 색에 없어 라일락으로 대신했습니다.</p>
+{body_grid()}
+<p class="note"><b>추천 가</b> — 한 색조 안에서 깊이만 다르게 나눠 모래시계가 한 물건으로 읽히고(시계 = 짙은 같은 색 금속, 빛 = 밝은 같은 색), 바깥 빛과 금속이 똑같아지지도 않습니다. 나는 유리가 진해지고 색상이 비켜 빛과 다른 색 한 겹이 더 생기고(보라 · 남에서 뚜렷, 라일락처럼 채도가 낮은 색에서는 거의 같음), 다는 금속이 더 짙고 위 · 아래 액체 번짐이 옅어집니다(가와 차이 작음). 가장 큰 차이는 「예전 하늘색 고정 ↔ 새 규칙」입니다.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">4. 펼친 화면 — 옆 요약 <span class="rec">확정</span> <span class="rx">(규칙 예외)</span></h3>
+<p class="note">사용자: 「펼친 화면에서는 '펼친화면 - 옆 요약' 형태로 나오는게 맞을 것 같아. 요약과 옆 사이드 패널의 사이 부분에 보이는 시계 영역을 상하좌우 꽉 채우고, 요약 정보가 있는 곳만 자연스럽게 색상이 이어지도록 해두면 되잖아. …」 — <b>사이드 패널은 따로</b>(테마대로, 상태 표시줄 아래부터), 그 오른쪽은 <b>위아래 · 좌우 끝까지 먹 무대</b>(상태 표시줄 아래까지 — 그래서 상태 표시줄은 한 가지 밝은 색). 모래시계 · 빛줄기 · 고리 · 실 · 먼지는 패널과 요약 사이 <b>모래시계 영역</b>(무대 폭의 58%) 가운데 — 렌즈를 옆으로 옮겨(off-axis) 원근이 비틀리지 않게. 무대 바탕은 요약 뒤까지 이음매 없이 이어지고, <b>요약은 무대 위에 뜬 판</b> — 「설정 › 화면 효과 › 뒤 배경 처리」를 따름(처음 값 어둡게만 = 반투명 먹, 서리유리면 흐림). 언더 디스플레이 카메라 자리(점선)는 요약 판 위로 비켜 둠.</p>
+<div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmsum="gls" aria-pressed="false">요약 판을 서리유리로 보기</button></div>
+<div class="lqphr hmrow hmwide">{fws}</div>
+<p class="note"><b>비용(이 데스크톱 · 높음 · 21프레임 가운데값)</b>: <span data-fbcost>「재기」를 누르세요</span> <button type="button" class="play" data-hmcost="1">이 기기에서 재기</button> — 폰에서는 앱에 넣은 뒤 실제 기기로. 늘 도는 연출이라 60fps(<code>cap60</code>) + 픽셀 상한(커버 16만 · 펼침 23만 px). 마지막 빌드: 커버 14–16ms · 펼침 10–13.5ms · 카드 1ms 아래(데스크톱).</p>
 {credits.line("홈 펼침")}
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">4. 사이드 패널 — 목록 순서</h3>
-<p class="note">홈 · 서재 · 즐겨찾기 · 조사 수첩 · 기밀 서고, 아래 끝 앱 설정. 지금 서재 패널(시안 13)의 맨 위에 「홈」 한 줄이 늘어난 것.</p>
-<div class="lqphr hmrow">{"".join(f'<figure style="margin:0">{panel_phone(th)}<figcaption class="note" style="margin:6px 0 0">{"라이트" if th == "lt" else "다크"}</figcaption></figure>' for th in ("lt", "dk"))}</div>
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">5. 움직임 — 넘기기 · 빛 끄기</h3>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">5. 누르면 뒤집혀 「유리판 두 장 사이의 표지 그림」 <span class="rx">(규칙 예외)</span></h3>
+<p class="note">사용자: 「…어차피 우리 프로젝트에 이미지 넣을거잖아? 그걸 마치 '붕괴 스타레일'에 나오는 '광추'처럼 연출해보는건 어떨까? 저 시계를 누르면, 시계가 뒤집어지고 자연스럽게 홀로그램 유리패널 2장 사이에 나타나는 그림(사용자 지정)이 나타나는거야. 이것도 자이로 효과를 받고.」 — <b>기법만</b> 가져왔습니다(겹친 판 · 시차 · 앞판 광택 · 기울기). 카드 틀 모양 · 장식 · 로고는 쓰지 않고 판은 민 둥근 네모.</p>
+<p class="note"><b>뒤집기</b>: 모래시계가 세로축으로 반 바퀴 돌며(0–500ms, 강조 가속) 옆모습이 될 때 빛이 한 번 부풀고 사라지고, 같은 자리에서 유리판 셋이 옆모습에서 정면으로 돌아 나옵니다(400–1000ms, 강조 감속) — 「모래시계의 뒷면이 표지 그림」. 다시 누르거나 뒤로 가기 → 거꾸로(800ms). <b>층</b>: 뒤판(옅게 물든 유리 · 가장자리 빛) → 표지 그림 → 앞판(겉 반사 · 은 광택 띠 · 아주 가는 줄무늬 · 가장자리 빛). 판 사이가 실제 깊이(3D 평면 셋)라 기울이면 층마다 다르게 어긋납니다. 광택 띠는 은 → 광원 색 쪽으로 32%만, 무지개 없음. <b>색 네 칸 이어 쓰기(제안)</b>: 판 테 = 시계 색상, 유리판 = 유리 색상, 광택 = 광원 색상. <b>자이로</b>: 모래시계와 같은 기울기 입력, 「기울이면 따라 움직임」을 끄면 멈춤. 사진이 없는 프로젝트는 <b>표지 아이콘을 크게 각인</b>(아이콘 모양을 높이로 써서 빛을 받음 — 기울이면 각인 면의 빛이 움직임). <b>동작 줄이기</b>: 돌지 않고 150ms 교차 페이드, 기울기 시차 없음(페이지 위 「동작 줄이기」 단추로 확인).</p>
+<div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmtilt="-1">기울기 왼쪽</button><button type="button" class="play" data-hmtilt="0">가운데</button><button type="button" class="play" data-hmtilt="1">기울기 오른쪽</button></div>
+<div class="lqphr hmrow">{fcard}</div>
+<div class="lqphr hmrow hmwide">{fwc}</div>
+<p class="note"><b>조작 정리</b>: 누르기 = 뒤집기(모래시계 ↔ 그림). 열기 = 「이어 쓰기」 단추만(전에는 누르기도 열기였음 — 나 안은 그래서 접음). 그림 면에서: 누르기 · 뒤로 가기 = 모래시계로, 좌우 쓸기 = 다음 프로젝트(그림 면 그대로, 그림만 교차 페이드), 끝 칸으로 넘기면 저절로 모래시계(빛 꺼짐 + 「+」). 끝 칸에서 누르기 = 새 프로젝트. 다(무대 안) 배치에서도 같음. 키보드: Space = 뒤집기, Enter = 열기, Esc = 모래시계로. TalkBack: 무대에 동작 「표지 그림 보기 / 모래시계로 돌아가기」 · 「열기」 · 「다음 · 이전 프로젝트」.</p>
+{credits.line("홈 카드")}
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">6. 모래시계 색 고르기 — 네 칸 · 처음 값 자동 · 칸마다 직접 조정 <span class="rx">(규칙 예외)</span></h3>
+<p class="note">사용자: 「기본으로 2를 진행하고, 거기서 세부조정으로 3도 가능하게 하면 안되나?」 + 「…시계 색상 / 유리 색상 / 액체 색상 / 광원 색상 이런 식으로 나눠서」 — 자리는 <b>프로젝트 설정 › 표지 › 「모래시계 색」</b>(표지 바로 아래). 시트 위에 <b>작은 실시간 모래시계</b>, 아래에 네 줄(이름 · 지금 색 칩 · 「자동」 표시). 줄을 누르면 그 칸의 <b>색 고르기</b>(시안 19 공용 부품 — 사진에서 뽑은 색 칩 줄 + 색상 · 채도 · 밝기 막대 + 헥스 + 「자동으로 되돌리기」)가 같은 시트에서 열립니다. 맨 아래 「모두 자동으로」. 처음 값은 넷 다 자동(표지 사진 대표색 — Palette, 사진이 없으면 표지 바탕색 — 을 3절 규칙대로 배분). 사진을 바꾸면 「자동」인 칸만 다시 칠합니다.</p>
+<p class="note"><b>미리보기 강조(제안)</b>: 고치는 칸만 숨 쉬듯 은은하게 밝아짐(1.25초 주기 — 시계면 판, 유리면 몸, 액체면 속, 광원이면 빛줄기). 다른 칸을 어둡게 누르지는 않음(색 비교가 흐려져서). 아래 가운데 폰에서 줄을 눌러 보세요 — 색을 고르면 위 모래시계가 바로 바뀝니다.</p>
+<div class="lqphr hmrow">{fig(l1, "프로젝트 설정 › 표지(라이트)")}{fig(l2, "모래시계 색 — 네 줄(라이트 · 눌러 보기)")}{fig(d2, "유리 색상 고르기(다크)")}</div>
+<p class="note" style="margin:10px 0 4px"><b>색 고르기 — 단독 부품</b>(시안 19 위키 「색상 시안지」와 같은 부품. 칩 · 막대를 누르거나 끌어 보세요)</p>
+<div class="cpkdemo">{colorpick()}</div>
+{credits.line("홈 색")}
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">7. 선택지 — 다 「무대 안」 (설정 › 화면 효과 › 홈 배치)</h3>
+<p class="note">「(다)는 옵션으로 선택가능하게」 — 위 앱 막대 아래 큰 먹 무대 카드, 막대 표시는 위, 이름 · 이어 쓰기는 무대 아래쪽. 설정 줄은 앱 반영안 절의 「화면 효과」 시안(<b>홈 배치: 전체 화면 / 무대 안</b>, 처음 값 전체 화면, 미리보기가 바로 바뀜).</p>
+<div class="lqphr hmrow">{fda}</div>
+{credits.line("홈 다")}
+<h4 class="serif" style="font-size:17px;margin:22px 0 4px">끝 칸 — 빛이 꺼진 모래시계 + 새 프로젝트</h4>
+<p class="note">마지막 프로젝트에서 한 번 더 넘기면 빛이 700ms에 걸쳐 꺼지고(빛 색 → 은회색, 시계 · 유리는 중립 은, 빛줄기 · 먼지 없음, 속 액체는 굳은 은회색 수은), 모래가 그 자리에서 멈춥니다. 빛이 반쯤 꺼지면 가운데 + 단추. 돌아가면 멈춘 자리에서 다시 흐릅니다.</p>
+{credits.line("홈 끝")}
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">8. 사이드 패널 — 목록 순서</h3>
+<p class="note">홈 · 서재 · 즐겨찾기 · 조사 수첩 · 기밀 서고, 아래 끝 앱 설정.</p>
+<div class="lqphr hmrow">{"".join(fig(panel_phone(th), "라이트" if th == "lt" else "다크") for th in ("lt", "dk"))}</div>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">9. 움직임</h3>
 {mot}
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">6. 홈의 이름 — 용어 셋마다(제안 · 고르기)</h3>
-<p class="note">서재는 세 셋 모두 「서재」. 홈은 셋마다 다르게 부를 수 있습니다 — 아래는 제안이고, 고르는 것은 사용자입니다.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">10. 홈의 이름 — 용어 셋마다</h3>
 {names}
+<details class="off6d"><summary>쓰지 않음(사용자, 2026-12-09) — 가 · 나 · (ㄴ) 몰입 모드 · 밝은 무대 ② · 지난 펼친 화면 둘</summary>
+<p class="note" style="margin:8px 0 4px">「(라)의 ㄱ」 · 「전역이면 그냥 검은 배경」 · 「펼친화면 - 옆 요약」 결정으로 접음(지우지 않음).</p>
+{figs_off}
+<h4 class="serif" style="font-size:16px;margin:16px 0 4px">(ㄴ) 몰입 모드</h4><div class="lqphr hmrow">{fbn}</div>
+<h4 class="serif" style="font-size:16px;margin:16px 0 4px">밝은 무대 ②</h4><div class="lqphr hmrow hmwide">{fboff}</div>
+<h4 class="serif" style="font-size:16px;margin:16px 0 4px">지난 펼친 화면</h4><div class="lqphr hmrow hmwide">{fwold}</div>
+</details>
 </section>"""
 
 
@@ -387,6 +511,75 @@ CSS = """
 .hmjs{display:flex;flex-direction:column;gap:2px}
 .hmj{display:flex;align-items:center;gap:8px;height:30px;border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;text-align:left;border-radius:8px;padding:0 6px;cursor:pointer}
 .hmj.on{background:var(--sc);font-weight:600}
+
+/* 8판 — 유리 카드 캔버스 · 동작 줄이기 교차 페이드 */
+.lqst.hm6 canvas.cardcv{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0}
+.lqst.hm6.rmf canvas{transition:opacity .15s linear}
+/* 8판 — 펼친 화면 옆 요약: 패널(상태 표시줄 아래부터) · 끝까지 찬 무대 · 무대 위 요약 판 */
+.ph.wfbs .pin{background:var(--stBg)}
+.wfbs .hmsw.wfsw{position:absolute;inset:0 0 0 150px;width:auto;height:auto}
+.wfsp{position:absolute!important;left:0;top:24px;bottom:0;width:150px!important;z-index:3}
+.wfarea{position:absolute;left:0;width:57.7%;bottom:16px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:4}
+.wfarea .hmdots{margin:0}
+.wfsum{position:absolute;right:14px;top:36px;bottom:14px;width:228px;z-index:4;border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;color:var(--onSt);
+  background:color-mix(in srgb,var(--stBg) 74%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--onSt) 14%,transparent);transition:background .2s,backdrop-filter .2s}
+.wfsum[data-sumfx="gls"]{background:color-mix(in srgb,var(--stBg) 38%,transparent);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+.wfsum .hmsums{position:relative;height:214px}
+.wfsum .hmsum{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;opacity:0}
+.wfsum .hmsum b{font-size:18px;color:var(--onSt)}.wfsum .hmsum>span:not(.fbcta),.wfsum .hmsum small{font-size:11.5px;color:var(--subSt)}
+.wfsum .hmsh{color:var(--subSt);margin-top:6px}.wfsum .hmch{color:var(--onSt)}.wfsum .hmch svg{color:var(--subSt)}
+.wfsum .hmsum>.fbcta{margin-top:8px;align-self:flex-start;font-size:13.5px;color:var(--stBg)}
+.wfsum .hmj{color:var(--onSt)}.wfsum .hmj.on{background:color-mix(in srgb,var(--onSt) 14%,transparent)}
+.lqst.hm6.wfs .hmplus{left:28.85%}
+.wfbs .fbsb{z-index:5}.wfbs .fbhole{display:none}
+.wfbs .fbsafe .s-udc{right:120px;top:6px}.wfbs .fbsafe .s-cut{display:none}
+/* 8판 — 몸체 색 비교 */
+.bgrid{display:flex;flex-direction:column;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:6px}
+.bgr{display:grid;grid-template-columns:64px repeat(4,150px);gap:8px;align-items:center}
+.bgh{display:flex;flex-direction:column;gap:2px;font-size:11.5px;line-height:1.35}.bgh small{color:var(--ink2);font-size:10.5px}
+.bgl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.lqst.hm6.hmb{width:150px;height:196px;aspect-ratio:auto;margin:0;border-radius:12px}
+.lqst.hm6.hmb.rec{box-shadow:0 0 0 2px var(--prim)}
+/* 8판 — 빛 색 화면 · 자유 선택 */
+.lc1,.lc2{gap:6px}
+.lcov{display:flex;gap:12px;align-items:center;padding:8px 4px 10px}
+.cvthumb{width:72px;height:108px;border-radius:10px;box-shadow:0 0 0 1px var(--line2);flex:none;background:var(--inv)}
+.lcovt{display:flex;flex-direction:column;gap:2px}.lcovt small{color:var(--ink2);font-size:11.5px}
+.lcsw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px var(--line2);margin-right:-3px;vertical-align:-2px}
+.lcsw.lg{width:22px;height:22px;margin:0;flex:none;box-shadow:0 0 0 1.5px var(--surf),0 0 0 2.5px var(--line2)}
+.lcm{display:inline-flex;align-items:center;gap:6px}
+.lc2{position:relative;display:flex;flex-direction:column}
+.lqst.hm6.hmpv{width:100%;height:150px;aspect-ratio:auto;margin:0 0 6px;border-radius:14px;flex:none}
+.lclist{display:flex;flex-direction:column}
+.lcrow{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.lcrow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:8px}
+.lct{flex:1;display:flex;flex-direction:column;gap:1px}.lct b{font-size:13.5px}.lct small{font-size:11px;color:var(--ink2)}
+.lcbadge{font-style:normal;font-size:10.5px;color:var(--ink2);min-width:24px}
+.lcrow.own .lcbadge{color:var(--ink);font-weight:600}
+.lcall,.cpauto{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);cursor:pointer;margin-top:10px;align-self:flex-start}
+.lcpk{display:none;flex-direction:column;gap:6px}
+.lc2.open .lclist{display:none}.lc2.open .lcpk{display:flex}
+.lcph{display:flex;align-items:center;gap:8px}.lcph b{flex:1;font-size:14px}
+.lcclose{width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.lc2.open .lqst.hm6.hmpv{height:120px}
+.cpk{display:flex;flex-direction:column;gap:8px;width:100%;max-width:320px}
+.cpchips{display:flex;gap:2px;margin:0 -6px}
+.cpchip{width:40px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.cpchip::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px var(--line2)}
+.cpchip.on::before{box-shadow:0 0 0 2px var(--surf),0 0 0 4px var(--ink)}
+.cpbar{display:flex;flex-direction:column;gap:4px}
+.cpbt{display:flex;font-size:11.5px;font-weight:600;color:var(--ink2)}.cpbt span:first-child{flex:1}.cpbv{font:600 11.5px ui-monospace,monospace;color:var(--ink)}
+.cptr{position:relative;height:24px;border-radius:999px;cursor:pointer;touch-action:none;box-shadow:inset 0 0 0 1px var(--line2)}
+.cptr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cpth{position:absolute;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;box-shadow:0 0 0 2.5px var(--surf),0 0 0 3.5px var(--ink);pointer-events:none}
+.cprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cpsw{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px var(--line2)}
+.cpv{font:600 12px ui-monospace,monospace;flex:1}
+.cprow .cpauto{margin-top:0}
+.cpkdemo{padding:14px;border-radius:16px;box-shadow:0 0 0 1px var(--line);max-width:340px;background:var(--surf)}
+/*rx:begin*/
+.cptr[data-bar="h"]{background:linear-gradient(to right,hsl(0 90% 55%),hsl(60 90% 55%),hsl(120 90% 50%),hsl(180 90% 50%),hsl(240 90% 60%),hsl(300 90% 55%),hsl(360 90% 55%))}
+/*rx:end*/
 """
 
 EDGE_MEMO = """// 전체 화면 홈 — Compose 메모(제안)
@@ -418,21 +611,30 @@ JS = r"""
   const NAMES = [__NAMES__];
   const N = NAMES.length;
   const slow = () => (document.querySelector('[data-lq2="slow:1"][aria-pressed="true"]') ? 3 : 1);
-  const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('rm');   // 페이지 「동작 줄이기」 단추도
+  const TEX = ['p0', 'p1', 'p2', 'p3'], ICN = [0, 0, 1, 1];   // 표지: 0 · 1 = 사진, 2 · 3 = 아이콘만(각인)
+  const sg = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const bez = (x1, y1, x2, y2) => (t) => { let a = 0, b = 1, u = t; for (let i = 0; i < 18; i++) { u = (a + b) / 2; const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u; if (x < t) a = u; else b = u; } return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; };
   const EMPH = bez(.05, .7, .1, 1), STD = bez(.2, 0, 0, 1);
   const cl = (x, a, b) => Math.min(b, Math.max(a, x));
   const phones = [...document.querySelectorAll('.ph.hm')].map((ph) => {
-    const S = { ph, pos: 0, lit: 1, an: null, sw: ph.querySelector('.hmsw'), st: ph.querySelector('.lqst.hm6'), plus: ph.querySelector('.hmplus'),
+    const S = { ph, pos: +(ph.dataset.start || 0), lit: 1, an: null, face: +(ph.dataset.face || 0), fl: +(ph.dataset.face || 0), fan: null, sw: ph.querySelector('.hmsw'), st: ph.querySelector('.lqst.hm6'), plus: ph.querySelector('.hmplus'),
       texts: [...ph.querySelectorAll('.hmt')], sums: [...ph.querySelectorAll('.hmsum')], dots: [...ph.querySelectorAll('.hmdots i, .hmbars i')],
       num: ph.querySelector('.hmn'), cta: [...ph.querySelectorAll('.hmgo')], js: [...ph.querySelectorAll('.hmj')], toast: ph.querySelector('.hmtoast'), last: -1 };
+    S.cv = S.st && S.st.querySelector('canvas:not(.cardcv)'); S.cc = S.st && S.st.querySelector('canvas.cardcv');
+    S.lit = S.pos >= N ? 0 : 1;
     return S;
   });
   const paint = (S) => {
     const p = S.pos, i0 = Math.floor(cl(p, 0, N)), f = cl(p - i0, 0, 1);
     [S.texts, S.sums].forEach((L) => L.forEach((el, k) => { const d = k - p, o = cl(1 - Math.abs(d) * 2, 0, 1); /* 건너뛰는 페이드 — 가운데에서 두 이름이 겹치지 않게 */ el.style.opacity = o.toFixed(3); el.style.transform = `translateX(${(d * 4).toFixed(1)}px)`; el.setAttribute('aria-hidden', Math.round(p) === k ? 'false' : 'true'); }));
     const a = HUE[cl(i0, 0, N)], b = HUE[cl(i0 + 1, 0, N)], h = a.map((x, j) => x + (b[j] - x) * f);
-    if (S.st) { S.st.dataset.hue = `${h.map((x) => x.toFixed(3)).join(',')},1`; S.st.dataset.lit = S.lit.toFixed(3); }
+    if (S.st) { S.st.dataset.hue = `${h.map((x) => x.toFixed(3)).join(',')},1`; S.st.dataset.lit = S.lit.toFixed(3);
+      // 유리 카드: 두 프로젝트 그림 사이를 교차(그림 면에서 넘길 때) · 뒤집기 진행
+      const ia = cl(i0, 0, N - 1), ib = cl(i0 + 1, 0, N - 1); S.st.dataset.ta = TEX[ia]; S.st.dataset.tb = TEX[ib]; S.st.dataset.tm = (ib === ia ? 0 : f).toFixed(3);
+      S.st.dataset.ka = ICN[ia]; S.st.dataset.kb = ICN[ib]; S.st.dataset.flip = S.fl.toFixed(3);
+      if (S.cv) { S.cv.style.opacity = (1 - sg(S.fl, .3, .5)).toFixed(3); S.cv.style.display = S.fl >= .999 && !S.hold ? 'none' : 'block'; }
+      if (S.cc) { S.cc.style.opacity = sg(S.fl, .38, .55).toFixed(3); S.cc.style.display = S.fl <= .001 && !S.hold ? 'none' : 'block'; } }
     const pe = cl((1 - S.lit) * 2 - .8, 0, 1), pk = cl(((1 - S.lit) - .5) * 4, 0, 1);   // + 단추: 빛이 반쯤 꺼진 뒤
     if (S.plus) { S.plus.style.opacity = pk.toFixed(3); S.plus.style.transform = `scale(${(.92 + .08 * pk).toFixed(3)})`; S.plus.classList.toggle('on', pk > .9); S.plus.tabIndex = pk > .9 ? 0 : -1; }
     const k = Math.round(cl(p, 0, N));
@@ -440,7 +642,7 @@ JS = r"""
     S.js.forEach((d, j) => d.classList.toggle('on', j === k));
     if (S.num) S.num.textContent = k < N ? `${k + 1} / ${N}` : '새로';
     S.cta.forEach((c) => { c.style.opacity = (1 - cl(p - (N - 1), 0, 1)).toFixed(3); c.style.pointerEvents = k < N ? '' : 'none'; });
-    if (S.sw && k !== S.last) { S.last = k; S.sw.setAttribute('aria-label', k < N ? `${NAMES[k]}, ${N}개 가운데 ${k + 1}번째. 좌우 화살표로 넘기기, Enter로 열기` : '새 프로젝트 칸. Enter로 새 프로젝트'); }
+    if (S.sw && k !== S.last) { S.last = k; S.sw.setAttribute('aria-label', k < N ? `${NAMES[k]}, ${N}개 가운데 ${k + 1}번째. 좌우 화살표로 넘기기, Space로 표지 그림, Enter로 열기` : '새 프로젝트 칸. Enter로 새 프로젝트'); }
     void pe;
   };
   // 빛은 위치를 조금 늦게 따라감 — 끌 때 40ms, 꺼질 때 700ms · 켜질 때 400ms(시간 상수로 근사)
@@ -449,6 +651,8 @@ JS = r"""
     const dt = lastT ? Math.min(t - lastT, 64) : 16; lastT = t; let more = false;
     phones.forEach((S) => {
       if (S.an) { const u = cl((t - S.an.t0) / S.an.d, 0, 1); S.pos = S.an.a + (S.an.b - S.an.a) * S.an.e(u); if (u >= 1) { S.an = null; announce(S); } more = true; }
+      if (S.fan) { const u = cl((t - S.fan.t0) / S.fan.d, 0, 1); S.fl = S.fan.a + (S.fan.b - S.fan.a) * u; if (u >= 1) S.fan = null; more = true; }   // 곡선은 무대 쪽(모래시계 강조 가속 · 카드 강조 감속)
+      if (S.face && Math.round(S.pos) >= N && !S.drag) flip(S, 0);   // 끝 칸으로 넘기면 저절로 모래시계
       const tg = cl(N - S.pos, 0, 1), tau = (S.drag ? 40 : tg < S.lit ? 700 / 3.2 : 400 / 3.2) * slow();
       const nl = rm() ? tg : S.lit + (tg - S.lit) * (1 - Math.exp(-dt / tau));
       if (Math.abs(nl - S.lit) > .001 || S.an || S.drag) more = true; S.lit = Math.abs(tg - nl) < .002 ? tg : nl;
@@ -457,6 +661,11 @@ JS = r"""
     raf = more ? requestAnimationFrame(tick) : 0; if (!raf) lastT = 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  // 뒤집기 — 모래시계 ↔ 유리 카드. 동작 줄이기면 돌지 않고 150ms 교차 페이드(CSS)
+  const flip = (S, to) => { if (!S.cc) return; if (to == null) to = S.face ? 0 : 1; if (to === S.face && !S.fan) return; if (to && Math.round(S.pos) >= N) return; S.face = to;
+    if (rm()) { S.fan = null; S.fl = to; S.hold = true; S.st?.classList.add('rmf'); clearTimeout(S.ht); S.ht = setTimeout(() => { S.hold = false; S.st?.classList.remove('rmf'); paint(S); }, 180); }
+    else S.fan = { a: S.fl, b: to, t0: performance.now(), d: (to ? 1000 : 800) * slow() * Math.max(.3, Math.abs(to - S.fl)) };
+    const r = S.ph.querySelector('.hmlive'); if (r) r.textContent = to ? '표지 그림' : '모래시계'; kick(); };
   const go = (S, b, d, e) => { b = cl(b, 0, N); if (rm()) { S.pos = b; S.an = null; announce(S); kick(); return; } S.an = { a: S.pos, b, t0: performance.now(), d: d * slow(), e }; kick(); };
   const announce = (S) => { const k = Math.round(S.pos); const r = S.ph.querySelector('.hmlive'); if (r) r.textContent = k < N ? NAMES[k] : '새 프로젝트'; };
   const toast = (S, m) => { if (!S.toast) return; S.toast.textContent = m; S.toast.classList.add('on'); clearTimeout(S.tt); S.tt = setTimeout(() => S.toast.classList.remove('on'), 1600); };
@@ -469,17 +678,22 @@ JS = r"""
       let p = d.p - dx / (d.w * .9); if (p < 0) p = p * .3; if (p > N) p = N + (p - N) * .3; S.pos = p;
       const now = performance.now(); if (now - d.lt > 8) { d.vx = (e.clientX - d.lx) / (now - d.lt); d.lx = e.clientX; d.lt = now; } kick(); });
     const up = (e) => { const d = S.drag; if (!d) return; S.drag = null; sw.classList.remove('drag');
-      if (!d.moved) { if (e.target.closest('.lqst')) { if (Math.round(S.pos) < N) open(S); } S.pos = d.p; kick(); return; }
+      if (!d.moved) { S.pos = d.p; if (e.target.closest('.lqst, .wfarea') && !e.target.closest('button')) { if (Math.round(S.pos) < N) flip(S); else toast(S, '새 프로젝트 — 이름 · 표지 고르기'); } kick(); return; }   // 누르기 = 뒤집기(열기는 「이어 쓰기」)
       const v = -d.vx / (d.w * .9) * 1000;   // 쪽 / 초
       let tgt = Math.round(S.pos + cl(v * .18, -.6, .6)); tgt = cl(tgt, Math.round(d.p) - 1, Math.round(d.p) + 1);
       go(S, tgt, 320, EMPH); };
     sw.addEventListener('pointerup', up); sw.addEventListener('pointercancel', up);
     sw.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(S, Math.round(S.pos) + 1, 420, STD); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(S, Math.round(S.pos) - 1, 420, STD); }
-      if (e.key === 'Enter' && e.target === sw) { e.preventDefault(); open(S); } });
+      if (e.key === 'Enter' && e.target === sw) { e.preventDefault(); open(S); }
+      if (e.key === ' ' && e.target === sw) { e.preventDefault(); flip(S); }
+      if (e.key === 'Escape' && S.face) { e.preventDefault(); flip(S, 0); } });
     paint(S);
   });
   document.addEventListener('click', (e) => {
-    const all = e.target.closest('[data-hmall]'); if (all) { const v = all.dataset.hmall; phones.forEach((S) => go(S, v === 'end' ? N : 0, 420, STD)); return; }
+    const all = e.target.closest('[data-hmall]'); if (all) { const v = all.dataset.hmall; phones.forEach((S) => { if (v === 'end') S.face && flip(S, 0); go(S, v === 'end' ? N : 0, 420, STD); }); return; }
+    const fa = e.target.closest('[data-hmflip]'); if (fa) { const to = phones.some((S) => S.cc && !S.face) ? 1 : 0; phones.forEach((S) => S.cc && flip(S, to)); return; }
+    const tl = e.target.closest('[data-hmtilt]'); if (tl) { document.querySelectorAll('.lqst.hm6').forEach((x) => { x.dataset.tx = (+tl.dataset.hmtilt * .38).toFixed(2); x.dataset.ty = (Math.abs(+tl.dataset.hmtilt) * -.12).toFixed(2); }); return; }
+    const sm = e.target.closest('[data-hmsum]'); if (sm) { const on = sm.getAttribute('aria-pressed') !== 'true'; sm.setAttribute('aria-pressed', on ? 'true' : 'false'); document.querySelectorAll('.wfsum').forEach((x) => { x.dataset.sumfx = on ? 'gls' : 'dim'; }); return; }
     const b = e.target.closest('[data-hm]'); if (!b) return; const S = phones.find((x) => x.ph.contains(b)); if (!S) return; const a = b.dataset.hm;
     if (a === 'next') go(S, Math.round(S.pos) + 1, 420, STD);
     if (a === 'prev') go(S, Math.round(S.pos) - 1, 420, STD);
@@ -490,12 +704,59 @@ JS = r"""
   document.addEventListener('click', (e) => {
     const sf = e.target.closest('[data-hmsafe]'); if (sf) { const on = sf.getAttribute('aria-pressed') !== 'true'; sf.setAttribute('aria-pressed', on ? 'true' : 'false'); document.querySelectorAll('.ph.fbm').forEach((p) => p.classList.toggle('hmsafe-on', on)); }
     const cb = e.target.closest('[data-hmcost]'); if (!cb || !window.LQ2 && typeof LQ2 === 'undefined') return;
-    const L = typeof LQ2 !== 'undefined' ? LQ2 : window.LQ2; const pick = { '커버 전체 화면': L.views.find((v) => v.onEl?.classList?.contains('fb') && !v.onEl.classList.contains('wfb')), '펼친 화면 전체 화면': L.views.find((v) => v.onEl?.classList?.contains('wfb')), '카드 무대(가)': L.views.find((v) => v.onEl?.classList?.contains('ga')) };
-    const out = []; for (const k in pick) { const v = pick[k]; if (!v) continue; const now = performance.now(); L.render(v, now); GLX.sync(); const ts = [];
-      for (let i = 0; i < 21; i++) { const t0 = performance.now(); L.render(v, now + i * 16); GLX.sync(); ts.push(performance.now() - t0); } ts.sort((x, y) => x - y);
-      out.push(`${k} ${ts[10].toFixed(1)}ms · ${(v.el.width * v.el.height / 1e4).toFixed(0)}만 px`); }
+    const L = typeof LQ2 !== 'undefined' ? LQ2 : window.LQ2; const vis = (v) => v.el.getBoundingClientRect().width > 2, cls = (v, c) => v.onEl?.classList?.contains(c);
+    const lq = (c, no) => L.views.find((v) => v.kind === 'lq3' && cls(v, c) && !(no || []).some((n) => cls(v, n)) && !v.el.closest('details:not([open])'));
+    const cd = (c, no) => L.views.find((v) => v.kind === 'card' && cls(v, c) && !(no || []).some((n) => cls(v, n)) && !v.el.closest('details:not([open])'));
+    const pick = { '커버 전체 화면': [lq('fb', ['wfs', 'wfb'])], '펼친 화면 옆 요약': [lq('wfs')], '유리 카드(커버)': [cd('fb', ['wfs', 'wfb'])], '유리 카드(펼침)': [cd('wfs')], '뒤집는 중(커버 · 둘 다)': [lq('fb', ['wfs', 'wfb']), cd('fb', ['wfs', 'wfb'])] };
+    const out = []; for (const k in pick) { const vs = pick[k].filter(Boolean); if (!vs.length) continue; const keep = vs.map((v) => v.el.style.display); vs.forEach((v) => { v.el.style.display = 'block'; });
+      const now = performance.now(); vs.forEach((v) => L.render(v, now)); GLX.sync(); const ts = [];
+      for (let i = 0; i < 21; i++) { const t0 = performance.now(); vs.forEach((v) => L.render(v, now + i * 16)); GLX.sync(); ts.push(performance.now() - t0); } ts.sort((x, y) => x - y);
+      vs.forEach((v, i) => { v.el.style.display = keep[i]; });
+      out.push(`${k} ${ts[10].toFixed(1)}ms · ${(vs.reduce((a, v) => a + v.el.width * v.el.height, 0) / 1e4).toFixed(0)}만 px`); }
     const el = document.querySelector('[data-fbcost]'); if (el) el.textContent = out.join(' / '); window.__fbcost = out;
+  });  /*rx:begin*/
+  // 색 고르기(시안 19 공용 부품) — 칩 줄 + 색상 · 채도 · 밝기 막대 + 헥스 + 자동으로 되돌리기. onChange(hex, isAuto)
+  const hsv2hex = (h, s, v) => { const g = (n) => { const q = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(q, 4 - q, 1)); }; return '#' + [g(5), g(3), g(1)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  const hex2hsv = (x) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; };
+  const picker = (k) => {
+    let [h, sa, va] = hex2hsv(k.dataset.val), auto = k.dataset.auto, cb = null;
+    const tr = (n) => k.querySelector(`[data-bar="${n}"]`), sw = k.querySelector('.cpsw'), tv = k.querySelector('.cpv');
+    const draw = (fire, isAuto) => { const c = hsv2hex(h, sa, va); k.dataset.val = c; sw.style.background = c; tv.textContent = c;
+      tr('s').style.background = `linear-gradient(to right,${hsv2hex(h, 0, va)},${hsv2hex(h, 1, va)})`; tr('v').style.background = `linear-gradient(to right,#000000,${hsv2hex(h, sa, 1)})`;
+      [['h', h / 360, hsv2hex(h, 1, 1), `${Math.round(h)}°`], ['s', sa, c, `${Math.round(sa * 100)}%`], ['v', va, c, `${Math.round(va * 100)}%`]].forEach(([n, p, col, t]) => {
+        const th = tr(n).querySelector('.cpth'); th.style.left = `calc(12px + ${(p * 100).toFixed(2)}% - ${(p * 24).toFixed(2)}px)`; th.style.background = col;
+        tr(n).setAttribute('aria-valuetext', t); k.querySelector(`[data-v="${n}"]`).textContent = t; });
+      k.querySelectorAll('.cpchip').forEach((x) => x.classList.toggle('on', x.dataset.hex === c));
+      if (fire && cb) cb(c, !!isAuto); };
+    const at = (n, e) => { const r = tr(n).getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left - 12) / (r.width - 24)));
+      if (n === 'h') h = p * 359.9; else if (n === 's') sa = p; else va = Math.max(.35, p); draw(true); };   // 밝기 아래 한도 35%(먹 무대 위 빛)
+    ['h', 's', 'v'].forEach((n) => { const el = tr(n);
+      el.addEventListener('pointerdown', (e) => { try { el.setPointerCapture(e.pointerId); } catch (_) {} at(n, e); const mv = (ev) => at(n, ev); el.addEventListener('pointermove', mv); el.addEventListener('pointerup', () => el.removeEventListener('pointermove', mv), { once: true }); });
+      el.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault();
+        if (n === 'h') h = (h + d * 5 + 360) % 360; else if (n === 's') sa = Math.min(1, Math.max(0, sa + d * .04)); else va = Math.min(1, Math.max(.35, va + d * .04)); draw(true); }); });
+    k.querySelectorAll('.cpchip').forEach((x) => x.addEventListener('click', () => { [h, sa, va] = hex2hsv(x.dataset.hex); draw(true); }));
+    k.querySelector('.cpauto').addEventListener('click', () => { [h, sa, va] = hex2hsv(auto); draw(true, true); });
+    draw(false);
+    return { set: (val, au) => { auto = au; k.dataset.auto = au; [h, sa, va] = hex2hsv(val); draw(false); }, on: (f) => { cb = f; } };
+  };
+  document.querySelectorAll('.cpk').forEach((k) => { k.__pk = picker(k); });
+  // 모래시계 색 시트 — 줄을 누르면 그 칸의 색 고르기, 고르면 위 미리보기가 바로 바뀜(data-cm/cg/cl/cx), 고치는 칸은 숨 쉬듯 강조(data-foc)
+  document.querySelectorAll('.lc2').forEach((sh) => {
+    const pv = sh.querySelector('.hmpv'), pk = sh.querySelector('.cpk').__pk, nm = sh.querySelector('.lcpn');
+    const row = (k) => sh.querySelector(`.lcrow[data-ch="${k}"]`);
+    const setCh = (k, hex, isAuto) => { const r = row(k), c = r.querySelector('.lcsw'); if (isAuto) { delete pv.dataset['c' + k]; c.style.setProperty('--sw', c.dataset.auto); }
+      else { pv.dataset['c' + k] = hex; c.style.setProperty('--sw', hex); } r.classList.toggle('own', !isAuto); r.querySelector('.lcbadge').textContent = isAuto ? '자동' : '직접'; };
+    const openCh = (k) => { const r = row(k); sh.dataset.open = k; sh.classList.add('open'); nm.textContent = r.querySelector('b').textContent; pv.dataset.foc = k;
+      pk.set(pv.dataset['c' + k] || r.querySelector('.lcsw').dataset.auto, r.querySelector('.lcsw').dataset.auto); };
+    const close = () => { sh.classList.remove('open'); delete pv.dataset.foc; const r = row(sh.dataset.open); r && r.focus(); };
+    pk.on((hex, isAuto) => setCh(sh.dataset.open, hex, isAuto));
+    sh.querySelectorAll('.lcrow').forEach((r) => r.addEventListener('click', () => openCh(r.dataset.ch)));
+    sh.querySelector('.lcclose').addEventListener('click', close); sh.querySelector('.lcdone').addEventListener('click', close);
+    sh.querySelector('.lcall').addEventListener('click', () => ['m', 'g', 'l', 'x'].forEach((k) => setCh(k, null, true)));
+    if (sh.classList.contains('open')) openCh(sh.dataset.open);
   });
+  /*rx:end*/
 })();
 """
 

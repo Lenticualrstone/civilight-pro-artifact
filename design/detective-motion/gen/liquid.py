@@ -13,6 +13,7 @@ import json
 
 from base import ic, phone, top, sec_head, star4
 import credits
+import card
 
 RXB, RXE = "/*rx:begin*/", "/*rx:end*/"
 HXB, HXE = "<!--rx:begin-->", "<!--rx:end-->"
@@ -379,11 +380,12 @@ const LQ2 = (() => {
       uDust: new Float32Array(st.dust || [0, 0, 0, 0]),
       uK1: GLX.lin(T.glow), uK2: GLX.lin(T.markL), uInk: GLX.lin(hx(cssv(theme, '--prim'), T.ink)), uBg: GLX.lin(st.bgc || T.night),   /* 홈 밝은 무대: st.bgc */ uShc: GLX.lin(hx(cssv(theme, '--shc'), T.ink)),
       uN: N, uR: R, uP: P, uQ: Q, uRip: new Float32Array(st.rip || [0, 0, 0, 0]), uFloor: st.floor || 0 };
+    if (st.U) Object.assign(U, st.U);   // 홈 유리 카드 등 — 종류마다 따로 넘기는 값
     if (v.kind === 'lq3') {
       // 3D 무대: 물체 돌림(yaw · pitch) · 바닥 px · 뒤 빛, 유리 · 고리 · 먼지, z 범위(px) — 돌림만큼 넓힘
       const cam = st.cam || [0, 0]; U.uCam = new Float32Array([cam[0], cam[1], st.floor || 0, st.back || 0]); U.uQl = new Float32Array(v.bud ? CVQ.cur.ql : [100, 1, 1, 1]);
       U.uGl = new Float32Array(st.glass || [0, 0, 1, 0]); U.uOrb = new Float32Array(st.orbit || [0, 0, 0, 0]);
-      U.uLt = new Float32Array(st.light || [0, 0, 0, 0]); U.uHue = new Float32Array(st.hue || [1, 1, 1, 0]); U.uLA = new Float32Array(st.la || [0, 0, 0, 0]); U.uLB = new Float32Array(st.lb || [0, 0, 0, 0]);
+      U.uLt = new Float32Array(st.light || [0, 0, 0, 0]); U.uHue = new Float32Array(st.hue || [1, 1, 1, 0]); U.uMt = new Float32Array(st.mt || [1, 1, 1, 0]); U.uGt = new Float32Array(st.gt || [1, 1, 1, 0]); U.uLq = new Float32Array(st.lq || [1, 1, 1, 0]); U.uFoc = new Float32Array(st.foc || [0, 0, 0, 0]); U.uOff = st.off || 0; U.uLA = new Float32Array(st.la || [0, 0, 0, 0]); U.uLB = new Float32Array(st.lb || [0, 0, 0, 0]);
       U.uB0 = new Float32Array(st.box ? [...st.box[0], 1] : [0, 0, 0, 0]); U.uB1 = new Float32Array(st.box ? [...st.box[1], 1] : [0, 0, 0, 0]);
       U.uZb = (st.zb || 40) + rc.width * .5 * Math.abs(Math.sin(cam[0])) + rc.height * .5 * Math.abs(Math.sin(cam[1]));
     }
@@ -795,7 +797,7 @@ const LQ2 = (() => {
     if (rmOn()) { TILT.g = TILT.p = TILT.vg = TILT.vp = 0; }
   };
   const hgBuild = (now, rc, v, hud) => {
-      const W = rc.width, H = rc.height, cx = W / 2, cy = H * .47, Hh = Math.min(H * .34, W * .3) * (v.hs || 1), s = Hh / 100,   /* v.hs: 펼친 화면 전체 화면은 작게 — 무대가 넓음 */ FLOW = 5200 * slowK(), FLIP = 1000 * slowK();
+      const W = rc.width, H = rc.height, Wa = W * (v.aw || 1), off = W * ((v.ax ?? .5) - .5), cx = W / 2 + off, cy = H * .47, Hh = Math.min(H * .34, Wa * .3) * (v.hs || 1), s = Hh / 100,   /* v.aw · v.ax: 펼친 화면 옆 요약 — 모래시계 영역 폭 · 가운데(무대 폭 비율) */   /* v.hs: 펼친 화면 전체 화면은 작게 — 무대가 넓음 */ FLOW = 5200 * slowK(), FLIP = 1000 * slowK();
       const ph = rmOn() ? FLOW * .55 : v.hold != null ? v.hold : (now - v.t0) % (FLOW + FLIP), tt = rmOn() ? 3 : now / 1000;   // v.hold = 홈의 꺼진 모래시계(모래가 멈춤)
       let L, th = 0, f = 1, flow = false;
       if (v.tilt) tiltStep(now);
@@ -812,7 +814,7 @@ const LQ2 = (() => {
       // 매달린 실 넷 + 끝의 단서 조각(종이 쪽 둘 · 수정 둘) — 3D 은 철사, 속 빛을 받아 반짝임
       const HANG = [[-.4, .52, -.5, 0], [-.27, .3, .35, 1], [.29, .42, -.3, 1], [.41, .24, .45, 0]];
       HANG.forEach(([ox, ey, oz, kind], i) => {
-        const sw = rmOn() ? 0 : Math.sin(tt * .6 + i * 1.9) * 3 * s, x = cx + ox * W, Lh = H * ey + 6, z = oz * Hh;
+        const sw = rmOn() ? 0 : Math.sin(tt * .6 + i * 1.9) * 3 * s, x = cx + ox * Wa, Lh = H * ey + 6, z = oz * Hh;
         const ex = x + sw + Math.sin(grav) * Lh, y1 = -6 + Math.cos(grav) * Lh, gx = Math.sin(grav), gy = Math.cos(grav);   // 실은 중력 방향으로 늘어짐
         parts.push(RIB([x, -6, z], [ex, y1, z], 0, 0, .7, .7, 0));
         if (kind === 0) { const r = (rmOn() ? .4 : tt * .5) + i; parts.push(RIB([ex, y1, z], [ex + gx * 16 * s, y1 + gy * 16 * s, z], r, r + .2, 7 * s, .8, 0)); }
@@ -823,7 +825,7 @@ const LQ2 = (() => {
       const ta = X(0, 30), tb = X(0, -76);
       return { parts: parts.slice(0, 22), t: tt, cam: [.3 * Math.sin(tt * .27) + .08, .06 * Math.sin(tt * .2) + .03 + (v.tilt ? TILT.p : 0)], zb: Hh * 1.45, back: 1,
         glass: [1, thR, Hh, cy - H / 2], orbit: [1, .42, Hh * 1.32, tt * 1.4], dust: [1, 0, Hh * 1.3, 0], ir: .7,
-        light: [1, 1, 1, grav], la: [ta[0], ta[1], th > 0 ? 1 : f, 0], lb: [tb[0], tb[1], th > 0 ? 1 : 1 - f, 0] };
+        light: [1, 1, 1, grav], la: [ta[0], ta[1], th > 0 ? 1 : f, 0], lb: [tb[0], tb[1], th > 0 ? 1 : 1 - f, 0], off };
   };
   const hg = hgEl ? add(hgEl, { kind: 'lq3', stage: true, live: true, cap60: true, bud: 3.6e5, onEl: hgEl.parentElement, t0: performance.now(), build: (now, rc, v) => hgBuild(now, rc, v, true) }) : null;
   const hgmEl = document.querySelector('#lqHgM canvas');
@@ -838,10 +840,60 @@ const LQ2 = (() => {
     st.light = [lit, lit, lit, st.light[3]]; st.la = [st.la[0], st.la[1], st.la[2] * lit, 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * lit, 0];
     st.orbit = [st.orbit[0] * (.25 + .75 * lit), st.orbit[1], st.orbit[2], st.orbit[3]]; st.dust = [st.dust[0] * lit, st.dust[1], st.dust[2], st.dust[3]]; st.hue = hue;
     if (h.dataset.bgc) { st.bgc = h.dataset.bgc; st.light = st.light.map((x, i) => i < 3 ? x * .75 : x); }   // 밝은 무대(종이빛) — 빛은 조금 낮춤
+    // 모래시계 색 네 칸(8판 보충) — 시계(금속) · 유리 · 액체 · 광원. 처음 값은 프로젝트 색에서 자동 배분, 칸마다 직접 고른 색(data-cm/cg/cl/cx)이 있으면 그것
+    const ch = chOf(h, hue, lit); st.mt = ch.mt; st.gt = ch.gt; st.lq = ch.lq; st.hue = ch.lt;
+    const fo = h.dataset.foc, pu = fo ? .5 + .5 * Math.sin(now / 1000 * Math.PI * 1.6) : 0;   // 고치는 칸을 숨 쉬듯 은은하게 강조(미리보기)
+    st.foc = [fo === 'm' ? pu : 0, fo === 'g' ? pu : 0, fo === 'l' ? pu : 0, fo === 'x' ? pu : 0];
+    if (fo === 'x') st.light = st.light.map((x, i) => i < 3 ? x * (1 + .35 * pu) : x);
+    // 누르면 뒤집기(8판) — 세로축으로 반 바퀴, 옆모습이 될 때 빛이 한 번 부풀고 캔버스는 사라짐(그 자리에 유리 카드)
+    const fl = +(h.dataset.flip || 0);
+    if (fl > 0 && !rmOn()) { const u = cl(fl / .5), y = EMA(u) * Math.PI / 2; st.cam = [st.cam[0] + y, st.cam[1]]; const sw = 1 + .9 * Math.sin(Math.PI * u); st.light = st.light.map((x, i) => i < 3 ? x * sw : x); }
+    if (v.aw) st.off = rc.width * ((v.ax ?? .5) - .5);
     return st;
   };
-  document.querySelectorAll('.hm6 canvas').forEach((el) => { const host = el.parentElement;
-    add(el, { kind: 'lq3', stage: true, live: true, cap60: true, bud: +(host.dataset.bud || 1.1e5), onEl: host, t0: performance.now() - 2400, tilt: true, hs: +(host.dataset.hs || 1), build: hgHome }); });
+  document.querySelectorAll('.hm6 canvas:not(.cardcv)').forEach((el) => { const host = el.parentElement;
+    const st0 = host.classList.contains('hmb');   // 몸체 색 비교 칸 — 정지 그림 한 장
+    add(el, { kind: 'lq3', stage: true, live: !st0, cap60: true, bud: +(host.dataset.bud || 1.1e5), onEl: host, t0: performance.now() - 2400, tilt: !st0, hs: +(host.dataset.hs || 1),
+      aw: host.dataset.aw ? +host.dataset.aw : 0, ax: host.dataset.ax ? +host.dataset.ax : .5, build: hgHome }); });
+  // ═════ 홈 유리 카드(8판) — 앞판 · 그림 · 뒤판 세 층. 기울기(TILT) · 뒤집기 진행(data-flip) · 그림 교차(data-ta/tb/tm) ═════
+  GLX.addKind('card', __CARD__);
+  __CARDPAINT__
+  try { const o = cardPaint(); document.querySelectorAll('canvas.cvthumb').forEach((c) => { const m = o.find((x) => x[0] === c.dataset.tex); if (m) c.getContext('2d').drawImage(m[1], 0, 0, c.width, c.height); }); } catch (e) { console.warn('card paint', e); }
+  // 모래시계 색 네 칸 — 자동 배분 규칙(data-cmode): old = 예전(하늘색 고정, 비교용) · ga = 한 계열, 깊이만 다르게(추천) · na = 유리만 색상 비켜 · da = 금속 짙게 · 액체 옅게
+  const lum3 = (c) => .299 * c[0] + .587 * c[1] + .114 * c[2];
+  const desat3 = (c, k) => { const l = lum3(c); return c.map((x) => l + (x - l) * k); };
+  const norm3 = (c) => { const l = Math.max(lum3(c), .05); return c.map((x) => x / l); };
+  const rot3 = (c, deg) => { const a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a), k = 1 / Math.sqrt(3), m = (c[0] + c[1] + c[2]) / 3;
+    const d = c.map((x) => x - m), cr = [k * (d[2] - d[1]), k * (d[0] - d[2]), k * (d[1] - d[0])]; return d.map((x, i) => m + x * co + cr[i] * si); };
+  const hex3 = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255);
+  const hueOfHex = (x) => { const c = hex3(x), l = Math.max(lum3(c), .05); return [...c.map((v) => 1 + (v / l - 1) * 1.9), 1]; };   // 빛 · 액체: 밝기 1, 채도 1.9배(HDR 빛이라)
+  const tintOfHex = (x, keep) => { const c = hex3(x), l = Math.max(lum3(c), .05); return [...c.map((v) => (1 + (v / l - 1) * keep) * (.55 + .45 * Math.min(1, l * 1.6))), 1]; };   // 금속 · 유리: 곱하는 색, 어두운 색일수록 어둡게
+  const blend = (c, k, dk) => [...c.map((x) => (1 + (x - 1) * k) * dk), 1];
+  function chOf(h, hue, lit) {
+    const md = h.dataset.cmode || 'ga', w = (hue[3] || 0) * Math.max(0, Math.min(1, lit)), c = hue.slice(0, 3);
+    if (md === 'old') return { mt: [1, 1, 1, 0], gt: [1, 1, 1, 0], lq: [1, 1, 1, 0], lt: hue };
+    const km = (md === 'da' ? 1.1 : .75) * w, kg = (md === 'na' ? .85 : .35) * w;
+    let mt = blend(norm3(desat3(c, .8)), km, 1 - (md === 'da' ? .34 : .24) * Math.min(km, 1));
+    let gt = blend(norm3(desat3(md === 'na' ? rot3(c, 28) : c, md === 'na' ? .9 : .55)), kg, 1);
+    let lq = md === 'da' ? [...norm3(desat3(c, .45)), hue[3] || 0] : [...c, hue[3] || 0], lt = hue;
+    if (h.dataset.cm) mt = blend(tintOfHex(h.dataset.cm, .9).slice(0, 3), lit, 1); if (h.dataset.cg) gt = blend(tintOfHex(h.dataset.cg, .8).slice(0, 3), .9 * lit, 1);
+    if (h.dataset.cl) lq = hueOfHex(h.dataset.cl); if (h.dataset.cx) lt = hueOfHex(h.dataset.cx);
+    return { mt, gt, lq, lt };
+  }
+  const cardB = (now, rc, v) => {
+    const h = v.onEl, fl = +(h.dataset.flip || 0), hue = (h.dataset.hue || '1,1,1,0').split(',').map(Number), tt = now / 1000;
+    if (v.tilt) tiltStep(now);
+    const g = (v.tilt ? TILT.g : 0) + +(h.dataset.tx || 0), p = (v.tilt ? TILT.p : 0) + +(h.dataset.ty || 0), still = rmOn();
+    const k = still ? (fl > .5 ? 1 : 0) : EMD(cl((fl - .4) / .6)), yaw = -Math.PI / 2 * (1 - k);
+    const idle = still ? 0 : 1;
+    const ax = v.aw ? rc.width * ((v.ax ?? .5) - .5) : 0;
+    return { parts: [], t: tt, U: { uRot: new Float32Array([yaw + (still ? 0 : g * .55) + idle * .06 * Math.sin(tt * .45), (still ? 0 : p * .9) + idle * .045 * Math.sin(tt * .33 + 1), k, 1]),
+      ...(() => { const c = chOf(h, hue, 1); return { uHue: new Float32Array(c.lt), uMt: new Float32Array(c.mt), uGt: new Float32Array(c.gt) }; })(), uBg: GLX.lin(T.night), uOff: ax,
+      uImgA: { tex: h.dataset.ta || 'p0' }, uImgB: { tex: h.dataset.tb || 'p0', unit: 3 }, uMix: +(h.dataset.tm || 0),
+      uKnd: new Float32Array([+(h.dataset.ka || 0), +(h.dataset.kb || 0), v.aw || 0, +(h.dataset.cs || .72)]) } };
+  };
+  document.querySelectorAll('.hm6 canvas.cardcv').forEach((el) => { const host = el.parentElement;
+    add(el, { kind: 'card', stage: true, live: true, cap60: true, bud: +(host.dataset.bud || 1.1e5), onEl: host, tilt: true, aw: host.dataset.aw ? +host.dataset.aw : 0, ax: host.dataset.ax ? +host.dataset.ax : .5, build: cardB }); });
   // ═════ 6판 — 반영안 절의 무대: 모래시계(기울기) · 금 리본 · 펼친 화면 폭 무대 ═════
   document.querySelectorAll('.st6 canvas').forEach((el) => {
     const host = el.parentElement, kind6 = host.dataset.st6;
@@ -926,7 +978,8 @@ const LQ2 = (() => {
 
 def js(tok):
     return (LJS.replace("__SHAPES__", json.dumps([[k, n, o] for k, n, o in SHAPES], ensure_ascii=False))
-            .replace("__SEQ__", json.dumps(SEQ)).replace("__TOK__", json.dumps(tok)))
+            .replace("__SEQ__", json.dumps(SEQ)).replace("__TOK__", json.dumps(tok))
+            .replace("__CARD__", json.dumps(card.SRC)).replace("__CARDPAINT__", card.PAINT))
 
 
 # ───────── 쓰는 곳 · 길이 · 비용 · 구현 메모 (카드 · 표 · README가 함께 쓰는 목록) ─────────
