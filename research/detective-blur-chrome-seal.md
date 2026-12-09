@@ -220,6 +220,11 @@ Sherlock Holmes · 역전재판 · Golden Idol · Hogwarts Legacy · 원신 · P
 | --- | --- | --- | --- | --- | --- |
 | U-A | 《실버 팰리스》 카운트다운 티저 「단서가 공개되기까지 48:00:00」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 A(URL 없음) | © Elementa · 사용자 제공 참고 | 금 액체 리본 · 검은 태양(방사선) |
 | U-B | 《실버 팰리스》 「동일률 테스트 서버 오픈 안내」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 B(URL 없음) | © Elementa · 사용자 제공 참고 | 유리 속 액체(수정 모래시계) · 빛 고리 · 금 먼지 · 매달린 단서 |
+| U-C | 《실버 팰리스》 키 아트 — 남보라 단추 벨벳 소파 · 실에 매달린 단서 쪽지 · 나방 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 C(URL 없음) | © Elementa · 사용자 제공 참고 | 재질 키트 벨벳 · 나비 날개 · 땋은 실(매단 실), 조합 예 「서고」 「추리 보드」 |
+| U-D | 《실버 팰리스》 소품 설정 — 거울 크롬 팔 · 발광 섬유 · 회중시계 무브먼트 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 D(URL 없음) | © Elementa · 사용자 제공 참고 | 재질 키트 크롬 + 발광 섬유 · 회중시계 무브먼트(금), 무대의 지시선 주석 배치 |
+| U-E | 《실버 팰리스》 소품 설정 — 녹은 리본 손잡이 · 산화 얼룩 칼날 셋 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 E(URL 없음) | © Elementa · 사용자 제공 참고 | 재질 키트 녹은 리본 크롬 · 산화 크롬 |
+| U-F | 《실버 팰리스》 소품 설정 — 팔각 총구 렌즈 · 흰 진주 · 대리석 손잡이 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 F(URL 없음) | © Elementa · 사용자 제공 참고 | 재질 키트 렌즈 유리 · 진주 · 대리석, 조합 예 「확인 창」 |
+| U-G | 《실버 팰리스》 디자인 스케치 시트 — 모눈 · 재질 메모(조개 · 보석 · 에나멜 가죽 · 나비 날개 · 땋은 실) | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 G(URL 없음) | © Elementa · 사용자 제공 참고 | 재질 키트 스케치 종이 · 에나멜 · 보석 · 조개 진주층 · 나비 날개 · 땋은 실, 조합 예 「스케치 정보 상자」 |
 | U-Y | Y3K 액체 크롬 스타일 문구 | 사용자 제공 스타일 문구(원작자 미상) | — | 원작자 미상 | 액체 은 · 금 · 유리 렌더의 품질 기준 |
 | I1 | 《실버 팰리스》 공식 스크린샷 · 키 아트(Epic 스토어) | ELEMENTA GAMES (© Elementa) | https://store.epicgames.com/p/silver-palace-9c18fb?lang=ko | © Elementa · 이미지는 쓰지 않음 | M1 금 자막 선 · 메달 · 개요 표지 액자 |
 | I2 | 《실버 팰리스》 단서판 화면(공식 프리뷰 방송 캡처, ZDNet 기사) | ELEMENTA GAMES (© Elementa) · ZDNet Korea | https://zdnet.co.kr/view?no=20261205225100 | © Elementa · 이미지는 쓰지 않음 | M2 · M3 · M10 · M11, 추리 보드 가, 분필 칠판(규칙 예외) |
@@ -265,3 +270,79 @@ Sherlock Holmes · 역전재판 · Golden Idol · Hogwarts Legacy · 원신 · P
 | T14 | MDN SVG Filter effects(밀랍 하이라이트) | MDN 기여자 | https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Filter_effects | CC BY-SA(글) | 밀랍 봉인 정지 그림 · 대체 |
 | T15 | GPU Gems 3 「Volumetric Light Scattering as a Post-Process」(화면 공간 방사 빛줄기) | Kenny Mitchell · GPU Gems 3(NVIDIA) | https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process | 글 · 원리만(한 패스 해석식으로 직접 씀) | 모래시계 빛줄기 |
 | T16 | 점광 매질 산란의 닫힌 적분(∫ 1/(d²+e²) dt = atan 꼴) | 일반 수식(특정 출처 없음) | — | 수식 | 모래시계 둘레 블룸 · 빛무리 |
+| T17 | Charlie sheen 분포 — 「Production Friendly Microfacet Sheen BRDF」 | Alejandro Conty Estevez · Christopher Kulla(Sony Pictures Imageworks, 2017) | https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf | 논문(수식만) | 벨벳 가장자리 · 역광 광택 |
+| T18 | 천 가림 항 1/(4(NoL+NoV−NoL·NoV)) — 「Crafting a Next-Gen Material Pipeline for The Order: 1886」 | David Neubelt · Matt Pettineo(Ready at Dawn, 2013) | https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf | 강연 노트(수식만) | 벨벳 |
+| T19 | Filament 물리 기반 렌더링 문서 — 천(cloth) · 투명 코팅(clear coat) · 감싼 확산 | Google Filament 팀 | https://google.github.io/filament/Filament.md.html | Apache-2.0(문서 · 코드) · 설명을 읽고 직접 씀 | 벨벳 감싼 확산 · 에나멜 코팅 · 진주 · 대리석 |
+| T20 | Kajiya–Kay 머리카락 · 섬유 하이라이트 — 「Rendering Fur with Three Dimensional Textures」 | James T. Kajiya · Timothy L. Kay(SIGGRAPH 1989) | https://doi.org/10.1145/74334.74361 | 논문(수식만) · DOI 자동 접속은 403 | 발광 섬유 · 땋은 실 줄 하이라이트 |
+| T21 | 영역 비틀기(domain warping) fbm | Inigo Quilez | https://iquilezles.org/articles/warp/ | 글(기법) · 코드는 직접 씀 | 대리석 맥 · 산화 얼룩 · 녹은 리본 결 |
+| T22 | 구조색(Structural coloration) — 모르포 나비 날개 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/Structural_coloration | CC BY-SA(글) · 설명만 | 나비 날개 색 범위(파랑 → 보라) |
+| T23 | 진주층(Nacre) — 층 간섭 무지개 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/Nacre | CC BY-SA(글) · 설명만 | 진주 · 조개 진주층 |
+| T24 | 분산(Dispersion) — 파장마다 다른 굴절률 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/Dispersion_(optics) | CC BY-SA(글) · 설명만 | 보석 불(굴절률 셋) |
+| T25 | Nanum Pen Script 글꼴 | Sandoll · NAVER(Google Fonts 배포) | https://fonts.google.com/specimen/Nanum+Pen+Script | SIL Open Font License 1.1 | 무대 · 스케치 정보 상자의 손글씨 주석 |
+| T26 | 벨벳(Velvet) — 세운 결(파일) 직물 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/Velvet | CC BY-SA(글) · 설명만 | 벨벳 결 방향 · 눌린 결 |
+| T27 | 라운드 브릴리언트 컷 — 테이블 · 크라운 · 거들 면 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/Brilliant_(diamond_cut) | CC BY-SA(글) · 설명만 | 보석 면 배치(극좌표 16면 근사) |
+| T28 | 제네바 줄무늬(Côtes de Genève) — 시계 무브먼트 마감 | Wikipedia 기여자 | https://en.wikipedia.org/wiki/C%C3%B4tes_de_Gen%C3%A8ve | CC BY-SA(글) · 설명만 | 회중시계 무브먼트 줄무늬 반사 |
+
+## 7. 재질 키트 — 사용자 제공 이미지 C–G의 소품 재질 (5판, 2026-12-09)
+
+요청: 벨벳 소파 · 소품들의 광학 · 재질 · 시각 특징을 액체 은과 같은 품질로, 그리고 부품 모음(키트)으로. 캐릭터 · 무기 · 소품의 **모양은 따라 만들지 않고** 재질 · 광학 · 배치 특징만 가져온다. 이미지는 비공개 아티팩트에만(로컬 사본은 무시 목록 `design/detective-motion/refs/`).
+
+### 7.1 사용자 제공 이미지 C–G (설명만)
+
+- **사용자 제공 이미지 C — 키 아트.** 남보라 벨벳 소파(다이아몬드 단추 터프팅, 단추 둘레 깊은 주름, 가장자리만 밝은 광택), 실에 매달려 보라 선으로 이어진 종이 단서 쪽지, 분홍 나방 · 나비, 보라 꽃 빛망울, 커튼 주름. 인물 · 검은 그리지 않음.
+- **사용자 제공 이미지 D — 소품 설정(팔).** 거울 크롬 껍데기 틈 사이로 빛나는 청보라 반투명 섬유 다발, 회중시계 무브먼트 확대(장밋빛 금 별 바퀴 · 톱니), 회색 스튜디오 바탕, 가는 지시선과 필기체 메모, 가는 사각 삽입 틀, 오른쪽 세로 진행 점, 큰 옅은 세리프 워터마크.
+- **사용자 제공 이미지 E — 소품 설정(창 셋).** 녹아 소용돌이치는 리본 손잡이, 칼날 속 보라 굴절, 얼룩덜룩한 산화 · 먹 번짐, 회색 스튜디오, 지시선 주석.
+- **사용자 제공 이미지 F — 소품 설정(리볼버).** 팔각 총열, 깊은 남보라 렌즈 같은 총구와 안쪽 고리, 새긴 글자, 결이 있는 흰 진주 · 대리석 손잡이, 속의 파란 전기 빛, 가죽 책상 · 타자기 · 편지지, 큰 가는 「01」, 옆 진행 점.
+- **사용자 제공 이미지 G — 디자인 스케치 시트.** 회색 모눈 종이, 왼쪽 자 눈금, 은 꽃 모서리 장식, 점선 머리 줄, 세리프 제목 + 필기체 주석과 지시선, 재질 메모(조개 같은 그라디언트 · 보석 같은 질감 · 에나멜 가죽 · 나비 날개 질감 · 땋은 실 · 소가죽), 남색 무늬 틀, 꽃 도장, 테이프 조각.
+
+### 7.2 재질 특징 표 (참고 그림 → 셰이더)
+
+| 재질 | 참고 | 광학 · 재질 특징 | 셰이더에서 한 것 | 기법 |
+| --- | --- | --- | --- | --- |
+| 벨벳 | U-C | 결(파일)이 서 있어 정면은 빛을 삼키고, 비스듬히 보거나 역광일 때 가장자리가 밝은 테(sheen). 결 방향이 바뀌면 밝고 어두움이 뒤집힘. 단추 터프팅 둘레는 깊은 그늘 · 주름 | Charlie sheen 분포 + Neubelt 가림 + 감싼 확산, 결 방향 잡음, 45° 격자 단추 높이장, 누르면 쿠션 꺼짐 | T17 · T18 · T19 · T26 |
+| 크롬 + 발광 섬유 | U-D | 거울 껍데기(스튜디오 회색 반사) 틈 사이로 반투명 청보라 섬유 다발, 섬유 방향 줄 하이라이트, 틈 둘레로 빛이 샘 | 크롬 반사 + 축 좌표 틈 마스크 + Kajiya–Kay 줄 하이라이트 + 틈 바깥 발광 감쇠, 진행 = 틈 길이 | T20 · T6 · T7 |
+| 녹은 리본 크롬 | U-E | 소용돌이치며 녹아 흐르는 리본 손잡이, 오목한 곳에 보랏빛 굴절, 칼날 속 보라 반사 | 거리장 등고선 사인 + fbm 비틀기 높이 → 반사, 오목한 곳 보라 곱 | T21 · T6 |
+| 산화 크롬 | U-E | 얼룩덜룩한 산화 · 먹 번짐, 거칠어진 면은 반사가 흐림 | 영역 비틀기 fbm 마스크로 거칠기(흐린 환경) · F0 섞기, 얼룩 둘레 어둡게 | T21 · T5 |
+| 렌즈 유리 | U-F | 팔각 총구 속 깊은 남보라 렌즈, 안쪽 반사 고리, 속 파란 전기 빛 | 프레넬 반사 + 깊은 몸체 + 거리장 등거리 고리 넷 + 가운데 발광 | T6 · T7 |
+| 진주 | U-F · U-G | 흰 몸체 속으로 번지는 빛, 각도 따라 옅은 무지개(진주층), 부드러운 넓은 하이라이트 | 감싼 확산(빛이 안으로 번짐 근사) + 코사인 팔레트 간섭 + 넓은 블린 퐁 | T19 · T4 · T23 |
+| 대리석 | U-F | 흰 바탕에 비틀린 회보라 맥, 광택 코팅의 날카로운 점광 | IQ 영역 비틀기로 맥 + 코팅 반사 + 좁은 하이라이트 | T21 · T19 |
+| 에나멜 가죽 | U-G | 아주 매끈한 검은 면 위 날카로운 반사, 바느질 | 바탕 확산 + 투명 코팅 2층(F0 .05), 윤곽 길이 좌표로 바느질 땀 · 홈 | T19 · T6 |
+| 나비 날개 | U-G · U-C | 보는 각도로 색이 바뀌는 구조색, 엇갈린 비늘, 날개 맥 | 비늘 셀 높이장 + 각도 · 비늘 기울기로 코사인 팔레트 위상 이동(다층 간섭 근사) | T22 · T4 |
+| 보석 | U-G | 면마다 다른 반사, 굴절과 분산(불), 면 모서리 반짝임 | 극좌표 16면 법선(테이블 · 크라운 · 거들) + 굴절률 2.40 · 2.42 · 2.45 세 번 굴절 + 반사 | T24 · T27 · T6 |
+| 조개 진주층 | U-G | 결이 자라난 색띠, 강한 무지개, 새틴 광 | 거리장 등고선 결 + 박막 간섭 팔레트(각도) | T23 · T4 · T5 |
+| 땋은 실 | U-G · U-C | 세 가닥 꼬임, 섬유 하이라이트, 가닥 사이 그늘. 단서를 매단 실 | 축 좌표 사인 세 가닥(위상 120°) 높이 + Kajiya–Kay 섬유 하이라이트, 가닥 밖은 투명 | T20 · T2 |
+| 회중시계 무브먼트 | U-D | 금 톱니 · 별 바퀴, 제네바 줄무늬의 가는 선 반사 | 줄무늬 방향으로 환경 다섯 번 표본(이방 반사) + 금 F0 + 모서리 거울 | T28 · T6 |
+| 스케치 종이 | U-G | 회색 모눈 종이, 왼쪽 자 눈금, 꽃 모서리 장식, 점선 머리 줄, 세리프 제목 + 손글씨 주석과 지시선, 테이프 | 모눈 · 윤곽 두 줄 · 빗금을 셰이더로, 자 눈금 · 꽃 장식(직접 그림) · 손글씨 주석은 DOM | T25 |
+
+### 7.3 기법 원전 (T20 DOI만 자동 접속 403, 나머지는 받아 보고 적음)
+
+| 번호 | 자료 | URL | 라이선스 | 쓴 점 |
+| --- | --- | --- | --- | --- |
+| T17 | Charlie sheen 분포 — 「Production Friendly Microfacet Sheen BRDF」 — Alejandro Conty Estevez · Christopher Kulla(Sony Pictures Imageworks, 2017) | https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf | 논문(수식만) | 벨벳 가장자리 · 역광 광택 |
+| T18 | 천 가림 항 1/(4(NoL+NoV−NoL·NoV)) — 「Crafting a Next-Gen Material Pipeline for The Order: 1886」 — David Neubelt · Matt Pettineo(Ready at Dawn, 2013) | https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf | 강연 노트(수식만) | 벨벳 |
+| T19 | Filament 물리 기반 렌더링 문서 — 천(cloth) · 투명 코팅(clear coat) · 감싼 확산 — Google Filament 팀 | https://google.github.io/filament/Filament.md.html | Apache-2.0(문서 · 코드) · 설명을 읽고 직접 씀 | 벨벳 감싼 확산 · 에나멜 코팅 · 진주 · 대리석 |
+| T20 | Kajiya–Kay 머리카락 · 섬유 하이라이트 — 「Rendering Fur with Three Dimensional Textures」 — James T. Kajiya · Timothy L. Kay(SIGGRAPH 1989) | https://doi.org/10.1145/74334.74361 | 논문(수식만) · DOI 자동 접속은 403 | 발광 섬유 · 땋은 실 줄 하이라이트 |
+| T21 | 영역 비틀기(domain warping) fbm — Inigo Quilez | https://iquilezles.org/articles/warp/ | 글(기법) · 코드는 직접 씀 | 대리석 맥 · 산화 얼룩 · 녹은 리본 결 |
+| T22 | 구조색(Structural coloration) — 모르포 나비 날개 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/Structural_coloration | CC BY-SA(글) · 설명만 | 나비 날개 색 범위(파랑 → 보라) |
+| T23 | 진주층(Nacre) — 층 간섭 무지개 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/Nacre | CC BY-SA(글) · 설명만 | 진주 · 조개 진주층 |
+| T24 | 분산(Dispersion) — 파장마다 다른 굴절률 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/Dispersion_(optics) | CC BY-SA(글) · 설명만 | 보석 불(굴절률 셋) |
+| T25 | Nanum Pen Script 글꼴 — Sandoll · NAVER(Google Fonts 배포) | https://fonts.google.com/specimen/Nanum+Pen+Script | SIL Open Font License 1.1 | 무대 · 스케치 정보 상자의 손글씨 주석 |
+| T26 | 벨벳(Velvet) — 세운 결(파일) 직물 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/Velvet | CC BY-SA(글) · 설명만 | 벨벳 결 방향 · 눌린 결 |
+| T27 | 라운드 브릴리언트 컷 — 테이블 · 크라운 · 거들 면 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/Brilliant_(diamond_cut) | CC BY-SA(글) · 설명만 | 보석 면 배치(극좌표 16면 근사) |
+| T28 | 제네바 줄무늬(Côtes de Genève) — 시계 무브먼트 마감 — Wikipedia 기여자 | https://en.wikipedia.org/wiki/C%C3%B4tes_de_Gen%C3%A8ve | CC BY-SA(글) · 설명만 | 회중시계 무브먼트 줄무늬 반사 |
+
+- Filament 문서에서 확인한 식: Charlie NDF `D = (2 + 1/α)·sin^(1/α)θh / 2π`, 천 가림 항 `V = 1 / (4(NoL + NoV − NoL·NoV))`, 감싼 확산 `(NoL + w)/(1 + w)²`, 투명 코팅 = 두 번째 반사 층(F0 0.04). 코드는 옮기지 않고 식만 보고 GLSL로 다시 씀.
+- Kajiya–Kay 원문(ACM)은 자동 접속이 403이라 DOI만 적었다. 쓴 것은 널리 알려진 식 `spec = sin(T, H)^p`.
+- Graphics Gems의 볼록 다면체 광선 교차(Haines 1991)는 원문 링크가 403이고, 보석은 결국 극좌표 16면 법선 근사로 그려서 쓰지 않았다.
+
+### 7.4 키트 구성과 빈 칸
+
+- 재질 17줄(액체 은 · 금 액체 · 빛나는 유리 + C–G의 14가지; 진주와 대리석은 한 셰이더의 두 변형) × 부품 23열 중 **144칸**을 채웠다(처음 155칸에서 가는 테 · 모서리 칸 11개는 그려 보고 은 테와 구분되지 않아 비움).
+- 빈 칸에는 한 줄 이유를 적었다. 이유는 크게 다섯 가지: ① 넓은 면에서 반사 · 무늬가 글 대비를 깨뜨림 ② 가는 선 · 작은 표식에서 재질 특징이 안 보임 ③ 재질이 상태 뜻(켬 · 진행 · 새 소식)과 어긋남(예: 산화 = 낡음) ④ 다른 재질이 더 잘 맡음 ⑤ 모양이 재질과 안 맞음(길쭉한 렌즈 · 꺾인 실).
+- 셰이더 하나(`gen/mkshader.py`)를 재질 번호로 16번 컴파일, 모양은 앞 절 액체 은의 2D 거리장 부품을 그대로 쓴다. 공유 WebGL 컨텍스트 하나, 보이는 칸만, 쉬는 칸은 정지 그림, 올리거나 누른 칸만 움직임. 재질 하나가 컴파일에 실패하면 그 재질만 CSS 정지 음영(= 낮은 API 대체 그림)으로 남는다.
+
+### 7.5 찾지 못한 것 · 남은 것
+
+- 벨벳의 「결을 쓸면 밝고 어두움이 뒤집히는」 효과는 잡음 마스크로 흉내만 냈다(실제 결 방향 텍스처 없음).
+- 보석은 진짜 내부 반사(광선 여러 번 튕김)가 아니라 면 법선 + 세 파장 굴절 한 번이다.
+- 비용은 데스크톱 GPU 값이다. 안드로이드 중급 기기 값은 앱에 넣을 때 다시 잰다.

@@ -13,6 +13,11 @@ SRC = [
     # ── 사용자 제공 ──
     ("U-A", f"{SP} 카운트다운 티저 「단서가 공개되기까지 48:00:00」", EL, "사용자 제공 이미지 A(URL 없음)", "© Elementa · 사용자 제공 참고", "금 액체 리본 · 검은 태양(방사선)"),
     ("U-B", f"{SP} 「동일률 테스트 서버 오픈 안내」", EL, "사용자 제공 이미지 B(URL 없음)", "© Elementa · 사용자 제공 참고", "유리 속 액체(수정 모래시계) · 빛 고리 · 금 먼지 · 매달린 단서"),
+    ("U-C", f"{SP} 키 아트 — 남보라 단추 벨벳 소파 · 실에 매달린 단서 쪽지 · 나방", EL, "사용자 제공 이미지 C(URL 없음)", "© Elementa · 사용자 제공 참고", "재질 키트 벨벳 · 나비 날개 · 땋은 실(매단 실), 조합 예 「서고」 「추리 보드」"),
+    ("U-D", f"{SP} 소품 설정 — 거울 크롬 팔 · 발광 섬유 · 회중시계 무브먼트", EL, "사용자 제공 이미지 D(URL 없음)", "© Elementa · 사용자 제공 참고", "재질 키트 크롬 + 발광 섬유 · 회중시계 무브먼트(금), 무대의 지시선 주석 배치"),
+    ("U-E", f"{SP} 소품 설정 — 녹은 리본 손잡이 · 산화 얼룩 칼날 셋", EL, "사용자 제공 이미지 E(URL 없음)", "© Elementa · 사용자 제공 참고", "재질 키트 녹은 리본 크롬 · 산화 크롬"),
+    ("U-F", f"{SP} 소품 설정 — 팔각 총구 렌즈 · 흰 진주 · 대리석 손잡이", EL, "사용자 제공 이미지 F(URL 없음)", "© Elementa · 사용자 제공 참고", "재질 키트 렌즈 유리 · 진주 · 대리석, 조합 예 「확인 창」"),
+    ("U-G", f"{SP} 디자인 스케치 시트 — 모눈 · 재질 메모(조개 · 보석 · 에나멜 가죽 · 나비 날개 · 땋은 실)", EL, "사용자 제공 이미지 G(URL 없음)", "© Elementa · 사용자 제공 참고", "재질 키트 스케치 종이 · 에나멜 · 보석 · 조개 진주층 · 나비 날개 · 땋은 실, 조합 예 「스케치 정보 상자」"),
     ("U-Y", "Y3K 액체 크롬 스타일 문구", "사용자 제공 스타일 문구(원작자 미상)", "—", "원작자 미상", "액체 은 · 금 · 유리 렌더의 품질 기준"),
     # ── 실버 팰리스 공개 자료 (research/silver-palace-ui.md) ──
     ("I1", f"{SP} 공식 스크린샷 · 키 아트(Epic 스토어)", EL, "https://store.epicgames.com/p/silver-palace-9c18fb?lang=ko", "© Elementa · 이미지는 쓰지 않음", "M1 금 자막 선 · 메달 · 개요 표지 액자"),
@@ -61,6 +66,18 @@ SRC = [
     ("T14", "MDN SVG Filter effects(밀랍 하이라이트)", "MDN 기여자", "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Filter_effects", "CC BY-SA(글)", "밀랍 봉인 정지 그림 · 대체"),
     ("T15", "GPU Gems 3 「Volumetric Light Scattering as a Post-Process」(화면 공간 방사 빛줄기)", "Kenny Mitchell · GPU Gems 3(NVIDIA)", "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process", "글 · 원리만(한 패스 해석식으로 직접 씀)", "모래시계 빛줄기"),
     ("T16", "점광 매질 산란의 닫힌 적분(∫ 1/(d²+e²) dt = atan 꼴)", "일반 수식(특정 출처 없음)", "—", "수식", "모래시계 둘레 블룸 · 빛무리"),
+    ("T17", "Charlie sheen 분포 — 「Production Friendly Microfacet Sheen BRDF」", "Alejandro Conty Estevez · Christopher Kulla(Sony Pictures Imageworks, 2017)", "https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf", "논문(수식만)", "벨벳 가장자리 · 역광 광택"),
+    ("T18", "천 가림 항 1/(4(NoL+NoV−NoL·NoV)) — 「Crafting a Next-Gen Material Pipeline for The Order: 1886」", "David Neubelt · Matt Pettineo(Ready at Dawn, 2013)", "https://blog.selfshadow.com/publications/s2013-shading-course/rad/s2013_pbs_rad_notes.pdf", "강연 노트(수식만)", "벨벳"),
+    ("T19", "Filament 물리 기반 렌더링 문서 — 천(cloth) · 투명 코팅(clear coat) · 감싼 확산", "Google Filament 팀", "https://google.github.io/filament/Filament.md.html", "Apache-2.0(문서 · 코드) · 설명을 읽고 직접 씀", "벨벳 감싼 확산 · 에나멜 코팅 · 진주 · 대리석"),
+    ("T20", "Kajiya–Kay 머리카락 · 섬유 하이라이트 — 「Rendering Fur with Three Dimensional Textures」", "James T. Kajiya · Timothy L. Kay(SIGGRAPH 1989)", "https://doi.org/10.1145/74334.74361", "논문(수식만) · DOI 자동 접속은 403", "발광 섬유 · 땋은 실 줄 하이라이트"),
+    ("T21", "영역 비틀기(domain warping) fbm", "Inigo Quilez", "https://iquilezles.org/articles/warp/", "글(기법) · 코드는 직접 씀", "대리석 맥 · 산화 얼룩 · 녹은 리본 결"),
+    ("T22", "구조색(Structural coloration) — 모르포 나비 날개", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/Structural_coloration", "CC BY-SA(글) · 설명만", "나비 날개 색 범위(파랑 → 보라)"),
+    ("T23", "진주층(Nacre) — 층 간섭 무지개", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/Nacre", "CC BY-SA(글) · 설명만", "진주 · 조개 진주층"),
+    ("T24", "분산(Dispersion) — 파장마다 다른 굴절률", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/Dispersion_(optics)", "CC BY-SA(글) · 설명만", "보석 불(굴절률 셋)"),
+    ("T25", "Nanum Pen Script 글꼴", "Sandoll · NAVER(Google Fonts 배포)", "https://fonts.google.com/specimen/Nanum+Pen+Script", "SIL Open Font License 1.1", "무대 · 스케치 정보 상자의 손글씨 주석"),
+    ("T26", "벨벳(Velvet) — 세운 결(파일) 직물", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/Velvet", "CC BY-SA(글) · 설명만", "벨벳 결 방향 · 눌린 결"),
+    ("T27", "라운드 브릴리언트 컷 — 테이블 · 크라운 · 거들 면", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/Brilliant_(diamond_cut)", "CC BY-SA(글) · 설명만", "보석 면 배치(극좌표 16면 근사)"),
+    ("T28", "제네바 줄무늬(Côtes de Genève) — 시계 무브먼트 마감", "Wikipedia 기여자", "https://en.wikipedia.org/wiki/C%C3%B4tes_de_Gen%C3%A8ve", "CC BY-SA(글) · 설명만", "회중시계 무브먼트 줄무늬 반사"),
 ]
 SID = {r[0]: r for r in SRC}
 
@@ -102,6 +119,7 @@ INSP = {
     "저장": "E7 · Civilight 자체(M7 먹 한 방울)", "사건 해결 · 연결": "I2 · I6", "새 단서 도착": "I2 새 단서 별", "기밀 서고 열기": "Civilight 자체(열쇠 구멍) · G1",
     "삭제": "G4 Telegram · E7", "스플래시": "I6 · Civilight 자체(「C」 · 글자)",
     "수은 막": "G6 Cuberto liquid-swipe", "누른 카드": "G7 container transform", "장 넘기기": "C1 · Civilight 자체",
+    "kit": "U-C · U-D · U-E · U-F · U-G — 재질 · 광학 · 배치 특징만 / 기법 T17–T28",
     "금 액체 리본": "U-A — 《실버 팰리스》(Elementa) 카운트다운 티저의 금 리본 / 기법 T2 · T3 · T6 · T7", "유리 속 액체": "U-B — 《실버 팰리스》(Elementa) 테스트 서버 안내의 빛이 쏟아지는 수정 모래시계 · 빛 고리 · 금 먼지 · 매달린 실 / 기법 T3 · T6 · T7 · T15 · T16, 굴절 · 분산 · 빛 산란식은 직접 씀",
     "매달린 단서": "U-B — 위에서 실로 매달린 단서 물건", "사건 해결 — 금": "U-B 빛 고리 · 금 먼지 + U-A 금", "검은 태양": "U-A — 티저 오른쪽의 가는 선이 방사하는 검은 태양",
 }

@@ -15,6 +15,7 @@ import focus  # noqa: E402
 import gl as glx  # noqa: E402
 import liquid  # noqa: E402
 import credits  # noqa: E402
+import material  # noqa: E402
 import html as _html  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "index.html"
@@ -528,12 +529,14 @@ QUESTIONS = [
     "보도 · 개발 표기는 「단서판 / Evidence Board」이고 「추리 보드」는 확인되지 않았습니다. 용어 제안서의 「추리 보드」를 그대로 둘까요, 「단서판」으로 바꿀까요?",
     "금 자막 선(M1)을 어디까지 쓸까요? 시안은 서재 · 개요(표지) · 원고 장 머리 · 위키 문서 머리 · 조사 수첩 · 사건 연표 · 설정 제목. 너무 잦으면 서재와 문서 머리 둘로 줄입니다.",
     "봉인(M6) · 사건 파일 펼치기(M9) · 색인 카드 빈 화면(M10)은 실버 팰리스가 아니라 탐정물 일반의 관습입니다. 「실버 팰리스에 있는 것만」으로 좁힐지, 관습도 쓸지 정해 주세요.",
-    "참고 이미지: 사용자가 준 A · B 두 장만 이 아티팩트 「출처 · 영감」에 「© Elementa · 사용자 제공 참고」로 올렸고, 공개 git 저장소에는 넣지 않았습니다. 웹에서 찾은 게임 스크린샷 · 키 아트는 지금처럼 출처 · 캡션 목록만 둘까요?",
+    "참고 이미지: 사용자가 준 A–G 일곱 장만 이 아티팩트 「출처 · 영감」에 「© Elementa · 사용자 제공 참고」로 올렸고, 공개 git 저장소에는 넣지 않았습니다. 웹에서 찾은 게임 스크린샷 · 키 아트는 지금처럼 출처 · 캡션 목록만 둘까요?",
     "먹 번짐 저장(M7)은 기존 「저장 순간 0.9초 발광」을 먹 번짐 모양으로 바꾸는 안입니다. 기존 저장 빛(가로로 쓸고 지나가는 빛)을 대신할까요, 둘 중 하나를 고를까요?",
     "배경 블러: (가) 뒤 화면 블러 · 초점(브리프 안)과 (나) 서리유리 면(규칙 예외) 가운데 어느 쪽으로 갈까요? (나)는 넓은 주 단추 면이 뒤에 오면 보조 · 메타 글자 대비가 2:1 안팎으로 떨어집니다.",
     "실버 팰리스의 블러는 글 자료로는 사진 모드 피사계 심도만 확인됐습니다. 기억하시는 장면(대화 · 메뉴 · 단서판 등)이 있으면 알려 주세요 — 공식 영상에서 그 장면을 찾아 확인하겠습니다.",
     "액체 은 모핑을 쓴다면 어느 순간에 둘까요? 시안 제안은 스플래시(1.6초)와 사건 해결(0.9초) 두 곳, 맺히는 모양은 「C」 → 돋보기입니다. 다른 모양(앱 마크 · 초상 실루엣)이 좋으면 알려 주세요.",
     "밀랍 봉인 색: 먹 · 금 펄(기본, 탐정 색만) · 금 · 보라 · 진홍(팔레트 밖) 가운데 어느 것이 좋을까요?",
+    "재질 키트: 앱에 실제로 넣을 재질을 2–3개만 고른다면 어느 것일까요? 시안 제안은 벨벳(서고 패널 · 시트) · 스케치 종이(정보 상자 · 확인 창) · 땋은 실(추리 보드 연결선). 반짝이는 재질(금 · 보석 · 나비 날개)은 작은 표식에만.",
+    "재질 키트: 거울 금속 위 글자는 앞 절처럼 「금속 테 + 검은 옻칠 면」으로 대비를 지켰습니다. 금속 전체가 보이는 쪽(글자 대비가 떨어짐)이 더 좋으면 알려 주세요.",
 ]
 
 
@@ -599,16 +602,16 @@ def seal_section():
 
 def page():
     css = (CSS.replace("__L__", vars_css(L)).replace("__D__", vars_css(D))
-           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + credits.CSS
+           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + material.css(glx.TOK) + credits.CSS
     nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
-                                                         ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("liquid2", "액체 은 · 넓힘"), ("seal", "밀랍 봉인"), ("beyond", "그 밖의 규칙 예외"), ("sources", "출처 · 영감"), ("questions", "질문")))
+                                                         ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("liquid2", "액체 은 · 넓힘"), ("seal", "밀랍 봉인"), ("kit", "재질 키트"), ("beyond", "그 밖의 규칙 예외"), ("sources", "출처 · 영감"), ("questions", "질문")))
     tog = ('<button type="button" class="tg" id="tgDark" aria-pressed="false">시안 화면 모두 다크</button>'
            '<button type="button" class="tg" id="tgRm" aria-pressed="false">동작 줄이기 미리보기</button>'
            f'<button type="button" class="tg" id="tgAll">{ic("motion", 14)}모션 모두 재생</button>')
     scr_nav = " · ".join(f'<a href="#s-{sid}">{name}</a>' for sid, name, *_ in SCREENS)
     beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p>{credits.line(t)}</div>' for t, src, why, svg in REF) + "</div>"
     focus_js = focus.JS
-    gl_js = glx.js()
+    gl_js = glx.js() + "\n" + material.js(glx.TOK)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -617,7 +620,7 @@ def page():
 <title>Civilight Pro · 탐정 모션 · 배치 시안</title>
 <meta name="claude:search" content="Civilight Pro 탐정 테마의 모션 · 이펙트 · 배치 시안 보드. 흑백 종이 바탕에 금 머리카락 선 자막과 끝에 원이 달린 선을 쓰는 화면 아홉 가지를 가 · 나 · 다 배치로 비교하고, 카드 놓기 · 선 잇기 · 봉인 같은 모션 열두 가지를 재생과 정지 칸으로 보여 준다. 사건 파일철 같은 설계 문서.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;family=Nanum+Pen+Script&amp;display=swap">
 <style>{css}</style>
 </head>
 <body>
@@ -645,6 +648,7 @@ def page():
 {liquid_section()}
 {liquid.section(medal)}
 {seal_section()}
+{material.section(medal)}
 <section class="blk" id="beyond"><h2 class="sh2">그 밖의 규칙 예외 여섯</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">실버 팰리스 · 탐정물에서 눈에 띄지만 브리프 0절 「하지 말 것」에 걸리는 것들. 서리유리 · 액체 은 · 밀랍 봉인은 위 절에서 움직이는 시안으로 만들었습니다.</p>
 {beyond}</section>
@@ -653,9 +657,14 @@ def page():
 <p class="note">안마다 붙은 「영감 · 출처」 줄의 번호(I · E · J · C · U · G · T)가 아래 표의 번호입니다. 「Civilight 자체」는 우리가 낸 생각입니다. 셰이더 코드는 모두 직접 썼고, 수식 · 짧은 조각을 따른 곳(IQ smin · 거리 함수 · 팔레트, Narkowicz ACES)은 셰이더 주석에도 출처 · 라이선스를 적었습니다. 라이선스가 분명하지 않은 코드(Shadertoy 기본 CC BY-NC-SA, 라이선스 파일 없는 저장소)는 옮기지 않았습니다.</p>
 {credits.table_html()}
 <h3 class="serif" style="font-size:18px;margin:22px 0 6px">사용자 제공 참고 그림</h3>
-<p class="note">사용자가 이 시안을 위해 준 두 장입니다. 금 리본 · 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지 · 검은 태양의 <b>기법과 분위기만</b> 가져왔고, 그림 · 로고 · 글꼴 · 캐릭터는 옮기지 않았습니다. 이 그림은 개인 아티팩트에만 두고 공개 저장소에는 넣지 않습니다.</p>
+<p class="note">사용자가 이 시안을 위해 준 일곱 장입니다. A · B에서는 금 리본 · 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지 · 검은 태양의, C–G에서는 소품의 재질 · 광학 · 배치 특징(재질 키트)의 <b>기법과 분위기만</b> 가져왔고, 그림 · 로고 · 글꼴 · 캐릭터는 옮기지 않았습니다. 이 그림은 개인 아티팩트에만 두고 공개 저장소에는 넣지 않습니다.</p>
 <div class="refimg"><figure><img src="refs/silver-palace-a.jpg" alt="참고 그림 A — 《실버 팰리스》 카운트다운 티저" loading="lazy" width="1400" height="787"><figcaption>A · 《실버 팰리스》 카운트다운 티저 — © Elementa · 사용자 제공 참고 → 금 액체 리본 · 검은 태양</figcaption></figure>
-<figure><img src="refs/silver-palace-b.jpg" alt="참고 그림 B — 《실버 팰리스》 테스트 서버 오픈 안내" loading="lazy" width="1400" height="787"><figcaption>B · 《실버 팰리스》 테스트 서버 오픈 안내 — © Elementa · 사용자 제공 참고 → 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지</figcaption></figure></div>
+<figure><img src="refs/silver-palace-b.jpg" alt="참고 그림 B — 《실버 팰리스》 테스트 서버 오픈 안내" loading="lazy" width="1400" height="787"><figcaption>B · 《실버 팰리스》 테스트 서버 오픈 안내 — © Elementa · 사용자 제공 참고 → 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지</figcaption></figure>
+<figure><img src="refs/silver-palace-c.jpg" alt="참고 그림 C — 《실버 팰리스》 키 아트 — 벨벳 소파 · 매단 단서 · 나방" loading="lazy" width="1400" height="700"><figcaption>C · 《실버 팰리스》 키 아트 — 벨벳 소파 · 매단 단서 · 나방 — © Elementa · 사용자 제공 참고 → 벨벳 · 나비 날개 · 땋은 실</figcaption></figure>
+<figure><img src="refs/silver-palace-d.jpg" alt="참고 그림 D — 《실버 팰리스》 소품 설정 — 크롬 팔 · 발광 섬유 · 회중시계" loading="lazy" width="1400" height="787"><figcaption>D · 《실버 팰리스》 소품 설정 — 크롬 팔 · 발광 섬유 · 회중시계 — © Elementa · 사용자 제공 참고 → 크롬 + 발광 섬유 · 회중시계 무브먼트 · 지시선 주석</figcaption></figure>
+<figure><img src="refs/silver-palace-e.jpg" alt="참고 그림 E — 《실버 팰리스》 소품 설정 — 녹은 리본 손잡이 · 산화 칼날" loading="lazy" width="1400" height="787"><figcaption>E · 《실버 팰리스》 소품 설정 — 녹은 리본 손잡이 · 산화 칼날 — © Elementa · 사용자 제공 참고 → 녹은 리본 크롬 · 산화 크롬</figcaption></figure>
+<figure><img src="refs/silver-palace-f.jpg" alt="참고 그림 F — 《실버 팰리스》 소품 설정 — 렌즈 총구 · 진주 손잡이" loading="lazy" width="1400" height="787"><figcaption>F · 《실버 팰리스》 소품 설정 — 렌즈 총구 · 진주 손잡이 — © Elementa · 사용자 제공 참고 → 렌즈 유리 · 진주 · 대리석</figcaption></figure>
+<figure><img src="refs/silver-palace-g.jpg" alt="참고 그림 G — 《실버 팰리스》 디자인 스케치 시트 — 재질 메모" loading="lazy" width="1400" height="787"><figcaption>G · 《실버 팰리스》 디자인 스케치 시트 — 재질 메모 — © Elementa · 사용자 제공 참고 → 스케치 종이 · 에나멜 · 보석 · 조개 진주층 · 나비 날개 · 땋은 실</figcaption></figure></div>
 <h3 class="serif" style="font-size:18px;margin:22px 0 6px">《실버 팰리스》 공개 자료 — 언어별</h3>
 <p class="note">모두 2026-12-14 출시 전 공개 자료입니다. 게임 이미지 · 로고 · 캐릭터 · 화면은 ELEMENTA GAMES Pte. Ltd. 것이라 웹 이미지는 올리지 않고 출처와 본 것만 적었습니다. 자세한 분석은 저장소 <code>research/silver-palace-ui.md</code> · <code>research/detective-blur-chrome-seal.md</code>.</p>
 {refs_html()}</section>

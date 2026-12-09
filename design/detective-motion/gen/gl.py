@@ -271,7 +271,7 @@ const GLX = (() => {
   if (!gl) { fail(); return null; }
   // 셰이더는 처음 쓸 때 컴파일하고(KHR_parallel_shader_compile이 있으면 기다리지 않음), 준비 전에는 대체 그림이 보인다
   const PX = gl.getExtension('KHR_parallel_shader_compile');
-  const SRC = { chrome: __CHROME__, seal: __SEAL__, liq: __LIQ__, lq3: __LQ3__ };
+  const SRC = Object.assign({ chrome: __CHROME__, seal: __SEAL__, liq: __LIQ__, lq3: __LQ3__ }, __MK__);   // mk_* = 재질 키트(material.py)
   const P = {}, pend = {}, stat = {};
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const start = (kind) => {
@@ -285,7 +285,7 @@ const GLX = (() => {
     // 확장이 없으면 한 프레임 뒤에 확인(대체 그림이 먼저 그려지도록)
     if (PX ? !gl.getProgramParameter(o.p, PX.COMPLETION_STATUS_KHR) : o.n++ < 1) return;
     delete pend[kind];
-    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; fail(); return; }
+    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; if (!kind.startsWith('mk_')) fail(); return; }   // 재질 키트는 그 재질만 정지 음영으로
     const u = {}; const n = gl.getProgramParameter(o.p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(o.p, i); u[a.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(o.p, a.name); }
     P[kind] = { p: o.p, u }; stat[kind] = Math.round(performance.now() - o.t0);
@@ -373,7 +373,8 @@ const GLX = (() => {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     return CV;
   };
-  return { draw, lin, buildEmb, setAtlas, ready, stat, get lost() { return lost; } };
+  const px1 = new Uint8Array(4); const sync = () => { if (!lost) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1); };   // 비용 잴 때만: GPU가 끝날 때까지 기다림
+  return { draw, lin, buildEmb, setAtlas, ready, stat, sync, get lost() { return lost; } };
 
 })();
 
@@ -505,8 +506,10 @@ def js():
     import json
     import liquid
     import liquid3d
+    import material
     return (RXB + "\n" + JS.replace("__VS__", json.dumps(VS)).replace("__CHROME__", json.dumps(CHROME)).replace("__SEAL__", json.dumps(SEAL))
             .replace("__LIQ__", json.dumps(liquid.LIQ)).replace("__LQ3__", json.dumps(liquid3d.LQ3)).replace("__TOK__", json.dumps(TOK)).replace("__CRIM__", '"#8b1e2b"')
+            .replace("__MK__", material.shader_js())
             + liquid.js(TOK) + NOGL_TR + "\n" + RXE)
 
 
