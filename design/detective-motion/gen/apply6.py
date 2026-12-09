@@ -287,10 +287,10 @@ def big_html():
             f'<tr><td><b>금 액체 리본</b></td>{cells("rib")}<td><b>60fps로 그림(7판 결정)</b> · 품질 그대로</td></tr>'
             f'<tr><td><b>밀랍 봉인</b></td>{cells("seal")}<td>봉인 900 · 풀기 450ms만 움직임 → 120fps 목표, 그 밖엔 정지 그림(비용 0)</td></tr>'
             '</tbody></table></div>')
-    tiers = ('<div class="scroll"><table class="mt" style="min-width:820px"><thead><tr><th>단계</th><th>해상도(픽셀 상한 배율)</th><th>레이마칭 걸음</th><th>유리 안 굴절</th><th>바닥 되비침</th><th>금 먼지 · 판 반짝임</th><th>밀랍 봉인</th></tr></thead><tbody>'
-             '<tr><td><b>높음 — 기본</b></td><td>1배(커버 36만 · 펼침 56만 px 상한)</td><td>100</td><td>벽 안을 걸어 두께 · 법선</td><td>켬</td><td>28개 · 12개</td><td>1배 · 그림자 표본 4</td></tr>'
+    tiers = ('<div class="scroll"><table class="mt" style="min-width:820px"><thead><tr><th>단계</th><th>해상도(픽셀 상한 배율)</th><th>레이마칭 걸음</th><th>유리 안 굴절</th><th>바닥 되비침</th><th>금 먼지 · 판 반짝임(9판: 모래시계 0 · 0)</th><th>밀랍 봉인</th></tr></thead><tbody>'
+             '<tr><td><b>높음 — 기본</b></td><td>1배(커버 36만 · 펼침 56만 px 상한)</td><td>100</td><td>벽 안을 걸어 두께 · 법선</td><td>켬</td><td>모래시계 0 · 0 / 현상 액자 먼지 7개 · 깜빡임 약하게<br><span class="off6">28개 · 12개 — 쓰지 않음(사용자, 2026-12-09)</span></td><td>1배 · 그림자 표본 4</td></tr>'
              '<tr><td><b>보통</b></td><td>0.7배</td><td>80</td><td>같음</td><td>끔(환경만)</td><td>같음</td><td>0.85배 · 3</td></tr>'
-             '<tr><td><b>낮음 — 발열 · 배터리 절약</b></td><td>0.45배</td><td>56</td><td>두께를 식으로(벽 안 걷기 생략)</td><td>끔</td><td>14개 · 끔</td><td>0.65배 · 2</td></tr>'
+             '<tr><td><b>낮음 — 발열 · 배터리 절약</b></td><td>0.45배</td><td>56</td><td>두께를 식으로(벽 안 걷기 생략)</td><td>끔</td><td>모래시계 0 · 0 / 현상 액자 먼지 7개</td><td>0.65배 · 2</td></tr>'
              '</tbody></table></div>')
     return f"""<div class="btns" style="margin:0 0 8px">{qbtn}<button type="button" class="play main" data-lq2="cost6:1">이 기기에서 단계마다 재기</button>
 <button type="button" class="play" data-lq2="tilt:1" aria-pressed="false">기울기 센서 켜기(iOS는 권한을 물음)</button></div>

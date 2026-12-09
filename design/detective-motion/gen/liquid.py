@@ -848,7 +848,7 @@ const LQ2 = (() => {
       if (v.tilt) { const rd = v.onEl.querySelector('.tiltS'); if (rd) rd.textContent = `TILT ${(grav * 57.3).toFixed(1)}° · GLASS ${(roll * 57.3).toFixed(1)}° · ${TILT.src || 'IDLE'}`; }
       const ta = X(0, 30), tb = X(0, -76);
       return { parts: parts.slice(0, 22), t: tt, cam: [.3 * Math.sin(tt * .27) + .08, .06 * Math.sin(tt * .2) + .03 + (v.tilt ? TILT.p : 0)], zb: Hh * 1.45, back: 1,
-        glass: [1, thR, Hh, cy - H / 2], orbit: [1, .42, Hh * 1.32, tt * 1.4], dust: [1, 0, Hh * 1.3, 0], ir: .7,
+        glass: [1, thR, Hh, cy - H / 2], orbit: [1, .42, Hh * 1.32, tt * 1.4], dust: [0, 0, Hh * 1.3, 0], ir: .7,   // 9판: 모래시계 = 금 먼지 · 반짝임 없음(사용자 「시계에서는 없애야지」, 2026-12-09)
         light: [1, 1, 1, grav], la: [ta[0], ta[1], th > 0 ? 1 : f, 0], lb: [tb[0], tb[1], th > 0 ? 1 : 1 - f, 0], off };
   };
   const hg = hgEl ? add(hgEl, { kind: 'lq3', stage: true, live: true, cap60: true, bud: 3.6e5, onEl: hgEl.parentElement, t0: performance.now(), build: (now, rc, v) => hgBuild(now, rc, v, true) }) : null;
@@ -880,6 +880,7 @@ const LQ2 = (() => {
       const wob = rmM ? 0 : (Math.sin(Math.PI * mlS) * .9 + (mlS >= .999 ? (1 - mlH) * (1 - mlH) * Math.cos(mlH * 14) * .7 : 0)) * st.glass[2] * .06;   // 퍼지며 출렁이다 굳으며 잦아듦
       st.U = { uMl: new Float32Array([mlM, mlS, mlH, 1]), uMs: new Float32Array([.268 * nrc, .392 * nrc, wob, tt * 9]) };
       if (fl >= .999 || (rmM && fl > .5)) st.glass = [0, st.glass[1], st.glass[2], st.glass[3]];   // 다 굳으면 모래시계 몸은 없음 — 그 자리에 카드 캔버스
+      st.dust = [.6 * mlH * lit, 7, st.glass[2] * 1.3, 0];   // 9판: 현상 액자 = 먼지 일곱 점만 천천히(「광추에선 보이더라도」) — 굳는 구간에서 나타남
       st.la = [st.la[0], st.la[1], st.la[2] * (1 - mlM), 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * (1 - mlM), 0];
     }
     if (v.aw) st.off = rc.width * ((v.ax ?? .5) - .5);
@@ -1233,7 +1234,7 @@ def ref_html():
           + hud("GL-1", "CRYSTAL · IOR 1.50 · DISPERSION", "lqHgS", "참고 B · 소리 없음") + '</div>'
           '<div class="btns" style="margin:10px 0 0"><button type="button" class="play main" data-lq2="hg:flip">지금 뒤집기</button></div>'
           f'<div class="lqmini-row"><div class="lqst lqmini" id="lqHgM"><div class="lqfb" style="color:var(--hud,currentColor)">{fb_hg}</div><canvas role="img" aria-label="작은 칸의 모래시계 — 속 빛이 사방으로 퍼짐"></canvas></div>'
-          '<p class="note" style="margin:0">작은 칸(불러오기 · 기다림, 높이 190px) — 빛줄기 · 렌즈 줄기 · 별 글린트는 화면 크기에 맞춰 함께 줄어들어 작게 써도 읽힙니다.</p></div>')
+          '<p class="note" style="margin:0">작은 칸(불러오기 · 기다림, 높이 190px) — 빛줄기(9판: 렌즈 줄기 · 별 글린트 · 금 먼지는 뺌)는 화면 크기에 맞춰 함께 줄어들어 작게 써도 읽힙니다.</p></div>')
     return (f'<h4 class="serif" style="font-size:17px;margin:16px 0 4px">금 액체 리본</h4><p class="note" style="margin:0 0 8px">{_it("금 액체 리본")}</p>{rib}{credits.line("금 액체 리본")}'
             f'<h4 class="serif" style="font-size:17px;margin:22px 0 4px">유리 속 액체 — 속에서 빛이 쏟아지는 수정 모래시계 + 빛 고리 · 금 먼지 · 매달린 실</h4><p class="note" style="margin:0 0 8px">{_it("유리 속 액체")}</p>{hg}{credits.line("유리 속 액체")}'
             f'<div style="margin-top:22px">{moments_html(REF_MO)}</div>{trans_html(REF_TR)}')

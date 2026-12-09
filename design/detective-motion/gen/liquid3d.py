@@ -224,17 +224,18 @@ vec3 orbit(vec3 ro,vec3 rd,float th){
 vec3 dust(vec3 col,vec3 ro,vec3 rd,float th){
   if(uDust.x<=0.||Q4.w<=0.)return col;
   float sp=uDust.z/KK;vec3 c0=vec3(0.,-uGl.w/KK,0.);
+  float nD=uDust.y>0.?min(uDust.y,28.*Q4.w):28.*Q4.w,cm=uDust.y>0.?.35:1.;   // 9판: y>0 = 현상 액자의 은은한 먼지(몇 점 · 천천히 · 깜빡임 약하게). 모래시계 보기는 먼지 없음(사용자, 2026-12-09)
   for(int i=0;i<28;i++){
-    float fi=float(i);if(fi>=28.*Q4.w)break;vec3 h=vec3(h21(vec2(fi,1.3)),h21(vec2(fi,7.1)),h21(vec2(fi,3.7)));
-    vec3 P=c0+vec3((h.x-.5)*2.4,(fract(h.y+uT*.018*(.6+h.z))-.5)*1.5,(h.z-.5)*1.4)*sp;
+    float fi=float(i);if(fi>=nD)break;vec3 h=vec3(h21(vec2(fi,1.3)),h21(vec2(fi,7.1)),h21(vec2(fi,3.7)));
+    vec3 P=c0+vec3((h.x-.5)*2.4,(fract(h.y+uT*.018*cm*(.6+h.z))-.5)*1.5,(h.z-.5)*1.4)*sp;
     vec3 op=P-ro;float tp=dot(op,rd);if(tp<0.||(th>0.&&th<tp))continue;
     float dd=length(op-rd*tp)*KK;float sz=.8+1.6*h.x;
     float a=smoothstep(sz+.9,sz-.3,dd);if(a<=0.)continue;
-    vec3 nn=normalize(vec3(sin(uT*1.3+fi*2.3),cos(uT*1.1+fi*1.7),.5+.5*sin(uT*.7+fi)));
+    float uw=uT*cm;vec3 nn=normalize(vec3(sin(uw*1.3+fi*2.3),cos(uw*1.1+fi*1.7),.5+.5*sin(uw*.7+fi)));
     vec3 c=env(reflect(rd,nn))*vec3(1.,.74,.3)*.9+vec3(.06,.035,.01);
     if(uLt.x>0.){vec2 dl=S2(P)-S2(LC);float rv=rays(dl)*uLt.y;vec3 l=normalize(LC-P);
       c+=TN(vec3(1.,.8,.5))*uLt.x*(.25+3.5*rv)*(.3+.7*max(dot(nn,l),0.))+vec3(0.);
-      c*=1.+2.5*rv;}
+      c*=1.+2.5*rv*cm;}
     col=mix(col,c,a*uDust.x);
   }
   return col;
@@ -289,17 +290,8 @@ void main(){
     vec2 lc=S2(LC),d=uv-lc;float su=sc*.33;/* 화면 uv에서 유리 반높이 */float fl=.85+.15*sin(uT*2.3)*sin(uT*1.37);
     float rv=rays(d/(su*1.7))*uLt.y*fl;
     col+=TN(vec3(.42,.6,1.))*rv*.3+TN(vec3(.85,.92,1.))*rv*rv*.4;
-    col+=TN(vec3(.6,.78,1.))*uLt.z*(strk(d,su*1.6)*.55+star(d,su*1.4)*.5)*fl;
-    // 각진 판 모서리 글린트: 위 · 아래 육각 판 꼭짓점 12개가 번갈아 반짝
-    float H=uGl.z,Pr=H*.55*1.1547,yy=H*.9+H*.045;float c=cos(uGl.y),s0=sin(uGl.y);
-    for(int i=0;i<12;i++){if(Q4.w<.5||uGl.x<.5||uMl.x>.05)break;float fi=float(i);float k=mod(fi,6.),sg=fi<6.?1.:-1.;float aa=k*1.0472+uCam.x*.0;
-      vec3 q=vec3(Pr*cos(aa),sg*yy,Pr*sin(aa));
-      vec2 qq=vec2(c*q.x-s0*q.y,s0*q.x+c*q.y);   // GLQ 역회전
-      vec3 px=vec3(CC.x+qq.x,CC.y+uGl.w-qq.y,q.z);
-      vec3 w=vec3((px.x-CC.x)/KK,(CC.y-px.y)/KK,px.z/KK);w.yz*=rot(-uCam.y);w.xz*=rot(-uCam.x);
-      if(w.z<-.05)continue;                       // 뒤쪽 꼭짓점은 건너뜀
-      float tw=pow(.5+.5*sin(uT*1.3+fi*2.17),14.);if(tw<.02)continue;
-      col+=TN(vec3(.75,.88,1.))*star(uv-S2(w),su*.5)*tw*uLt.z*.9;}
+    col+=TN(vec3(.6,.78,1.))*uLt.z*exp(-dot(d/(su*1.4),d/(su*1.4))*900.)*1.*fl;   // 9판: 네 갈래 별 · 가로 렌즈 줄기 뺌(카메라 조리개 · 렌즈가 만드는 모양 — 사용자, 2026-12-09). 광원 한가운데 작고 둥근 밝은 점만
+    // 9판: 판 꼭짓점 네 갈래 별 글린트 · 번갈아 반짝임 뺌(사용자, 2026-12-09) — 꼭짓점의 밝은 점은 금속 셰이딩(chrome)의 반사가 그대로 만듦
   }
   col*=1.-mix(.42,.05,BR)*dot(uv,uv);
   if(uHue.w>0.){float lm=dot(col,vec3(.299,.587,.114));col=mix(col,vec3(lm)*vec3(.97,.98,1.),(1.-uLt.x)*.85);}   // 홈: 빛이 꺼지면 유리까지 은회색으로
