@@ -89,6 +89,10 @@
   {
    "id": "terms",
    "name": "18 · 설정 › 용어 · 말투 (확정 · 반영)"
+  },
+  {
+   "id": "swatch",
+   "name": "19 · 위키 「색상 시안지」 블록 (확인 대기)"
   }
  ],
  "boards": {
@@ -334,6 +338,15 @@
    "title": "18 · 설정 › 용어 · 말투 · 배치 두 안 · 처음 기본값 · 남은 용어 고르기 (확정 · 가 · 탐정 · 조수체)",
    "page": "terms",
    "is_interactive": true
+  },
+  "pages/Swatch.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1762,
+   "h": 8446,
+   "title": "19 · 위키 「색상 시안지」 블록 · 왼쪽 색 칩 + 이름 · 메모, 색 고르기 공용 부품, 퍼스널 컬러 쓰임 제안 (확인 대기)",
+   "page": "swatch",
+   "is_interactive": true
   }
  },
  "order": [
@@ -364,7 +377,8 @@
   "pages/WikiBlocks.dc.html",
   "pages/Timeline.dc.html",
   "pages/Notes.dc.html",
-  "pages/Terms.dc.html"
+  "pages/Terms.dc.html",
+  "pages/Swatch.dc.html"
  ],
  "notes": {},
  "designSystems": []

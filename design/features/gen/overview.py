@@ -29,6 +29,7 @@ FEATS = [
     ("pages/Timeline.dc.html", "timeline", "16", "사건 · 연표 (확인 대기)", "사건 = 여섯째 기본 분류, 「때」 한 칸(연도 · ~경 · 대신 보일 글), 속한 사건 = 소속, 연표 = 사건 분류 페이지의 때 순서 목록, 「이 문서가 나오는 사건」"),
     ("pages/Notes.dc.html", "notes", "17", "조사 노트 (확인 대기)", "서재 패널의 프로젝트 밖 노트 — 메모장처럼 바로 쓰기 + 조사 자료 모으기, 일반 문서 · 노드"),
     ("pages/Terms.dc.html", "terms", "18", "설정 › 용어 · 말투 (확정 · 반영)", "용어 표준 · 탐정 · 탐정 몰입 × 말투 조수체 · 탐정 독백체 — 설정 배치 두 안, 처음 기본값, 남은 이름 고르기"),
+    ("pages/Swatch.dc.html", "swatch", "19", "위키 「색상 시안지」 블록 (확인 대기)", "본문 블록 여덟째 — 왼쪽 색 칩 + 이름 · 메모, 하나씩(추천) / 목록 두 안, 색 고르기 공용 부품(홈 빛 색과 같음), 퍼스널 컬러 쓰임 제안"),
 ]
 
 
@@ -95,7 +96,7 @@ def build_canvas():
     mw, mh = preview_size(ROOT / "Main.dc.html")
     boards["Main.dc.html"] = {"x": 0, "y": 0, "w": mw, "h": mh, "title": "개요", "page": "overview", "is_interactive": True}
     order.append("Main.dc.html")
-    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels"), **titles_of("wikiinput"), **titles_of("wikiblocks"), **titles_of("timeline"), **titles_of("notes"), **titles_of("terms")}
+    titles = {**titles_of("color"), **titles_of("motion"), **titles_of("colorplan"), **titles_of("accents"), **titles_of("home"), **titles_of("confirm"), **titles_of("panels"), **titles_of("wikiinput"), **titles_of("wikiblocks"), **titles_of("timeline"), **titles_of("notes"), **titles_of("terms"), **titles_of("swatch")}
     for f, pid, n, t, _ in FEATS:
         if not (ROOT / f).exists():
             continue
