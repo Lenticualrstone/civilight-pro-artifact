@@ -217,11 +217,13 @@ def section(medal):
                  + f'</div>{credits.line(ck)}')
     names = _tbl(["용어 셋", "홈 이름(제안)", "다른 후보", "까닭"], [(a, f"<b>{b}</b>", c, d) for a, b, c, d in NAMES])
     fbg = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (lay_fb("lt"), "라이트 · 홈만 먹 무대 ① <span class=\"rx\">(규칙 예외)</span>"), (lay_fb("lt", bright=True), "라이트 · 밝은 무대 ②"), (lay_fb("dk"), "다크")))
+        (lay_fb("lt"), "라이트 · 먹 무대(확정) <span class=\"rx\">(규칙 예외)</span>"), (lay_fb("dk"), "다크 · 먹 무대(확정)")))
+    fboff = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
+        (lay_fb("lt", bright=True), "라이트 · 밝은 무대 ② — 쓰지 않음"), (wide_fb("lt", bright=True), "펼친 화면 · 밝은 무대 ② — 쓰지 않음")))
     fbn = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
         (lay_fb("lt", immersive=True), "라이트 · 먹 무대 · 몰입"), (lay_fb("dk", immersive=True), "다크 · 몰입")))
     fbw = "".join(f'<figure style="margin:0">{x}<figcaption class="note" style="margin:6px 0 0">{c}</figcaption></figure>' for x, c in (
-        (wide_fb("dk"), "다크 · (ㄱ) 투명 시스템 바"), (wide_fb("lt", bright=True), "라이트 · 밝은 무대 ②")))
+        (wide_fb("dk"), "다크 · (ㄱ) 투명 시스템 바"), (wide_fb("lt"), "라이트 · 먹 무대(확정)")))
     edge = _e(EDGE_MEMO)
     tasks = _tbl(["할 일", "보이는 방법", "쓸기 말고(접근성)", "메모"], TASKS)
     mot = _tbl(["움직임", "무엇이", "길이 · 곡선", "동작 줄이기"], MOTION)
@@ -239,11 +241,15 @@ def section(medal):
 <p class="note"><b>추천 라 = 가의 글 순서 · 단추를 그대로 두고 무대만 화면 끝까지.</b> 사용자가 고른 방향(「그래도 멋있을 것 같은데」). 규칙을 지켜야 하면 가.</p>
 <p class="note">사용자: 「그 홈화면 말인데, 세이브마진 없이 전역으로 확장해도 안되려나? 그래도 멋있을 것 같은데.」 — 모래시계 무대(어둠 · 빛줄기 · 빛 고리 · 금 먼지 · 매달린 실)가 상태 표시줄 · 내비게이션 바 · 둥근 모서리까지 꽉 찹니다. 여백 · 카드 틀 · 위 앱 막대 면이 없습니다. <b>무대만 끝까지, 글자 · 단추 · 표시는 안전 영역 안</b> — 위 「안전 영역 보기」를 누르면 점선으로 보입니다(상태 표시줄 · 카메라 구멍 · 옆 뒤로 가기 제스처 띠 · 아래 제스처 띠). 쓸기는 화면 어디서나 되지만 옆 가장자리 띠(24dp)에서 시작한 쓸기는 시스템 뒤로 가기에 양보합니다. 메뉴(☰)와 서재는 위 안전 영역 안의 반투명 작은 단추.</p>
 <div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmsafe="1" aria-pressed="false">안전 영역 보기</button></div>
-<p class="note" style="margin:10px 0 4px"><b>(ㄱ) 시스템 바는 보이되 투명</b> — 상태 표시줄 글자 · 아이콘과 아래 제스처 막대는 무대 밝기에 맞춰 밝게(먹 무대) · 어둡게(밝은 무대).</p>
+<p class="note" style="margin:10px 0 4px"><b>(ㄱ) 시스템 바는 보이되 투명</b> — 무대가 늘 먹이라 상태 표시줄 글자 · 아이콘과 아래 제스처 막대는 라이트 · 다크 모두 밝은 색.</p>
 <div class="lqphr hmrow">{fbg}</div>
 <p class="note" style="margin:14px 0 4px"><b>(ㄴ) 몰입 모드 — 시스템 바를 숨김</b>, 위 · 아래 가장자리에서 쓸면 잠깐 나왔다가 사라집니다(투명 · 겹쳐서). 아래 제스처 띠가 비어 글자 · 단추를 조금 더 내릴 수 있지만, 시계 · 배터리가 안 보여 「앱 첫 화면」으로는 낯섭니다 — 그래서 (ㄱ)을 추천.</p>
 <div class="lqphr hmrow">{fbn}</div>
-<p class="note" style="margin:14px 0 4px"><b>라이트 테마 — 두 안 나란히.</b> ① <b>홈만 늘 먹 무대</b>(위 (ㄱ) 첫 폰): 빛이 가장 잘 보임. 라이트에서 화면 전체가 먹이 되므로 탐정 테마 「반대 색 면은 장면 블록 · 내비게이션 두 곳까지」 규칙에 걸림 → <span class="rx">(규칙 예외)</span>. ② <b>밝은 무대</b>(위 (ㄱ) 둘째 폰 — 종이빛 실내, 금 옅은 면 <code>#F4F1EA</code>): 규칙 안. 다만 밝은 바탕에서는 빛줄기 · 빛 고리가 거의 안 보이고 유리가 차갑게 떠 보여 「빛나는 모래시계」 느낌이 약합니다. 추천 ①.</p>
+<p class="note" style="margin:14px 0 4px"><b>확정(사용자, 2026-12-09): 전체 화면 홈은 라이트 · 다크 모두 늘 먹 무대</b> <span class="rx">(규칙 예외 — 라이트에서 화면 전체가 먹이라 「반대 색 면 두 곳까지」에 걸림)</span>. 사용자: 「근데 전역이면 그냥 검은 배경이 맞지 않나? 굳이 하얀 배경을 채택할 이유가 없는 것 같은데」. 라이트 테마에서도 상태 표시줄 · 내비게이션 아이콘은 밝은 색.</p>
+<details class="off6d"><summary>밝은 무대 ② — 쓰지 않음(사용자, 2026-12-09)</summary>
+<p class="note" style="margin:8px 0 4px"><b>(비교했던 글)</b> ① <b>홈만 늘 먹 무대</b>(위 (ㄱ) 첫 폰): 빛이 가장 잘 보임. 라이트에서 화면 전체가 먹이 되므로 탐정 테마 「반대 색 면은 장면 블록 · 내비게이션 두 곳까지」 규칙에 걸림 → <span class="rx">(규칙 예외)</span>. ② <b>밝은 무대</b>(위 (ㄱ) 둘째 폰 — 종이빛 실내, 금 옅은 면 <code>#F4F1EA</code>): 규칙 안. 다만 밝은 바탕에서는 빛줄기 · 빛 고리가 거의 안 보이고 유리가 차갑게 떠 보여 「빛나는 모래시계」 느낌이 약합니다. 추천 ①.</p>
+<div class="lqphr hmrow hmwide">{fboff}</div>
+</details>
 <h4 class="serif" style="font-size:17px;margin:22px 0 4px">라 · 펼친 화면 — 전체 화면 <span class="rx">(규칙 예외)</span></h4>
 <p class="note">무대가 펼친 화면 끝까지. 넓어진 무대에 맞춰 매달린 실 넷은 화면 폭을 따라 양쪽으로 넓게 벌어지고(폭 비율 자리), 빛줄기는 화면 대각선까지 뻗습니다. 이름 · 이어 쓰기는 왼쪽 아래, 최근에 쓴 곳 · 프로젝트 바로 가기는 오른쪽 — 둘 다 안전 영역 안. 언더 디스플레이 카메라 자리(오른쪽 위, 점선)는 글자를 비워 둡니다. 펼친 화면의 사이드 패널은 홈에서만 접고 ☰로 엽니다(다른 화면은 늘 보임 — 범위 문서와 다름, 질문). 해상도는 픽셀 상한(23만 px) · 60fps.</p>
 <div class="lqphr hmrow hmwide">{fbw}</div>
