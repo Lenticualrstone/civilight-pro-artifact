@@ -684,6 +684,11 @@ def page():
 <figure><img src="refs/silver-palace-e.jpg" alt="참고 그림 E — 《실버 팰리스》 소품 설정 — 녹은 리본 손잡이 · 산화 칼날" loading="lazy" width="1400" height="787"><figcaption>E · 《실버 팰리스》 소품 설정 — 녹은 리본 손잡이 · 산화 칼날 — © Elementa · 사용자 제공 참고 → 녹은 리본 크롬 · 산화 크롬</figcaption></figure>
 <figure><img src="refs/silver-palace-f.jpg" alt="참고 그림 F — 《실버 팰리스》 소품 설정 — 렌즈 총구 · 진주 손잡이" loading="lazy" width="1400" height="787"><figcaption>F · 《실버 팰리스》 소품 설정 — 렌즈 총구 · 진주 손잡이 — © Elementa · 사용자 제공 참고 → 렌즈 유리 · 진주 · 대리석</figcaption></figure>
 <figure><img src="refs/silver-palace-g.jpg" alt="참고 그림 G — 《실버 팰리스》 디자인 스케치 시트 — 재질 메모" loading="lazy" width="1400" height="787"><figcaption>G · 《실버 팰리스》 디자인 스케치 시트 — 재질 메모 — © Elementa · 사용자 제공 참고 → 스케치 종이 · 에나멜 · 보석 · 조개 진주층 · 나비 날개 · 땋은 실</figcaption></figure></div>
+<h3 class="serif" style="font-size:18px;margin:22px 0 6px">사용자 제공 참고 그림 — 홈 유리 카드(광추)</h3>
+<p class="note">홈 유리 카드를 위해 사용자가 준 세 장(2026-12-09)입니다. 판의 재질 · 두께 · 어긋남 · 모서리 빛의 <b>기법만</b> 가져왔고, 카드 모서리 모양 · 안쪽 테 · 이름판 · 별 등급 · 무대 연출(빛기둥 · 파편) · 그림은 쓰지 않았습니다. L2는 계정 번호가 보이는 아래 띠를 잘라 냈습니다. 개인 아티팩트에만 두고 공개 저장소에는 넣지 않습니다.</p>
+<div class="refimg"><figure><img src="refs/lightcone-1.jpg" alt="참고 그림 L1 — 붕괴: 스타레일 「광추」 카드 하나" loading="lazy" width="348" height="408"><figcaption>L1 · 붕괴: 스타레일 「광추」 카드 하나 — ©HoYoverse · 사용자 제공 참고 → 맑은 아크릴 두 장 · 어긋남 · 두께 · 모서리 빛</figcaption></figure>
+<figure><img src="refs/lightcone-2.jpg" alt="참고 그림 L2 — 붕괴: 스타레일 「광추」 뽑기 결과 화면" loading="lazy" width="1400" height="798"><figcaption>L2 · 붕괴: 스타레일 「광추」 뽑기 결과 화면 — ©HoYoverse · 사용자 제공 참고 → 맑은 아크릴 두 장 · 어긋남 · 두께 · 모서리 빛</figcaption></figure>
+<figure><img src="refs/lightcone-3.jpg" alt="참고 그림 L3 — 붕괴: 스타레일 「광추」 이벤트 안내 화면" loading="lazy" width="1000" height="562"><figcaption>L3 · 붕괴: 스타레일 「광추」 이벤트 안내 화면 — ©HoYoverse · 사용자 제공 참고 → 맑은 아크릴 두 장 · 어긋남 · 두께 · 모서리 빛</figcaption></figure></div>
 <h3 class="serif" style="font-size:18px;margin:22px 0 6px">《실버 팰리스》 공개 자료 — 언어별</h3>
 <p class="note">모두 2026-12-14 출시 전 공개 자료입니다. 게임 이미지 · 로고 · 캐릭터 · 화면은 ELEMENTA GAMES Pte. Ltd. 것이라 웹 이미지는 올리지 않고 출처와 본 것만 적었습니다. 자세한 분석은 저장소 <code>research/silver-palace-ui.md</code> · <code>research/detective-blur-chrome-seal.md</code>.</p>
 {refs_html()}</section>

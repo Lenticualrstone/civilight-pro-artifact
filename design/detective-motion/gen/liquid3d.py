@@ -18,6 +18,7 @@ COMMON = liquid.LIQ[: liquid.LIQ.index("vec3 scene(vec2 p)")]
 
 LQ3 = COMMON + r"""
 uniform vec4 uCam; uniform vec4 uGl; uniform vec4 uOrb; uniform float uZb;
+uniform vec4 uMl; uniform vec4 uMs;   // 홈 「녹아 다시 굳음」: uMl x 녹음 · y 퍼짐 · z 굳음 · w 1이면 씀 / uMs x · y 판 반폭 · 반높이(px) · z 가장자리 출렁임(px) · w 출렁임 위상
 uniform vec4 uQl; vec4 Q4;   // 6판 품질: 걸음 수 · 유리 안 굴절 · 바닥 반사 · 먼지 · 반짝임(0이면 높음)
 uniform vec4 uLt; uniform vec4 uLA; uniform vec4 uLB; uniform vec4 uB0; uniform vec4 uB1; uniform vec4 uHue; uniform vec4 uMt; uniform vec4 uGt; uniform vec4 uLq; uniform vec4 uFoc; uniform float uOff; float NM=0.;   // 홈: uMt = 금속 색(rgb 곱, w>0이면 중립 은 모드 NM) · uOff = 렌즈 이동(css px, 펼친 화면에서 모래시계를 옆으로)   // 홈(시안 7판+): uHue.rgb = 프로젝트 빛 색(밝기 1로 맞춘 값), w = 섞는 양(0이면 원래 청백)
 vec3 TN(vec3 c){if(uHue.w<=0.)return c;float l=dot(c,vec3(.299,.587,.114));return mix(c,uHue.rgb*l,uHue.w);}   // 빛 색만 바꾸고 밝기는 그대로   // uB0 · uB1 = 물체를 감싸는 상자(px, w>0이면 씀)
@@ -58,7 +59,19 @@ float sdGlass(vec3 p){
   return min(sh,pl);
 }
 vec3 GLQ(vec3 p){vec3 q=p-vec3(CC.x,CC.y+uGl.w,0.);q.y=-q.y;float c=cos(uGl.y),s=sin(uGl.y);q.xy=vec2(c*q.x+s*q.y,-s*q.x+c*q.y);return q;}
-float gl3(vec3 pw){return sdGlass(GLQ(PX(OBJ(pw))))/KK;}
+// 녹아 다시 굳음(홈 8판): 모래시계 몸 → 한 덩이(타원체, 아래로 처짐) → 카드 크기의 평평한 판(가장자리 출렁임). 거리장을 섞어 모양을 잇는다
+float sdEll(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/max(k1,1e-5);}   // Inigo Quilez, MIT
+float sdObj(vec3 p){
+  vec3 q=GLQ(p);float g=sdGlass(q);
+  if(uMl.w<=0.)return g;
+  float H=uGl.z,m=uMl.x,s=uMl.y;
+  vec3 q0=p-vec3(CC.x,CC.y+uGl.w,0.);q0.y=-q0.y;
+  float b=sdEll(q0-vec3(0.,-H*.22*m*(1.-s),0.),mix(vec3(H*.52,H*.95,H*.52),vec3(H*.78,H*.66,H*.62),m));   // 물방울처럼 둥글게 모이며 조금 처짐
+  float an=atan(q0.y,q0.x);
+  vec3 sr=vec3(uMs.x,uMs.y,H*.035);vec3 bq=abs(q0)-sr+H*.03;
+  float sl=length(max(bq,0.))+min(max(bq.x,max(bq.y,bq.z)),0.)-H*.03+uMs.z*sin(an*5.+uMs.w)*.5+uMs.z*sin(an*9.-uMs.w*1.3)*.3;
+  return mix(mix(g,b,smoothstep(0.,1.,m)),sl,smoothstep(0.,1.,s));}
+float gl3(vec3 pw){return sdObj(PX(OBJ(pw)))/KK;}
 vec2 map3(vec3 pw){
   vec3 p=PX(OBJ(pw));
   float d=1e5,W=1.,F=0.,d3=1e5;
@@ -75,7 +88,7 @@ vec2 map3(vec3 pw){
   float e=d+W;
   float dm=min(length(vec2(max(e,0.),p.z))-W,d3);   // 2D 거리장을 둥근 두께 W로 부풀림(가운데 두께 2W)
   float id=d3<=dm+1e-3?2.:0.;
-  if(uGl.x>.5){float g=sdGlass(GLQ(p));if(g<dm){dm=g;id=1.;}}
+  if(uGl.x>.5){float g=sdObj(p)*(uMl.w>0.?.8:1.);if(g<dm){dm=g;id=1.;}}
   return vec2(dm/KK,id);
 }
 // 사면체 법선 — Inigo Quilez, MIT (iquilezles.org/articles/normalsSDF)
@@ -244,7 +257,10 @@ void main(){
   vec2 hm=march(ro,rd,12.);
   float fy=uCam.z>0.?(CC.y-uCam.z)/KK:-1e3;float tp=rd.y<0.?(fy-ro.y)/rd.y:-1.;
   float th=-1.;
-  if(hm.x>0.&&(tp<0.||hm.x<tp)){vec3 p=ro+rd*hm.x;vec3 n=nrm(p);col=hm.y<.5?liqE(p,rd,n):hm.y>1.5?chrome(p,rd,n):glass(p,rd,n);th=hm.y<.5||hm.y>1.5?hm.x:-1.;}
+  if(hm.x>0.&&(tp<0.||hm.x<tp)){vec3 p=ro+rd*hm.x;vec3 n=nrm(p);col=hm.y<.5?liqE(p,rd,n):hm.y>1.5?chrome(p,rd,n):glass(p,rd,n);th=hm.y<.5||hm.y>1.5?hm.x:-1.;
+    float cw=uMl.w>0.&&hm.y>.5&&hm.y<1.5?smoothstep(.03,.45,uMl.x)*(1.-smoothstep(.0,.7,uMl.z)):0.;   // 녹는 동안: 유리 → 액체 은(시계 색으로 물듦) → 굳으며 다시 맑은 판
+    if(cw>0.){vec3 lc=chrome(p,rd,n)*1.7*(uMt.w>0.?mix(vec3(1.),uMt.rgb*1.25,.65):vec3(1.));col=mix(col,lc,cw);if(cw>.5)th=hm.x;}
+    if(uMl.w>0.&&hm.y>.5&&hm.y<1.5){float fo=smoothstep(.2,.8,uMl.z);col=mix(col,bg,fo);if(fo>.5)th=-1.;}}   // 굳으며 판은 맑아져 카드 캔버스로 넘어감
   else if(tp>0.){
     vec3 pf=ro+rd*tp;vec2 q=pf.xz;vec3 fc=bg;
     vec3 r2=reflect(rd,vec3(0.,1.,0.));
@@ -267,7 +283,7 @@ void main(){
     // 속 광원: 매질 산란 블룸(목 + 위 · 아래 덩어리) → 방사형 빛줄기 → 렌즈 줄기 · 별 글린트
     float t1=th>0.?th:20.,sc=uGl.z/KK;
     vec3 la=W2(uLA.xy),lb=W2(uLB.xy);
-    float g=glw(LC,t1,sc*.05),gb=glw(la,t1,sc*.12)*uLA.z*.35+glw(lb,t1,sc*.12)*uLB.z*.35;
+    float g=glw(LC,t1,sc*.05)*(1.-.4*(uMl.w>0.?uMl.z:0.)),gb=glw(la,t1,sc*.12)*uLA.z*.35+glw(lb,t1,sc*.12)*uLB.z*.35;
     col+=(TN(vec3(.5,.7,1.))*g+TL(vec3(.5,.7,1.))*gb*(1.+.45*uFoc.z))*uLt.x*sc*.009;   // 목 빛 = 광원 색, 위 · 아래 액체 덩어리 번짐 = 액체 색
     vec2 lc=S2(LC),d=uv-lc;float su=sc*.33;/* 화면 uv에서 유리 반높이 */float fl=.85+.15*sin(uT*2.3)*sin(uT*1.37);
     float rv=rays(d/(su*1.7))*uLt.y*fl;
@@ -275,7 +291,7 @@ void main(){
     col+=TN(vec3(.6,.78,1.))*uLt.z*(strk(d,su*1.6)*.55+star(d,su*1.4)*.5)*fl;
     // 각진 판 모서리 글린트: 위 · 아래 육각 판 꼭짓점 12개가 번갈아 반짝
     float H=uGl.z,Pr=H*.55*1.1547,yy=H*.9+H*.045;float c=cos(uGl.y),s0=sin(uGl.y);
-    for(int i=0;i<12;i++){if(Q4.w<.5)break;float fi=float(i);float k=mod(fi,6.),sg=fi<6.?1.:-1.;float aa=k*1.0472+uCam.x*.0;
+    for(int i=0;i<12;i++){if(Q4.w<.5||uGl.x<.5||uMl.x>.05)break;float fi=float(i);float k=mod(fi,6.),sg=fi<6.?1.:-1.;float aa=k*1.0472+uCam.x*.0;
       vec3 q=vec3(Pr*cos(aa),sg*yy,Pr*sin(aa));
       vec2 qq=vec2(c*q.x-s0*q.y,s0*q.x+c*q.y);   // GLQ 역회전
       vec3 px=vec3(CC.x+qq.x,CC.y+uGl.w-qq.y,q.z);

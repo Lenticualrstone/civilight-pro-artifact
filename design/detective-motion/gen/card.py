@@ -1,12 +1,117 @@
 """홈 — 모래시계를 누르면 「유리판 두 장 사이의 표지 그림」(시안, 2026-12-09).
 
 조사: research/home-glass-card.md. 붕괴: 스타레일 「광추」(©HoYoverse)는 기법 참고만 — 카드 틀 모양 · 장식 · 로고 · 화면 구성은 쓰지 않음.
-층 셋(뒤판 · 그림 · 앞판)을 실제 3D 평면으로 놓아 기울기에 따라 시차가 저절로 생기게 하고(Apple tvOS 겹친 이미지의 생각),
-앞판에는 겉 반사(프레넬) · 은 광택 띠(기울기 각도로 자리가 움직임) · 아주 가는 줄무늬만 — 무지개 포일은 쓰지 않음.
+8판 다시(사용자 제공 스크린숏 3장 확인 뒤): 맑은 아크릴 판 두 장(그림을 품은 앞판 + 어긋난 빈 뒤판)을 실제 3D 깊이에 놓아
+기울기에 따라 어긋남이 저절로 바뀌게 하고(Apple tvOS 겹친 이미지의 생각), 두께 · 1–2px 모서리 빛 · 서리 반사 · 모서리 분산 한 점만.
+지난 안(어두운 판 · 은 광택 띠 · 줄무늬)은 SRC0 = kind 'card0'으로 비교 칸 하나에만 남김.
 공용 WebGL 문맥(GLX)의 한 종류 'card'. 그림은 GLX.tex 로 올린 2D 캔버스(데모: 직접 그린 그림 둘 · 아이콘 각인 둘).
 """
 
 SRC = r"""
+precision highp float;
+// 8판 다시 — 사용자 제공 스크린숏 3장으로 확인한 재질: 맑은 아크릴 판 두 장(앞판 = 그림을 품은 판, 뒤판 = 어긋나 놓인 빈 판).
+// 판은 거의 투명하고 두께가 있는 가장자리만 가늘게 빛남(빛 받는 변은 밝고 반대 변은 어둡게, 기울이면 빛이 변을 따라 흐름).
+// 한쪽 위 모서리에서 번지는 옅은 서리 반사 · 모서리 분산 한 점 · 앞판의 은은한 무지개 띠(우리가 더한 것 — 빛 받는 각도에서만, 세기 uShp.w).
+// 모서리 모양은 원본(대각 두 모서리 45°)을 따르지 않음(uShp.x).
+// 무대는 그리지 않음 — 바탕은 투명(알파)이라 뒤의 모래시계 무대(실 · 빛 고리 · 빛줄기 · 먼지)가 그대로 비침. 모래시계 몸만 이 카드로 바뀜.
+uniform vec2 uRes; uniform float uScale; uniform float uT; uniform float uOff;
+uniform vec4 uRot;    // x 세로축(yaw) · y 가로축(pitch) · z 쉬는 자세로 가는 정도 0–1 · w 쓰지 않음
+uniform vec4 uHue;    // 광원 색(밝기 1로 맞춘 RGB), w 쓰는 양 — 모서리 빛 · 무지개 띠가 아주 옅게 받음
+uniform vec4 uGt;     // 유리 색(곱하는 색, w>0이면 씀) — 모서리 빛이 아주 옅게 받음
+uniform vec4 uMt;     // (이 카드에서는 쓰지 않음 — 아크릴은 무색에 가깝게)
+uniform vec3 uBg;     // (쓰지 않음 — 바탕은 투명)
+uniform sampler2D uImgA; uniform sampler2D uImgB; uniform float uMix;
+uniform vec4 uKnd;    // x/y = A/B가 아이콘 각인(1)인지 · z = 모래시계 영역 폭 비율 · w = 카드 크기
+uniform vec4 uShp;    // x 모서리 안(0 네 모서리 45° · 1 정육각형 각 · 2 둥근 모서리만) · y 그림 안쪽 테(0 없음 · 1 흰 선 + 아래 금선) · z 동작 줄이기 · w 무지개 세기(0 없음 · 1 아주 약하게 · 2 약하게 · 3 보통)
+uniform vec4 uFx;     // 녹아 다시 굳음: x 굳음 0–1 · y 무지개 한 번 지나감 0–1 · w 1이면 씀(0이면 다 굳은 카드)
+mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float CF=1.;   // 깎인 모서리가 서는 정도(굳는 동안 0 → 1)
+// 판 모양 — 둥근 네모에서 모서리를 깎음. 나(추천)는 위 변에서 30° 기운 선으로 넓고 얕게 깎아 옆 변과 120°(정육각형 내각, 모래시계 판과 같음)로 만남
+float sdPlate(vec2 p,vec2 b){
+  float r=mix(.12,uShp.x>1.5?.075:.03,CF);vec2 q=abs(p)-b+r;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
+  if(uShp.x<.5){vec2 n=vec2(.70711);d=max(d,dot(abs(p),n)-dot(vec2(b.x-.075*CF,b.y),n));}
+  else if(uShp.x<1.5){vec2 n=vec2(.5,.86603);d=max(d,dot(abs(p),n)-dot(vec2(b.x-.22*CF,b.y),n));}
+  return d;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+vec3 L(vec3 c){return pow(c,vec3(2.2));}
+float lum(vec3 c){return dot(c,vec3(.3,.6,.1));}
+// 그림: 사진은 그대로, 아이콘만인 표지는 맑은 아크릴에 새긴 서리 선(밝기를 새김 깊이로 — 칠한 바탕은 쓰지 않음)
+vec4 picOne(sampler2D s,float icon,vec2 u,vec2 ld){
+  vec3 c=L(texture2D(s,u).rgb);
+  if(icon<.5)return vec4(c,1.);
+  float e=1./360.,m=smoothstep(.16,.55,lum(texture2D(s,u).rgb));
+  float hx=lum(texture2D(s,u+vec2(e,0.)).rgb)-lum(texture2D(s,u-vec2(e,0.)).rgb),hy=lum(texture2D(s,u+vec2(0.,e)).rgb)-lum(texture2D(s,u-vec2(0.,e)).rgb);
+  float lit=.45+.9*max(dot(normalize(vec2(hx,hy)+1e-5),ld),0.)*min(1.,length(vec2(hx,hy))*6.);
+  return vec4(vec3(.82,.84,.86)*lit,m*.85);}   // a = 덮는 양(새긴 자리만)
+vec4 pic(vec2 u,vec2 ld){vec4 a=picOne(uImgA,uKnd.x,u,ld);if(uMix<=0.)return a;return mix(a,picOne(uImgB,uKnd.y,u,ld),uMix);}
+// 무지개(박막 간섭 근사): 위상에 따라 색이 도는 코사인 팔레트(Inigo Quilez 「palettes」, MIT 기법)
+vec3 irid(float ph){return .5+.5*cos(6.2832*(ph+vec3(0.,.33,.67)));}
+void main(){
+  float aw=uKnd.z>0.?uKnd.z:1.,sc=uKnd.w>0.?uKnd.w:.64;float nr=min(uRes.x*aw*1.55,uRes.y)*sc;
+  vec2 cen=vec2(.5*uRes.x+uOff*uScale,.53*uRes.y);vec2 uv=(gl_FragCoord.xy-cen)/nr;float ps=1./nr;   // ps = 화면 한 픽셀(카드 단위)
+  float k=uRot.z,still=uShp.z;
+  float hd=uFx.w>0.?uFx.x:1.;CF=smoothstep(.45,1.,hd);float sp2=smoothstep(.15,.85,hd);   // 굳음 · 깎인 모서리 · 두 장으로 나뉨
+  // 바탕은 투명: T = 뒤(모래시계 무대)가 비치는 몫, E = 카드가 더하는 빛(선형)
+  float T=1.;vec3 E=vec3(0.);
+  vec3 ro=vec3(0.,0.,6.),rd=normalize(vec3(uv,-2.45));
+  float yaw=uRot.x-.26*k,pit=uRot.y+.05*k,rol=.045*k;   // 쉬는 자세: 세로축 약 15° · 평면 안 약 2.5°
+  mat3 R=rY(yaw)*rX(pit)*rZ(rol),Ri=rZ(-rol)*rX(-pit)*rY(-yaw);
+  vec3 lo=Ri*ro,ld=Ri*rd,nW=R*vec3(0.,0.,1.);
+  float ct=abs(dot(nW,rd)),F=.04+.96*pow(1.-ct,5.);
+  vec2 tl=vec2(-uRot.x-.26*k,uRot.y);
+  vec2 L2=normalize(vec2(-.55,.85)+tl*1.6);   // 판 위 빛 방향 — 기울이면 돌아 모서리 빛이 변을 따라 흐름
+  vec3 gt=uGt.w>0.?uGt.rgb:vec3(1.);
+  vec3 ec=mix(vec3(1.),uHue.rgb,.14*uHue.w)*mix(vec3(1.),gt,.22);   // 모서리 빛: 흰빛 + 광원 · 유리 색을 아주 옅게(뒤 무대 빛과 같은 색)
+  vec2 B=vec2(.66,.96);float zs=.1*sp2+.004,th=.022;
+  vec2 BO=vec2(.055,-.065)*sp2;float BR=-.05*sp2;                    // 뒤판: 아래 · 오른쪽으로 밀리고 평면 안에서 약 3° 돎(굳으며 나뉨)
+  float lv=uShp.w,amt=lv<.5?0.:lv<1.5?.01:lv<2.5?.02:.036;if(still>.5)amt*=.6;
+  for(int pl=0;pl<2;pl++){
+    bool back=pl==0;float zp=back?-zs:zs;vec2 bb=back?B*1.015:B;
+    float t1=(zp-lo.z)/ld.z,t2=(zp-th-lo.z)/ld.z;vec2 q1=(lo+ld*t1).xy,q2=(lo+ld*t2).xy;
+    if(back){q1=r2(-BR)*(q1-BO);q2=r2(-BR)*(q2-BO);}
+    float d1=sdPlate(q1,bb),d2=sdPlate(q2,bb);
+    vec2 e=vec2(.004,0.);vec2 gn=normalize(vec2(sdPlate(q1+e.xy,bb)-sdPlate(q1-e.xy,bb),sdPlate(q1+e.yx,bb)-sdPlate(q1-e.yx,bb))+1e-6);
+    float an=atan(q1.y,q1.x),la=atan(L2.y,L2.x);
+    float lit=(.18+.82*smoothstep(-.2,1.,dot(gn,L2))+.9*pow(.5+.5*cos(an-la),14.))*(.25+.75*CF);   // 빛 받는 변 + 흐르는 한 점(굳으며 섬)
+    vec3 tint=ec*(1.+.07*vec3(sin(an*2.+1.),0.,-sin(an*2.+1.)));                                // 아주 옅은 청록 · 분홍 기운
+    if(d1<0.){
+      vec2 fq=q1-vec2(-bb.x,bb.y);float fs=dot(fq,normalize(vec2(1.,-1.3)))-(.55+.55*tl.x+.4*tl.y);
+      float fr=exp(-fs*fs*5.)*smoothstep(1.6,.2,length(fq))*(back?.35:1.)*hd;
+      T*=.93-.05*F;E=E*(.93-.05*F)+vec3(.9,.92,.95)*(back?F*.05+fr*.05:.012);
+      if(!back){   // 앞판: 그림을 품음 — 맑은 아크릴 여백(폭의 약 6%) 안쪽에 꽉 참, 굳는 면 아래로 비쳐 올라옴
+        vec2 pb=bb-vec2(.08);float t3=(zp-th*.5-lo.z)/ld.z;vec2 q3=(lo+ld*t3).xy;float dp=sdPlate(q3,pb);
+        float pl3=0.;
+        if(dp<0.){vec2 u=q3/(2.*pb)+.5;vec4 pc=pic(u,L2);float pa=pc.a*smoothstep(.1,.9,hd);pl3=lum(pc.rgb)*pa;
+          T*=1.-pa;E=E*(1.-pa)+pc.rgb*pa*(.6+.4*hd);
+          if(uShp.y>.5){float fw=smoothstep(ps*1.2,0.,abs(dp+.018))*.8*CF;T*=1.-fw;E=mix(E,vec3(.92),fw);   // 안쪽 테(비교용): 흰 가는 선
+            float gw=smoothstep(ps*1.2,0.,abs(q3.y+pb.y-.034))*step(abs(q3.x),pb.x-.018)*.85*CF;T*=1.-gw;E=mix(E,vec3(.76,.62,.4),gw);}}   // 아래 가는 금선
+        E+=vec3(.6)*smoothstep(ps*1.5,0.,abs(dp))*.18*hd;
+        E+=vec3(.9,.92,.95)*(F*.07+fr*.16);
+        // 무지개 띠: 기울기로 자리가 옮겨 가는 얇은 비스듬한 띠 — 빛 받는 각도에서만 판 위를 지나감. 그림 밝은 곳에서는 더 약하게
+        float sb=dot(q1,normalize(vec2(.8,.6)))-(1.8*tl.x+1.3*tl.y-.1);
+        float wb=exp(-sb*sb*55.)*(1.-.65*pl3);
+        vec3 rb=irid(sb*1.6+q1.y*.35+.15);rb=mix(rb,rb*uHue.rgb*1.15,.25*uHue.w);   // 광원 색을 25%만 섞음(제안)
+        E+=rb*wb*amt*hd;
+        if(uFx.w>0.){float sw=dot(q1,normalize(vec2(.8,.6)))-mix(-1.7,1.7,uFx.y);E+=rb*exp(-sw*sw*40.)*.05*sin(3.1416*clamp(uFx.y,0.,1.))*(1.-.5*pl3);}   // 굳은 뒤 한 번 지나감
+      }
+    }
+    float side=(d1<0.)!=(d2<0.)?1.:0.;
+    E+=tint*side*lit*(back?.06:.1);
+    E+=tint*smoothstep(ps*1.6,0.,abs(d1))*lit*(back?.55:.85)+tint*smoothstep(ps*1.3,0.,abs(d2))*lit*(back?.25:.4);
+    if(!back){vec2 cq=q1-vec2(bb.x-.03,bb.y-.18);float sp=exp(-dot(cq,cq)*900.)*pow(.5+.5*cos(an-la),4.)*smoothstep(ps*2.,0.,abs(d1))*CF;
+      E+=irid(q1.x*3.+uRot.x*2.)*sp*.5;}   // 분산: 오른쪽 변 위쪽 한 점(무지개 띠와 같은 팔레트)
+  }
+  vec3 Eo=pow(aces(E*1.05),vec3(1./2.2));
+  float a=clamp(max(1.-T,max(Eo.r,max(Eo.g,Eo.b))),0.,1.);
+  gl_FragColor=vec4(a>0.?Eo/a:vec3(0.),a);
+}
+"""
+
+# 이전 안 — 참고 이미지 전(어두운 판 · 은 광택 줄무늬). 비교용 한 칸에만 씀(kind 'card0').
+SRC0 = r"""
 precision highp float;
 uniform vec2 uRes; uniform float uScale; uniform float uT; uniform float uOff;
 uniform vec4 uRot;    // x 세로축 돌림(yaw) · y 가로축(pitch) · z 뒤집기 진행 0–1 · w 빛 줄기 세기

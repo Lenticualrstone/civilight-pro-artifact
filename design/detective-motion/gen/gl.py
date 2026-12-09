@@ -288,7 +288,7 @@ const GLX = (() => {
     // 확장이 없으면 한 프레임 뒤에 확인(대체 그림이 먼저 그려지도록)
     if (PX ? !gl.getProgramParameter(o.p, PX.COMPLETION_STATUS_KHR) : o.n++ < 1) return;
     delete pend[kind];
-    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; if (!kind.startsWith('mk_') && kind !== 'card') fail(); return; }   // 홈 유리 카드도 실패하면 그 칸만 대체 그림   // 재질 키트는 그 재질만 정지 음영으로
+    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; if (!kind.startsWith('mk_') && !kind.startsWith('card')) fail(); return; }   // 홈 유리 카드도 실패하면 그 칸만 대체 그림   // 재질 키트는 그 재질만 정지 음영으로
     const u = {}; const n = gl.getProgramParameter(o.p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(o.p, i); u[a.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(o.p, a.name); }
     P[kind] = { p: o.p, u }; stat[kind] = Math.round(performance.now() - o.t0);
