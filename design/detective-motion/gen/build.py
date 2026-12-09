@@ -11,6 +11,9 @@ from base import L, D, vars_css, root_css, ic, medal, star4, cap_rule, phone, wi
 from screens import SCREENS, WIDE  # noqa: E402
 from motions import FX, REF, EZ, EZ_NAME  # noqa: E402
 from refs import REFS  # noqa: E402
+import focus  # noqa: E402
+import gl as glx  # noqa: E402
+import html as _html  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "index.html"
 VER = THEME["plugin"]["version"]
@@ -497,7 +500,7 @@ def screens_html():
             if k == rec:
                 rec_fn = fn
             b = ('<span class="rec">추천</span>' if badge == "추천" else
-                 '<span class="tagout">규칙을 넘는 참고안</span>' if badge == "규칙을 넘는 참고안" else
+                 '<span class="rx">(규칙 예외)</span>' if badge == "규칙 예외" else
                  '<span class="taggen">참고</span>' if badge == "참고" else "")
             cols += (f'<div class="var"><div class="vlab"><span class="k">{k}</span><b>{title}</b>{b}</div>{phone(fn(), "lt")}<p>{desc}</p></div>')
         extra = f'<figure>{phone(rec_fn(), "dk")}<figcaption>{rec} · 다크</figcaption></figure>'
@@ -525,19 +528,82 @@ QUESTIONS = [
     "봉인(M6) · 사건 파일 펼치기(M9) · 색인 카드 빈 화면(M10)은 실버 팰리스가 아니라 탐정물 일반의 관습입니다. 「실버 팰리스에 있는 것만」으로 좁힐지, 관습도 쓸지 정해 주세요.",
     "참고 이미지 파일(게임 스크린샷 · 키 아트)을 아티팩트 「참고자료」에 함께 올리는 일은 저작권자 자료를 내려받아 다시 올리는 일이라, 이번 판에는 출처 · 캡션 목록만 넣었습니다. 올려도 되는지 직접 확인해 주시면 비공개 아티팩트에만 추가합니다.",
     "먹 번짐 저장(M7)은 기존 「저장 순간 0.9초 발광」을 먹 번짐 모양으로 바꾸는 안입니다. 기존 저장 빛(가로로 쓸고 지나가는 빛)을 대신할까요, 둘 중 하나를 고를까요?",
+    "배경 블러: (가) 뒤 화면 블러 · 초점(브리프 안)과 (나) 서리유리 면(규칙 예외) 가운데 어느 쪽으로 갈까요? (나)는 넓은 주 단추 면이 뒤에 오면 보조 · 메타 글자 대비가 2:1 안팎으로 떨어집니다.",
+    "실버 팰리스의 블러는 글 자료로는 사진 모드 피사계 심도만 확인됐습니다. 기억하시는 장면(대화 · 메뉴 · 단서판 등)이 있으면 알려 주세요 — 공식 영상에서 그 장면을 찾아 확인하겠습니다.",
+    "액체 은 모핑을 쓴다면 어느 순간에 둘까요? 시안 제안은 스플래시(1.6초)와 사건 해결(0.9초) 두 곳, 맺히는 모양은 「C」 → 돋보기입니다. 다른 모양(앱 마크 · 초상 실루엣)이 좋으면 알려 주세요.",
+    "밀랍 봉인 색: 먹 · 금 펄(기본, 탐정 색만) · 금 · 보라 · 진홍(팔레트 밖) 가운데 어느 것이 좋을까요?",
 ]
+
+
+def focus_section():
+    return f"""<section class="blk" id="focus"><h2 class="sh2">배경 블러 · 초점 — (가) 와 (나)</h2><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="note"><b>(가) 배경 블러 · 초점</b> — 시트나 확인 창이 뜨면 <b>뒤 화면이 흐려지고</b> 먹 스크림이 옅게 깔리며, 앞 면은 <b>불투명한 종이</b>로 남습니다. 흐림은 뒤를 「지금 볼 것이 아님」으로 물리는 깊이 표현이라 브리프 안입니다(광택 · 글래스 없음).
+<b>(나) 서리유리 면</b> <span class="rx">(규칙 예외)</span> — 패널 자체가 반투명이고 뒤가 흐리게 비칩니다. 브리프 0절 6 「글래스 금지」에 걸립니다.
+같은 화면 · 같은 순간을 네 칸(가 라이트 · 다크, 나 라이트 · 다크)으로 나란히 두었고, 단추는 한 줄의 네 폰을 함께 움직입니다.</p>
+<p class="note"><b>실버 팰리스에서 확인한 것:</b> 글 자료에서 확인된 블러는 사진 모드의 피사계 심도뿐입니다. 대화 · 메뉴 · 사고 공간 · 단서판에서 뒤가 흐려지는지는 찾지 못했습니다 — 기사들이 생김새를 거의 묘사하지 않아 「없다」는 증거도 아니고, 공식 영상으로 확인할 일로 남깁니다. 값은 Android 공식 수치(창 블러 피사계 심도 ≈ 20px · M3 스크림 0.32)에서 가져왔습니다.</p>
+{focus.scenes_html()}
+<h3 class="serif" style="font-size:20px;margin:26px 0 8px">초점 이동 (rack focus)</h3>
+<p class="note">화면을 바꿀 때 초점이 옮겨 가듯 맺히는 효과. 흐림은 길이 안에서 한 번만, 반복 없음.</p>
+{focus.rack_html()}
+<h3 class="serif" style="font-size:20px;margin:26px 0 8px">(가) 값 — <code>CvMotion</code> 곡선만</h3>
+{focus.spec_html()}
+<p class="note" style="margin-top:8px">흐림 16dp는 AOSP 창 블러 지침의 「피사계 심도 ≈ 20px」보다 조금 약하게(종이가 비쳐 보이는 정도). 시안 폰은 380dp를 300px로 줄여 그려 실제 흐림은 {focus.BLUR_DP * focus.DP:.1f}px입니다. Compose <code>Modifier.blur</code>는 Android 12(API 31) 미만에서 무시되고, 창 블러는 배터리 절약 · 일부 영상 재생 중에 꺼집니다 → 위 「API 31 미만 · 배터리 절약」 단추로 대체(흐림 없이 스크림 40%)를 볼 수 있습니다. 동작 줄이기면 흐림은 바로 끝 값, 면은 150ms 페이드만.</p>
+<h3 class="serif" style="font-size:20px;margin:26px 0 8px">(나) 서리유리 대비 — WCAG 1.4.3</h3>
+<p class="note">반투명 면의 글자 대비는 뒤에 무엇이 오느냐에 따라 바뀝니다. 서리유리 면 = 종이 {round(focus.GLASS_A * 100)}% + 뒤 화면. 블러가 뒤를 고르게 펴도 넓은 면(+ 단추 · 이어 쓰기 단추 · 반대 색 띠)이 바로 뒤에 오면 그 색이 그대로 비칩니다. 아래는 토큰 색을 합성해 계산한 값(본문 기준 4.5:1, ✕ = 미달).</p>
+{focus.contrast_html()}
+<h3 class="serif" style="font-size:20px;margin:26px 0 8px">Compose 구현 메모 (가)</h3>
+<pre class="cm"><code>{_html.escape(focus.COMPOSE)}</code></pre>
+</section>"""
+
+
+LQ_USE = [
+    ("스플래시", "앱 첫 실행(콜드 스타트)", "1.6초 — 덩어리 → 「C」 → 돋보기, 끝 프레임에서 서재로 교차 페이드 220ms", "끝 프레임(돋보기) 정지 그림"),
+    ("사건 해결", "추리 보드의 마지막 빈 자리를 채웠을 때", "0.9초(CvMotion.Moment) — 은 방울이 모여 돋보기로, 한 번", "꺼짐(「사건 해결」 글자만)"),
+]
+
+
+def liquid_section():
+    rows = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in LQ_USE)
+    return f"""<section class="blk" id="liquid"><div class="rxh"><h2 class="sh2">액체 은 모핑</h2><span class="rx">(규칙 예외)</span></div><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="rxwhy">걸리는 규칙: 0절 1(금속 광택 · 반사) · 3(발광) · 무지개 박막 반사는 팔레트 밖. 깊은 검정 위 수은 같은 액체 크롬이 Civilight의 「C」로 맺힌 뒤 닫히며 돋보기가 됩니다 — 박막 무지개 반사 · 바닥의 커스틱 · 정반사 하이라이트 · 넓은 여백 · 얇은 고정폭 HUD. 소리 없음.</p>
+{glx.lq_html()}
+<div class="scroll" style="margin-top:16px"><table class="mt" style="min-width:640px"><thead><tr><th>쓰는 순간</th><th>언제</th><th>길이</th><th>동작 줄이기</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note" style="margin-top:8px">그리는 법: WebGL 조각 셰이더 하나 — 부드러운 합집합(smin)으로 이은 덩어리 · 은 방울 · 열린 원환(「C」) · 손잡이를 레이마칭하고, 절차적 스튜디오 환경 맵(소프트박스 셋 · 점광 하나)을 슐릭 프레넬로 반사, 박막 간섭은 두께 × cosθ를 코사인 팔레트로 근사, 바닥은 거울 반사 + 커스틱 무늬. 보일 때만 그리고(IntersectionObserver), 프레임이 느리면 해상도를 낮춥니다. 앱에서는 AGSL <code>RuntimeShader</code>(API 33+)를 <code>Modifier.drawBehind {{ drawRect(ShaderBrush(shader)) }}</code>로, API 33 미만은 미리 렌더한 프레임(애니메이션 WebP) 또는 끝 프레임 정지 그림.</p>
+</section>"""
+
+
+SE_STEPS = [
+    ("붓기", "0–540ms", "강조 감속", "녹은 밀랍이 원을 그리며 고임 — 붓는 모양이 그대로 가장자리(물결 + 끌린 꼬리 하나). 젖은 광택 · 얇은 가장자리는 밝고 반투명"),
+    ("인장 내려옴", "450–615ms", "표준", "인장 그림자가 좁아지며 짙어짐"),
+    ("누르기", "600–750ms", "표준", "가운데가 눌려 평평해지고 밀려난 밀랍이 둥근 테로 솟음, 문양이 양각으로"),
+    ("떼기 · 굳기", "840–1500ms", "표준", "젖은 광택(날카로운 하이라이트) → 새틴 반광, 색이 한 톤 가라앉음"),
+    ("풀기 — 금", "0–370ms", "표준", "중심 근처에서 금 다섯 줄이 뻗음"),
+    ("풀기 — 갈라짐", "370–1100ms", "강조 감속", "조각이 바깥으로 밀려나며 살짝 돎, 깨진 면은 광택 없음, 그림자가 길어짐"),
+]
+
+
+def seal_section():
+    rows = "".join(f'<tr><td><b>{a}</b></td><td class="n">{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in SE_STEPS)
+    return f"""<section class="blk" id="seal"><div class="rxh"><h2 class="sh2">밀랍 봉인</h2><span class="rx">(규칙 예외)</span></div><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="rxwhy">걸리는 규칙: 0절 1(광택 하이라이트) · 4(질감 면 — 종이 결 · 밀랍), 진홍 안은 팔레트 밖. 기밀 서고를 잠글 때 녹은 밀랍이 고이고 인장이 찍히며, 풀 때는 금이 가 조각으로 갈라집니다. 사진 자료(테 · 물결 가장자리 · 새틴 반광 · 깨진 면)를 따라 높이장 + 조명으로 그렸습니다.</p>
+{glx.se_html(glx.seal_phone)}
+<div class="scroll" style="margin-top:16px"><table class="mt" style="min-width:640px"><thead><tr><th>단계</th><th>시간</th><th>곡선</th><th>보이는 것</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note" style="margin-top:8px">시간은 시안 길이(봉인 1.5초 · 풀기 1.1초)입니다. 앱에서는 봉인 900ms(<code>CvMotion.Moment</code>) · 풀기 450ms로 줄이고, 끝에서 <code>HapticFeedbackType.Confirm</code>. 동작 줄이기면 끝 상태로 150ms 교차 페이드. 그리는 법: 위에서 본 높이장(밀랍 웅덩이 · 인장 문양 텍스처 · 밀려난 테 · 금)을 유한 차분 법선으로 바꿔 점광 하나 + 넓은 새틴 반사 + 금 운모 반짝임으로 비춤, 종이 위 그림자는 짧고 진하게. 앱은 AGSL(API 33+) 또는 단계별 미리 렌더한 프레임.</p>
+</section>"""
 
 
 def page():
     css = (CSS.replace("__L__", vars_css(L)).replace("__D__", vars_css(D))
-           .replace("__ANIM__", anim_css()))
+           .replace("__ANIM__", anim_css())) + focus.css() + glx.css()
     nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
-                                                         ("beyond", "규칙을 넘는 참고안"), ("sources", "참고자료"), ("questions", "질문")))
+                                                         ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("seal", "밀랍 봉인"), ("beyond", "그 밖의 규칙 예외"), ("sources", "참고자료"), ("questions", "질문")))
     tog = ('<button type="button" class="tg" id="tgDark" aria-pressed="false">시안 화면 모두 다크</button>'
            '<button type="button" class="tg" id="tgRm" aria-pressed="false">동작 줄이기 미리보기</button>'
            f'<button type="button" class="tg" id="tgAll">{ic("motion", 14)}모션 모두 재생</button>')
     scr_nav = " · ".join(f'<a href="#s-{sid}">{name}</a>' for sid, name, *_ in SCREENS)
-    beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<div><span class="tagout">규칙을 넘는 참고안</span></div><b>{t}</b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p></div>' for t, src, why, svg in REF) + "</div>"
+    beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p></div>' for t, src, why, svg in REF) + "</div>"
+    focus_js = focus.JS
+    gl_js = glx.js()
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -559,7 +625,7 @@ def page():
 <main class="wrap">
 <section class="blk" id="principles"><h2 class="sh2">다섯 가지 원리</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">실버 팰리스에서 가장 크게 가져온 것은 반짝이는 은이 아니라 <b>탐정 화면일수록 색을 빼는 태도</b>입니다 — 단서판은 거의 흑백, 사고 공간은 탈색 뒤 보라 한 점. Civilight의 「흑백 먼저, 강조는 작은 표식」과 같은 방향이라 탐정다움을 색이 아니라 선 · 표식 · 순서 · 움직임으로 냅니다.
-태그: <span class="tagin">규칙 안</span> 브리프를 지킴 · <span class="taggen">장르 관습</span> 실버 팰리스가 아니라 탐정물 일반에서 · <span class="tagout">규칙을 넘는 참고안</span> 추천하지 않음.</p>
+태그: <span class="tagin">규칙 안</span> 브리프를 지킴 · <span class="taggen">장르 관습</span> 실버 팰리스가 아니라 탐정물 일반에서 · <span class="rx">(규칙 예외)</span> 브리프 0절을 넘는 안(사용자 허락, 어떤 규칙에 걸리는지 함께 적음).</p>
 {principles()}</section>
 <section class="blk" id="vocab"><h2 class="sh2">모션 어휘 열둘</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">값은 앱의 <code>CvMotion</code>(표준 · 강조 감속 · 강조 가속, 150 · 300 · 450 · 900ms)만 씁니다. 모두 한 번만 움직이고 반복하지 않으며, 발광은 저장 순간(M7)과 기존 화자 전환 링뿐입니다. 시스템 「애니메이션 삭제」(동작 줄이기)면 각 효과의 대체 동작으로 — 위 「동작 줄이기 미리보기」를 켜고 재생해 보세요.</p>
@@ -567,11 +633,14 @@ def page():
 <section class="blk" id="sheets"><h2 class="sh2">모션 시트</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">무대마다 「재생」은 실제 길이로, 아래 다섯 칸은 같은 애니메이션을 그 시각에 멈춘 것입니다(정지 칸). 재생 전 모습 = 끝 상태.</p>
 <div class="fxg">{"".join(fx_card(f) for f in FX)}</div></section>
+{focus_section()}
 <section class="blk" id="layouts"><h2 class="sh2">배치 시안 — 화면 아홉 × 가 · 나 · 다</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">커버 화면(380dp)을 300px로 줄여 그렸습니다. 화면마다 추천안의 다크와, 서재 · 위키 문서 · 추리 보드는 펼친 화면도 함께. 예시 세계관 「유리등 항로」는 시안용 가상 내용이고, 용어는 「탐정」(2-소프트)입니다. 가로로 밀어 보세요.<br>{scr_nav}</p>
 {screens_html()}</section>
-<section class="blk" id="beyond"><h2 class="sh2">규칙을 넘는 참고안</h2><div class="sh2cap"><i></i>{medal(11)}</div>
-<p class="note">실버 팰리스 · 탐정물에서 눈에 띄지만 브리프 0절 「하지 말 것」에 걸리는 것들. 비교용으로만 그렸고 추천하지 않습니다(그림도 팔레트 색으로만).</p>
+{liquid_section()}
+{seal_section()}
+<section class="blk" id="beyond"><h2 class="sh2">그 밖의 규칙 예외 여섯</h2><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="note">실버 팰리스 · 탐정물에서 눈에 띄지만 브리프 0절 「하지 말 것」에 걸리는 것들. 서리유리 · 액체 은 · 밀랍 봉인은 위 절에서 움직이는 시안으로 만들었습니다.</p>
 {beyond}</section>
 <section class="blk" id="sources"><h2 class="sh2">참고자료</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">모두 2026-12-14 출시 전 공개 자료입니다. 게임 이미지 · 로고 · 캐릭터 · 화면은 ELEMENTA GAMES Pte. Ltd. 것이라 여기에는 <b>이미지를 넣지 않고 출처와 본 것만</b> 적었습니다(이미지를 함께 올릴지는 아래 질문 5). 자세한 분석은 저장소 <code>research/silver-palace-ui.md</code>.</p>
@@ -607,7 +676,11 @@ tg('tgRm', 'rm');
 document.getElementById('tgAll').addEventListener('click', () => {{
   document.querySelectorAll('.st[data-fx]').forEach((s) => play(s.dataset.fx, false));
 }});
+{focus_js}
 }}
+</script>
+<script>
+{gl_js}
 </script>
 </body>
 </html>

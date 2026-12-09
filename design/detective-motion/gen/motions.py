@@ -156,12 +156,8 @@ fx(id="m12", name="되감기", when="잇기 · 놓기를 되돌릴 때 (되돌�
    color="선 = 먹 → 사라짐. 스낵바 = 앱의 기존 스낵바 그대로, 글자만(새 「다시」 동작은 넣지 않음 — 기능 추가라서)", compose="M3의 getSegment를 1 → 0으로 거꾸로 재생, 카드 animateOffsetAsState. 스낵바는 기존 Snackbar",
    ref="Restart Deduction(보드를 이전 노드로 되감기) — research E1 · C1", tag="in")
 
-# ───────── 규칙을 넘는 참고안 (재생 없음, 정지 그림만) ─────────
+# ───────── 그 밖의 규칙 예외 여섯 (정지 그림) — 액체 은 · 밀랍 봉인은 gl.py, 서리유리는 focus.py에서 움직이는 시안으로 ─────────
 REF = [
-    ("액체 은 모핑", "공식 사이트 첫 화면: 액체 은 덩어리가 초상으로 맺힘(I6), 트레일러의 은 방울 퍼짐(E7).",
-     "금속 광택 · 반사 = 브리프 0절 1 금지. 대신 M7 먹 번짐.",
-     '<svg width="200" height="110" viewBox="0 0 200 110"><defs><linearGradient id="rg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--surf)"/><stop offset=".5" stop-color="var(--g9)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient></defs>'
-     '<path d="M70 20c30-14 66 4 70 30s-20 50-52 46-50-22-46-44 10-26 28-32z" fill="url(#rg1)"/><circle cx="150" cy="80" r="7" fill="url(#rg1)"/><circle cx="40" cy="86" r="4" fill="url(#rg1)"/></svg>'),
     ("분필 칠판 단서판", "단서판의 어두운 칠판 · 분필 긁힘 바탕(I2).", "질감 면 + 반대 색 띠 셋째 자리 = 0절 4 · 6을 넘음. 배치 시안 「추리 보드 다」.",
      '<svg width="200" height="110" viewBox="0 0 200 110"><rect width="200" height="110" rx="6" fill="var(--inv)"/><path d="M14 30l40-8M30 70l60 10M120 20l50 30M140 90l40-30" stroke="var(--g7)" stroke-width=".6"/>'
      '<rect x="20" y="40" width="54" height="34" fill="var(--surf)" transform="rotate(-3 47 57)"/><rect x="120" y="50" width="54" height="34" fill="var(--surf)" transform="rotate(2 147 67)"/>'
@@ -170,9 +166,6 @@ REF = [
      '<svg width="200" height="110" viewBox="0 0 200 110"><rect width="200" height="110" rx="6" fill="var(--sc)"/><g fill="var(--g7)">' + "".join(f'<circle cx="{(i * 37) % 200}" cy="{(i * 53) % 110}" r="1.2"/>' for i in range(40)) + '</g>'
      '<rect x="20" y="26" width="50" height="36" fill="var(--surf)"/><rect x="126" y="50" width="50" height="36" fill="var(--surf)"/><circle cx="45" cy="28" r="3.4" fill="var(--ink)"/><circle cx="151" cy="52" r="3.4" fill="var(--ink)"/>'
      '<path d="M45 28 Q100 60 151 52" stroke="var(--ink)" stroke-width="1.4" fill="none"/></svg>'),
-    ("밀랍 봉인 + 광택", "기밀 서고의 「봉인」을 진짜 밀랍으로.", "밀랍의 붉은색 · 광택 하이라이트 = 0절 1 · 2. M6은 금 선 원으로만.",
-     '<svg width="200" height="110" viewBox="0 0 200 110"><defs><radialGradient id="rg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="var(--surf)"/><stop offset=".25" stop-color="var(--g7)"/><stop offset="1" stop-color="var(--ink)"/></radialGradient></defs>'
-     '<path d="M100 18c14 2 30 6 34 20s8 22-2 34-24 22-40 18-30-10-34-26 2-28 14-38 16-10 28-8z" fill="url(#rg2)"/></svg>'),
     ("돋보기 렌즈 + 굴절", "검색을 돋보기 렌즈가 지나가며 확대.", "유리 · 굴절 = 0절 6(글래스) 금지, 렌즈 테의 발광 = 0절 3. M5는 원형 마스크만.",
      '<svg width="200" height="110" viewBox="0 0 200 110"><rect x="10" y="22" width="180" height="10" rx="3" fill="var(--sc)"/><rect x="10" y="44" width="150" height="10" rx="3" fill="var(--sc)"/><rect x="10" y="66" width="170" height="10" rx="3" fill="var(--sc)"/>'
      '<circle cx="110" cy="52" r="30" fill="var(--surf)" opacity=".6" stroke="var(--g9)" stroke-width="4"/><path d="M132 74l26 26" stroke="var(--g9)" stroke-width="7" stroke-linecap="round"/></svg>'),

@@ -20,7 +20,7 @@ REFS = [
         ("글", "https://playday.one/2026/08/10/silver-palace-dichotomy-test-impressions/", "PlayDay · 조사 에이전트 열람", "증거를 chalkboard로 가져가 누가 · 무엇을 · 왜 · 어떻게"),
         ("글", "https://allthings.how/silver-palace-dichotomy-beta-trailer-breaks-down-its-new-mechanics/", "AllThingsHow · 조사 에이전트 열람", "심문 화면: 오른쪽 육각 차트 + 아래 선택지(범위 밖)"),
         ("글", "https://www.playstation.com/en-us/games/silver-palace/", "PlayStation Store · 검색 요약", "단서 추적 · 모순 해소 · 연역, 동화책 같은 스팀펑크 도시"),
-        ("이미지", "https://silverpalace.elementagames.com/en-us", f"공식 사이트 · {EL} · 직접 열람", "액체 은이 초상으로 맺히는 인트로 → 규칙을 넘는 참고안 「액체 은 모핑」"),
+        ("이미지", "https://silverpalace.elementagames.com/en-us", f"공식 사이트 · {EL} · 직접 열람", "액체 은이 초상으로 맺히는 인트로(첫 조사) — 12-09 재방문에서는 로딩 로고만 보임 → 「액체 은 모핑 (규칙 예외)」"),
         ("글", "https://www.prydwen.gg/silver-palace/guides/introduction-to-the-game", "Prydwen · 막힘(403)", "—"),
         ("대조", "https://www.moddb.com/news/shadows-of-doubt-devblog-4-case-folders-cork-boards", "Shadows of Doubt 개발 블로그 · 검색 요약", "코르크보드 + 애니메이션 실 = 장르 관습"),
         ("대조", "https://aceattorney.fandom.com/wiki/Objection!", "역전재판 위키 · 검색 요약", "도장처럼 찍히는 결정적 말풍선 → M6 봉인(장르 관습)"),

@@ -28,6 +28,27 @@ walk(theme["palette"])
 walk(theme["effects"])
 
 html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+
+# 규칙 예외 블록(사용자 허락, 2026-12-09)만 검사에서 뺀다: HTML <!--rx:begin--> … <!--rx:end-->, CSS · JS /*rx:begin*/ … /*rx:end*/.
+# 안에 든 것: 액체 은 · 밀랍 봉인 셰이더와 그 무대 CSS(float 색 · 문양 텍스처의 흑백 · 진홍 밀랍), (나) 서리유리 대비 표의 합성 색.
+# 짝이 안 맞거나 겹치면 실패한다. 나머지는 계속 토큰 색만.
+TOK = re.compile(r"<!--rx:(begin|end)-->|/\*rx:(begin|end)\*/")
+depth, start, kept, n_blocks, last = 0, 0, [], 0, 0
+for m in TOK.finditer(html):
+    kind = m.group(1) or m.group(2)
+    if kind == "begin":
+        if depth:
+            print("규칙 예외 블록이 겹침:", m.start()); sys.exit(1)
+        kept.append(html[last:m.start()]); depth = 1
+    else:
+        if not depth:
+            print("짝 없는 rx:end:", m.start()); sys.exit(1)
+        depth = 0; last = m.end(); n_blocks += 1
+if depth:
+    print("닫히지 않은 rx:begin"); sys.exit(1)
+kept.append(html[last:])
+print(f"규칙 예외 블록 {n_blocks}개를 검사에서 뺌")
+html = "".join(kept)
 found = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", html)}
 bad = sorted(found - allowed)
 raw = re.findall(r"\b(?:rgba?|hsla?)\(", html)
