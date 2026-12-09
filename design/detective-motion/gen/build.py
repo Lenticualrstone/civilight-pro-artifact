@@ -13,6 +13,8 @@ from motions import FX, REF, EZ, EZ_NAME  # noqa: E402
 from refs import REFS  # noqa: E402
 import focus  # noqa: E402
 import gl as glx  # noqa: E402
+import liquid  # noqa: E402
+import credits  # noqa: E402
 import html as _html  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "index.html"
@@ -456,7 +458,7 @@ def fx_card(f):
             f'<div class="btns"><button type="button" class="play main" data-play="{f["id"]}">{ic("motion", 14)}재생</button>'
             f'<button type="button" class="play" data-play="{f["id"]}" data-rm="1">동작 줄이기로</button></div></div>'
             f'<dl class="spec"><dt>색 역할</dt><dd>{f["color"]}</dd><dt>동작 줄이기</dt><dd>{rm_txt}</dd><dt>Compose</dt><dd><code>{f["compose"]}</code></dd>'
-            f'<dt>근거</dt><dd>{f["ref"]}</dd></dl></div>'
+            f'<dt>영감 · 출처</dt><dd>{_html.escape(credits.insp(f["id"]))}</dd></dl></div>'
             f'<div class="frames">{frames}</div>'
             f'<div class="scroll"><table class="mt" style="min-width:420px"><thead><tr><th>요소</th><th>길이</th><th>지연</th><th>곡선</th></tr></thead><tbody>{rows}</tbody></table></div></article>')
 
@@ -502,7 +504,7 @@ def screens_html():
             b = ('<span class="rec">추천</span>' if badge == "추천" else
                  '<span class="rx">(규칙 예외)</span>' if badge == "규칙 예외" else
                  '<span class="taggen">참고</span>' if badge == "참고" else "")
-            cols += (f'<div class="var"><div class="vlab"><span class="k">{k}</span><b>{title}</b>{b}</div>{phone(fn(), "lt")}<p>{desc}</p></div>')
+            cols += (f'<div class="var"><div class="vlab"><span class="k">{k}</span><b>{title}</b>{b}</div>{phone(fn(), "lt")}<p>{desc}</p>{credits.line((sid, k))}</div>')
         extra = f'<figure>{phone(rec_fn(), "dk")}<figcaption>{rec} · 다크</figcaption></figure>'
         if sid in WIDE:
             extra += f'<figure>{wide(WIDE[sid](), "lt")}<figcaption>{rec} · 펼친 화면(840dp 기준을 줄여 그림) · 사이드 패널 = 반대 색 띠</figcaption></figure>'
@@ -526,7 +528,7 @@ QUESTIONS = [
     "보도 · 개발 표기는 「단서판 / Evidence Board」이고 「추리 보드」는 확인되지 않았습니다. 용어 제안서의 「추리 보드」를 그대로 둘까요, 「단서판」으로 바꿀까요?",
     "금 자막 선(M1)을 어디까지 쓸까요? 시안은 서재 · 개요(표지) · 원고 장 머리 · 위키 문서 머리 · 조사 수첩 · 사건 연표 · 설정 제목. 너무 잦으면 서재와 문서 머리 둘로 줄입니다.",
     "봉인(M6) · 사건 파일 펼치기(M9) · 색인 카드 빈 화면(M10)은 실버 팰리스가 아니라 탐정물 일반의 관습입니다. 「실버 팰리스에 있는 것만」으로 좁힐지, 관습도 쓸지 정해 주세요.",
-    "참고 이미지 파일(게임 스크린샷 · 키 아트)을 아티팩트 「참고자료」에 함께 올리는 일은 저작권자 자료를 내려받아 다시 올리는 일이라, 이번 판에는 출처 · 캡션 목록만 넣었습니다. 올려도 되는지 직접 확인해 주시면 비공개 아티팩트에만 추가합니다.",
+    "참고 이미지: 사용자가 준 A · B 두 장만 이 아티팩트 「출처 · 영감」에 「© Elementa · 사용자 제공 참고」로 올렸고, 공개 git 저장소에는 넣지 않았습니다. 웹에서 찾은 게임 스크린샷 · 키 아트는 지금처럼 출처 · 캡션 목록만 둘까요?",
     "먹 번짐 저장(M7)은 기존 「저장 순간 0.9초 발광」을 먹 번짐 모양으로 바꾸는 안입니다. 기존 저장 빛(가로로 쓸고 지나가는 빛)을 대신할까요, 둘 중 하나를 고를까요?",
     "배경 블러: (가) 뒤 화면 블러 · 초점(브리프 안)과 (나) 서리유리 면(규칙 예외) 가운데 어느 쪽으로 갈까요? (나)는 넓은 주 단추 면이 뒤에 오면 보조 · 메타 글자 대비가 2:1 안팎으로 떨어집니다.",
     "실버 팰리스의 블러는 글 자료로는 사진 모드 피사계 심도만 확인됐습니다. 기억하시는 장면(대화 · 메뉴 · 단서판 등)이 있으면 알려 주세요 — 공식 영상에서 그 장면을 찾아 확인하겠습니다.",
@@ -553,6 +555,7 @@ def focus_section():
 {focus.contrast_html()}
 <h3 class="serif" style="font-size:20px;margin:26px 0 8px">Compose 구현 메모 (가)</h3>
 <pre class="cm"><code>{_html.escape(focus.COMPOSE)}</code></pre>
+{credits.line("focus")}
 </section>"""
 
 
@@ -569,6 +572,7 @@ def liquid_section():
 {glx.lq_html()}
 <div class="scroll" style="margin-top:16px"><table class="mt" style="min-width:640px"><thead><tr><th>쓰는 순간</th><th>언제</th><th>길이</th><th>동작 줄이기</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note" style="margin-top:8px">그리는 법: WebGL 조각 셰이더 하나 — 부드러운 합집합(smin)으로 이은 덩어리 · 은 방울 · 열린 원환(「C」) · 손잡이를 레이마칭하고, 절차적 스튜디오 환경 맵(소프트박스 셋 · 점광 하나)을 슐릭 프레넬로 반사, 박막 간섭은 두께 × cosθ를 코사인 팔레트로 근사, 바닥은 거울 반사 + 커스틱 무늬. 보일 때만 그리고(IntersectionObserver), 프레임이 느리면 해상도를 낮춥니다. 앱에서는 AGSL <code>RuntimeShader</code>(API 33+)를 <code>Modifier.drawBehind {{ drawRect(ShaderBrush(shader)) }}</code>로, API 33 미만은 미리 렌더한 프레임(애니메이션 WebP) 또는 끝 프레임 정지 그림.</p>
+{credits.line("liquid")}
 </section>"""
 
 
@@ -589,19 +593,20 @@ def seal_section():
 {glx.se_html(glx.seal_phone)}
 <div class="scroll" style="margin-top:16px"><table class="mt" style="min-width:640px"><thead><tr><th>단계</th><th>시간</th><th>곡선</th><th>보이는 것</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note" style="margin-top:8px">시간은 시안 길이(봉인 1.5초 · 풀기 1.1초)입니다. 앱에서는 봉인 900ms(<code>CvMotion.Moment</code>) · 풀기 450ms로 줄이고, 끝에서 <code>HapticFeedbackType.Confirm</code>. 동작 줄이기면 끝 상태로 150ms 교차 페이드. 그리는 법: 위에서 본 높이장(밀랍 웅덩이 · 인장 문양 텍스처 · 밀려난 테 · 금)을 유한 차분 법선으로 바꿔 점광 하나 + 넓은 새틴 반사 + 금 운모 반짝임으로 비춤, 종이 위 그림자는 짧고 진하게. 앱은 AGSL(API 33+) 또는 단계별 미리 렌더한 프레임.</p>
+{credits.line("seal")}
 </section>"""
 
 
 def page():
     css = (CSS.replace("__L__", vars_css(L)).replace("__D__", vars_css(D))
-           .replace("__ANIM__", anim_css())) + focus.css() + glx.css()
+           .replace("__ANIM__", anim_css())) + focus.css() + glx.css() + liquid.css(glx.TOK) + credits.CSS
     nav = "".join(f'<a href="#{h}">{t}</a>' for h, t in (("principles", "원리"), ("vocab", "모션 어휘"), ("sheets", "모션 시트"), ("layouts", "배치 시안"),
-                                                         ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("seal", "밀랍 봉인"), ("beyond", "그 밖의 규칙 예외"), ("sources", "참고자료"), ("questions", "질문")))
+                                                         ("focus", "배경 블러 · 서리유리"), ("liquid", "액체 은"), ("liquid2", "액체 은 · 넓힘"), ("seal", "밀랍 봉인"), ("beyond", "그 밖의 규칙 예외"), ("sources", "출처 · 영감"), ("questions", "질문")))
     tog = ('<button type="button" class="tg" id="tgDark" aria-pressed="false">시안 화면 모두 다크</button>'
            '<button type="button" class="tg" id="tgRm" aria-pressed="false">동작 줄이기 미리보기</button>'
            f'<button type="button" class="tg" id="tgAll">{ic("motion", 14)}모션 모두 재생</button>')
     scr_nav = " · ".join(f'<a href="#s-{sid}">{name}</a>' for sid, name, *_ in SCREENS)
-    beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p></div>' for t, src, why, svg in REF) + "</div>"
+    beyond = '<div class="refg">' + "".join(f'<div class="rf">{svg}<b>{t} <span class="rx">(규칙 예외)</span></b><p>{src}</p><p><b style="font-size:12.5px">걸리는 규칙</b> {why}</p>{credits.line(t)}</div>' for t, src, why, svg in REF) + "</div>"
     focus_js = focus.JS
     gl_js = glx.js()
     return f"""<!DOCTYPE html>
@@ -638,12 +643,21 @@ def page():
 <p class="note">커버 화면(380dp)을 300px로 줄여 그렸습니다. 화면마다 추천안의 다크와, 서재 · 위키 문서 · 추리 보드는 펼친 화면도 함께. 예시 세계관 「유리등 항로」는 시안용 가상 내용이고, 용어는 「탐정」(2-소프트)입니다. 가로로 밀어 보세요.<br>{scr_nav}</p>
 {screens_html()}</section>
 {liquid_section()}
+{liquid.section(medal)}
 {seal_section()}
 <section class="blk" id="beyond"><h2 class="sh2">그 밖의 규칙 예외 여섯</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <p class="note">실버 팰리스 · 탐정물에서 눈에 띄지만 브리프 0절 「하지 말 것」에 걸리는 것들. 서리유리 · 액체 은 · 밀랍 봉인은 위 절에서 움직이는 시안으로 만들었습니다.</p>
 {beyond}</section>
-<section class="blk" id="sources"><h2 class="sh2">참고자료</h2><div class="sh2cap"><i></i>{medal(11)}</div>
-<p class="note">모두 2026-12-14 출시 전 공개 자료입니다. 게임 이미지 · 로고 · 캐릭터 · 화면은 ELEMENTA GAMES Pte. Ltd. 것이라 여기에는 <b>이미지를 넣지 않고 출처와 본 것만</b> 적었습니다(이미지를 함께 올릴지는 아래 질문 5). 자세한 분석은 저장소 <code>research/silver-palace-ui.md</code>.</p>
+<section class="blk" id="sources"><h2 class="sh2">출처 · 영감</h2><div class="sh2cap"><i></i>{medal(11)}</div>
+<p class="note"><b>{credits.HEAD}</b></p>
+<p class="note">안마다 붙은 「영감 · 출처」 줄의 번호(I · E · J · C · U · G · T)가 아래 표의 번호입니다. 「Civilight 자체」는 우리가 낸 생각입니다. 셰이더 코드는 모두 직접 썼고, 수식 · 짧은 조각을 따른 곳(IQ smin · 거리 함수 · 팔레트, Narkowicz ACES)은 셰이더 주석에도 출처 · 라이선스를 적었습니다. 라이선스가 분명하지 않은 코드(Shadertoy 기본 CC BY-NC-SA, 라이선스 파일 없는 저장소)는 옮기지 않았습니다.</p>
+{credits.table_html()}
+<h3 class="serif" style="font-size:18px;margin:22px 0 6px">사용자 제공 참고 그림</h3>
+<p class="note">사용자가 이 시안을 위해 준 두 장입니다. 금 리본 · 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지 · 검은 태양의 <b>기법과 분위기만</b> 가져왔고, 그림 · 로고 · 글꼴 · 캐릭터는 옮기지 않았습니다. 이 그림은 개인 아티팩트에만 두고 공개 저장소에는 넣지 않습니다.</p>
+<div class="refimg"><figure><img src="refs/silver-palace-a.jpg" alt="참고 그림 A — 《실버 팰리스》 카운트다운 티저" loading="lazy" width="1400" height="787"><figcaption>A · 《실버 팰리스》 카운트다운 티저 — © Elementa · 사용자 제공 참고 → 금 액체 리본 · 검은 태양</figcaption></figure>
+<figure><img src="refs/silver-palace-b.jpg" alt="참고 그림 B — 《실버 팰리스》 테스트 서버 오픈 안내" loading="lazy" width="1400" height="787"><figcaption>B · 《실버 팰리스》 테스트 서버 오픈 안내 — © Elementa · 사용자 제공 참고 → 유리 속 액체 · 매달린 단서 · 빛 고리 · 금 먼지</figcaption></figure></div>
+<h3 class="serif" style="font-size:18px;margin:22px 0 6px">《실버 팰리스》 공개 자료 — 언어별</h3>
+<p class="note">모두 2026-12-14 출시 전 공개 자료입니다. 게임 이미지 · 로고 · 캐릭터 · 화면은 ELEMENTA GAMES Pte. Ltd. 것이라 웹 이미지는 올리지 않고 출처와 본 것만 적었습니다. 자세한 분석은 저장소 <code>research/silver-palace-ui.md</code> · <code>research/detective-blur-chrome-seal.md</code>.</p>
 {refs_html()}</section>
 <section class="blk" id="questions"><h2 class="sh2">확인할 것</h2><div class="sh2cap"><i></i>{medal(11)}</div>
 <ol class="qs">{"".join(f"<li>{q}</li>" for q in QUESTIONS)}</ol></section>

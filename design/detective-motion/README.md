@@ -2,8 +2,9 @@
 
 - 요청(2026-12-09): 인터페이스를 탐정 컨셉에 맞게 이펙트 · 모션 · 애니메이션 · 디자인을 더한 새 시안. **색 팔레트 · 조합은 바꾸지 않는다.** 주 참고안은 《실버 팰리스》. 화면마다 배치 시안 여럿.
 - 조사: [`research/silver-palace-ui.md`](../../research/silver-palace-ui.md) (한 · 영 · 일 · 중 출처, 출시 전 자료) · [`research/detective-blur-chrome-seal.md`](../../research/detective-blur-chrome-seal.md) (블러 · 서리유리 · 액체 크롬 · 밀랍 봉인, 3판)
-- 파일: `index.html`(생성물, 단일 파일) · `gen/build.py`(생성기 · 페이지 CSS) · `gen/base.py`(토큰 · 아이콘 · 폰 틀) · `gen/screens.py`(9화면 × 3안 · 펼친 화면) · `gen/motions.py`(M1–M12 · 그 밖의 규칙 예외 그림 여섯) · `gen/focus.py`((가) 배경 블러 · (나) 서리유리 · 초점 이동 · 대비 계산) · `gen/gl.py`(액체 은 · 밀랍 봉인 WebGL 셰이더) · `gen/refs.py`(참고자료 목록) · `gen/check_colors.py`(토큰 밖 색 검사)
-- 아티팩트: 비공개 「Civilight Pro · 탐정 모션 · 배치 시안」 https://claude.ai/artifact/E7GrSaaiRHt7fFAiwFVX3D (2판, 2026-12-09). 기존 캔버스 아티팩트는 건드리지 않았다. 디자인 형식(type) 대신 단일 페이지로 올렸다(모션 시트의 재생 · 동작 줄이기 단추가 한 페이지 안에서 돌아가야 해서).
+- 파일: `index.html`(생성물, 단일 파일) · `gen/build.py`(생성기 · 페이지 CSS) · `gen/base.py`(토큰 · 아이콘 · 폰 틀) · `gen/screens.py`(9화면 × 3안 · 펼친 화면) · `gen/motions.py`(M1–M12 · 그 밖의 규칙 예외 그림 여섯) · `gen/focus.py`((가) 배경 블러 · (나) 서리유리 · 초점 이동 · 대비 계산) · `gen/gl.py`(액체 은 · 밀랍 봉인 WebGL 셰이더, 공유 컨텍스트) · `gen/liquid.py`(액체 은 넓힘 — 2D 부품 셰이더 · 모양 · 부품 · 순간 · 전환 · 참고 그림 안) · `gen/liquid3d.py`(3D 레이마칭 무대 — 모양 · 금 리본 · 유리 모래시계) · `gen/credits.py`(출처 · 영감 표 · 안마다 한 줄) · `gen/refs.py`(실버 팰리스 공개 자료 목록) · `gen/check_colors.py`(토큰 밖 색 검사)
+- 아티팩트: 비공개 「Civilight Pro · 탐정 모션 · 배치 시안」 https://claude.ai/artifact/E7GrSaaiRHt7fFAiwFVX3D (4판 `1796783682-fa4a`, 2026-12-09 — 참고 그림 A · B는 아티팩트 파일 `refs/`). 기존 캔버스 아티팩트는 건드리지 않았다. 디자인 형식(type) 대신 단일 페이지로 올렸다(모션 시트의 재생 · 동작 줄이기 단추가 한 페이지 안에서 돌아가야 해서).
+- 참고 그림 A · B(사용자 제공, © Elementa)는 `refs/`에 두고 아티팩트 파일로만 올린다 — `refs/`는 `.gitignore`에 있어 공개 저장소에 들어가지 않는다.
 - 다시 만들기: `python3 design/detective-motion/gen/build.py && python3 design/detective-motion/gen/check_colors.py`
 - 색은 `tokens/dist/lilac-raven.theme.json`(탐정 v1.1.1)에서 생성 때 읽어 온다. 손으로 적은 hex 없음 — 검사기가 토큰 밖 hex를 찾으면 실패. **예외:** 「(규칙 예외)」 블록(`<!--rx:begin-->…<!--rx:end-->`, `/*rx:begin*/…/*rx:end*/`)만 검사에서 뺀다 — 아래 6절.
 - 미리보기 글꼴: 프리텐다드 대신 Noto Sans KR, 명조 대신 Noto Serif KR(Google Fonts).
@@ -135,6 +136,38 @@
 - WebGL이 없거나 컨텍스트를 잃으면 무대에 대체 설명이 보인다(이미지 대체 그림은 아직 없음 — 남은 일).
 - 기법 출처 · 라이선스: research 4절. smin · 사면체 법선 · 코사인 팔레트 = IQ(기술 코드 조각 MIT), Shadertoy(CC BY-NC-SA) 코드는 옮기지 않음.
 
+## 5-2. 액체 은 넓힘 — 모양 · 부품 · 순간 · 전환 · 참고 그림 (규칙 예외, 4판)
+
+- 사용자: 「액체유리 시안이 좀 더 많았으면」 → 「액체 은 모핑 안을 더」 → 「액체은과 비슷한 수준의 퀄리티로 렌더링」 → 참고 그림 A · B(금 리본 · 유리 속 액체 · 매달린 단서 · 빛 고리 · 검은 태양) → 「모래시계 속에서 빛줄기가 사방으로 쏟아져야」.
+- 그리는 법: 큰 무대(모양 · 금 리본 · 유리 모래시계)는 위 「액체 은 모핑」과 같은 3D 레이마칭(환경 · 프레넬 · 박막 · 바닥 반사 · 커스틱 · ACES) — `gen/liquid3d.py`. 폰 · 순간 · 전환의 작은 부품은 2D 거리장 위 부풀린 높이장(같은 환경 · 재질) — `gen/liquid.py`. WebGL 컨텍스트는 하나를 함께 쓰고, 보이는 칸만, 늘 도는 금 리본 · 모래시계는 픽셀 예산(30–36만 px)으로 해상도를 줄여 그린다. 셰이더가 준비되기 전에는 정지 그림(SVG)이 먼저 보인다.
+- 유리 모래시계: 굴절 1.5 · 세 파장 분산 · 안쪽 반사 · 두께 흡수 유리 속 **빛나는 액체가 광원**(목이 가장 밝음). 빛 = 한 패스 해석식 — 점광 매질 산란 적분(블룸) + 화면 공간 방사형 빛줄기(늘 천천히 흔들림, 동작 줄이기면 멈춤) + 가로 렌즈 줄기 + 판 꼭짓점 별 글린트. 둘레 고리 · 금 먼지(빛줄기 안에서 더 밝음) · 매달린 실 넷과 단서 조각이 빛을 받는다. 작은 칸(190px) 판도 함께.
+- 비용(한 프레임, 2026-12-09 · 맥 미리보기 창 · DPR 2 · 1280폭): 모양 무대 13–51ms · 금 리본 31ms · 유리 44ms(작은 칸 13ms) · 폰 2.3–2.8ms · 순간 1.4–2.0ms · 전환 1.9–2.6ms. 리본 · 유리는 휴대폰 실시간으로는 무거워 앱에서는 미리 렌더한 영상 · 정지 그림이 현실적이다.
+
+| 묶음 | 안 | 쓰는 순간 | 길이 | 곡선 | 비용(M1) | AGSL · Compose | 낮은 API | 영감 · 출처 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 모양 | 모양 모핑 16가지 — 「C」 · Civilight 글자 · 펜촉 불꽃(앱 마크) · 탐정 소품 · ? → ! · ? → 단서 점 · 지문 · 초상 | 스플래시 · 사건 해결 그림 · 빈 화면 그림(한 번) | 모핑 900ms · 연속 재생은 모양마다 1.6초(모핑 700 + 머묾 900) | 강조 감속 | 13–51 ms | 거리장 아틀라스(반정밀 텍스처)를 `setInputBuffer`로, 두 칸 거리를 섞고 smin 방울. 모양 바꾸기 = 칸 번호 uniform 둘 | 모양별 벡터 정지 그림(지금 대체 그림과 같은 SVG) · AnimatedVectorDrawable 경로 모핑 | I6 · J7 · Civilight 자체(「C」 · 펜촉 불꽃 마크 · 탐정 소품은 직접 그림) / 기법 T1 · T2 · T8 · T9 |
+| 부품 | 액체 은 버튼 · 이어 쓰기 큰 버튼 · + 단추 | 누를 때 — 출렁(눌림 + 물결) | 출렁 600ms 감쇠 | 스프링(감쇠 7, 24rad/s) | 2.3–2.8 ms | 부품 사각형 · 상태를 `float[48]` 셋으로(vec4 배열 대신 펼침). 은 테 + 먹 면(반사 4%) 위 글자는 Compose Text | 기존 먹 단추 + 0.97배 눌림 | I6 + G5 / 기법 T1 · T2 |
+| 부품 | 선택 표시 미끄러짐 — 진행 중 · 보관 | 세그먼트 · 탭을 바꿀 때 | 앞 가장자리 280ms · 뒤 가장자리 70ms 늦게 300ms | 강조 감속(앞뒤 다르게) | 2.3–2.8 ms | 왼쪽 · 오른쪽 가장자리를 Animatable 둘로, 늘어난 만큼 높이 14% 줄임 | 기존 선택 면 슬라이드 | G8 · G5 |
+| 부품 | 검색 막대 은 테 | 검색을 시작할 때 — 방울 둘이 테를 돌아 만남 | 650ms | 강조 감속 | 2.3–2.8 ms | 테 = |둥근 상자| − 두께, 방울 = 둘레 위 원 | 테 색만 바뀜 | G5 · Civilight 자체 |
+| 부품 | 토글 · 스위치 | 켜고 끌 때 — 손잡이가 늘어나며 옮겨 감 | 230ms(뒤 끝 60ms 늦게 260ms) | 강조 감속 | 2.3–2.8 ms | 손잡이 = 두 끝 원의 선분(앞 · 뒤 끝 따로) | M3 Switch 기본 | G8(구이 토글) · G5 |
+| 부품 | 진행 · 불러오기 | 백업 진행 · 불러오는 중 | 값 따라가기 420ms씩 · 방울 셋 1.3Hz(불러오는 동안만) | 표준 | 2.3–2.8 ms | 채움 = 선분 + 앞 원(출렁), 방울 셋은 smin 6px로 붙었다 떨어짐 | LinearProgressIndicator · 점 셋 | Civilight 자체 · T10 |
+| 부품 | 노드 연결선 수은 줄기 | 추리 보드에서 단서를 이을 때 | 자라기 500ms + 구슬 흐름 400ms | 강조 감속 | 2.3–2.8 ms | 선분 + 끝 원 + 흐르는 구슬(smin 5px) | 기존 선 그리기(M4) | I2 끝 원 선 + I6 액체 은 |
+| 부품 | 즐겨찾기 별 | 즐겨찾기에 넣을 때 — 방울이 별로 맺힘 | 420ms | 강조 감속 + 16% 넘침 | 2.3–2.8 ms | 별 거리 함수(IQ sdStar, n=5) + 방울 원 | 기존 별 채움 | Civilight 자체 · T2(IQ sdStar) |
+| 순간 | 저장 — 방울 하나가 떨어져 맺힘 | 원고를 저장한 순간 | 900ms (CvMotion.Moment) | 떨어짐 강조 가속 → 퍼짐 강조 감속 | 1.4–2.0 ms | 선 위 낙하 캡슐 → 원 + 양쪽 구슬, 물결 uniform | 기존 M7 · 「저장됨」 글자 | E7 · Civilight 자체(M7 먹 한 방울) |
+| 순간 | 사건 해결 · 연결 성공 — 두 방울이 합쳐짐 | 마지막 빈 자리를 채움 · 단서 연결 성공 | 900ms | 강조 감속 | 1.4–2.0 ms | 두 선분이 가운데로 자라 smin 8px로 붙음 | 선 그리기 + 「연결됨」 | I2 · I6 |
+| 순간 | 새 단서 도착 | 조사 수첩에 새 단서가 들어올 때 | 700ms | 넘침 뒤 안착(감쇠 6.5) | 1.4–2.0 ms | 꼬리가 늘어나는 캡슐 + 흡수되는 작은 방울 | 새 단서 별 표식 | I2 새 단서 별 |
+| 순간 | 기밀 서고 열기 | 잠금을 풀었을 때 | 1100ms | 강조 감속 | 1.4–2.0 ms | 열쇠 구멍 봉인 모양을 반쪽씩 잘라 밀고, 가운데 수은 줄 셋이 늘어나다 끊김 | 밀랍 봉인 풀기 또는 페이드 | Civilight 자체(열쇠 구멍) · G1 |
+| 순간 | 삭제 — 흩어져 증발 | 목록에서 지울 때(드물게) | 800ms | 강조 감속 | 1.4–2.0 ms | 줄 → 은 상자 → 방울 10개가 위로 흩어지며 작아짐 | 줄 접힘 200ms | G4 Telegram · E7 |
+| 순간 | 스플래시 | 앱 첫 실행 | 1600ms + 서재로 교차 페이드 | 강조 감속 | 1.4–2.0 ms | 물방울 → 「C」 → Civilight 글자(아틀라스) | 끝 프레임 정지 그림 | I6 · Civilight 자체(「C」 · 글자) |
+| 전환 | 수은 막이 쓸고 지나감 | 같은 높이 화면끼리(서재 → 조사 수첩) | 앞 500ms · 뒤 400ms | 강조 | 1.9–2.6 ms | 물결 띠 + 매달린 방울, 다음 화면은 같은 물결로 잘라 보임(clipPath) | 공유 축 전환(M3) | G6 Cuberto liquid-swipe |
+| 전환 | 누른 카드가 녹아 펼쳐짐 | 카드 → 상세(서재 → 개요) | 앞 500ms · 뒤 400ms (container transform 기본값) | 강조 | 1.9–2.6 ms | 둥근 상자가 화면 크기로, 은 테 6px 안쪽에 다음 화면 | Material container transform | G7 container transform |
+| 전환 | 장 넘기기 — 액체 경계가 물결치며 올라감 | 원고에서 다음 장으로 | 앞 600ms · 뒤 450ms | 강조 | 1.9–2.6 ms | 얇은 물결 띠 + 떨어지는 방울, 경계 아래가 다음 장 | 공유 축 Y | C1 · Civilight 자체 |
+| 참고 A | 금 액체 리본 — 녹은 금 띠가 비틀리며 휘감음 | 스플래시 · 사건 해결 그림 · 표지(한 번) | 감기 1800ms · 머무는 동안 천천히 흐름 | 강조 감속 | 31 ms | 3D 띠 조각 46개(평행 이동 틀 + 축 둘레 비틀림, 끝을 평평하게 잘라 이음)를 레이마칭. 금 반사율 F0(1.00, .77, .33) + 따뜻한 소프트박스 · 호박색 테두리 빛 | 금빛 정지 그림(사전 렌더 WebP) | U-A — 《실버 팰리스》(Elementa) 카운트다운 티저의 금 리본 / 기법 T2 · T3 · T6 · T7 |
+| 참고 B | 유리 속 액체 — 속에서 빛이 쏟아지는 수정 모래시계 + 빛 고리 · 금 먼지 · 매달린 실 | 기다림 · 불러오기 · 마감 시간 | 흐름 5.2초 + 뒤집기 1000ms 반복 · 고리 한 바퀴 4.5초 · 빛줄기는 늘 천천히 흔들림(동작 줄이기면 멈춤) | 뒤집기 강조 감속 | 44 ms (작은 칸 13) | 육각 단면 회전체 유리 껍질(굴절 1.5 · 세 파장 1.47/1.50/1.535 분산 · 안쪽 반사 · 두께 따라 흡수) 속 빛나는 액체(HDR 자체 발광, 목이 가장 밝음). 빛 = 한 패스 해석식: 점광 매질 산란 적분(블룸) + 화면 공간 방사형 빛줄기(각도 잡음 둘 · 길이 잡음) + 가로 렌즈 줄기 + 판 꼭짓점 별 글린트. 실 · 조각 · 고리 · 먼지가 그 빛을 받음. 픽셀 예산으로 해상도를 줄여 그림 | 정지 그림 + 기존 진행 표시 | U-B — 《실버 팰리스》(Elementa) 테스트 서버 안내의 빛이 쏟아지는 수정 모래시계 · 빛 고리 · 금 먼지 · 매달린 실 / 기법 T3 · T6 · T7 · T15 · T16, 굴절 · 분산 · 빛 산란식은 직접 씀 |
+| 참고 B | 매달린 단서 — 실에 매달린 카드가 내려옴 | 새 단서 도착(조사 수첩) | 1300ms | 넘침 뒤 감쇠 진자(감쇠 3.2, 13rad/s) | 1.4–2.0 ms | 실 = 둥근 은 철사(선분 부풀림) + 매듭 구슬, 카드는 Compose graphicsLayer(translation · rotationZ) | 카드가 위치만 내려옴 300ms | U-B — 위에서 실로 매달린 단서 물건 |
+| 참고 B | 사건 해결 — 금 방울 둘이 합쳐지고 빛 고리 · 금 먼지 | 사건 해결(마지막 빈 자리를 채움) | 1600ms | 강조 감속 | 1.4–2.0 ms | 금 반사율 + 기운 타원 철사(앞 반만 물체 위로) + 환경을 비추는 금 구슬 22개 | 선 그리기 + 「사건 해결」 | U-B 빛 고리 · 금 먼지 + U-A 금 |
+| 참고 A | 검은 태양 — 둥근 문이 열리고 가는 바늘이 방사 | 장 넘기기 · 기밀 서고 열기 | 앞 700ms · 뒤 500ms | 강조 | 1.9–2.6 ms | 원 clipPath + 은 고리 + 은 바늘 72개(극좌표 반복 거리 함수 하나) | 원형 드러냄(circular reveal) 300ms | U-A — 티저 오른쪽의 가는 선이 방사하는 검은 태양 |
+
 ## 6. 규칙 예외 목록 · 색 검사 예외
 
 사용자(2026-12-09): 「일단 규칙을 무시한것도 만들어서 구성하고, (규칙 예외)라고만 알려줘」. 모든 예외 안은 제목 옆에 「(규칙 예외)」만 붙이고 걸리는 규칙을 한 줄 적는다.
@@ -144,6 +177,7 @@
 | (나) 서리유리 면 | 6 글래스 | 움직이는 시안(4절) |
 | 액체 은 모핑 | 1 금속 광택 · 3 발광 · 팔레트 밖 무지개 | WebGL 시안(5절) |
 | 밀랍 봉인 | 1 광택 · 4 질감 (진홍 안은 팔레트 밖) | WebGL 시안(5절) |
+| 액체 은 넓힘 22안(모양 · 부품 · 순간 · 전환 · 참고 그림) | 1 금속 광택 · 3 발광 · 9 큰 움직임 · 팔레트 밖 금 · 무지개 · 청백 빛 | WebGL 시안(5-2절) |
 | 추리 보드 다 「먹 판」 | 6 반대 색 띠 셋째 자리 | 배치 시안 |
 | 분필 칠판 단서판 | 4 질감 · 6 띠 | 정지 그림 |
 | 코르크 + 붉은 실 | 팔레트 밖 · 4 질감 | 정지 그림 |
@@ -152,7 +186,7 @@
 | 계속 반짝이는 새 단서 | 3 반복 · 상시 발광 | 정지 그림 |
 | 깜빡이는 타자기 커서 | 반복 애니메이션 | 정지 그림 |
 
-**`check_colors.py` 예외:** `<!--rx:begin-->…<!--rx:end-->`(HTML) · `/*rx:begin*/…/*rx:end*/`(CSS · JS) 블록만 검사에서 뺀다. 지금 다섯 블록: ① 액체 은 · 밀랍 봉인 무대 CSS(검정 무대 · HUD · 진홍 점) ② 액체 은 무대 HTML ③ 밀랍 봉인 무대 HTML ④ WebGL 스크립트(셰이더 float 색, 문양 텍스처의 흑백 `#000000` · `#ffffff`, 진홍 `#8b1e2b`) ⑤ (나) 서리유리 대비 표(합성한 패널 색). 짝이 안 맞거나 겹치면 검사 실패. 나머지 화면(9화면 × 3안, M1–M12, (가))은 계속 토큰 색만.
+**`check_colors.py` 예외:** `<!--rx:begin-->…<!--rx:end-->`(HTML) · `/*rx:begin*/…/*rx:end*/`(CSS · JS) 블록만 검사에서 뺀다. 지금 일곱 블록: ① 액체 은 · 밀랍 봉인 무대 CSS(검정 무대 · HUD · 진홍 점) ② 액체 은 무대 HTML ③ 밀랍 봉인 무대 HTML ④ WebGL 스크립트(셰이더 float 색, 문양 텍스처의 흑백 `#000000` · `#ffffff`, 진홍 `#8b1e2b`) ⑤ (나) 서리유리 대비 표(합성한 패널 색) ⑥ 액체 은 넓힘 CSS ⑦ 액체 은 넓힘 HTML(대체 SVG의 금 그라디언트 포함). 짝이 안 맞거나 겹치면 검사 실패. 나머지 화면(9화면 × 3안, M1–M12, (가))은 계속 토큰 색만.
 
 ## 7. 남은 문제 · 열린 질문
 
@@ -160,16 +194,73 @@
 2. 보도 · 개발 표기는 「단서판 / Evidence Board」이고 「추리 보드」는 확인되지 않았다. 용어 제안서의 「추리 보드」를 둘지 「단서판」으로 바꿀지.
 3. 금 자막 선(M1)을 어디까지 쓸지 — 시안은 서재 · 개요 · 원고 장 머리 · 위키 머리 · 조사 수첩 · 사건 연표 · 설정 제목. 잦으면 서재와 문서 머리 둘로 줄임.
 4. 봉인(M6) · 사건 파일 펼치기(M9) · 색인 카드 빈 화면(M10)은 실버 팰리스가 아니라 탐정물 일반의 관습. 쓸지 정하기.
-5. 참고 이미지(게임 스크린샷 · 키 아트)를 비공개 아티팩트 「참고자료」에 올릴지 — 내려받아 다시 올리는 일이라 사용자 확인 전에는 **보류**. 이번 판은 출처 · 캡션 목록만. `refs/`는 비어 있다.
+5. 참고 이미지: 사용자가 준 A · B만 비공개 아티팩트 「출처 · 영감」에 「© Elementa · 사용자 제공 참고」로 올렸다(`refs/`, 공개 저장소 제외). 웹에서 찾은 게임 스크린샷 · 키 아트는 계속 출처 · 캡션 목록만 — 그대로 둘지.
 6. 먹 번짐 저장(M7)이 기존 「저장 순간 0.9초 발광」을 대신할지, 둘 중 하나를 고를지.
 7. 시안 폰트는 미리보기용(Noto Sans KR · Noto Serif KR)이라 앱의 프리텐다드 · 명조와 글자 폭이 조금 다르다.
 8. 출시(2026-12-14) 뒤 정식판 UI가 바뀔 수 있다 — 조사 노트는 출시 전 자료 기준.
 9. (가) 배경 블러와 (나) 서리유리 가운데 어느 쪽인지. (나)는 대비 미달(4절 표)이 있어 쓰려면 패널 비율을 높이거나(종이 58% → 80%) 넓은 먹 면 위에서는 불투명으로 바꿔야 한다.
 10. 실버 팰리스의 UI 블러 — 사용자 기억(「꽤 있었다」)을 공식 영상에서 확인하지 못했다. 영상 확인은 남은 일.
 11. 공식 사이트의 「액체 은이 초상으로 맺히는 인트로」(I6)를 12-09 재방문 때는 보지 못했다(로딩 로고만). 첫 방문 한정 연출인지 확인 못 함.
-12. 액체 은은 「C」 → 돋보기까지. 「Civilight」 글자 전체 · 앱 마크 · 초상 실루엣으로 맺히게 하려면 글자 거리장(JFA, evanw/font-texture-generator CC0)을 더해야 한다.
-13. WebGL이 없을 때 대체가 글 설명뿐 — 정지 그림(캡처 이미지)을 넣을지.
+12. (4판에서 해결) 모양 16가지 — 「C」 · Civilight 글자 · 앱 마크 · 탐정 소품 · 지문 · 초상 — 를 거리장 아틀라스로 그림.
+13. (4판에서 일부 해결) WebGL이 없거나 셰이더 준비 전에는 안마다 정지 SVG가 보인다. 액체 은 3판 무대의 정지 그림은 아직 글 설명.
 14. 쓰는 순간 제안(스플래시 · 사건 해결 · 기밀 서고 잠금)이 범위 안인지 — 새 기능이 아니라 기존 순간의 연출만 바꾸는 안.
+15. 액체 은 넓힘 22안 가운데 어느 것을 쓸지 — 많아야 2–3곳(스플래시 · 사건 해결 · 불러오기)으로 좁히기를 권함.
+16. 금 리본 · 빛이 쏟아지는 모래시계는 앱에서 실시간 셰이더 대신 미리 렌더한 영상(또는 정지 그림)으로 넣을지.
+17. 사건 해결 · 스플래시의 액체 은 · 금에도 모래시계 같은 빛줄기 · 블룸을 넣을지(이번 판은 모래시계에만).
 
-아티팩트 「Civilight Pro · 탐정 모션 · 배치 시안」 3판 게시(2026-12-09).
+## 8. 출처 · 영감
+
+이 시안의 모티브는 아래 작품 · 자료에서 왔습니다. 개인 작업용이며 원작의 그림 · 로고 · 글꼴은 쓰지 않았습니다. 안마다 「영감 · 출처」 한 줄이 아래 번호를 가리킨다(「Civilight 자체」 = 우리 생각). 셰이더 코드는 모두 직접 썼고, 수식 · 짧은 조각을 따른 곳은 셰이더 주석에도 출처 · 라이선스를 적었다. 라이선스가 분명하지 않은 코드는 옮기지 않았다.
+
+| 번호 | 작품 · 자료 | 회사 · 작성자 | URL | 라이선스 · 권리 | 어디에 썼나 |
+| --- | --- | --- | --- | --- | --- |
+| U-A | 《실버 팰리스》 카운트다운 티저 「단서가 공개되기까지 48:00:00」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 A(URL 없음) | © Elementa · 사용자 제공 참고 | 금 액체 리본 · 검은 태양(방사선) |
+| U-B | 《실버 팰리스》 「동일률 테스트 서버 오픈 안내」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 B(URL 없음) | © Elementa · 사용자 제공 참고 | 유리 속 액체(수정 모래시계) · 빛 고리 · 금 먼지 · 매달린 단서 |
+| U-Y | Y3K 액체 크롬 스타일 문구 | 사용자 제공 스타일 문구(원작자 미상) | — | 원작자 미상 | 액체 은 · 금 · 유리 렌더의 품질 기준 |
+| I1 | 《실버 팰리스》 공식 스크린샷 · 키 아트(Epic 스토어) | ELEMENTA GAMES (© Elementa) | https://store.epicgames.com/p/silver-palace-9c18fb?lang=ko | © Elementa · 이미지는 쓰지 않음 | M1 금 자막 선 · 메달 · 개요 표지 액자 |
+| I2 | 《실버 팰리스》 단서판 화면(공식 프리뷰 방송 캡처, ZDNet 기사) | ELEMENTA GAMES (© Elementa) · ZDNet Korea | https://zdnet.co.kr/view?no=20261205225100 | © Elementa · 이미지는 쓰지 않음 | M2 · M3 · M10 · M11, 추리 보드 가, 분필 칠판(규칙 예외) |
+| I3 | 《실버 팰리스》 사고 공간(같은 기사) | ELEMENTA GAMES (© Elementa) | https://zdnet.co.kr/view?no=20261205225100 | © Elementa | M5 주시 · 「흑백 + 한 점 강조」 원리 |
+| I4 | 《실버 팰리스》 의뢰 분류 화면(같은 기사) | ELEMENTA GAMES (© Elementa) | https://zdnet.co.kr/view?no=20261205225100 | © Elementa | M9 사건 파일 펼치기 |
+| I5 | 《실버 팰리스》 캐릭터 소개 판(4Gamer PR) | ELEMENTA GAMES (© Elementa) | https://www.4gamer.net/games/908/G090896/20260713019/ | © Elementa | 위키 가 · 모서리 금 말림 선 |
+| I6 | 《실버 팰리스》 공식 사이트 인트로의 액체 은 | ELEMENTA GAMES (© Elementa) | https://silverpalace.elementagames.com/en-us | © Elementa | 액체 은 모핑 · 액체 은 넓힘 전체 |
+| E7 | 《실버 팰리스》 게임스컴 트레일러 — 은 방울이 방에 퍼짐 | RPG Site 기사 | https://www.rpgsite.net/news/21206 | 기사 | 액체 은 · 삭제(흩어져 증발) · M7 먹 번짐 |
+| J7 | 《실버 팰리스》 은 건틀릿이 액체처럼 변형 | 4Gamer 기사 | https://www.4gamer.net/games/908/G090896/20260711004/ | 기사 | 액체 은 모양 모핑 |
+| E1 | 《실버 팰리스》 Restart Deduction(공식 개발 글 요약) | Kaiden.gg | https://www.kaiden.gg/blog/silver-palace-the-science-of-all-things-curious-deductions-edition/ | 기사 | M12 되감기 |
+| J1 | 《실버 팰리스》 捜査ボード 「조각이 맞물리는」 쾌감 | Game8 | https://game8.jp/articles/569430 | 기사 | M2 단서 카드 놓기 |
+| J3 | 《실버 팰리스》 플로차트 도표 · 계속 주시하면 정보 | 電撃オンライン | https://dengekionline.com/article/202602/64962 | 기사 | M5 주시 |
+| C1 | 《실버 팰리스》 「大幕方启」 극장 은유 · 线索板 | 机核 | https://www.gcores.com/articles/223185 | 기사 | M8 막 오름 · M12 |
+| C3 | 《실버 팰리스》 맞는 단서를 넣으면 관련 단서 하이라이트 | 腾讯新闻 · 游戏智库 | https://news.qq.com/rain/a/20260723A0B43A00 | 기사 | M4 이어진 단서 밝히기 · 추리 보드 나 |
+| G1 | 역전재판 「이의 있음!」 — 찍히는 말풍선(도장 관습) | Capcom · 팬 위키 | https://aceattorney.fandom.com/wiki/Objection! | © Capcom · 관습만 | M6 봉인 · 밀랍 봉인 |
+| G2 | Shadows of Doubt 코르크보드 + 실 | ColePowered Games 개발 블로그 | https://www.moddb.com/news/shadows-of-doubt-devblog-4-case-folders-cork-boards | 관습만 | 코르크 + 붉은 실(규칙 예외) |
+| G3 | Return of the Obra Dinn 수첩 빈칸 | Lucas Pope · Game Developer 기사 | https://www.gamedeveloper.com/design/for-lucas-pope-i-return-of-the-obra-dinn-i-was-a-bunch-of-appealing-design-problems | 관습만 | M10 색인 카드 · 조사 수첩 |
+| G4 | Telegram 「Thanos Snap」 삭제 효과 | Telegram 공식 블로그 | https://telegram.org/blog/calls-and-bots | 관습만 | 삭제 — 흩어져 증발 |
+| G5 | Apple Liquid Glass · GlassEffectContainer | Apple 문서 | https://developer.apple.com/documentation/swiftui/glasseffectcontainer | 문서 | 액체 부품(가까워지면 섞임, 조작하는 동안만 바뀜) |
+| G6 | Cuberto liquid-swipe | Cuberto | https://github.com/Cuberto/liquid-swipe-android | MIT | 수은 막 전환(코드 안 옮김) |
+| G7 | Material container transform 기본값(500 · 400ms) | Google · MDC-Android | https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md | Apache-2.0 | 카드가 녹아 펼쳐짐 길이 |
+| G8 | FluidBar · GooeyTabbar · D000L/Gooey — 액체 선택 표시 | Kiolk · KittenYang · D000L | https://github.com/Kiolk/FluidBar | MIT · MIT · Apache-2.0 | 선택 표시 앞 · 뒤 가장자리 타이밍(코드 안 옮김) |
+| G9 | Apple HIG Materials · Fluent Acrylic · AOSP 창 블러 | Apple · Microsoft · Google | https://source.android.com/docs/core/display/window-blurs | 문서 | 배경 블러 (가) · 서리유리 (나) 값 |
+| G10 | Material 3 스크림 토큰(0.32) | Google · androidx | https://github.com/androidx/androidx | Apache-2.0 | 블러 위 스크림 먹 32% |
+| G11 | Webflow 「Rack focus interaction」 | Webflow University | https://university.webflow.com/videos/rack-focus-interaction | 글 | 초점 이동(rack focus) 데모 |
+| G12 | 밀랍 봉인 제작 · 보존 자료(Artisaire · Letter Seals · Surrey History Centre · 미국 의회도서관) | 업체 · 기관 | https://artisaire.com/pages/making-guide | 글 · 사진은 보기만 | 밀랍 붓기 → 찍기 → 굳기 · 갈라짐 순서 |
+| G13 | Mail Atelier · Framer Wax Seal — 봉인 연출 사례 | Astronaut Frog Studios · Framer | https://astronautfrogstudios.itch.io/mail-atelier | 관습만 | 밀랍 봉인 단계 |
+| G14 | AIGA Eye on Design · daisyUI trends — 액체 금속 미감 | AIGA · daisyUI | https://eyeondesign.aiga.org/the-futuristic-gleam-of-liquid-metal-is-everywhere-right-now-heres-why/ | 글 | 검은 무대 + 거울 금속 + 절제된 HUD 글자 |
+| G15 | Lightmap · Fstoppers · KeyShot — 크롬 조명 | 각 글 작성자 | https://fstoppers.com/education/lighting-chrome-golf-clubs-harder-it-looks-905024 | 글 | 밝은 종이 위 크롬 환경(흰 벽 + 먹 수평선 띠) |
+| T1 | smooth minimum(2차 다항식 smin) | Inigo Quilez | https://iquilezles.org/articles/smin/ | MIT(기술 코드 조각) | 모든 액체 · 방울이 붙고 떨어짐 — 셰이더 주석에 표기 |
+| T2 | 거리 함수 2D · 3D(둥근 상자 · 선분 · 별 · 열린 원환 · 캡슐 · 돌출) | Inigo Quilez | https://iquilezles.org/articles/distfunctions2d/ | MIT(기술 코드 조각) | 부품 모양 · 「C」 · 돋보기 — 셰이더 주석에 표기 |
+| T3 | SDF 사면체 법선 | Inigo Quilez | https://iquilezles.org/articles/normalsSDF/ | MIT(기술 코드 조각) | 3D 무대 법선 |
+| T4 | 코사인 팔레트 — 박막 무지개 근사 | Inigo Quilez | https://iquilezles.org/articles/palettes/ | MIT(기술 코드 조각) | 박막 간섭 · 바닥 커스틱 색 |
+| T5 | 박막 간섭 광로차(OPD = 2·d·n·cosθ) | Alan Zucconi · Belcour & Barla 2017 | https://www.alanzucconi.com/2017/07/25/the-mathematics-of-thin-film-interference/ | 수식만(코드 안 옮김) | 박막 두께 · 각도에 따른 색 이동 |
+| T6 | Schlick 프레넬 근사 | Christophe Schlick(1994) | https://en.wikipedia.org/wiki/Schlick%27s_approximation | 수식 | 금속 · 유리 반사율 |
+| T7 | ACES 필름 톤 매핑 근사 | Krzysztof Narkowicz | https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/ | 공개 글의 수식 | 모든 WebGL 무대 · 부품의 톤 |
+| T8 | 거리 변환(Distance Transforms of Sampled Functions) | Felzenszwalb & Huttenlocher | https://theoryofcomputing.org/articles/v008a019/ | 논문(오픈 액세스) · 직접 구현 | 모양 · 글자 거리장 아틀라스 |
+| T9 | TinySDF — 안티앨리어싱 가장자리로 거리 초기값 | Mapbox | https://github.com/mapbox/tiny-sdf | BSD-2-Clause · 방식만, 코드 안 옮김 | 아틀라스 가장자리 |
+| T10 | Creative Gooey Effects(흐림 + 알파 대비) | Lucas Bebber · Codrops | https://tympanus.net/codrops/2015/03/10/creative-gooey-effects/ | 글 · 코드 안 옮김 | 구이(gooey) 개념 · 낮은 API 대체 |
+| T11 | Paper Shaders 「Liquid Metal」 | Paper Design | https://github.com/paper-design/shaders | Apache-2.0 · 구조 참고만 | 크롬 반사 띠 구성 |
+| T12 | 실시간 커스틱(굴절 빛 면적 변화 = 밝기) | Evan Wallace | https://medium.com/@evanwallace/rendering-realtime-caustics-in-webgl-2a99a29a0b2c | 글 · 근사로만 | 바닥 커스틱 무늬 |
+| T13 | MDN WebGL best practices | MDN 기여자 | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices | CC BY-SA(글) | 맥락 하나 공유 · 맥락 손실 처리 · 해상도 배율 |
+| T14 | MDN SVG Filter effects(밀랍 하이라이트) | MDN 기여자 | https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Filter_effects | CC BY-SA(글) | 밀랍 봉인 정지 그림 · 대체 |
+| T15 | GPU Gems 3 「Volumetric Light Scattering as a Post-Process」(화면 공간 방사 빛줄기) | Kenny Mitchell · GPU Gems 3(NVIDIA) | https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process | 글 · 원리만(한 패스 해석식으로 직접 씀) | 모래시계 빛줄기 |
+| T16 | 점광 매질 산란의 닫힌 적분(∫ 1/(d²+e²) dt = atan 꼴) | 일반 수식(특정 출처 없음) | — | 수식 | 모래시계 둘레 블룸 · 빛무리 |
+
+아티팩트 「Civilight Pro · 탐정 모션 · 배치 시안」 4판 게시(2026-12-09).
 

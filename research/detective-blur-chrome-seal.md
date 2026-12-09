@@ -145,3 +145,123 @@ Sherlock Holmes · 역전재판 · Golden Idol · Hogwarts Legacy · 원신 · P
 7. (출처) 인장을 5–10초 눌렀다 뗌 → 시안에서는 0.9초 안에 압축
 8. (출처) 전통 밀랍은 풀 때 갈라져 조각, 깨진 면은 광택 없음
 9. (추측) 녹은 상태는 가장자리가 더 밝고 반투명, 굳으며 불투명
+
+## 6. 액체 은 UI — 메타볼 · 구이 · 액체 선택 표시 · 액체 전환 (4판, 2026-12-09)
+
+사용자: 「액체유리 시안이 좀 더 많았으면 좋겠는데」 → 「액체 은 모핑 안을 더」, 쓰는 곳 = 다양한 모양 · 앱 화면 부품 · 순간 효과 · 화면 전환. 아래는 그 전에 찾은 자료다. 이미지는 내려받지 않았다.
+
+### 6.1 기법 원전
+
+| 자료 | URL | 라이선스 | 시안에 쓴 점 |
+| --- | --- | --- | --- |
+| Lucas Bebber 「Creative Gooey Effects」(Codrops, 2015) | https://tympanus.net/codrops/2015/03/10/creative-gooey-effects/ | 글 · 저작권 있음. 데모 저장소(https://github.com/codrops/CreativeGooeyEffects)는 README가 「그대로 재배포 · 판매 금지」를 달아 MIT로 보지 않음 | 흐림 → 알파 대비로 가까운 면이 붙는 원리만. 코드는 옮기지 않음 — 시안은 필터 대신 거리장 smin으로 같은 효과 |
+| Inigo Quilez 「smooth minimum」 | https://iquilezles.org/articles/smin/ | 기술 코드 조각 MIT(https://iquilezles.org/articles/ 목록의 표기) | 2차 다항식 smin + 섞임 비율 → 부품끼리 붙을 때 테 두께 · 먹 면 비율도 같이 섞음 |
+| IQ 2D 거리 함수 목록 | https://iquilezles.org/articles/distfunctions2d/ | 위와 같음 | 둥근 상자 · 선분(두 반지름) · 원. 별은 페이지에 `sdStar5`가 없어 `sdStar(n=5)` 형태를 따름 |
+| Felzenszwalb & Huttenlocher 「Distance Transforms of Sampled Functions」(Theory of Computing 8, 2012) | https://theoryofcomputing.org/articles/v008a019/ | 논문(오픈 액세스) | 캔버스로 그린 모양 · 글자를 거리장으로 바꾸는 선형 시간 변환 — 알고리즘만 보고 직접 구현 |
+| Mapbox TinySDF | https://github.com/mapbox/tiny-sdf | BSD-2-Clause | 안티앨리어싱된 가장자리 알파로 거리 초기값을 0.5 근처로 잡는 방법. 코드는 옮기지 않고 같은 방식으로 직접 씀 |
+| Paper Shaders 「Liquid Metal」 | https://shaders.paper.design/liquid-metal · https://github.com/paper-design/shaders | Apache-2.0(0.0.77부터) | 크롬 반사 띠를 만드는 셰이더 구조 참고(코드 옮기지 않음) |
+| React Bits 「LiquidChrome」 | https://github.com/DavidHDev/react-bits | MIT + Commons Clause → 채용 안 함 | — |
+
+### 6.2 액체 선택 표시 · 부품 사례
+
+- KittenYang/GooeyTabbar(Swift, MIT) — https://github.com/KittenYang/GooeyTabbar : 펼칠 때 가장자리가 늘어나는 타이밍.
+- Kiolk/FluidBar(Compose Multiplatform, MIT) — https://github.com/Kiolk/FluidBar : 선택 표시가 이동 속도 · 방향에 따라 늘어났다 도착하면 튕김. 「앞 가장자리는 빨리, 뒤 가장자리는 늦게」 안의 Compose 쪽 가장 가까운 사례(검색 요약).
+- D000L/Gooey(Compose, Apache-2.0) — https://github.com/D000L/Gooey : Compose 구이 구조.
+- Cuberto 「Liquid tabbar animation」(글) — https://cuberto.com/blog/liquid-tabbar-animation-after-effects/ : 움직임 곡선 설계.
+- 구이 토글(CodePen 공개 펜 = 기본 MIT, https://blog.codepen.io/docs/licensing/) — https://codepen.io/nicolasjesenberger/pen/xxmbvxL : 손잡이가 옮겨 가는 동안만 잠깐 늘어나는 절제.
+- Apple Liquid Glass(글) — `GlassEffectContainer` 「가까워지면 섞인다」(https://developer.apple.com/documentation/swiftui/glasseffectcontainer), 「Adopting Liquid Glass」 슬라이더 · 토글 손잡이는 조작하는 동안만 바뀜, 모션 줄이기 존중(https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), WWDC25 「Meet Liquid Glass」(https://developer.apple.com/videos/play/wwdc2025/219/). **탭 막대 선택 표시가 액체처럼 늘어난다는 공식 문구는 못 찾음.** 유리 굴절 질감은 따라 하지 않음.
+- Telegram 「Thanos Snap」 삭제 효과(공식 블로그, 2023-12-31) — https://telegram.org/blog/calls-and-bots : 드문 순간(삭제)에 한 번만 쓰는 실제 앱 사례 → 시안 「삭제 — 흩어져 증발」.
+
+### 6.3 액체 화면 전환
+
+- Cuberto liquid-swipe(iOS · Android, MIT) — https://github.com/Cuberto/liquid-swipe · https://github.com/Cuberto/liquid-swipe-android : 가장자리 물방울이 당겨지는 전환. 온보딩 같은 순차 화면에 맞고 일반 탐색에는 과함.
+- Material container transform — MDC-Android `docs/theming/Motion.md`(Apache-2.0) https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md . `MaterialContainerTransform` 기본값: 들어갈 때 `motionDurationLong2` = 500ms, 돌아올 때 `motionDurationMedium4` = 400ms, 강조 곡선. → 시안 「카드가 녹아 펼쳐짐」 길이를 이 값에 맞춤. (M3 지침 본문은 JS 페이지라 못 읽음.)
+
+### 6.4 밝은 종이 위 크롬이 싸 보이지 않게
+
+- Lightmap 「Studio lighting techniques with HDRI maps」(글) — https://www.lightmap.co.uk/learning/studio-lighting-techniques-with-hdri-maps/ : 스튜디오 환경 하나, 어두운 영역이 비스듬한 각도에서 어두운 가장자리로 비침, 그림자만 받는 바닥으로 접지.
+- Fstoppers 「Lighting chrome golf clubs」(글) — https://fstoppers.com/education/lighting-chrome-golf-clubs-harder-it-looks-905024 : 크롬은 무엇이 비칠지를 설계 · 밝음 → 어둠 그라데이션이 둥근 면으로 읽힘 · 고르게 밝으면 평평한 띠.
+- KeyShot 블로그(글) — https://www.keyshot.com/blog/adding-light-reflections-in-keyshot/ : 배경은 어두운 단색, 반사만 따로 만든 빛 면.
+→ 시안: 라이트 환경 = 흰 벽 + **먹색 수평선 띠 하나** + 회색 바닥 + 위 소프트박스, 종이에는 짧은 접지 그림자. 글자가 올라가는 부품(버튼 · 선택 표시)은 **은 테 + 불투명 먹 면**(검은 옻칠처럼 반사 4%)으로 글자 대비를 지킴.
+
+### 6.5 Android 구현 근거
+
+- AGSL — https://developer.android.com/develop/ui/views/graphics/agsl (Android 13 = API 33+), `RuntimeShader` https://developer.android.com/reference/android/graphics/RuntimeShader : `setFloatUniform(String, float[])`로 `float[N]` · `vecN` · 행렬. **`vec4` 배열을 직접 받는다는 표기는 못 찾음** → 부품 목록은 `float[N*4]`로 펼쳐 넘기는 쪽으로 메모. 입력 셰이더 `uniform shader` + `setInputShader`, 거리장 같은 데이터 비트맵은 색 변환 없는 `setInputBuffer`. 반환 색은 premultiplied.
+- Compose: `ShaderBrush(RuntimeShader)`로 그리기, 뷰 전체는 `RenderEffect.createRuntimeShaderEffect` → `graphicsLayer { renderEffect = … }`.
+- 낮은 API: API 31–32는 `RenderEffect` 흐림 + 알파 대비로 구이만 가능(skydoves/Cloudy, Apache-2.0 https://github.com/skydoves/Cloudy 의 33+/31–32 나눔), 그 아래는 Lottie(Apache-2.0) · 애니메이션 WebP(`AnimatedImageDrawable`, API 28+) 또는 효과 없이 기존 모션.
+
+### 6.6 찾지 못한 것
+
+- Apple 탭 막대 액체 선택 표시의 공식 설명 · AGSL `vec4` 배열 uniform 공식 표기 · 애니메이션 AVIF 공식 지원 · Telegram 효과의 구현 방식 · Dribbble/CodePen 개별 동작(열어 보지 못함) · Felzenszwalb C++ 코드 라이선스.
+
+### 6.7 사용자 제공 이미지 A · B (설명만, 이미지는 저장소에 넣지 않음)
+
+사용자가 시안용으로 준 《실버 팰리스》 홍보 그림 두 장(© Elementa). 이미지 파일은 비공개 아티팩트의 「출처 · 영감」에만 「© Elementa · 사용자 제공 참고」로 올렸다. 그림 · 로고 · 글꼴 · 캐릭터는 옮기지 않고 기법 · 분위기만 가져왔다.
+
+- **사용자 제공 이미지 A — 카운트다운 티저.** 짙은 남보라 · 먹 바탕, 녹은 금 띠가 화면을 가로질러 비틀리며 휘감고, 오른쪽에 가는 선이 방사하는 검은 태양, 가운데 아래 콜라주 조각 · 카운트다운 숫자. → 시안 「금 액체 리본」 · 「검은 태양」 전환.
+- **사용자 제공 이미지 B — 테스트 서버 오픈 안내.** 기울어진 각진 수정 모래시계 **속에서 청백 빛이 쏟아져** 사방으로 빛줄기가 퍼지고, 둘레를 납작한 빛 고리가 돌며 금 먼지가 떠 있음. 위에서 가는 실에 단서 물건(종이 쪽 · 작은 조각)이 매달림. 바깥은 깊은 남색 어둠. → 시안 「유리 속 액체」(빛나는 속 액체 = 광원, 빛줄기 · 블룸 · 렌즈 줄기 · 글린트, 고리 · 먼지 · 매달린 실), 「매달린 단서」 순간, 「사건 해결 — 금」 순간.
+- 품질 기준 문구(Y3K 액체 크롬 스타일)는 「사용자 제공 스타일 문구(원작자 미상)」로 적는다.
+
+### 6.8 이번 판에 더 쓴 기법
+
+| 자료 | URL | 라이선스 | 쓴 점 |
+| --- | --- | --- | --- |
+| Krzysztof Narkowicz 「ACES Filmic Tone Mapping Curve」 | https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/ | 공개 글의 수식 | 모든 WebGL 무대 · 부품의 톤 매핑(셰이더 주석에 표기) |
+| Kenny Mitchell 「Volumetric Light Scattering as a Post-Process」(GPU Gems 3, 13장) | https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process | 글 · 원리만 | 화면 공간 방사형 빛줄기. 후처리 버퍼 대신 한 패스 해석식(각도 잡음)으로 직접 씀 |
+| 점광 매질 산란의 닫힌 적분 | — | 일반 수식 | ∫ 1/(d²+e²) dt = atan 꼴 → 모래시계 둘레 블룸 |
+| GLSL 내장 refract · reflect, Beer–Lambert 흡수 | — | 일반 수식 | 유리 굴절 · 전반사 · 두께 흡수, 세 파장(1.47/1.50/1.535) 분산은 직접 씀 |
+| 평행 이동 틀(parallel transport frame) | — | 일반 기하 기법 | 금 리본 띠 조각 46개가 꼬이지 않게 이음 |
+
+### 6.9 출처 · 영감 표 (시안 · README와 같은 표)
+
+이 시안의 모티브는 아래 작품 · 자료에서 왔습니다. 개인 작업용이며 원작의 그림 · 로고 · 글꼴은 쓰지 않았습니다.
+
+| 번호 | 작품 · 자료 | 회사 · 작성자 | URL | 라이선스 · 권리 | 어디에 썼나 |
+| --- | --- | --- | --- | --- | --- |
+| U-A | 《실버 팰리스》 카운트다운 티저 「단서가 공개되기까지 48:00:00」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 A(URL 없음) | © Elementa · 사용자 제공 참고 | 금 액체 리본 · 검은 태양(방사선) |
+| U-B | 《실버 팰리스》 「동일률 테스트 서버 오픈 안내」 | ELEMENTA GAMES (© Elementa) | 사용자 제공 이미지 B(URL 없음) | © Elementa · 사용자 제공 참고 | 유리 속 액체(수정 모래시계) · 빛 고리 · 금 먼지 · 매달린 단서 |
+| U-Y | Y3K 액체 크롬 스타일 문구 | 사용자 제공 스타일 문구(원작자 미상) | — | 원작자 미상 | 액체 은 · 금 · 유리 렌더의 품질 기준 |
+| I1 | 《실버 팰리스》 공식 스크린샷 · 키 아트(Epic 스토어) | ELEMENTA GAMES (© Elementa) | https://store.epicgames.com/p/silver-palace-9c18fb?lang=ko | © Elementa · 이미지는 쓰지 않음 | M1 금 자막 선 · 메달 · 개요 표지 액자 |
+| I2 | 《실버 팰리스》 단서판 화면(공식 프리뷰 방송 캡처, ZDNet 기사) | ELEMENTA GAMES (© Elementa) · ZDNet Korea | https://zdnet.co.kr/view?no=20261205225100 | © Elementa · 이미지는 쓰지 않음 | M2 · M3 · M10 · M11, 추리 보드 가, 분필 칠판(규칙 예외) |
+| I3 | 《실버 팰리스》 사고 공간(같은 기사) | ELEMENTA GAMES (© Elementa) | https://zdnet.co.kr/view?no=20261205225100 | © Elementa | M5 주시 · 「흑백 + 한 점 강조」 원리 |
+| I4 | 《실버 팰리스》 의뢰 분류 화면(같은 기사) | ELEMENTA GAMES (© Elementa) | https://zdnet.co.kr/view?no=20261205225100 | © Elementa | M9 사건 파일 펼치기 |
+| I5 | 《실버 팰리스》 캐릭터 소개 판(4Gamer PR) | ELEMENTA GAMES (© Elementa) | https://www.4gamer.net/games/908/G090896/20260713019/ | © Elementa | 위키 가 · 모서리 금 말림 선 |
+| I6 | 《실버 팰리스》 공식 사이트 인트로의 액체 은 | ELEMENTA GAMES (© Elementa) | https://silverpalace.elementagames.com/en-us | © Elementa | 액체 은 모핑 · 액체 은 넓힘 전체 |
+| E7 | 《실버 팰리스》 게임스컴 트레일러 — 은 방울이 방에 퍼짐 | RPG Site 기사 | https://www.rpgsite.net/news/21206 | 기사 | 액체 은 · 삭제(흩어져 증발) · M7 먹 번짐 |
+| J7 | 《실버 팰리스》 은 건틀릿이 액체처럼 변형 | 4Gamer 기사 | https://www.4gamer.net/games/908/G090896/20260711004/ | 기사 | 액체 은 모양 모핑 |
+| E1 | 《실버 팰리스》 Restart Deduction(공식 개발 글 요약) | Kaiden.gg | https://www.kaiden.gg/blog/silver-palace-the-science-of-all-things-curious-deductions-edition/ | 기사 | M12 되감기 |
+| J1 | 《실버 팰리스》 捜査ボード 「조각이 맞물리는」 쾌감 | Game8 | https://game8.jp/articles/569430 | 기사 | M2 단서 카드 놓기 |
+| J3 | 《실버 팰리스》 플로차트 도표 · 계속 주시하면 정보 | 電撃オンライン | https://dengekionline.com/article/202602/64962 | 기사 | M5 주시 |
+| C1 | 《실버 팰리스》 「大幕方启」 극장 은유 · 线索板 | 机核 | https://www.gcores.com/articles/223185 | 기사 | M8 막 오름 · M12 |
+| C3 | 《실버 팰리스》 맞는 단서를 넣으면 관련 단서 하이라이트 | 腾讯新闻 · 游戏智库 | https://news.qq.com/rain/a/20260723A0B43A00 | 기사 | M4 이어진 단서 밝히기 · 추리 보드 나 |
+| G1 | 역전재판 「이의 있음!」 — 찍히는 말풍선(도장 관습) | Capcom · 팬 위키 | https://aceattorney.fandom.com/wiki/Objection! | © Capcom · 관습만 | M6 봉인 · 밀랍 봉인 |
+| G2 | Shadows of Doubt 코르크보드 + 실 | ColePowered Games 개발 블로그 | https://www.moddb.com/news/shadows-of-doubt-devblog-4-case-folders-cork-boards | 관습만 | 코르크 + 붉은 실(규칙 예외) |
+| G3 | Return of the Obra Dinn 수첩 빈칸 | Lucas Pope · Game Developer 기사 | https://www.gamedeveloper.com/design/for-lucas-pope-i-return-of-the-obra-dinn-i-was-a-bunch-of-appealing-design-problems | 관습만 | M10 색인 카드 · 조사 수첩 |
+| G4 | Telegram 「Thanos Snap」 삭제 효과 | Telegram 공식 블로그 | https://telegram.org/blog/calls-and-bots | 관습만 | 삭제 — 흩어져 증발 |
+| G5 | Apple Liquid Glass · GlassEffectContainer | Apple 문서 | https://developer.apple.com/documentation/swiftui/glasseffectcontainer | 문서 | 액체 부품(가까워지면 섞임, 조작하는 동안만 바뀜) |
+| G6 | Cuberto liquid-swipe | Cuberto | https://github.com/Cuberto/liquid-swipe-android | MIT | 수은 막 전환(코드 안 옮김) |
+| G7 | Material container transform 기본값(500 · 400ms) | Google · MDC-Android | https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md | Apache-2.0 | 카드가 녹아 펼쳐짐 길이 |
+| G8 | FluidBar · GooeyTabbar · D000L/Gooey — 액체 선택 표시 | Kiolk · KittenYang · D000L | https://github.com/Kiolk/FluidBar | MIT · MIT · Apache-2.0 | 선택 표시 앞 · 뒤 가장자리 타이밍(코드 안 옮김) |
+| G9 | Apple HIG Materials · Fluent Acrylic · AOSP 창 블러 | Apple · Microsoft · Google | https://source.android.com/docs/core/display/window-blurs | 문서 | 배경 블러 (가) · 서리유리 (나) 값 |
+| G10 | Material 3 스크림 토큰(0.32) | Google · androidx | https://github.com/androidx/androidx | Apache-2.0 | 블러 위 스크림 먹 32% |
+| G11 | Webflow 「Rack focus interaction」 | Webflow University | https://university.webflow.com/videos/rack-focus-interaction | 글 | 초점 이동(rack focus) 데모 |
+| G12 | 밀랍 봉인 제작 · 보존 자료(Artisaire · Letter Seals · Surrey History Centre · 미국 의회도서관) | 업체 · 기관 | https://artisaire.com/pages/making-guide | 글 · 사진은 보기만 | 밀랍 붓기 → 찍기 → 굳기 · 갈라짐 순서 |
+| G13 | Mail Atelier · Framer Wax Seal — 봉인 연출 사례 | Astronaut Frog Studios · Framer | https://astronautfrogstudios.itch.io/mail-atelier | 관습만 | 밀랍 봉인 단계 |
+| G14 | AIGA Eye on Design · daisyUI trends — 액체 금속 미감 | AIGA · daisyUI | https://eyeondesign.aiga.org/the-futuristic-gleam-of-liquid-metal-is-everywhere-right-now-heres-why/ | 글 | 검은 무대 + 거울 금속 + 절제된 HUD 글자 |
+| G15 | Lightmap · Fstoppers · KeyShot — 크롬 조명 | 각 글 작성자 | https://fstoppers.com/education/lighting-chrome-golf-clubs-harder-it-looks-905024 | 글 | 밝은 종이 위 크롬 환경(흰 벽 + 먹 수평선 띠) |
+| T1 | smooth minimum(2차 다항식 smin) | Inigo Quilez | https://iquilezles.org/articles/smin/ | MIT(기술 코드 조각) | 모든 액체 · 방울이 붙고 떨어짐 — 셰이더 주석에 표기 |
+| T2 | 거리 함수 2D · 3D(둥근 상자 · 선분 · 별 · 열린 원환 · 캡슐 · 돌출) | Inigo Quilez | https://iquilezles.org/articles/distfunctions2d/ | MIT(기술 코드 조각) | 부품 모양 · 「C」 · 돋보기 — 셰이더 주석에 표기 |
+| T3 | SDF 사면체 법선 | Inigo Quilez | https://iquilezles.org/articles/normalsSDF/ | MIT(기술 코드 조각) | 3D 무대 법선 |
+| T4 | 코사인 팔레트 — 박막 무지개 근사 | Inigo Quilez | https://iquilezles.org/articles/palettes/ | MIT(기술 코드 조각) | 박막 간섭 · 바닥 커스틱 색 |
+| T5 | 박막 간섭 광로차(OPD = 2·d·n·cosθ) | Alan Zucconi · Belcour & Barla 2017 | https://www.alanzucconi.com/2017/07/25/the-mathematics-of-thin-film-interference/ | 수식만(코드 안 옮김) | 박막 두께 · 각도에 따른 색 이동 |
+| T6 | Schlick 프레넬 근사 | Christophe Schlick(1994) | https://en.wikipedia.org/wiki/Schlick%27s_approximation | 수식 | 금속 · 유리 반사율 |
+| T7 | ACES 필름 톤 매핑 근사 | Krzysztof Narkowicz | https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/ | 공개 글의 수식 | 모든 WebGL 무대 · 부품의 톤 |
+| T8 | 거리 변환(Distance Transforms of Sampled Functions) | Felzenszwalb & Huttenlocher | https://theoryofcomputing.org/articles/v008a019/ | 논문(오픈 액세스) · 직접 구현 | 모양 · 글자 거리장 아틀라스 |
+| T9 | TinySDF — 안티앨리어싱 가장자리로 거리 초기값 | Mapbox | https://github.com/mapbox/tiny-sdf | BSD-2-Clause · 방식만, 코드 안 옮김 | 아틀라스 가장자리 |
+| T10 | Creative Gooey Effects(흐림 + 알파 대비) | Lucas Bebber · Codrops | https://tympanus.net/codrops/2015/03/10/creative-gooey-effects/ | 글 · 코드 안 옮김 | 구이(gooey) 개념 · 낮은 API 대체 |
+| T11 | Paper Shaders 「Liquid Metal」 | Paper Design | https://github.com/paper-design/shaders | Apache-2.0 · 구조 참고만 | 크롬 반사 띠 구성 |
+| T12 | 실시간 커스틱(굴절 빛 면적 변화 = 밝기) | Evan Wallace | https://medium.com/@evanwallace/rendering-realtime-caustics-in-webgl-2a99a29a0b2c | 글 · 근사로만 | 바닥 커스틱 무늬 |
+| T13 | MDN WebGL best practices | MDN 기여자 | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices | CC BY-SA(글) | 맥락 하나 공유 · 맥락 손실 처리 · 해상도 배율 |
+| T14 | MDN SVG Filter effects(밀랍 하이라이트) | MDN 기여자 | https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Filter_effects | CC BY-SA(글) | 밀랍 봉인 정지 그림 · 대체 |
+| T15 | GPU Gems 3 「Volumetric Light Scattering as a Post-Process」(화면 공간 방사 빛줄기) | Kenny Mitchell · GPU Gems 3(NVIDIA) | https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process | 글 · 원리만(한 패스 해석식으로 직접 씀) | 모래시계 빛줄기 |
+| T16 | 점광 매질 산란의 닫힌 적분(∫ 1/(d²+e²) dt = atan 꼴) | 일반 수식(특정 출처 없음) | — | 수식 | 모래시계 둘레 블룸 · 빛무리 |

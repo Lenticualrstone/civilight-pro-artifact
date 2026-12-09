@@ -269,18 +269,28 @@ const GLX = (() => {
   try { gl = CV.getContext('webgl', { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
   const fail = () => { document.documentElement.classList.add('nogl'); };
   if (!gl) { fail(); return null; }
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; };
-  const prog = (fs) => {
-    const v = sh(gl.VERTEX_SHADER, __VS__), f = sh(gl.FRAGMENT_SHADER, fs);
-    if (!v || !f) return null;
+  // 셰이더는 처음 쓸 때 컴파일하고(KHR_parallel_shader_compile이 있으면 기다리지 않음), 준비 전에는 대체 그림이 보인다
+  const PX = gl.getExtension('KHR_parallel_shader_compile');
+  const SRC = { chrome: __CHROME__, seal: __SEAL__, liq: __LIQ__, lq3: __LQ3__ };
+  const P = {}, pend = {}, stat = {};
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const start = (kind) => {
+    if (P[kind] || pend[kind]) return;
+    const v = sh(gl.VERTEX_SHADER, __VS__), f = sh(gl.FRAGMENT_SHADER, SRC[kind]);
     const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(p)); return null; }
-    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
-    return { p, u };
+    pend[kind] = { p, f, t0: performance.now(), n: 0 };
   };
-  const P = { chrome: prog(__CHROME__), seal: prog(__SEAL__) };
-  if (!P.chrome || !P.seal) { fail(); return null; }
+  const finish = (kind) => {
+    const o = pend[kind]; if (!o) return;
+    // 확장이 없으면 한 프레임 뒤에 확인(대체 그림이 먼저 그려지도록)
+    if (PX ? !gl.getProgramParameter(o.p, PX.COMPLETION_STATUS_KHR) : o.n++ < 1) return;
+    delete pend[kind];
+    if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) { console.warn(kind, gl.getShaderInfoLog(o.f) || gl.getProgramInfoLog(o.p)); P[kind] = 'bad'; fail(); return; }
+    const u = {}; const n = gl.getProgramParameter(o.p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(o.p, i); u[a.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(o.p, a.name); }
+    P[kind] = { p: o.p, u }; stat[kind] = Math.round(performance.now() - o.t0);
+  };
+  const ready = (kind) => { if (!P[kind]) { start(kind); finish(kind); } return P[kind] === 'bad' ? null : !!P[kind]; };
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -326,19 +336,45 @@ const GLX = (() => {
   };
   buildEmb();
   const lin = (h) => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
+  // 거리장 아틀라스(액체 은 모양) — 반정밀 부동소수 텍스처, 없으면 8비트로 눌러 담음
+  const atl = gl.createTexture(); let atlEnc = 0, atlW = 1, atlH = 1;
+  const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+  const half = (x) => { f32[0] = x; const b = u32[0], s = (b >> 16) & 0x8000, e = ((b >> 23) & 0xff) - 112, m = b & 0x7fffff; if (e <= 0) return s; if (e >= 31) return s | 0x7c00; return s | (e << 10) | (m >> 13); };
+  const setAtlas = (w, h, d) => {
+    const HF = gl.getExtension('OES_texture_half_float'), HFL = HF && gl.getExtension('OES_texture_half_float_linear');
+    gl.bindTexture(gl.TEXTURE_2D, atl);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    if (HF && HFL) {
+      const a = new Uint16Array(w * h); for (let i = 0; i < a.length; i++) a[i] = half(d[i]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, w, h, 0, gl.LUMINANCE, HF.HALF_FLOAT_OES, a); atlEnc = 0;
+    } else {
+      const S = 24, a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = Math.max(0, Math.min(255, Math.round((.5 + d[i] / (2 * S)) * 255)));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, w, h, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, a); atlEnc = S;
+    }
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    atlW = w; atlH = h;
+  };
   const draw = (kind, w, h, U) => {
     if (lost) return null;
+    const rd = ready(kind); if (!rd) return null;
     if (CV.width < w || CV.height < h) { CV.width = Math.max(CV.width, w); CV.height = Math.max(CV.height, h); }
     const pr = P[kind]; gl.useProgram(pr.p); gl.viewport(0, 0, w, h);
     gl.uniform2f(pr.u.uRes, w, h);
+    if (pr.u.uAtl) { gl.uniform2f(pr.u.uAtl, atlW, atlH); gl.uniform1f(pr.u.uEnc, atlEnc); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atl); gl.uniform1i(pr.u.uAtlas, 1); }
     for (const k in U) {
-      const v = U[k], l = pr.u[k]; if (!l) continue;
-      if (Array.isArray(v)) gl.uniform3fv(l, v); else if (k === 'uEmb') { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, emb); gl.uniform1i(l, 0); } else gl.uniform1f(l, v);
+      const v = U[k], l = pr.u[k]; if (l == null) continue;
+      if (v instanceof Float32Array) gl.uniform4fv(l, v);
+      else if (Array.isArray(v)) (v.length === 2 ? gl.uniform2fv : gl.uniform3fv).call(gl, l, v);
+      else if (k === 'uEmb') { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, emb); gl.uniform1i(l, 0); }
+      else gl.uniform1f(l, v);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     return CV;
   };
-  return { draw, lin, buildEmb, get lost() { return lost; } };
+  return { draw, lin, buildEmb, setAtlas, ready, stat, get lost() { return lost; } };
+
 })();
 
 {
@@ -371,10 +407,11 @@ const GLX = (() => {
     let U;
     if (v.kind === 'chrome') U = { uT: v.t, uS: v.s, uK1: GLX.lin(T.glow), uK2: GLX.lin(T.markL) };
     else { const wx = WAX[v.wax || wax]; U = { uT: v.t, uB: v.b, uAlb: GLX.lin(wx[0]), uSpec: GLX.lin(wx[1]), uMet: wx[2], uPaper: GLX.lin(paperOf(v.el)), uEmb: 1, uZoom: v.zoom || 1.45 }; }
-    const cv = GLX.draw(v.kind, w, h, U); if (!cv) return;
+    const cv = GLX.draw(v.kind, w, h, U); if (!cv) return false;
     const ctx = v.ctx || (v.ctx = v.el.getContext('2d'));
     ctx.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h);
-    v.drawn = true;
+    v.drawn = true; v.el.classList.add('on');
+    return true;
   };
   const add = (el, o) => { const v = Object.assign({ el, vis: false, drawn: false, t: 0, s: 0, b: 0 }, o); views.push(v); io.observe(el); return v; };
   // 액체 은
@@ -401,7 +438,7 @@ const GLX = (() => {
         const el = (now - v.t0) / 1000;
         if (v.mode === 'once' && el >= 5.6) { v.t = 5.6; v.s = 2; v.still = true; v.mode = 'loop'; render(v); continue; }
         v.t = v.mode === 'once' ? el : el % 10; v.s = morphS(v.t);
-        const a = performance.now(); render(v); const dt = performance.now() - a;
+        const a = performance.now(); if (render(v) === false) { more = true; continue; } const dt = performance.now() - a;
         if (lastF) { slow = slow * .9 + (dt > 22 ? 1 : 0) * .1; if (slow > .5 && q > .55) { q -= .1; slow = 0; } }
         lastF = now;
         if (lqRead) lqRead.textContent = 'S ' + v.s.toFixed(3) + ' · T ' + v.t.toFixed(2).padStart(5, '0') + ' · ' + (v.s < .5 ? 'BLOB' : v.s < 1.5 ? 'GLYPH C' : 'LENS');
@@ -413,7 +450,7 @@ const GLX = (() => {
         if (k >= 1) { anim = null; render(v); } else { render(v); more = true; }
         continue;
       }
-      if (!v.drawn) render(v);
+      if (!v.drawn && render(v) === false) more = true;
     }
     if (more) kick();
   };
@@ -456,10 +493,21 @@ const GLX = (() => {
 """
 
 
+NOGL_TR = r"""
+if (typeof LQ2 === 'undefined' || !LQ2) document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lq2]'); if (!b) return; const [k, a] = b.dataset.lq2.split(':');
+  if (k === 'tr' || k === 'trb') document.querySelectorAll(`.lqt[data-tr="${a}"]`).forEach((h) => h.classList.toggle('bshow', k === 'tr'));
+});
+"""
+
+
 def js():
     import json
+    import liquid
+    import liquid3d
     return (RXB + "\n" + JS.replace("__VS__", json.dumps(VS)).replace("__CHROME__", json.dumps(CHROME)).replace("__SEAL__", json.dumps(SEAL))
-            .replace("__TOK__", json.dumps(TOK)).replace("__CRIM__", '"#8b1e2b"') + "\n" + RXE)
+            .replace("__LIQ__", json.dumps(liquid.LIQ)).replace("__LQ3__", json.dumps(liquid3d.LQ3)).replace("__TOK__", json.dumps(TOK)).replace("__CRIM__", '"#8b1e2b"')
+            + liquid.js(TOK) + NOGL_TR + "\n" + RXE)
 
 
 CSS = RXB + """
