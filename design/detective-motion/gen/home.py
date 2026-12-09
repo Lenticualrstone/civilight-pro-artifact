@@ -30,7 +30,7 @@ NAMES = [("표준", "홈", "—", "일반 앱의 첫 화면 이름 그대로(And
 TASKS = [("지금 프로젝트 열기", "「열기」 단추(이름 아래 · 펼친 화면은 요약 판 안) → 녹아서 화면 가득 → 프로젝트(5-2)", "TalkBack 동작 「열기」 · Enter", "누르기는 살짝 반응만 — 열기는 단추 하나로"),
          ("다른 프로젝트로", "모래시계 · 글자 위를 좌우로 쓸기", "‹ › 단추(48dp) · 키보드 ← → · TalkBack 동작 「다음 · 이전 프로젝트」", "쓸기 영역은 화면 가장자리 24dp 안쪽(시스템 뒤로 가기와 겹치지 않게)"),
          ("표지 그림으로 보기", "설정 › 화면 효과 › 홈 보기 「현상 액자」(처음 값 모래시계) — <span class=\"off6\">누르면 뒤집기는 쓰지 않음(사용자, 2026-12-09 — 보기 옵션으로)</span>", "설정 줄(라디오 둘)", "어느 보기든 넘기기 · 끝 칸 · 색 규칙 같음"),
-         ("홈에 뜨는 것", "서재에서 별(즐겨찾기)을 누른 프로젝트만 · 최근 수정순", "서재 별 단추 이름 「즐겨찾기」", "보관 · 기밀 서고는 빠짐. 하나도 없으면 끝 칸 + 안내"),
+         ("홈에 뜨는 것", "서재에서 별(즐겨찾기)을 누른 프로젝트만 · 순서는 직접(홈 정리 — 길게 누르기)", "서재 별 단추 이름 「즐겨찾기」", "보관 · 기밀 서고는 빠짐. 하나도 없으면 끝 칸 + 안내"),
          ("몇 번째인지", "점(끝에 작은 +) · 다(무대 안)는 짧은 막대", "읽는 말 「소금 공국 연대기, 4개 가운데 2번째」", "점은 7개까지 — 넘으면 숫자로"),
          ("새 프로젝트", "끝까지 넘겨 회색 모래시계(현상 액자면 빈 아크릴) 가운데 + / 즐겨찾기가 없으면 처음부터", "+ 단추 이름 「새 프로젝트」", "서재에만 들어가고 새 프로젝트로 바로 — 알림 「서재에 넣었어요 · 즐겨찾기하면 홈에 떠요」(제안)"),
          ("서재로(전체 · 정리 · 보관)", "위 반투명 서재 단추 · 사이드 패널 「서재」", "둘 다 이름 있음", "정리 · 보관 · 기밀 서고는 서재에서만")]
@@ -41,9 +41,9 @@ MOTION = [("손가락을 따라", "글자: 나가는 이름은 처음 절반에 
           ("빛 끄기(회색 + 칸으로)", "빛 세기 1 → 0, 빛 색 → 은회색, 다 꺼지면 모래가 멈춤. + 단추는 빛이 반쯤 꺼진 뒤 0.92배 → 1배 + 페이드", "빛 700ms · 강조 감속 / + 단추 200ms(250ms 뒤)", "바로 꺼진 그림 + 단추"),
           ("빛 켜기(+ 칸에서 돌아옴)", "빛 세기 0 → 1, 모래가 멈춘 자리에서 다시 흐름", "400ms · 표준 감속", "바로 켜진 그림"),
           ("누르면", "모래시계: 살짝 기울며 모래가 출렁 / 현상 액자: 판이 3.5% 눌렸다 돌아오며 무지개 띠 한 번", "340ms · 320ms(감쇠 진동)", "반응 없음(무지개는 멈춘 자리)"),
-          ("열기(홈 → 프로젝트)", "녹기 → 녹은 은이 화면 가득 → 너울 → 밀려 올라가며 프로젝트", "1150ms(녹기 0–345 · 퍼짐 300–645 · 가득 645–780 · 밀려 올라감 760–1150)", "150ms 교차 페이드"),
-          ("돌아오기(프로젝트 → 홈)", "거꾸로 — 위에서 내려와 덮고 → 모여 → 모래시계로 굳음", "900ms", "150ms 교차 페이드"),
-          ("보기 바꾸기(제안)", "녹아 다시 굳음 — 모래시계 ↔ 현상 액자(실 · 번짐 · 무대는 그대로, 먼지는 현상 액자에서만, 빛 고리 · 빛줄기는 녹으며 사라짐)", "앞 1000ms · 뒤 800ms", "150ms 교차 페이드"),
+          ("열기(홈 → 개요)", "한 덩이로 녹아 위에서부터 처짐 → 줄기가 흘러내려 고임 → 웅덩이가 퍼지며 화면을 덮음 → 너울 → 끝이 말리며 밀려 올라가 개요", "1800ms(녹기 0–850 · 퍼짐 700–1260 · 너울 1150–1510 · 밀려 올라감 1400–1800) · 녹는 동안 누르면 남은 녹기 3배 빨리", "품질 낮음 = 물결 세 박자 960ms · 동작 줄이기 = 150ms 교차 페이드"),
+          ("돌아오기(개요 → 홈)", "거꾸로 — 막이 내려와 덮고 → 웅덩이로 모이고 → 줄기가 거슬러 오르며 천천히 굳어 모래시계", "1500ms", "150ms 교차 페이드"),
+          ("보기 바꾸기(확정 — 설정 미리보기)", "녹아 다시 굳음 — 모래시계 ↔ 현상 액자(실 · 번짐 · 무대는 그대로, 먼지는 현상 액자에서만, 빛 고리 · 빛줄기는 녹으며 사라짐) · 홈에 돌아와 다시 보여 주지는 않음", "앞 1000ms · 뒤 800ms(9판 보충: 녹기 0–420 · 퍼짐 420–680 · 굳음 680–1000 — 녹기를 길게)", "150ms 교차 페이드"),
           ("현상 액자에서 넘기기", "그림만 교차 페이드(색 네 칸은 위치를 따라)", "손가락 그대로", "같음"),
           ("3배 천천히", "위 시간 모두 3배(페이지 전체 한 상태 — 앱 반영안 절의 단추와 같음)", "—", "—")]
 
@@ -319,10 +319,14 @@ def view_settings(th, sel="hg"):
                                 f'<span class="hvrad" aria-hidden="true"></span><span class="lic">{ic(icn, 16)}</span><span class="hvt"><b>{t}</b><small>{d}</small></span></div>')
     body = (top("화면 효과", left="back", sub="앱 설정") + '<div class="pad lc1">'
             f'<div class="lr"><span class="lic">{ic("home", 16)}</span><span>홈 배치</span><small>전체 화면</small>{ic("chevr", 14)}</div>'
-            '<span class="lab6 hvlab">홈 보기</span><div role="radiogroup" aria-label="홈 보기">'
+            '<span class="lab6 hvlab">홈 보기</span>'
+            f'<div class="lqst hm6 hvpv" data-bud="70000" data-lit="1" data-hue="{_hue_of("#8FB2F2")}" data-cmode="{CMODE_DEF}" data-ta="p0" data-tb="p0" data-tm="0" data-ka="0" data-kb="0" data-cs=".6" data-flip="{1 if sel == "fr" else 0}">'
+            f'<div class="lqfb" style="color:var(--hud,currentColor)">{FB}</div><canvas role="img" aria-label="홈 보기 미리보기"></canvas><canvas class="cardcv" aria-hidden="true"{"" if sel == "fr" else " style=\"display:none\""}></canvas>'
+            '<span class="hvpvl" aria-hidden="true">미리보기</span></div>'
+            '<div role="radiogroup" aria-label="홈 보기">'
             + opt("hg", "hour", "모래시계", "빛나는 수정 모래시계 · 처음 값")
             + opt("fr", "book", "현상 액자", "표지 그림을 맑은 아크릴 두 장 사이에")
-            + '</div><p class="foot6">바꾸면 홈의 모래시계가 녹았다가 고른 모양으로 다시 굳어요. 넘기기 · 새 프로젝트 칸 · 색은 둘 다 같아요.</p></div>')
+            + '</div><p class="foot6">고르면 미리보기가 녹았다가 고른 모양으로 다시 굳어요. 넘기기 · 새 프로젝트 칸 · 색은 둘 다 같아요.</p></div>')
     return phone(body, th).replace('<div class="ph ', '<div class="ph lcs ', 1)
 
 
@@ -347,22 +351,65 @@ def new_proj_note(th):
     return phone(ov + snack, th).replace('<div class="ph ', '<div class="ph npn ', 1)
 
 
+GRIP = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.3"/><circle cx="10.5" cy="3.5" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="12.5" r="1.3"/><circle cx="10.5" cy="12.5" r="1.3"/></svg>'
+
+
+def arrange(th, mode="drag"):
+    """홈 정리 모드(9판 보충, 제안) — 홈 무대를 길게 누르면 넘기기 화면이 줄 목록으로 내려앉음. 끌어서 순서 · ⋮ 메뉴(앞으로 · 뒤로 옮기기 · 서재에서 보기 · 즐겨찾기에서 빼기)."""
+    def row(k, cls=""):
+        n, _i, meta, *_ = HP[k]
+        acts = "앞으로 옮기기, 뒤로 옮기기, 서재에서 보기, 즐겨찾기에서 빼기"
+        return (f'<div class="arr{cls}" role="listitem" aria-label="{_e(n)}, {len(HP)}개 가운데 {k + 1}번째. 동작: {acts}">'
+                f'<span class="arg" aria-hidden="true">{GRIP}</span><canvas class="cvthumb" data-tex="p{k}" width="60" height="90" aria-hidden="true"></canvas>'
+                f'<span class="art"><b class="serif">{_e(n)}</b><small>{_e(meta)}</small></span>'
+                f'<span class="arm" role="button" tabindex="0" aria-label="{_e(n)} 메뉴">{ic("more", 18)}</span></div>')
+    if mode == "drag":
+        rows = row(0) + '<div class="arslot" aria-hidden="true"></div>' + row(1) + row(3) + row(2, " lift")
+        live = '<p class="arlive" role="status">「잿빛 정원의 아이들」 — 2번째 자리로</p>'
+        menu = ""
+    else:
+        rows = row(0) + row(1, " sel") + row(2) + row(3)
+        live = ""
+        menu = (f'<div class="armenu" role="menu" aria-label="소금 공국 연대기 메뉴">'
+                f'<span role="menuitem" tabindex="0">{ic("chev", 16, 1.7, "transform:rotate(180deg)")}앞으로 옮기기</span>'
+                f'<span role="menuitem" tabindex="0">{ic("chev", 16)}뒤로 옮기기</span>'
+                f'<span role="menuitem" tabindex="0">{ic("book", 16)}서재에서 보기</span><i></i>'
+                f'<span role="menuitem" tabindex="0">{ic("star", 16)}즐겨찾기에서 빼기</span></div>')
+    end = f'<div class="arend" aria-label="새 프로젝트 칸 — 늘 맨 끝">{ic("plus", 16)}<span>새 프로젝트 칸 · 늘 맨 끝</span></div>'
+    body = (top("홈 정리", left="x", right=('<span class="ardone">완료</span>',), sub=f"즐겨찾기 {len(HP)}개")
+            + '<p class="arh">끌어서 순서를 바꿔요. 홈에서 이 순서대로 넘겨요.</p>'
+            + f'<div class="arl" role="list" aria-label="홈 순서">{rows}</div>{end}{live}{menu}')
+    return phone(body, th).replace('<div class="ph ', '<div class="ph arm6 ', 1)
+
+
+OPEN_STILLS = [(.12, "무르기 시작 — 위가 처짐"), (.24, "처진 덩이가 겉을 타고 흘러내림"), (.34, "흘러내려 바닥에 고이기 시작"), (.44, "한 웅덩이로 모임"), (.58, "웅덩이가 퍼짐"), (.72, "화면을 덮음"), (.9, "밀려 올라가며 열림")]
+
+
+def _open_phone(th, tid="hmopen", fix=None):
+    body = lay_fb(th, start=0)
+    i, j = body.index('<div class="pin">') + len('<div class="pin">'), body.rindex('</div><div class="gbar">')
+    inner = f'<div class="trL trA">{body[i:j]}</div><div class="trL trB">{screens.ov_ga()}</div><canvas class="lqo" aria-hidden="true"></canvas>'
+    ph = body[:i] + inner + body[j:]
+    ph = ph.replace('data-hue="1,1,1,0"', f'data-hue="{_hue_of("#8FB2F2")}"', 1).replace('<div class="hmt', '<div style="opacity:1" class="hmt', 1)
+    if fix is not None:
+        ph = ph.replace('data-bud="160000"', 'data-bud="60000"', 1)
+    fx = f' data-trfix="{fix}"' if fix is not None else ""
+    ph = ph.replace('<div data-hmp="fb" ', f'<div data-tr="{tid}"{fx} ', 1).replace('class="ph hm ', f'class="ph lqt tr-hmopen hm{" trstill" if fix is not None else ""} ', 1)
+    return ph
+
+
 def open_block():
-    """홈에서 「열기」 — 녹아서 화면 가득 → 밀려 올라가며 프로젝트(개요). 전환 모듈(liquid.js TR.hmopen)."""
-    out = ""
-    for th in ("dk", "lt"):
-        body = lay_fb(th, start=0)
-        i, j = body.index('<div class="pin">') + len('<div class="pin">'), body.rindex('</div><div class="gbar">')
-        inner = f'<div class="trL trA">{body[i:j]}</div><div class="trL trB">{screens.ov_ga()}</div><canvas class="lqo" aria-hidden="true"></canvas>'
-        ph = body[:i] + inner + body[j:]
-        ph = ph.replace('data-hue="1,1,1,0"', f'data-hue="{_hue_of("#8FB2F2")}"', 1).replace('<div class="hmt', '<div style="opacity:1" class="hmt', 1)
-        ph = ph.replace('<div data-hmp="fb" ', '<div data-tr="hmopen" ', 1).replace('class="ph hm ', 'class="ph lqt tr-hmopen hm ', 1)
-        out += f'<figure style="margin:0">{ph}<figcaption class="note" style="margin:6px 0 0">{"다크" if th == "dk" else "라이트 · 무대는 먹"}</figcaption></figure>'
-    btn = (f'<div class="btns" style="margin:0 0 6px"><button type="button" class="play main" data-lq2="tr:hmopen">{ic("motion", 14)}앞으로(홈 → 프로젝트)</button>'
-           f'<button type="button" class="play" data-lq2="trb:hmopen">{ic("back", 14)}거꾸로(프로젝트 → 홈)</button>'
+    """홈에서 「열기」(9판 보충) — 한 덩이 액체로 녹아 처지고 · 흘러내려 고이고 · 퍼져 덮고 → 밀려 올라가며 개요. 전환 모듈(liquid.js TR.hmopen)."""
+    out = "".join(f'<figure style="margin:0">{_open_phone(th)}<figcaption class="note" style="margin:6px 0 0">{"다크" if th == "dk" else "라이트 · 무대는 먹"}</figcaption></figure>' for th in ("dk", "lt"))
+    btn = (f'<div class="btns" style="margin:0 0 6px"><button type="button" class="play main" data-lq2="tr:hmopen">{ic("motion", 14)}앞으로(홈 → 개요)</button>'
+           f'<button type="button" class="play" data-lq2="trb:hmopen">{ic("back", 14)}거꾸로(개요 → 홈)</button>'
            '<button type="button" class="play" data-lq2="step:hmopen">한 단계씩</button><button type="button" class="play" data-lq2="slow:1" aria-pressed="false">3배 천천히</button></div>'
            '<p class="trlab6" data-trlab="hmopen" aria-live="polite"></p>')
-    return btn + f'<div class="lqphr hmrow">{out}</div>'
+    stills = "".join(f'<figure class="trsf">{_open_phone("dk", "hmopenS", t)}<figcaption class="note"><b>{k + 1}</b> · {round(t * 1800)}ms<br>{c}</figcaption></figure>'
+                     for k, (t, c) in enumerate(OPEN_STILLS))
+    return (btn + f'<div class="lqphr hmrow">{out}</div>'
+            '<p class="note" style="margin:14px 0 4px"><b>단계별 정지 그림</b> — 모두 같은 한 덩이(같은 거리장)를 시간만 멈춘 것. 새 물체가 생기거나 바뀌어 끼는 자리가 없음.</p>'
+            f'<div class="trsrow">{stills}</div>')
 
 
 def photo_ask(th, edited=False):
@@ -437,9 +484,10 @@ DECIDED_H = [
     ("홈 이름", "「사무소로 하자.」", "표준 = 홈, <b>탐정 = 사무소</b>(확정), 탐정 몰입 = 수사 본부(제안 — 답 없음)"),
     ("모래시계 색", "「아니 모래 시계의 금속 색상 말이야. 그게 계속 하늘색? 금속으로 유지되고 있잖아」 · 「…시계 색상 / 유리 색상 / 액체 색상 / 광원 색상 이런 식으로 나눠서」", "<b>네 칸 — 시계(금속) · 유리 · 액체 · 광원</b>. 하늘색 고정이던 금속은 <b>중립 은</b>으로(끝 칸도 중립 은). <b>프리셋 넷</b>(「갤럭시의 컬러팔레트처럼」) — ① 한 빛(처음 값) · ② 여러 빛 · ③ 짙은 유리 · ④ 짙은 시계, 모두 표지 사진에서 만듦. 견본(원 4분할)을 고른 뒤 칸마다 직접 조정(「직접」 · 「바뀜」 점 · 「프리셋으로 되돌리기」). 금속 물들임 약 50%(「더 약하게」). 고치는 칸 숨 쉬는 강조는 둠. 색 고르기는 막대 셋 ↔ 네모 판 전환(처음 값 막대 셋). 자리: 프로젝트 설정 › 표지 › 「모래시계 색」"),
     ("누르면", "「…시계를 누르면, 시계가 뒤집어지고 …」 → 9판 「누르면 그냥 살짝 인터렉션이 발생하고」", "<b>살짝 반응만</b> — 모래시계 340ms 기울며 출렁 · 현상 액자 320ms 눌림 + 무지개 한 번. <span class=\"off6\">누르면 뒤집기 — 쓰지 않음(사용자, 2026-12-09 — 보기 옵션으로)</span>"),
-    ("홈 보기", "「이 광추 같은 경우에도 그냥 홈 보기 옵션(모래 시계 / 현상 액자(광추))로 나누어서 해두는 편이 더 편할 것 같아」", "<b>설정 › 화면 효과 › 홈 보기: 모래시계(처음 값) / 현상 액자</b>. 현상 액자 = 맑은 아크릴 두 장 · 판 · 그림 모두 <b>네 꼭지점 45°</b>(판 짧은 변의 8%, 그림은 여백과 평행) · 약한 무지개 + 광원 25% · 빛 고리 · 빛줄기 없음(「둘다 빼기」) · 실은 카드 뒤로 · 카드 뒤 넓고 옅은 번짐. 넘기기 · 끝 칸(빈 아크릴 + 「+」) · 색 규칙은 두 보기 같음. 보기를 바꿀 때 「녹아 다시 굳음」(앞 1000 · 뒤 800ms) — 제안. 시계 색은 녹는 동안만 카드 쪽에. 바뀌는 연출 1 · 2 · 4안은 쓰지 않음(사용자, 2026-12-09 — 3안 고름)"),
-    ("열기", "「'이어쓰기' 대신에 '열기'로 해서 프로젝트를 바로 진행할 수 있도록」 · 「홈화면에서 프로젝트를 열때도, 시계/광추가 녹으면서 화면 전체로 확장되고, 그 다음에 전환되는거야」", "단추 <b>「열기」</b>. 녹기 → 녹은 은이 화면 가득 → 너울 → 밀려 올라가며 프로젝트(1150ms), 돌아오기 900ms 거꾸로. 서재 목록에서 열 때는 기본 전환 그대로. 열리는 곳 = 마지막으로 있던 곳(처음엔 개요) — 제안"),
-    ("홈에 뜨는 것", "「서재에 있는 프로젝트들 중에서, 즐겨찾기에 등록된 작품들을 기준으로 하는거야. 홈에서 새프로젝트를 추가한건 바로 서재에만 들어가고…」", "<b>즐겨찾기만</b> · 최근 수정순(제안) · 보관 · 기밀 서고는 빠짐. 끝 칸에서 만든 새 프로젝트는 서재에만 + 알림 「서재에 넣었어요 · 즐겨찾기하면 홈에 떠요」(제안). 즐겨찾기 없음 = 끝 칸 + 「홈이 비어 있어요 · 서재에서 별을 누르시면 여기에 띄워 둘게요.」"),
+    ("홈 보기", "「이 광추 같은 경우에도 그냥 홈 보기 옵션(모래 시계 / 현상 액자(광추))로 나누어서 해두는 편이 더 편할 것 같아」", "<b>설정 › 화면 효과 › 홈 보기: 모래시계(처음 값) / 현상 액자</b>. 현상 액자 = 맑은 아크릴 두 장 · 판 · 그림 모두 <b>네 꼭지점 45°</b>(판 짧은 변의 8%, 그림은 여백과 평행) · 약한 무지개 + 광원 25% · 빛 고리 · 빛줄기 없음(「둘다 빼기」) · 실은 카드 뒤로 · 카드 뒤 넓고 옅은 번짐. 넘기기 · 끝 칸(빈 아크릴 + 「+」) · 색 규칙은 두 보기 같음. 보기를 바꿀 때 「녹아 다시 굳음」(앞 1000 · 뒤 800ms) — <b>확정</b>(설정 미리보기에서, 홈에 돌아와 다시 보여 주지는 않음). 시계 색은 녹는 동안만 카드 쪽에. 바뀌는 연출 1 · 2 · 4안은 쓰지 않음(사용자, 2026-12-09 — 3안 고름)"),
+    ("열기", "「'이어쓰기' 대신에 '열기'로 …」 · 「…녹아서 뭉쳐지는 오브젝트 -> 별도의 오브젝트 생성 후 확장으로 구성되어 있어서 전혀 매끄럽지도 않잖아 지금. 너무 빨리 녹아버려서 …」", "단추 <b>「열기」</b> · 열리는 곳 <b>늘 개요</b>(설문). 연출 = <b>처음부터 끝까지 한 덩이 액체</b>(거리장 하나): 위에서부터 무르게 처지고 줄기가 흘러내려 고이고(녹기 850ms) → 웅덩이가 퍼지며 화면을 덮고 → 너울 → 끝이 말리며 밀려 올라가 개요. 1800ms · 돌아오기 1500ms · 녹는 동안 누르면 빨리 감기 · 품질 낮음 = 물결 세 박자. 서재 목록에서 열 때는 기본 전환 그대로. <span class=\"off6\">9판 덩이 → 2D 원 확장(1150ms) — 쓰지 않음(사용자, 2026-12-09)</span>"),
+    ("홈에 뜨는 것", "「서재에 있는 프로젝트들 중에서, 즐겨찾기에 등록된 작품들을 기준으로 하는거야…」 · 설문", "<b>즐겨찾기만</b> · <b>순서는 직접</b>(홈 무대를 길게 눌러 「홈 정리」 — 끌기 + ⋮ 「앞으로 · 뒤로 옮기기 · 서재에서 보기 · 즐겨찾기에서 빼기」, 제안) · 새 즐겨찾기는 맨 뒤(끝 칸 앞, 제안) · 순서는 하나(서재 맨 앞 즐겨찾기도 이 순서, 제안) · 보관 · 기밀 서고는 빠짐. 새 프로젝트 = 서재에만 + 바로 들어감 + 알림 「서재에 넣었어요 · 즐겨찾기하면 홈에 떠요」 「즐겨찾기」(<b>확정</b>). 즐겨찾기 없음 = 끝 칸 + 안내"),
+    ("가득 덮음 · 장식", "설문 — 「가득 덮음」은 물결에만 · 상의 없던 장식은 모두 남기기", "<b>가득 덮음 = 물결 전환에만</b>(검은 태양 · 수은 막은 그대로). <b>사용자 확인(2026-12-09) — 남김</b>: 모래시계의 단서 조각 · 바닥 되비침 · 무지개 물결무늬(홈 무대에는 바닥이 없어 지금 그려지지 않음) · 푸른 번짐 · 비네트 · 빛 고리 위 밝은 점 둘 / 현상 액자의 서리 반사 · 분산 한 점 · 가장자리를 흐르는 빛 · 카드 뒤 번짐 / 물결 방울"),
     ("금 먼지 · 반짝임", "「그 반짝이는 파티클은 뭐야? 이건 상의한적 없는 것 같은데?」 · 「시계에서는 없애야지. 광추에선 보이더라도」", "<b>모래시계 보기 = 금 먼지 · 깜빡이는 반짝임 없음</b>(커버 · 펼친 화면 · 작은 칸 · 끝 칸 모두, 빛줄기 안에서 밝아지는 먼지도 없음). 실 · 고리 · 빛줄기 · 번짐은 그대로. <b>현상 액자 = 먼지 일곱 점만 천천히</b>, 깜빡임 약하게(굳는 구간에서 나타남). 품질 표의 모래시계 값 0 · 0"),
     ("꼭짓점 별 글린트", "(조정 — 네 갈래 별은 카메라 조리개 회절 모양)", "<b>판 꼭짓점 네 갈래 별 글린트 · 번갈아 반짝임 뺌</b>, 광원 한가운데 네 갈래 별 · 가로 렌즈 줄기도 같은 이유로 뺌 — 꼭짓점의 밝은 점은 금속 반사 셰이딩 그대로, 광원 가운데는 작고 둥근 밝은 점만"),
     ("카드 모양 · 무지개 · 길이", "「…네 꼭지점이 직각이등변삼각형 형태로 잘려있는 직사각형의 형태로.」 · 설문", "네 꼭지점 45°(가 · 나 · 다 비교는 쓰지 않음 — 사용자, 2026-12-09) · 무지개 약하게 + 광원 25% · 녹아 다시 굳음 1000 / 800ms · ④ 금속 73% — 모두 확정"),
@@ -462,6 +510,7 @@ def section(medal):
     vs1, vs2 = view_settings("lt"), view_settings("dk", sel="fr")
     ob = open_block()
     em1, em2, npn = lay_empty("lt"), lay_empty("dk"), new_proj_note("lt")
+    ar1, ar2 = arrange("dk", "drag"), arrange("lt", "menu")
     fboff = fig(lay_fb("lt", bright=True), "라이트 · 밝은 무대 ② — 쓰지 않음") + fig(wide_fb("lt", bright=True), "펼친 화면 · 밝은 무대 ② — 쓰지 않음")
     fbn = fig(lay_fb("lt", immersive=True), "라이트 · 몰입 — 쓰지 않음") + fig(lay_fb("dk", immersive=True), "다크 · 몰입 — 쓰지 않음")
     fwold = fig(wide_fb("dk"), "펼친 화면 전체 화면(패널 접음) — 쓰지 않음") + fig(wide_home("lt"), "옆 요약 처음 모양(무대 틀 안) — 쓰지 않음")
@@ -510,9 +559,9 @@ def section(medal):
 <div class="lqphr hmrow">{fig(vs1, "설정 › 화면 효과 — 모래시계(처음 값)")}{fig(vs2, "현상 액자를 고른 모습(다크)")}</div>
 <p class="note"><b>누르면 살짝 반응만</b>(200–400ms 안): <b>모래시계</b> = 340ms 동안 살짝 기울었다 돌아오며 속 모래가 출렁임(감쇠 진동 1.5번 · 최대 약 11°, 유리는 그 반만 기욺 — 기울기 입력과 같은 길). <b>현상 액자</b> = 320ms 동안 판이 3.5% 눌렸다 돌아오며 무지개 띠가 한 번 지나감. 길이 까닭: 누른 것이 확실히 보이되 넘기기 · 열기를 막지 않는 짧은 피드백(Material 누름 반응 · iOS 탭 피드백이 모두 이 범위). 동작 줄이기 = 기울기 · 눌림 없음, 무지개 띠는 멈춘 자리. 아래 폰들을 직접 눌러 보거나 단추로.</p>
 <div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmnudge="1">모두 눌러 보기</button></div>
-<p class="note" style="margin:16px 0 4px"><b>현상 액자 보기</b> — 그림 · 아이콘 각인 · 끝 칸(빈 아크릴 + 「+」). 좌우로 넘겨 보세요. 아래 「앞으로 · 거꾸로」는 <b>보기를 바꿀 때의 연출(제안)</b>: 설정에서 보기를 바꾸면(설정 미리보기 · 홈으로 돌아왔을 때 한 번) 「녹아 다시 굳음」으로 모양이 바뀜. 쓰지 않기로 하면 이 연출은 5-2 「열기」의 녹기 부분으로만 씀.</p>
+<p class="note" style="margin:16px 0 4px"><b>현상 액자 보기</b> — 그림 · 아이콘 각인 · 끝 칸(빈 아크릴 + 「+」). 좌우로 넘겨 보세요. 아래 「앞으로 · 거꾸로」는 <b>보기를 바꿀 때의 연출(확정 — 사용자, 2026-12-09)</b>: 설정 › 화면 효과의 미리보기에서 보기를 고르면 「녹아 다시 굳음」으로 모양이 바뀜(위 설정 폰의 두 줄을 눌러 보세요). <b>홈으로 돌아왔을 때 한 번 더 보여 주지는 않음</b> — 방금 미리보기에서 본 연출을 다시 기다리게 되어서, 홈은 바로 고른 보기로 열림.</p>
 <p class="note"><b>현상 액자의 출발(8판)</b> — 사용자: 「…어차피 우리 프로젝트에 이미지 넣을거잖아? 그걸 마치 '붕괴 스타레일'에 나오는 '광추'처럼 연출해보는건 어떨까? 저 시계를 누르면, 시계가 뒤집어지고 자연스럽게 홀로그램 유리패널 2장 사이에 나타나는 그림(사용자 지정)이 나타나는거야. 이것도 자이로 효과를 받고.」 — <b>기법만</b> 가져왔습니다. <b>8판(2026-12-09)</b>: 사용자 제공 스크린숏 3장을 직접 보고 다시 그림 — 지난 판은 원본을 못 보고 짐작한 「어두운 판 + 홀로그램 줄무늬」였고, 실제는 <b>거의 투명한 맑은 아크릴 판 두 장</b>(그림을 품은 앞판 + 아래 · 오른쪽으로 어긋나 조금 돈 빈 뒤판)이었습니다. 카드 틀 모서리 모양 · 이름판 · 로고 · 별 등급 · 화면 구성은 쓰지 않습니다.</p>
-<p class="note"><b>보기를 바꿀 때 — 「녹아 다시 굳음」(사용자 고름, 「3번」 · 9판부터 보기 전환 · 열기의 녹기로 씀)</b>: <b>모래시계라는 물건 하나만</b> 카드로 바뀌고 주변 장식(매달린 실 · 빛 번짐 · 무대)은 끊기지 않고 그대로 움직입니다. 금 먼지는 <b>현상 액자에서만</b> 일곱 점이 천천히(굳는 구간에서 나타남 — 9판). <b>빛 고리 · 빛줄기는 카드 면에서 뺌</b>(사용자 「그 광추형태로 보기에서 굳이 빛 고리가 필요할까 싶은데, 어차피 그림 뒤로 렌더링 되는것 같기도 하고」 → 빛줄기도 「둘다 빼기」, 2026-12-09 — 커버 · 펼친 화면 모두. 렌즈 줄기 · 별 글린트도 빛줄기와 함께). ① <b>녹기 0–300ms</b>: 유리 몸 · 판 · 속 액체가 액체 은(시계 색으로 물듦)으로 녹아 아래로 처지며 한 덩이로 모임 — 빛 고리 · 빛줄기도 함께 옅어져 사라짐(돌아갈 때는 마지막 구간, 다시 굳어 모래시계가 되며 나타남). ② <b>퍼짐 300–620ms</b>: 덩이가 카드 크기의 평평한 판으로 퍼지고 가장자리가 출렁임. ③ <b>굳음 620–1000ms</b>: 출렁임이 잦아들며 판이 다시 맑아지고 아크릴 두 장으로 나뉨(뒤판이 아래 · 오른쪽으로 비켜 섬) · 모서리 빛이 켜지고 깎인 모서리가 섬 · 굳는 면 아래로 그림이 비쳐 올라옴 · 마지막에 무지개 띠가 한 번 지나감 · 정면에서 쉬는 자세(약 15°)로 자리 잡음. 길이 까닭: 녹기는 「물러진다」만 읽히면 되어 짧게, 퍼짐은 출렁임이 한 번 보일 만큼, 굳음은 그림이 떠오르는 것이 주인공이라 가장 길게 — 합 1000ms(지난 회전 안과 같은 길이) — <b>확정</b>(사용자, 2026-12-09). <b>돌아가기</b>(다시 누르기 · 뒤로 가기) = 같은 길을 거꾸로 800ms(확정) — 판이 다시 녹아 모여 위로 솟으며 모래시계 모양으로 굳음. 번짐은 카드 <b>뒤</b>(카드 바로 뒤 가운데 번짐 — 빛줄기가 빠진 만큼 낮추는 양을 40% → 20%로 줄여 카드가 허공에 뜨지 않게, 그림은 그대로 읽힘), 매달린 실은 카드 <b>뒤로 지나감</b>(확정 — 판이 맑아 실이 비쳐 보임). 아래 단추로 앞으로 · 거꾸로 · 한 단계씩 · 3배 천천히. <b>재질</b>: 판은 거의 투명(뒤 무대가 그대로 비침) · 두께가 있어 <b>가장자리만 1–2px 빛 선</b>(빛 받는 변은 밝고 반대 변은 어둡게, 기울이면 빛 한 점이 변을 따라 흐름) · 한쪽 위 모서리에서 번지는 <b>옅은 서리 반사</b>(기울이면 미끄러짐) · 모서리 한 점에만 아주 작은 분산 · 앞판에 은은한 무지개 띠 하나(아래 세기 셋). 판 전체를 덮는 홀로그램 줄무늬 · 무지개 면은 없음. <b>층</b>: 뒤판(빈 판, 윤곽선만 보임 · 아래 오른쪽으로 밀리고 약 3° 돎) → 앞판(그림이 폭의 약 6% 맑은 여백 안에 꽉 참, 2:3). 두 판 사이가 실제 깊이라 기울이면 어긋남이 바뀝니다. <b>쉬는 자세</b>: 세로축 약 15° · 평면 안 약 2.5° 기울어 떠 있음. <b>무대</b>: 모래시계 무대 그대로(카드 캔버스는 바탕이 투명 — 뒤 무대가 판을 통해 비침). 빛기둥 · 파편은 없음, 그림자 거의 없음. <b>색</b>: 판은 무색에 가깝게, 모서리 빛만 광원 색(14%) · 유리 색(22%)을 옅게— <b>시계 색상은 카드에 영향 없음</b>(지난 판의 「판 테 = 시계 색」은 바꿈). <b>자이로</b>: 모래시계와 같은 기울기 입력, 「기울이면 따라 움직임」을 끄면 멈춤. 사진이 없는 프로젝트는 <b>표지 아이콘을 맑은 판에 새긴 서리 선</b>으로(아이콘 밝기를 새김 깊이로 써서 빛을 받음 — 칠한 바탕 없이 판이 그대로 비침, 기울이면 새긴 면의 빛이 움직임). <b>동작 줄이기</b>: 녹지 않고 모래시계 몸 ↔ 카드 150ms 교차 페이드(주변 장식은 그대로), 기울기 시차 없음, 무지개 띠는 멈춘 한 자리에 옅게(페이지 위 「동작 줄이기」 단추로 확인).</p>
+<p class="note"><b>보기를 바꿀 때 — 「녹아 다시 굳음」(사용자 고름, 「3번」 · 9판부터 보기 전환 · 열기의 녹기로 씀)</b>: <b>모래시계라는 물건 하나만</b> 카드로 바뀌고 주변 장식(매달린 실 · 빛 번짐 · 무대)은 끊기지 않고 그대로 움직입니다. 금 먼지는 <b>현상 액자에서만</b> 일곱 점이 천천히(굳는 구간에서 나타남 — 9판). <b>빛 고리 · 빛줄기는 카드 면에서 뺌</b>(사용자 「그 광추형태로 보기에서 굳이 빛 고리가 필요할까 싶은데, 어차피 그림 뒤로 렌더링 되는것 같기도 하고」 → 빛줄기도 「둘다 빼기」, 2026-12-09 — 커버 · 펼친 화면 모두. 렌즈 줄기 · 별 글린트도 빛줄기와 함께). ① <b>녹기 0–420ms</b>(9판 보충 — 300ms에서 늘림: 「너무 빨리 녹아」 지적을 같은 원칙으로 반영, 합 1000ms는 그대로): 유리 몸 · 판 · 속 액체가 액체 은(시계 색으로 물듦)으로 녹으며 위에서부터 처져 아래에서 자라는 덩이로 흘러듦(거리장 하나 — 9판까지의 「두 모양 거리장을 그냥 섞기」 대신) — 빛 고리 · 빛줄기도 함께 옅어져 사라짐(돌아갈 때는 마지막 구간, 다시 굳어 모래시계가 되며 나타남). ② <b>퍼짐 420–680ms</b>: 덩이가 카드 크기의 평평한 판으로 퍼지고 가장자리가 출렁임. ③ <b>굳음 680–1000ms</b>: 출렁임이 잦아들며 판이 다시 맑아지고 아크릴 두 장으로 나뉨(뒤판이 아래 · 오른쪽으로 비켜 섬) · 모서리 빛이 켜지고 깎인 모서리가 섬 · 굳는 면 아래로 그림이 비쳐 올라옴 · 마지막에 무지개 띠가 한 번 지나감 · 정면에서 쉬는 자세(약 15°)로 자리 잡음. 길이 까닭: 녹기는 무르게 시작하는 맛이 보이게(420), 퍼짐은 출렁임이 한 번 보일 만큼(260), 굳음은 그림이 떠오르는 것이 주인공(320) — 합 1000ms <b>확정</b>(사용자, 2026-12-09) 안에서 나눔만 바꿈(질문). <b>남은 이음매</b>: 다 굳을 무렵 3D 판 → 카드 그림판으로 넘어가는 320ms는 같은 크기 · 같은 자리에서 겹쳐 바뀌는 교차(카드는 다른 셰이더) — 한 셰이더로 합치는 일은 다음 판. <b>돌아가기</b>(다시 누르기 · 뒤로 가기) = 같은 길을 거꾸로 800ms(확정) — 판이 다시 녹아 모여 위로 솟으며 모래시계 모양으로 굳음. 번짐은 카드 <b>뒤</b>(카드 바로 뒤 가운데 번짐 — 빛줄기가 빠진 만큼 낮추는 양을 40% → 20%로 줄여 카드가 허공에 뜨지 않게, 그림은 그대로 읽힘), 매달린 실은 카드 <b>뒤로 지나감</b>(확정 — 판이 맑아 실이 비쳐 보임). 아래 단추로 앞으로 · 거꾸로 · 한 단계씩 · 3배 천천히. <b>재질</b>: 판은 거의 투명(뒤 무대가 그대로 비침) · 두께가 있어 <b>가장자리만 1–2px 빛 선</b>(빛 받는 변은 밝고 반대 변은 어둡게, 기울이면 빛 한 점이 변을 따라 흐름) · 한쪽 위 모서리에서 번지는 <b>옅은 서리 반사</b>(기울이면 미끄러짐) · 모서리 한 점에만 아주 작은 분산 · 앞판에 은은한 무지개 띠 하나(아래 세기 셋). 판 전체를 덮는 홀로그램 줄무늬 · 무지개 면은 없음. <b>층</b>: 뒤판(빈 판, 윤곽선만 보임 · 아래 오른쪽으로 밀리고 약 3° 돎) → 앞판(그림이 폭의 약 6% 맑은 여백 안에 꽉 참, 2:3). 두 판 사이가 실제 깊이라 기울이면 어긋남이 바뀝니다. <b>쉬는 자세</b>: 세로축 약 15° · 평면 안 약 2.5° 기울어 떠 있음. <b>무대</b>: 모래시계 무대 그대로(카드 캔버스는 바탕이 투명 — 뒤 무대가 판을 통해 비침). 빛기둥 · 파편은 없음, 그림자 거의 없음. <b>색</b>: 판은 무색에 가깝게, 모서리 빛만 광원 색(14%) · 유리 색(22%)을 옅게— <b>시계 색상은 카드에 영향 없음</b>(지난 판의 「판 테 = 시계 색」은 바꿈). <b>자이로</b>: 모래시계와 같은 기울기 입력, 「기울이면 따라 움직임」을 끄면 멈춤. 사진이 없는 프로젝트는 <b>표지 아이콘을 맑은 판에 새긴 서리 선</b>으로(아이콘 밝기를 새김 깊이로 써서 빛을 받음 — 칠한 바탕 없이 판이 그대로 비침, 기울이면 새긴 면의 빛이 움직임). <b>동작 줄이기</b>: 녹지 않고 모래시계 몸 ↔ 카드 150ms 교차 페이드(주변 장식은 그대로), 기울기 시차 없음, 무지개 띠는 멈춘 한 자리에 옅게(페이지 위 「동작 줄이기」 단추로 확인).</p>
 <div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-hmtilt="-1">기울기 왼쪽</button><button type="button" class="play" data-hmtilt="0">가운데</button><button type="button" class="play" data-hmtilt="1">기울기 오른쪽</button></div>
 <div class="btns" style="margin:6px 0 0"><button type="button" class="play" data-mlt="fwd">앞으로(모래시계 → 카드)</button><button type="button" class="play" data-mlt="rev">거꾸로(카드 → 모래시계)</button><button type="button" class="play" data-mlt="-" aria-label="한 단계 뒤로">◀ 한 단계</button><button type="button" class="play" data-mlt="+" aria-label="한 단계 앞으로">한 단계 ▶</button><button type="button" class="play" data-lq2="slow:1" aria-pressed="false">3배 천천히</button> <span class="note" data-mltr aria-live="polite" style="margin-left:6px">진행 1.00 · 카드</span></div>
 <div class="lqphr hmrow" id="hmcardrow">{fcard}</div>
@@ -524,13 +573,19 @@ def section(medal):
 <div class="lqphr hmrow cmpr">{fframe}</div>
 <p class="note"><b>조작 정리(9판)</b>: 누르기 = 살짝 반응만. 열기 = 「열기」 단추(이름 아래 · 펼친 화면은 요약 판 안) — 5-2 연출. 좌우 쓸기 = 다음 · 이전 프로젝트(현상 액자면 그림만 교차 페이드), 끝 칸 = 새 프로젝트. 키보드: 좌우 화살표 = 넘기기, Enter = 열기, Space = 누름 반응. TalkBack: 무대에 동작 「열기」 · 「다음 · 이전 프로젝트」. <span class="off6">누르면 뒤집기 · Space 뒤집기 · Esc 모래시계로 — 쓰지 않음(사용자, 2026-12-09 — 보기 옵션으로)</span></p>
 {credits.line("홈 카드")}
-<h3 class="serif" style="font-size:20px;margin:22px 0 6px">5-2. 「열기」 — 녹아서 화면 가득 → 프로젝트 <span class="rec">9판</span> <span class="rx">(규칙 예외)</span></h3>
-<p class="note">「이어 쓰기」 단추는 <b>「열기」</b>로(사용자). 누르면 ① <b>녹기 0–345ms</b>: 모래시계가 「녹아 다시 굳음」의 녹기 그대로 녹아 모래시계 색(시계 색)의 덩이가 됨 · ② <b>퍼짐 300–645ms</b>: 덩이가 은으로 모이며 화면 전체로 퍼져 가득 덮음(가장자리가 물결, 처음 닿는 자리에서 잔물결) · <b>가득 645–780ms</b>: 덮인 채 너울(반사가 흐름) · ③ <b>밀려 올라감 760–1150ms</b>: 액체가 위로 밀려 올라가며 아래에서 프로젝트가 드러남(물결 전환과 같은 마무리). 합 <b>1150ms</b>. 까닭: 녹기는 「물건이 액체가 된다」만 읽히면 되고(장식 연출의 녹기와 같은 속도), 가득 덮인 시간은 반사가 한 번 흐를 만큼만(135ms — 기다림으로 느껴지기 전), 마지막은 다음 화면이 주인공이라 가장 김. <b>거꾸로(프로젝트 → 홈, 900ms)</b> = 같은 길을 되감음: 위에서 액체가 내려와 덮고 → 가운데로 모여 → 모래시계로 굳음. 현상 액자 보기에서는 카드가 「녹아 다시 굳음」을 거꾸로(굳음 → 퍼짐 → 녹기) 녹아 덩이가 된 뒤 같은 길(보기 옵션과 같은 시간표). <b>동작 줄이기</b> = 150ms 교차 페이드. <b>서재 목록에서 열 때는 그대로 기본 전환</b>(컨테이너 변환) — 이 연출은 홈에서만.</p>
-<p class="note"><b>어디가 열리나(제안 · 질문)</b>: 사용자 「프로젝트를 바로 진행」 — <b>마지막으로 있던 곳</b>(앱이 기억, 처음 여는 프로젝트는 개요). 원고에서 나갔으면 그 장, 추리 보드에서 나갔으면 보드. 아래 시안의 다음 화면은 개요.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 6px">5-2. 「열기」 — 한 덩이로 녹아 고이고, 퍼져 덮고, 밀려 올라가며 개요 <span class="rec">9판 보충</span> <span class="rx">(규칙 예외)</span></h3>
+<p class="note">사용자(2026-12-09): 「그, 모래시계가 녹아서 프로젝트 화면이 열리는 과정까지 이어지는거 있잖아? 그거, 뭔가 좀 이상하지 않아? 녹아서 뭉쳐지는 오브젝트 -> 별도의 오브젝트 생성 후 확장으로 구성되어 있어서 전혀 매끄럽지도 않잖아 지금. 너무 빨리 녹아버려서 녹아버린다는 그 부드러운 느낌도 전혀 없고 말이야」 — 9판은 3D 무대의 녹은 덩이 위에 2D 원을 새로 띄워 키웠습니다(두 물체). 다시 만든 판은 <b>처음부터 끝까지 3D 무대의 거리장 하나</b>: 모래시계 거리장의 공간을 당겨 처지게 하고(공간 변형), 흘러내리는 줄기 · 고인 웅덩이 · 덮는 막을 부드러운 합집합(smooth union)으로 같은 몸에 붙입니다. 새로 생기는 물체 · 교차 페이드 없음.</p>
+<p class="note"><b>시간표(앞 1800ms)</b> ① <b>녹기 0–850ms</b> — 천천히 시작(처음 150ms는 거의 무르기만): 녹는 앞선이 위에서부터 내려오며 그 위가 무너져 앞선 자리로 내려앉고(위가 먼저), 무너진 윗덩이는 옆으로 흘러 좁아지며 아래 몸을 반죽처럼 덮음 — 둥근 등 · 넓은 바닥의 한 덩이(지붕 · 처마 · 기둥 모양 없이), 둘레는 고르지 않게 혀처럼 처짐. 아래에는 녹은 만큼 둥근 품이 자라 고임. <b>받침 면</b>: 녹기와 함께 덩이 아래에 옅은 바닥 빛 · 맞닿은 그림자 · 되비침이 나타나 웅덩이가 바닥에 놓여 보임(9판 보충 3 — 허공에 뜬 접시처럼 보이지 않게). 유리는 천천히 액체 은으로(그동안 굴절 · 반사 살아 있음), 시계 색으로 물든 은. 200ms쯤부터 처진 혀 끝에서 줄기 다섯이 <b>제각각 늦게 · 다른 빠르기로</b> 덩이 겉을 타고 흘러내림 — 위가 굵고 아래로 가늘어지며, 옆으로 조금 휘고 끝이 흔들리고, 끝에 방울이 아래로 불룩하게 맺힘. 다 흐른 줄기는 꼬리가 끊겨 방울로 떨어짐. 녹은 양만큼 웅덩이가 자람(가장자리 = 두께만큼 둥근 표면 장력 테). 빛줄기 · 빛 고리 · 속 빛은 녹는 만큼 옅어지고, 글자 · 단추는 처음 470ms에 걸쳐 옅어짐. ② <b>퍼짐 700–1260ms</b> — 남은 몸이 웅덩이로 내려앉고 웅덩이가 그대로 바깥으로 번짐(부피를 지키며 얇아짐 — 마지막엔 2px 막), 가장자리가 출렁이며 밀려감. 막의 물결은 짧은 물결 여럿이 엇갈리게(화면 전체가 한꺼번에 밝아졌다 어두워지지 않게). 같은 동안 카메라가 웅덩이를 내려다보게 돌아 막이 화면 끝에 닿고 다 덮음(매달린 실은 화면 위로 빠져나감). 색은 은으로 모임. <b>덮인 순간의 밝기</b>: 덮는 막은 노출을 낮추고 밝은 반사를 눌러 담아 짙은 음영과 흐르는 반사가 남음 — 다크 평균 밝기(sRGB 0–1, 중간 회색 ≈ .5) 고임 .10 → 퍼짐 .15 → 덮기 시작 .23 → 다 덮음 .30–.34(6초 표본 최소 .27 · 최대 .36), .8 넘는 화소 0%. ③ <b>덮인 채 너울 1150–1510ms</b>(겹쳐 시작) · ④ <b>밀려 올라감 1400–1800ms</b> — 막의 끝이 둥글게 말린 채 위로 밀려 올라가며 아래에서 개요가 드러남(물결 전환과 같은 물결선). <b>길이 까닭</b>: 「부드럽게 녹는다」가 읽히려면 녹기만 850ms(처음 150ms는 거의 움직이지 않는 무름), 퍼짐은 덮는 동작이 한 번에 보이게 560ms, 끝은 물결 전환의 밀려 올라감과 같은 400ms. <b>기다림이 되지 않게</b>: 녹는 동안 화면을 누르면 남은 녹기가 3배로 빨라져 바로 퍼짐으로(아래 폰을 재생 중에 눌러 보세요). <b>짧은 대안</b>: 연출 품질 「낮음」 = 물결 세 박자(960ms, 3D 녹음 없음) · 동작 줄이기 = 150ms 교차 페이드.</p>
+<p class="note"><b>거꾸로(개요 → 홈, 1500ms)</b>: 같은 길을 되감음 — 위에서 막이 말린 끝으로 내려와 덮고 → 카메라가 물러나며 막이 웅덩이로 모이고 → 줄기가 거슬러 올라가며 몸이 천천히 일어나 모래시계로 굳음(굳기 약 670ms). <b>현상 액자 보기에서 열 때</b>: 카드가 「녹아 다시 굳음」을 거꾸로 밟아 판으로 물러진 뒤, 그 판이 같은 방식으로 처져 고이고 퍼짐 — <b>이번 시안에는 모래시계 쪽만 그림</b>(카드 쪽은 다음 판). <b>어디가 열리나 — 늘 개요(확정 — 사용자, 2026-12-09)</b>. <span class="off6">마지막으로 있던 곳(제안) — 쓰지 않음(사용자, 2026-12-09)</span> <span class="off6">9판 녹은 덩이 → 2D 원 확장 — 쓰지 않음(사용자, 2026-12-09 — 따로 만든 물체)</span></p>
+<p class="note"><b>참고한 공개 기법</b>: 공간 변형 · 부드러운 합집합 · 둥근 원기둥 거리 함수(Inigo Quilez 「distance functions」 · 「smooth minimum」, MIT 기법) · 점성 유체가 처지며 흐르는 모습(Carlson 외 「Melting and Flowing」, SCA 2002 — 온도에 따라 점성이 떨어지며 형태가 무너지는 시뮬레이션) · 표면 장력 웅덩이 가장자리 · 「녹는 왁스」 거리장 셰이더 사례 — 출처 · 라이선스는 research/home-glass-card.md.</p>
 {ob}
 <h3 class="serif" style="font-size:20px;margin:22px 0 6px">5-3. 홈에 뜨는 프로젝트 — 서재의 즐겨찾기만 <span class="rec">9판</span></h3>
-<p class="note">사용자: 「홈에 뜨는 것의 기준은, 서재에 있는 프로젝트들 중에서, 즐겨찾기에 등록된 작품들을 기준으로 하는거야. 홈에서 새프로젝트를 추가한건 바로 서재에만 들어가고, 즐겨찾기 표시를 하면 홈에서도 볼 수 있는거지.」 — 홈 넘기기에는 <b>즐겨찾기한 프로젝트만</b>, 순서는 <b>최근 수정순</b>(제안). <b>보관 · 기밀 서고 프로젝트는 즐겨찾기여도 빠짐</b>(기존 규칙 「보관 · 기밀 서고는 홈에서 빠짐」과 같게 — 기밀 서고는 잠금 화면 밖에 이름이 드러나면 안 되어서). 끝 칸에서 새 프로젝트를 만들면 <b>서재에만</b> 들어가고 <b>새 프로젝트로 바로 들어감</b>, 아래 알림 「서재에 넣었어요 · 즐겨찾기하면 홈에 떠요」 + 「즐겨찾기」 단추(제안 — 알림은 4초, 누르면 별이 켜지고 홈 끝 칸 앞에 들어감). <b>즐겨찾기가 하나도 없을 때</b>: 끝 칸(빛 꺼진 모래시계 + 「+」)만, 안내 「홈이 비어 있어요 · 서재에서 별을 누르시면 여기에 띄워 둘게요.」(조수체 · 해요체) + 「서재로」. <b>홈에서 즐겨찾기 빼기(제안)</b>: 무대를 길게 누르면 메뉴 「즐겨찾기에서 빼기 · 서재에서 보기」 — 빼면 그 칸이 접히며 옆 프로젝트로.</p>
-<div class="lqphr hmrow">{fig(em1, "즐겨찾기 없음(라이트 · 무대는 먹)")}{fig(em2, "즐겨찾기 없음(다크)")}{fig(npn, "끝 칸에서 새 프로젝트를 만든 직후(제안)")}</div>
+<p class="note">사용자: 「홈에 뜨는 것의 기준은, 서재에 있는 프로젝트들 중에서, 즐겨찾기에 등록된 작품들을 기준으로 하는거야. 홈에서 새프로젝트를 추가한건 바로 서재에만 들어가고, 즐겨찾기 표시를 하면 홈에서도 볼 수 있는거지.」 — 홈 넘기기에는 <b>즐겨찾기한 프로젝트만</b>, 순서는 <b>사용자가 직접 정함</b>(확정 — 아래 「홈 정리」). <span class="off6">최근 수정순 — 쓰지 않음(사용자, 2026-12-09)</span> <b>보관 · 기밀 서고 프로젝트는 즐겨찾기여도 빠짐</b>(기존 규칙 「보관 · 기밀 서고는 홈에서 빠짐」과 같게 — 기밀 서고는 잠금 화면 밖에 이름이 드러나면 안 되어서). 끝 칸에서 새 프로젝트를 만들면 <b>서재에만</b> 들어가고 <b>새 프로젝트로 바로 들어감</b>, 아래 알림 「서재에 넣었어요 · 즐겨찾기하면 홈에 떠요」 + 「즐겨찾기」 단추(<b>확정</b> — 알림은 4초, 누르면 별이 켜지고 홈 끝 칸 바로 앞에 들어감). <b>즐겨찾기가 하나도 없을 때</b>: 끝 칸(빛 꺼진 모래시계 + 「+」)만, 안내 「홈이 비어 있어요 · 서재에서 별을 누르시면 여기에 띄워 둘게요.」(조수체 · 해요체) + 「서재로」.</p>
+<div class="lqphr hmrow">{fig(em1, "즐겨찾기 없음(라이트 · 무대는 먹)")}{fig(em2, "즐겨찾기 없음(다크)")}{fig(npn, "끝 칸에서 새 프로젝트를 만든 직후(확정)")}</div>
+<h4 class="serif" style="font-size:17px;margin:18px 0 4px">홈 정리 — 길게 눌러 순서 · 빼기 <span class="rec">9판 보충 · 제안</span></h4>
+<p class="note">사용자: 홈 순서는 <b>직접 정함</b>(설문, 2026-12-09). 넘기기 화면은 한 번에 하나만 보여 끌기가 어려워 <b>정리 모드</b>를 둡니다. <b>들어가기</b>: 홈 무대를 길게 누름(500ms, 안드로이드 기본 길게 누르기) → 누름 반응 뒤 무대가 어두워지며 프로젝트들이 <b>작은 줄 목록으로 내려앉음</b>(지금 프로젝트의 모래시계 · 카드가 줄어 첫 줄 썸네일 자리로 — 공유 요소, 아래에서 위로 350ms, 동작 줄이기 = 교차 페이드). <b>줄</b>: 왼쪽 끌기 손잡이 · 표지 썸네일 · 이름(명조) · 메타 · ⋮. <b>끌기</b>: 손잡이를 잡거나 줄을 길게 눌러 들면 줄이 먹 테로 떠오르고, 놓일 자리에 점선 칸이 열림(그림자 · 광택 없음 — 시안 A). <b>⋮ 메뉴</b>: 「앞으로 옮기기 · 뒤로 옮기기 · 서재에서 보기 · 즐겨찾기에서 빼기」 — 앞뒤 옮기기는 <b>끌기 대신 쓰는 접근성 동작</b>이기도 해서 TalkBack 동작 목록에도 같은 넷을 둠(옮기면 「n번째 자리로」 읽어 줌). 빼면 그 줄이 접히고 아래 알림 「홈에서 뺐어요」 + 「되돌리기」. <b>나오기</b>: 「완료」 · ✕ · 뒤로 가기 → 같은 길을 거꾸로, 들어오기 전 보던 프로젝트로. 끝 칸(새 프로젝트)은 목록에 흐리게 「늘 맨 끝」으로만 — 옮길 수 없음.</p>
+<p class="note"><b>순서 규칙(제안)</b>: ① <b>새로 즐겨찾기한 프로젝트는 맨 뒤</b>(끝 칸 바로 앞) — 홈 넘기기에서 마지막에 나타남. ② <b>순서는 하나</b> — 홈 순서가 곧 즐겨찾기 순서. 서재의 기존 규칙 「즐겨찾기한 것은 책장 맨 앞」(범위 문서 서재 패널)은 그대로 두고, 맨 앞에 모인 즐겨찾기들이 <b>이 순서대로</b> 놓임. 서재 패널의 「즐겨찾기」 목록도 같은 순서. 서재에서는 순서를 바꾸지 않음(정리는 홈에서만 — 바꾸는 곳이 하나). ③ 보관 · 기밀 서고로 옮긴 프로젝트는 홈에서 빠지되 자리는 기억하지 않음(돌아오면 맨 뒤). ④ 순서는 프로젝트 파일이 아니라 <b>앱 설정</b>에 프로젝트 id 목록으로(파일을 다른 기기로 옮겨도 그 기기의 홈 순서와 섞이지 않게 — 파일 형식 문서는 그대로).</p>
+<div class="lqphr hmrow">{fig(ar1, "정리 모드 — 끌어서 옮기는 중(다크)")}{fig(ar2, "정리 모드 — ⋮ 메뉴(라이트)")}</div>
 <h3 class="serif" style="font-size:20px;margin:22px 0 6px">6. 모래시계 색 고르기 — 네 칸 · 처음 값 자동 · 칸마다 직접 조정 <span class="rx">(규칙 예외)</span></h3>
 <p class="note">사용자: 「기본으로 2를 진행하고, 거기서 세부조정으로 3도 가능하게 하면 안되나?」 + 「…시계 색상 / 유리 색상 / 액체 색상 / 광원 색상 이런 식으로 나눠서」 — 자리는 <b>프로젝트 설정 › 표지 › 「모래시계 색」</b>(표지 바로 아래). 시트 맨 위 <b>작은 실시간 모래시계</b>, 그 아래 <b>프리셋 견본 넷</b>(원 하나 = 시계 · 유리 · 액체 · 광원 네 칸 색 4분할 — One UI 「색상 팔레트」 견본처럼), 그 아래 네 줄(이름 · 지금 색 칩). 견본을 고르면 네 칸이 그 조합으로 채워지고, 줄을 누르면 그 칸의 <b>색 고르기</b>가 같은 시트에서 열립니다. 직접 바꾼 줄에는 「직접」, 고른 견본에는 「바뀜」 점. 맨 아래 「프리셋으로 되돌리기」. 사진을 바꾸면 직접 바꾸지 않은 칸만 다시 칠합니다. <b>색 고르기 — 두 방식</b>(사용자 「둘 다, 모드 전환으로.」): 「막대 셋」(색상 · 채도 · 밝기, 처음 값)과 「네모 판」(가로 채도 · 세로 밝기 판 + 색상 막대)을 위 작은 캡슐 둘로 오갑니다 — 시안 19 공용 부품도 같은 구조(다른 담당).</p>
 <p class="note"><b>미리보기 강조(확정)</b>: 고치는 칸만 숨 쉬듯 은은하게 밝아짐(1.25초 주기 — 시계면 판, 유리면 몸, 액체면 속, 광원이면 빛줄기). 다른 칸을 어둡게 누르지는 않음(색 비교가 흐려져서). 아래 가운데 폰에서 줄을 눌러 보세요 — 색을 고르면 위 모래시계가 바로 바뀝니다.</p>
@@ -728,7 +783,24 @@ CSS = """
 .lcdlg{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);z-index:6;background:var(--surf);border-radius:24px;padding:20px 18px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px var(--line)}
 .lcdlg b{font-size:15.5px;line-height:1.4;word-break:keep-all}.lcdlg p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
 .lcdbt{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px}.lcdbt .tbtn{min-height:40px;display:inline-flex;align-items:center;padding:0 10px}
-.tr-hmopen .trA{z-index:1}.tr-hmopen .trB{z-index:2}.tr-hmopen .lqo{z-index:30}
+.tr-hmopen .trA{z-index:1}.tr-hmopen .trB{z-index:2}.tr-hmopen .lqo{z-index:30}.tr-hmopen .trA>:not(.hmsw){opacity:var(--uio,1)}
+.trsrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.trsf{margin:0;flex:none;width:300px}.trsf figcaption{margin:6px 0 0;font-size:11.5px;line-height:1.4}
+.hvpv{aspect-ratio:16/9;min-height:0;border-radius:12px;margin:4px 0 8px;position:relative}.hvpvl{position:absolute;left:10px;top:8px;font-size:10.5px;color:var(--onSt,currentColor);opacity:.7;z-index:3}
+.arm6 .arh{font-size:12px;color:var(--ink2);margin:0 16px 10px}
+.arl{display:flex;flex-direction:column;gap:8px;padding:0 14px;position:relative}
+.arr{display:flex;align-items:center;gap:10px;padding:7px 4px 7px 2px;border-radius:12px;background:var(--surf);box-shadow:0 0 0 1px var(--line);min-height:56px}
+.arr .arg{color:var(--ink2);display:flex;padding:8px 2px 8px 6px;cursor:grab}
+.arr canvas.cvthumb{width:30px;height:45px;border-radius:5px}
+.arr .art{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.arr .art b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arr .art small{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arr .arm{color:var(--ink2);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%}
+.arr.sel .arm{background:var(--sc);color:var(--ink)}
+.arslot{height:56px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line2);background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px) top/100% 1.5px no-repeat,repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px) bottom/100% 1.5px no-repeat}
+.arr.lift{position:absolute;left:22px;right:6px;top:52px;box-shadow:0 0 0 1.5px var(--ink);transform:rotate(-1.2deg);z-index:2}
+.arend{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:0 14px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);font-size:12px;opacity:.75}
+.arm6 .top .ib:last-child{width:auto;min-width:0}.ardone{white-space:nowrap;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--inv);color:var(--onInv)}
+.arlive{margin:10px 16px 0;font-size:11.5px;color:var(--ink2)}
+.armenu{position:absolute;right:16px;top:206px;width:184px;background:var(--surf);border-radius:12px;box-shadow:0 0 0 1px var(--line2);padding:6px 0;z-index:4;display:flex;flex-direction:column}
+.armenu span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;font-size:13px}.armenu i{display:block;height:1px;background:var(--line);margin:4px 0}
 .hvlab{display:block;margin:16px 0 4px}.hvopt{min-height:56px;cursor:pointer}.hvopt .hvt{display:flex;flex-direction:column;gap:2px;flex:1}.hvopt .hvt small{font-size:11px;color:var(--ink2);margin:0;text-align:left}.hvopt .hvt b{font-size:13.5px}
 .hvrad{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink2);flex:none}.hvopt.on .hvrad{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px var(--surf),inset 0 0 0 10px var(--ink)}
 .hmstatic .hmplus.on{opacity:1}.hmemp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.hmemp b{font-size:20px;color:var(--onSt)}.hmemp>span:not(.fbcta){font-size:12.5px;color:color-mix(in srgb,var(--onSt) 72%,transparent);word-break:keep-all}
@@ -829,7 +901,7 @@ JS = r"""
       const ia = cl(i0, 0, N), ib = cl(i0 + 1, 0, N); S.st.dataset.ta = TEX[ia]; S.st.dataset.tb = TEX[ib]; S.st.dataset.tm = (ib === ia ? 0 : f).toFixed(3);
       S.st.dataset.ka = ICN[ia]; S.st.dataset.kb = ICN[ib]; S.st.dataset.flip = S.fl.toFixed(3);
       if (S.cv) { S.cv.style.opacity = '1'; S.cv.style.display = 'block'; }   /* 무대(실 · 빛줄기 · 먼지)는 늘 그대로 — 모래시계 몸만 카드로 바뀜, 빛 고리는 녹으며 사라짐(liquid.js) */
-      if (S.cc) { S.cc.style.opacity = sg(S.fl, .6, .9).toFixed(3); S.cc.style.display = S.fl <= .001 && !S.hold ? 'none' : 'block'; } }
+      if (S.cc) { S.cc.style.opacity = sg(S.fl, .66, .92).toFixed(3); S.cc.style.display = S.fl <= .001 && !S.hold ? 'none' : 'block'; } }
     const pe = cl((1 - S.lit) * 2 - .8, 0, 1), pk = cl(((1 - S.lit) - .5) * 4, 0, 1);   // + 단추: 빛이 반쯤 꺼진 뒤
     if (S.plus) { S.plus.style.opacity = pk.toFixed(3); S.plus.style.transform = `scale(${(.92 + .08 * pk).toFixed(3)})`; S.plus.classList.toggle('on', pk > .9); S.plus.tabIndex = pk > .9 ? 0 : -1; }
     const k = Math.round(cl(p, 0, N));
@@ -865,6 +937,15 @@ JS = r"""
   const announce = (S) => { const k = Math.round(S.pos); const r = S.ph.querySelector('.hmlive'); if (r) r.textContent = k < N ? NAMES[k] : '새 프로젝트'; };
   const toast = (S, m) => { if (!S.toast) return; S.toast.textContent = m; S.toast.classList.add('on'); clearTimeout(S.tt); S.tt = setTimeout(() => S.toast.classList.remove('on'), 1600); };
   const open = (S) => { const k = Math.round(S.pos); toast(S, k < N ? `「${NAMES[k]}」 열기 — 녹아서 화면 가득 → 열림(아래 「열기」 연출)` : '새 프로젝트 — 서재에 넣고 바로 열기'); };
+  // 설정 › 화면 효과 › 홈 보기 미리보기(9판 보충 — 사용자 확정): 고르면 「녹아 다시 굳음」(앞 1000 · 뒤 800ms), 동작 줄이기면 바로 바뀜
+  document.querySelectorAll('.hvpv').forEach((pv) => { const ph = pv.closest('.ph'), cc = pv.querySelector('canvas.cardcv'); let fl = +pv.dataset.flip || 0, tok = 0;
+    const set = (f) => { fl = f; pv.dataset.flip = f.toFixed(3); if (cc) { cc.style.display = f <= .001 ? 'none' : 'block'; cc.style.opacity = sg(f, .66, .92).toFixed(3); } };
+    set(fl);
+    ph.querySelectorAll('.hvopt').forEach((o, i) => { const pick = () => {
+      ph.querySelectorAll('.hvopt').forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-checked', i === j ? 'true' : 'false'); });
+      if (rm()) { set(i); return; } const a = fl, d = (i ? 1000 : 800) * slow() * Math.max(.3, Math.abs(i - a)), t0 = performance.now(), my = ++tok;
+      const step = (now) => { if (my !== tok) return; const u = cl((now - t0) / d, 0, 1); set(a + (i - a) * u); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+      o.addEventListener('click', pick); o.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); }); });
   phones.forEach((S) => {
     const live = document.createElement('span'); live.className = 'hmlive sr'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; S.ph.appendChild(live);
     const sw = S.sw; if (!sw) return;

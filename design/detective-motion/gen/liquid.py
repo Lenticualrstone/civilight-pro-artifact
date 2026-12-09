@@ -382,7 +382,7 @@ const LQ2 = (() => {
       uDust: new Float32Array(st.dust || [0, 0, 0, 0]),
       uK1: GLX.lin(T.glow), uK2: GLX.lin(T.markL), uInk: GLX.lin(hx(cssv(theme, '--prim'), T.ink)), uBg: GLX.lin(st.bgc || T.night),   /* 홈 밝은 무대: st.bgc */ uShc: GLX.lin(hx(cssv(theme, '--shc'), T.ink)),
       uN: N, uR: R, uP: P, uQ: Q, uRip: new Float32Array(st.rip || [0, 0, 0, 0]), uFloor: st.floor || 0 };
-    if (v.kind === 'lq3') { U.uMl = new Float32Array(4); U.uMs = new Float32Array(4); }   // 녹아 다시 굳음 — 안 쓰는 무대는 늘 0(같은 프로그램을 나눠 써서 앞 무대 값이 남지 않게)
+    if (v.kind === 'lq3') { U.uMl = new Float32Array(4); U.uMs = new Float32Array(4); U.uOp = new Float32Array(4); U.uOq = new Float32Array([1e5, 0, 0, 0]); }   // 녹아 다시 굳음 — 안 쓰는 무대는 늘 0(같은 프로그램을 나눠 써서 앞 무대 값이 남지 않게)
     if (st.U) Object.assign(U, st.U);   // 홈 유리 카드 등 — 종류마다 따로 넘기는 값
     if (v.kind === 'lq3') {
       // 3D 무대: 물체 돌림(yaw · pitch) · 바닥 px · 뒤 빛, 유리 · 고리 · 먼지, z 범위(px) — 돌림만큼 넓힘
@@ -714,20 +714,26 @@ const LQ2 = (() => {
     if (a < .01 || t <= 0) return { parts: [] };
     return { parts: [RING(cx, cy, R, R, R, 1.6 * a + .2, 2, 0), RAYS(cx, cy, R + 6, 34 * a + 6, 72, .7 * a + .15, t * .6, 1)] }; } };
   // 9판 — 홈에서 「열기」(사용자, 2026-12-09): 모래시계가 녹아(녹아 다시 굳음의 녹기) → 녹은 은이 화면 전체로 퍼져 가득 덮고 → 너울 → 밀려 올라가며 프로젝트가 열림. 거꾸로 = 위에서 내려와 덮고 → 모여 모래시계로 굳음
-  TR.hmopen = { fwd: 1150, back: 900, steps: [[0, '처음 — 홈'], [.15, '① 모래시계가 녹음'], [.3, '① 녹은 덩이(모래시계 색)'], [.42, '② 덩이가 화면으로 퍼짐(은으로)'], [.56, '② 화면 가득'], [.62, '② 덮인 채 너울'], [.68, '③ 밀려 올라가기 시작'], [.85, '③ 아래에서 프로젝트가 드러남'], [1, '끝 — 프로젝트']],
+  // 9판 보충(사용자, 2026-12-09 — 「녹아서 뭉쳐지는 오브젝트 -> 별도의 오브젝트 생성 후 확장 … 너무 빨리 녹아버려서」): 처음부터 끝까지 한 덩이 액체.
+  // 모래시계 물질이 위에서부터 무르게 처지고(유리 굴절은 살아 있음) → 줄기 · 방울이 흘러내려 아래에 고이고 → 웅덩이가 그대로 퍼지며 카메라가 내려다봐 막이 화면을 덮고
+  // → 너울 → 막의 끝이 둥글게 말리며 밀려 올라가 프로젝트(개요). 모두 3D 무대 한 셰이더(거리장 하나) — 따로 만든 물체 · 교차 페이드 없음.
+  const lowQ = () => !!(CVQ.cur && CVQ.cur.res < .5);   // 연출 품질 「낮음」 = 짧은 대안(물결 세 박자)
+  TR.hmopen = { get fwd() { return lowQ() ? TR.wave.fwd : 1800; }, get back() { return lowQ() ? TR.wave.back : 1500; }, ff: .39,
+    steps: [[0, '처음 — 홈'], [.12, '① 무르기 시작 — 위가 처짐'], [.24, '① 처진 덩이가 겉을 타고 흘러내림'], [.34, '① 흘러내려 바닥에 고이기 시작'], [.44, '① 한 웅덩이로 모임'], [.56, '② 웅덩이가 퍼짐 — 내려다봄'], [.7, '② 화면을 덮음'], [.76, '② 덮인 채 너울'], [.88, '③ 끝이 말리며 밀려 올라감'], [1, '끝 — 프로젝트 개요']],
     build(t, rc, host) {
-      const W = rc.width, H = rc.height, st = host.querySelector('.trA .lqst');
-      if (st) st.dataset.flip = (.3 * EMD(sg(t, 0, .3))).toFixed(3);   // 무대의 녹기(0–.3)를 그대로 씀
-      const sr = st ? st.getBoundingClientRect() : rc, sx = sr.left - rc.left + sr.width / 2, sy = sr.top - rc.top + sr.height * .56;   // 녹은 덩이 자리(무대 가운데보다 조금 아래)
-      const e = sg(t, .26, .56), b = sg(t, .66, 1), Rm = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)) + 30, ph = t * 9;
-      const yB = H + 60 - SP(b) * (H + 130), amp = 12 * Math.sin(Math.PI * b) + 2;
+      const st = host.querySelector('.trA .lqst'), A = host.querySelector('.trA');
+      if (lowQ()) { if (st) delete st.dataset.op; return TR.wave.build(t, rc, host); }
+      const W = rc.width, H = rc.height, sm = (x) => x * x * x * (x * (x * 6 - 15) + 10);   // 녹기 = 아주 천천히 시작(smootherstep)
+      const m = ((x) => x * x * (3 - 2 * x))(sg(t, 0, .47)), sp = sm(sg(t, .39, .7)), dv = sm(sg(t, .42, .74)), rp = Math.sin(Math.PI * sg(t, .64, .84)), b = sg(t, .78, 1);
+      if (A) A.style.setProperty('--uio', (1 - sg(t, .02, .26)).toFixed(3));   // 글자 · 단추는 녹기 시작과 함께 옅어짐
+      const yB = H + 60 - SP(b) * (H + 130), amp = 12 * Math.sin(Math.PI * b) + 2, ph = t * 9;
       clipBelow(host.querySelector('.trB'), yB, W, H, amp, .022, ph);
-      const out = [];
-      if (t > .26 && t < .58) out.push(CIR(sx, sy, mix(Math.min(W, H) * .09, Rm, EMA(e)), 14));   // 퍼짐: 덩이 → 화면(가장자리가 물결)
-      else if (t >= .58 && yB > -40) out.push(BAND(-60, yB, amp, .022, ph, 9));
-      const sw = Math.sin(Math.PI * sg(t, .5, .72));
-      return { parts: out, rip: t > .26 && t < .5 ? [sx, sy, (t - .26) * 1.4, 1.6] : sw > .02 ? [W / 2, H * .45, t * 2.2, 10 + 1.8 * sw] : null };
+      if (st) { const top = st.getBoundingClientRect().top - rc.top;
+        if (t <= 0) delete st.dataset.op; else st.dataset.op = [m, sp, dv, b > 0 ? yB - top : 1e5, amp, ph, rp].map((x) => +x.toFixed(4)).join(',');
+        const cv = st.querySelector('canvas:not(.cardcv)'); if (cv && cv.__lq) cv.__lq.dirty = true; }
+      return { parts: [] };
     } };
+  TR.hmopenS = TR.hmopen;   // 단계별 정지 그림(같은 길, data-trfix로 멈춤)
   // 6판 — 「누른 카드가 녹아 펼쳐짐」 길이 셋
   TR.melt8 = Object.assign({}, TR.melt, { fwd: 800, back: 600 }); TR.melt10 = TR.melt; TR.melt12 = Object.assign({}, TR.melt, { fwd: 1200, back: 900 });
   // 6판 — 은빛 액체 소용돌이: 감김(팔이 돌며 굵어져 화면을 덮음) → 덮인 순간 다음 화면으로 바뀜 → 풀림(같은 방향으로 돌며 가늘어짐)
@@ -759,7 +765,12 @@ const LQ2 = (() => {
   const trViews = [];
   document.querySelectorAll('.lqt canvas.lqo').forEach((el) => {
     const host = el.closest('.lqt'), id = host.dataset.tr, X = TR[id];
-    trViews.push(add(el, { host, id, build(now, rc, v) { const a = v.an.m; const t = v.freeze != null ? v.freeze : a ? (a.rev ? 1 - cl((now - a.t0) / a.dur) : cl((now - a.t0) / a.dur)) : 0; v.t = t; return Object.assign({ t: 3 + t }, X.build(t, rc, host)); } }));
+    const fx = host.dataset.trfix; trViews.push(add(el, { host, id, freeze: fx != null ? +fx : null, build(now, rc, v) { const a = v.an.m;
+      let t = v.freeze != null ? v.freeze : a ? (a.rev ? 1 - cl((now - a.t0) / a.dur) : cl((now - a.t0) / a.dur)) : 0;
+      if (a && a.ff && v.freeze == null) { const f = a.ff, dt = now - f.n0, dR = (f.to - f.tv) * a.dur / f.k; t = cl(dt < dR ? f.tv + dt * f.k / a.dur : f.to + (dt - dR) / a.dur); }   // 녹는 동안 누르면 남은 녹기를 3배로 빨리 감기
+      v.t = t; return Object.assign({ t: 3 + t }, X.build(t, rc, host)); } }));
+    if (X.ff) host.addEventListener('pointerdown', () => { const v = trViews.find((x) => x.host === host), a = v && v.an.m; if (!a || a.rev || a.ff || v.freeze != null) return; const now = performance.now(), tv = v.t || 0; if (tv >= X.ff) return;
+      a.ff = { n0: now, tv, to: X.ff, k: 3 }; a.t0 = now + (X.ff - tv) * a.dur / 3 + (1 - X.ff) * a.dur - a.dur + 80; v.dirty = true; });   // +80ms: 끝 프레임(t = 1)을 확실히 그림
   });
   const playTr = (id, back) => trViews.filter((v) => v.id === id).forEach((v) => {
     const X = TR[id]; v.freeze = null; v.stepI = 0; const lab = document.querySelector(`[data-trlab="${id}"]`); if (lab) lab.textContent = '';
@@ -862,8 +873,8 @@ const LQ2 = (() => {
     if (lit > .02 && v.hold != null) { v.t0 = now - v.hold; v.hold = null; }     // 다시 켜지면 멈춘 자리에서 흐름
     // 녹아 다시 굳음(8판 · 사용자 고름 「3번」): 뒤집기 진행 fl 0–1 = 녹기 0–.3 · 퍼짐 .3–.62 · 굳음 .62–1. 주변 장식(실 · 번짐 · 먼지 · 무대)은 그대로, 빛 고리 · 빛줄기는 녹으며 사라짐
     const fl = +(h.dataset.flip || 0), rmM = rmOn(), sgm = (x, a, b) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-    const mlM = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, 0, .3), mlS = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .3, .62), mlH = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .62, 1);
-    v.ml = fl > 0 ? mlM : 0;
+    const mlM = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, 0, .42), mlS = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .42, .68), mlH = rmM ? (fl > .5 ? 1 : 0) : sgm(fl, .68, 1);   // 9판 보충: 녹기를 300 → 420ms로(무르게 시작), 합 1000ms 그대로
+    v.ml = h.dataset.op ? Math.min(1, +h.dataset.op.split(',')[0] * 2.4) : fl > 0 ? mlM : 0;   // 열기: 속 모래는 녹기 앞쪽에서 몸에 녹아듦
     // 누르면 살짝 반응(사용자, 2026-12-09 — 뒤집기 대신): 모래시계 보기 = 340ms 동안 살짝 기울었다 돌아오며 속 모래가 출렁임(감쇠 진동 1.5번)
     { const nd = +(h.dataset.nudge || 0), u = nd && !rmM ? (now - nd) / (340 * slowK()) : 1; v.nud = u > 0 && u < 1 ? .2 * Math.sin(Math.PI * 1.5 * u) * Math.pow(1 - u, 1.4) : 0; if (u > 0 && u < 1) v.dirty = true; }
     const st = hgBuild(now, rc, v, false);
@@ -882,6 +893,16 @@ const LQ2 = (() => {
       if (fl >= .999 || (rmM && fl > .5)) st.glass = [0, st.glass[1], st.glass[2], st.glass[3]];   // 다 굳으면 모래시계 몸은 없음 — 그 자리에 카드 캔버스
       st.dust = [.6 * mlH * lit, 7, st.glass[2] * 1.3, 0];   // 9판: 현상 액자 = 먼지 일곱 점만 천천히(「광추에선 보이더라도」) — 굳는 구간에서 나타남
       st.la = [st.la[0], st.la[1], st.la[2] * (1 - mlM), 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * (1 - mlM), 0];
+    }
+    if (h.dataset.op) {   // 9판 보충 「열기」 — 한 덩이로 녹아 처지고 · 흘러내려 고이고 · 퍼져 화면을 덮음(liquid3d sdSlump · sdDrips · sdPool). TR.hmopen이 값을 씀
+      const [m, sp, dv, cut, amp, ph, rp] = h.dataset.op.split(',').map(Number);
+      { const g1 = st.glass[1], n0 = Math.PI * Math.round(g1 / Math.PI); st.glass = [st.glass[0], n0 + (g1 - n0) * (1 - sgm(m, 0, .2)), st.glass[2], st.glass[3]]; }   // 뒤집히는 중에 눌러도 녹기 첫머리에 바로 섬(가까운 쪽으로) — 기운 채 녹지 않게
+      v.ml = Math.min(1, m * 2.4); st.U = { uOp: new Float32Array([m, sp, dv, 1]), uOq: new Float32Array([cut, amp, ph, rp]) };
+      st.light = [st.light[0] * (1 - m) * (1 - m), st.light[1] * (1 - m), st.light[2] * (1 - m), st.light[3]];   // 빛줄기 · 속 빛은 녹는 만큼 옅어짐(갑자기 꺼지지 않게)
+      st.orbit = [st.orbit[0] * (1 - m) * (1 - m), st.orbit[1], st.orbit[2], st.orbit[3]];
+      st.la = [st.la[0], st.la[1], st.la[2] * (1 - m), 0]; st.lb = [st.lb[0], st.lb[1], st.lb[2] * (1 - m), 0];
+      st.cam = [st.cam[0] * (1 - dv), st.cam[1] * (1 - Math.min(1, m * 3))]; st.zb = 1e5; st.dust = [0, 0, 0, 0];
+      st.floor = st.glass[3] + rc.height / 2 + st.glass[2] * .99 + 1.5;   // 받침 면(옅은 바닥 되비침) — 모래시계 밑판 높이, 셰이더가 녹기와 함께 나타나게
     }
     if (v.aw) st.off = rc.width * ((v.ax ?? .5) - .5);
     return st;
@@ -928,7 +949,7 @@ const LQ2 = (() => {
     const h = v.onEl, fl = +(h.dataset.flip || 0), hue = (h.dataset.hue || '1,1,1,0').split(',').map(Number), tt = now / 1000;
     if (v.tilt) tiltStep(now);
     const g = (v.tilt ? TILT.g : 0) + +(h.dataset.tx || 0), p = (v.tilt ? TILT.p : 0) + +(h.dataset.ty || 0), still = rmOn();
-    const sgm = (x, a, b) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, hd = still ? (fl > .5 ? 1 : 0) : sgm(fl, .62, 1), k = hd, yaw = 0;   // 녹아 다시 굳음: 굳는 동안 정면 → 쉬는 자세
+    const sgm = (x, a, b) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, hd = still ? (fl > .5 ? 1 : 0) : sgm(fl, .68, 1), k = hd, yaw = 0;   // 녹아 다시 굳음: 굳는 동안 정면 → 쉬는 자세
     const idle = still ? 0 : 1;
     // 누르면 살짝 반응 — 현상 액자 보기: 320ms 동안 판이 살짝 눌렸다(3.5%) 돌아오며 무지개 띠가 한 번 지나감
     const nd = +(h.dataset.nudge || 0), nu = nd ? (now - nd) / (320 * slowK()) : 1, nk = nu > 0 && nu < 1 ? nu : 0, press = nk ? 1 - .035 * Math.sin(Math.PI * Math.min(1, nk * 1.6)) * (still ? 0 : 1) : 1; if (nk) v.dirty = true;

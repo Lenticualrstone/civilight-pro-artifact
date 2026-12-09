@@ -64,6 +64,16 @@
 
 - **9판(사용자, 2026-12-09):** 누르면 뒤집기 → 쓰지 않음, 대신 설정의 「홈 보기: 모래시계 / 현상 액자」. 누르면 살짝 반응만(모래시계 기울며 출렁 340ms · 카드 눌림 + 무지개 한 번 320ms) — Material 「눌림 상태」를 재질 반응으로 바꾼 것(https://m3.material.io/foundations/interaction/states/state-layers). 「열기」 = 녹아서 화면 가득 → 물결 전환의 세 번째 박자로 프로젝트(1150 / 900ms) — Material 컨테이너 변환의 「같은 물건이 다음 화면이 된다」 생각(https://m3.material.io/styles/motion/transitions/transition-patterns)을 액체로 옮김. 홈 = 서재의 즐겨찾기만 — iOS 사진 「즐겨찾기」 앨범 · Google Keep 고정처럼 사용자가 고른 것만 맨 앞에.
 
+- **9판 보충 — 「열기」 녹음 다시(사용자, 2026-12-09: 따로 만든 물체 · 너무 빠름).** 처음부터 끝까지 3D 무대의 거리장 하나: 모래시계 거리장의 공간을 당겨 위에서부터 무너지게 하고(공간 변형), 줄기 · 고인 품 · 덮는 막을 부드러운 합집합으로 같은 몸에 붙임. 막이 화면을 덮을 때는 카메라가 웅덩이를 내려다보게 돌림.
+  - 점성 녹음의 공개 사례: Carlson · Mucha · Van Horn · Turk, 「Melting and Flowing」(SCA 2002) — 고체를 아주 높은 점성의 유체로 보고 점성을 낮춰 녹고 · 흐르고 · 굳음을 한 풀이로(녹는 왁스 · 흘러내리는 모래성 예). https://faculty.cc.gatech.edu/~turk/melting/melting.html (논문 — 생각만 빌림, 시뮬레이션은 하지 않음)
+  - 거리장 기본형 · 공간 변형 · 둥근 원기둥 · 타원체 거리: Inigo Quilez, https://iquilezles.org/articles/distfunctions/ (MIT 기법) · 부드러운 합집합: https://iquilezles.org/articles/smin/ · 레이마칭: https://iquilezles.org/articles/raymarchingdf
+  - 액체 거리장 장면 예: Codrops 「How to Create a Liquid Raymarching Scene Using Three.js Shading Language」(2024) https://tympanus.net/codrops/2024/07/15/how-to-create-a-liquid-raymarching-scene-using-three-js-shading-language/ · Godot Shaders 「Ray Marching Lava Lamp」 https://godotshaders.com/shader/ray-marching-lava-lamp/ — 실시간 셰이더는 유체를 풀지 않고 움직이는 오프셋 + 부드러운 합집합으로 흉내 낸다는 점을 확인(코드는 가져오지 않음).
+- **9판 보충 3 — 열기 검수 고침(2026-12-09).** 432ms가 정자 · 버섯처럼, 웅덩이가 허공에 뜬 접시처럼, 덮음이 섬광처럼 읽힌다는 검수.
+  - 줄기: 실제 촛농 · 녹는 아이스크림의 흐름처럼 위가 굵고 아래로 가늘어지며 끝에 방울이 맺히는 「눈물 방울(teardrop) 줄기」 — 길이가 제각각이고 덩이 겉을 타고 흐름. 굵기가 같은 곧은 원기둥이 바깥에 서 있으면 기둥으로 읽힘. 원뿔 거리(둥근 원뿔)는 Inigo Quilez distfunctions의 round cone 형을 각색.
+  - 받침 면: 물체를 바닥에 붙여 보이게 하는 맞닿은 그림자(contact shadow) · 바닥 되비침은 실시간 렌더링의 기본 단서(거리장 장면의 부드러운 그림자: Inigo Quilez 「soft shadows in raymarched SDFs」 https://iquilezles.org/articles/rmshadows/ — 기법만 참고, 코드는 이 시안의 바닥 되비침 · 그림자 근사를 그대로 씀). 화면 아래로 떨어지는 안은 덩이가 화면 밖으로 사라졌다 돌아와 「한 덩이」가 끊김.
+  - 밝기: 덮는 순간의 큰 밝기 변화는 WCAG 2.3.1 「세 번 번쩍임」(https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)의 「일반 번쩍임」 기준(상대 휘도 10% 넘는 변화가 초당 3번 넘게)을 참고해, 덮는 동안 평균 밝기가 한 방향으로 천천히 오르고(약 .15 → .32, 약 150ms에 걸쳐 한 번) 덮인 뒤 출렁임 폭을 ±.03 안으로 둠.
+- **9판 보충 — 홈 정리(길게 누르기).** 넘기기 화면은 끌기가 어려워 줄 목록 정리 모드: Material 3 목록의 끌기 손잡이 · 재정렬(https://m3.material.io/components/lists/guidelines), 끌기 대신 쓰는 접근성 동작은 안드로이드 사용자 지정 접근성 동작(https://developer.android.com/guide/topics/ui/accessibility/principles · Compose `customActions` https://developer.android.com/develop/ui/compose/accessibility/semantics) — 「앞으로 · 뒤로 옮기기」.
+
 ## 3. 남은 것
 - 실제 기기에서 표지 사진 텍스처 크기(메모리) — 화면 폭 기준 1배로 줄여 올림.
 - 앞판 광택이 사진 위에서 글자 · 얼굴을 가리지 않는지 — 사진마다 다름.
