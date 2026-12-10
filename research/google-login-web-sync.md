@@ -2,7 +2,7 @@
 
 2026-12-10. 사용자: 「이 앱에 Google 로그인 등을 사용하고, 이 앱을 기반으로 한 웹 버전(github.io)과 연동해서 사용해 볼 수는 없을까?」 → 세 가지 방법 설명 → 사용자: 「일단 기록. 2번이 가장 괜찮을 것 같은데. 3번은 이상적이긴 하지만 서버 유지비용 같은 게 발생할 수 있으니까.」
 
-**상태: 범위 밖 · 기록만.** `docs/00-scope.md` 「범위 밖」에 클라우드 동기화 · 협업이 들어 있다. 하게 되면 범위 문서를 먼저 고친다.
+**상태: 진행 중(2026-12-10 사용자: 「한번 구축해볼래? 자연스럽게 이식해보는거야. 우선 웹버전부터, 그 다음에 연동시스템을 안드로이드 앱에 이식하자」).** `docs/00-scope.md`에 「웹 버전 · Google Drive 연동」 절을 더함.
 
 ## 1. 지금 앱 (코드 확인, 0.4.0.4)
 
@@ -68,3 +68,10 @@
 - `drive.file`(보이는 폴더) vs `drive.appdata`(숨은 폴더).
 - 웹은 뷰어만인지, 편집까지인지.
 - 같은 Cloud 프로젝트에서 안드로이드 · 웹이 `drive.file` 파일을 공유하는지 실험으로 확인.
+
+## 7. 도구 확인 (2026-12-10, 버리는 시험 프로젝트)
+
+Kotlin 2.4.21 + Compose Multiplatform 1.13.0 + wasmJs로 빌드됨: material3 1.13.0 · navigation3-ui 1.2.0(JetBrains) · material3-adaptive 1.3.0 · material-icons-extended 1.7.3 · Skia `RuntimeEffect`(SkSL — 앱의 AGSL과 거의 같은 문법이라 `core:effects`도 옮길 길이 있음). 결과 크기: skiko.wasm 7MB + 앱 wasm 2MB.
+- https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html
+- https://kotlinlang.org/docs/multiplatform/multiplatform-project-agp-9-migration.html (AGP 9에서는 `com.android.kotlin.multiplatform.library` 플러그인)
+- https://developer.android.com/kotlin/multiplatform/plugin
