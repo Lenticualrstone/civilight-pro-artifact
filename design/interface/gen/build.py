@@ -40,12 +40,10 @@ def board_main():
         ("confirmed/Wiki.dc.html", "확정 4 · 위키 · 사건 · 조사 노트", "자물쇠 제자리 편집 · 글쇠판 위 막대 · 본문 블록 8종 · 색상 시안지 · 연표 · 메모"),
         ("confirmed/Settings.dc.html", "확정 5 · 설정", "테마 · 앱 아이콘 · 시작 장면 · 용어 · 말투 · 화면 효과"),
         ("confirmed/Motion.dc.html", "확정 6 · 모션 · 연출", "시트 · 패널 · 페이드 · 순간 효과 · 탐정 전환 셋 · 홈 녹음"),
-        ("confirmed/Web.dc.html", "확정 7 · 웹 방향", "2026-12-10 방향 셋만 — 웹 서비스식 · 떠 있는 오른쪽 팝업 · 로그인 프로필"),
     ]
     rev = [
         ("review/Pick.dc.html", "검토 A · 고르기 전 후보안", "후보를 나란히 — 탐정 1판 9화면 × 3안 · 모션 어휘 · 관계 행/칩 · 프로필 원"),
-        ("review/WebDetail.dc.html", "검토 B · 웹 세부 화면", "앱에 반영됨 · 사용자 확인 전 — 화면별 세부 · 로그인 · 동기화"),
-        ("review/Check.dc.html", "검토 C · 확정 여부 확인 필요", "기록이 엇갈리거나 시안 없이 앱에 들어간 것"),
+        ("review/Check.dc.html", "검토 B · 확정 여부 확인 필요", "기록이 엇갈리거나 시안 없이 앱에 들어간 것"),
     ]
     def link_rows(items, dark):
         out = []
@@ -76,7 +74,7 @@ def board_main():
   <div class="band" style="border-radius:20px;padding:28px 30px">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2 class="h2" style="color:{SURF}">확정 영역</h2>
-      <span class="pill" style="background:{SURF};color:{INK}">{icon("check", 13, INK, 2.4)}7판</span>
+      <span class="pill" style="background:{SURF};color:{INK}">{icon("check", 13, INK, 2.4)}6판</span>
     </div>
     <p style="margin:6px 0 10px;font-size:13px;color:{ON_BAND};line-height:1.6">사용자가 고른 것만 있다. 판마다 맨 위가 먹 띠이고, 항목마다 확정 날짜와 근거가 붙는다. 후보 · 미확정은 한 줄도 들어오지 않는다.</p>
     {link_rows(conf, True)}
@@ -114,7 +112,7 @@ f'''<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2
 <li>애매하면 이쪽에 둔다 (작업 지시)</li></ul></div></div>''')}
 {src_line(f'근거 파일: <code>docs/00-scope.md</code> · <code>docs/01-design-brief.md</code> · <code>notes/patch-notes.md</code> · <code>logs/sessions/*.md</code> · <code>design/*/README.md</code> · <code>design/features/project/canvas.json</code> · 생성기 <code>design/features/gen/*.py</code> (2026-12-10 기준). 원본 시안: 기능별 시안 캔버스 <a href="{OLD_CANVAS}">{OLD_CANVAS}</a>(그대로 둠) · 탐정 시안 <a href="{DETECTIVE}">{DETECTIVE}</a>. 그림은 약식 다시 그림.')}
 """
-    return page(here, "Civilight Pro 인터페이스 — 확정과 검토", W, 1650, body, "index",
+    return page(here, "Civilight Pro 인터페이스 — 확정과 검토", W, 1580, body, "index",
                 "목차 · 2026-12-10 정리", "Civilight Pro 인터페이스 — 확정과 검토",
                 "기존 디자인 캔버스에 쌓인 시안을 확정된 것과 아직 고르지 않은 것으로 나눴다. 확정은 왼쪽 먹 묶음, 검토는 오른쪽 점선 묶음 — 페이지도 따로다.")
 
@@ -182,7 +180,7 @@ def board_base():
 {section("하지 말 것 · 흑백 먼저", "디자인 브리프 0절. 이 캔버스 자체도 이 규칙대로 그렸다.", rules(dont))}
 {section("강조 여섯 — 색마다 한 가지 일", "시안 10 「나 · 표식 + 옅은 면」 선택. 넓은 면에는 쓰지 않고 선 · 점 · 글자 · 작은 아이콘과 고른 것의 옅은 면에만.",
  f'<div class="card">{ok("2026-12-08", "패치 노트 · 브리프 §0-7 · 시안 10 「나」")}<div style="margin-top:10px">{role_rows}</div>'
- f'<p class="mt" style="margin:10px 0 0;font-size:12px">역할은 확정. 금 · 발광 보라의 <b>정확한 색 값</b>은 기록이 엇갈려 검토 C에 따로 둔다.</p></div>')}
+ f'<p class="mt" style="margin:10px 0 0;font-size:12px">역할은 확정. 금 · 발광 보라의 <b>정확한 색 값</b>은 기록이 엇갈려 검토 B에 따로 둔다.</p></div>')}
 <section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
  <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">고르기 막대</h3>{seg_demo}{ok("2026-12-08", "브리프 §0-8 · 앱 CvSegmented")}</div>
  <div class="card" style="display:flex;flex-direction:column;gap:12px"><h3 class="h3">흰 종이 위 검은 띠, 두 곳까지</h3>{band_demo}
@@ -190,7 +188,7 @@ def board_base():
 </section>
 {section("규칙 예외로 확정된 것", "기본 규칙을 넘지만 사용자가 직접 고른 것. 「규칙 예외」라고 늘 같이 적는다.", rules(exceptions))}
 """
-    return page(here, "확정 1 · 기조와 색", W, 2100, body, "confirmed", "확정 영역 · 1 / 7",
+    return page(here, "확정 1 · 기조와 색", W, 2100, body, "confirmed", "확정 영역 · 1 / 6",
                 "확정 1 · 기조와 색", "모든 화면이 따르는 바탕 규칙. 다른 확정 판의 그림도 이 규칙으로 그렸다.")
 
 
@@ -255,7 +253,7 @@ def board_structure():
 {section("화면", "그림은 약식(커버 화면 380dp를 260px로). 원본 그림은 기능별 시안 1 · 11 · 12 · 13 · 15번과 탐정 시안 8 · 9판.", rowwrap(shots[:4]) + rowwrap(shots[4:]))}
 {section("함께 확정된 규칙", "", rules(more))}
 """
-    return page(here, "확정 2 · 화면 구조 · 홈 · 서재", W, 2820, body, "confirmed", "확정 영역 · 2 / 7",
+    return page(here, "확정 2 · 화면 구조 · 홈 · 서재", W, 2820, body, "confirmed", "확정 영역 · 2 / 6",
                 "확정 2 · 화면 구조 · 홈 · 서재", "앱을 열면 홈(사무소), 프로젝트를 열면 개요. 내비게이션은 검은 띠 사이드 패널 하나.")
 
 
@@ -286,7 +284,7 @@ def board_editor():
 {section("모드별 입력바", "", f'<div style="display:flex;gap:28px;flex-wrap:wrap">{"".join(P.composer_strip())}</div>' + ok("2026-12-07 · 12-08", "범위 문서 §2 · 기능별 시안 6번"))}
 {section("함께 확정된 규칙", "", rules(more))}
 """
-    return page(here, "확정 3 · 원고 · 노드", W, 1720, body, "confirmed", "확정 영역 · 3 / 7",
+    return page(here, "확정 3 · 원고 · 노드", W, 1720, body, "confirmed", "확정 영역 · 3 / 6",
                 "확정 3 · 원고 · 노드", "채팅형 시나리오 에디터와 노드 캔버스. 위키 관계 표시(행 / 칩)는 아직 고르지 않아 검토 A에 있다.")
 
 
@@ -324,7 +322,7 @@ def board_wiki():
 {section("화면", "그림은 약식. 원본은 기능별 시안 15 · 16 · 17 · 19번.", rowwrap(shots))}
 {section("함께 확정된 규칙", "", rules(more))}
 """
-    return page(here, "확정 4 · 위키 · 사건 · 조사 노트", W, 1760, body, "confirmed", "확정 영역 · 4 / 7",
+    return page(here, "확정 4 · 위키 · 사건 · 조사 노트", W, 1760, body, "confirmed", "확정 영역 · 4 / 6",
                 "확정 4 · 위키 · 사건 · 조사 노트", "나무위키식 문서와 그 둘레. 사건 · 조사 노트는 캔버스 제목이 아직 「확인 대기」지만 사용자가 「둘 다 반영」을 지시해 0.3.0.0에 들어갔다.")
 
 
@@ -358,8 +356,8 @@ def board_settings():
          f'<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">{"".join(P.ink_drop_strip())}</div>' + ok("2026-12-08", "기능별 시안 7번 · 범위 문서"))}
 {section("함께 확정된 규칙", "", rules(more))}
 """
-    return page(here, "확정 5 · 설정", W, 1880, body, "confirmed", "확정 영역 · 5 / 7",
-                "확정 5 · 설정", "테마 · 앱 아이콘 · 시작 장면 · 용어 · 말투 · 화면 효과. 0.4.0.2–0.4.0.4에 시안 없이 들어간 설정 줄(유리 · 자동 해상도 · 주사율)은 검토 C에 있다.")
+    return page(here, "확정 5 · 설정", W, 1880, body, "confirmed", "확정 영역 · 5 / 6",
+                "확정 5 · 설정", "테마 · 앱 아이콘 · 시작 장면 · 용어 · 말투 · 화면 효과. 0.4.0.2–0.4.0.4에 시안 없이 들어간 설정 줄(유리 · 자동 해상도 · 주사율)은 검토 B에 있다.")
 
 
 # ════════════════════════════════════════════════════════════
@@ -400,53 +398,8 @@ def board_motion():
 {section("기본 모션 (모든 테마)", "곡선은 앱 CvMotion 셋(표준 · 강조 감속 · 강조 가속)만.", table(base))}
 {section("탐정 연출 (탐정 테마 · 큰 연출 켬)", "앱 0.4.0.0에 「탐정 시안 전부」로 들어간 것 가운데 사용자 답이 기록된 것만. 규칙 예외 재질(액체 은 · 금 · 유리 · 밀랍)은 순간 · 모양 · 전환에만.", table(det))}
 """
-    return page(here, "확정 6 · 모션 · 연출", W, 1300, body, "confirmed", "확정 영역 · 6 / 7",
+    return page(here, "확정 6 · 모션 · 연출", W, 1300, body, "confirmed", "확정 영역 · 6 / 6",
                 "확정 6 · 모션 · 연출", "움직임의 값. 탐정 1판 모션 어휘 M1–M12는 쓸지 정하지 않아 검토 A에 있다.")
-
-
-# ════════════════════════════════════════════════════════════
-# 확정 7 · 웹 방향
-# ════════════════════════════════════════════════════════════
-
-def web_schematic(label=True):
-    side = (f'<div style="width:190px;border-right:1px solid {LINE};background:{CONT};padding:14px 12px;display:flex;flex-direction:column;gap:8px">'
-            f'<div style="font-size:12px;font-weight:700">Civilight</div>'
-            + "".join(f'<div style="height:10px;border-radius:5px;background:{SEL};width:{w}%"></div>' for w in (90, 70, 80, 60, 75, 55)) +
-            f'<div style="flex:1"></div><div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid {LINE}">'
-            f'<span style="width:26px;height:26px;border-radius:50%;border:1.5px solid {INK};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">작</span>'
-            f'<span style="font-size:11px">로그인 프로필</span></div></div>')
-    center = (f'<div style="flex:1;display:flex;justify-content:center;padding:26px 20px;position:relative">'
-              f'<div style="width:360px;display:flex;flex-direction:column;gap:10px">'
-              + "".join(f'<div style="height:10px;border-radius:5px;background:{SEL};width:{w}%"></div>' for w in (40, 100, 92, 96, 70, 100, 85)) +
-              f'</div><div style="position:absolute;right:18px;top:40px;width:180px;background:{SURF};border:1px solid {LINE};border-radius:14px;'
-              f'box-shadow:0 6px 18px rgba(0,0,0,.12);padding:12px;display:flex;flex-direction:column;gap:7px">'
-              f'<div style="font-size:11px;font-weight:700">떠 있는 보조 단</div>'
-              + "".join(f'<div style="height:8px;border-radius:4px;background:{SEL};width:{w}%"></div>' for w in (80, 60, 70)) +
-              f'</div></div>')
-    return (f'<div style="border:1px solid {OUT};border-radius:16px;overflow:hidden;background:{SURF};height:340px;display:flex">'
-            f'{side}{center}</div>')
-
-
-def board_web():
-    here = "confirmed/Web.dc.html"
-    cards = [
-        ("웹 서비스식 화면", "Notion 웹 · ChatGPT · Gemini처럼 — 휴대폰 화면(바닥 시트 · 큰 터치 단추)을 그대로 옮기지 않는다. 왼쪽 접는 사이드바 + 가운데 고정 폭 단."),
-        ("오른쪽 보조 단 = 떠 있는 팝업", "늘 서 있는 세 번째 단이 아니라 필요할 때 떠 있는 판(비대칭). 왼쪽 사이드바와 짝을 맞추지 않는다."),
-        ("로그인 프로필 관리", "로그인한 사람의 프로필을 관리하는 자리가 필요하다. 그림의 왼쪽 아래 자리는 예시 — 위치는 확정 아님."),
-    ]
-    c = "".join(f'<div class="card" style="display:flex;flex-direction:column;gap:10px"><h3 class="h3">{t}</h3>'
-                f'<p style="margin:0;font-size:13px;line-height:1.6">{d}</p>{ok("2026-12-10", "사용자 방향 · 작업 지시")}</div>'
-                for t, d in cards)
-    body = f"""
-{section("확정된 방향 셋", "웹 버전은 2026-12-10에 사용자가 방향만 정했다. 아래 셋만 확정이다.", f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">{c}</div>')}
-{section("방향을 그림으로", "배치 개념도일 뿐 화면 시안이 아니다. 단 폭 · 메뉴 자리 · 팝업 내용은 정하지 않았다.", web_schematic())}
-<div class="dcard" style="display:flex;justify-content:space-between;align-items:center;gap:20px">
-<p style="margin:0;font-size:13.5px;line-height:1.6">화면별 세부(원고 · 위키 · 새 문서 창 · 단축키 · 주소 · 로그인 · 동기화)는 Mac 세션이 지금 앱에 반영 중이다. 사용자가 아직 보지 않았으므로 <b>검토 B</b>에 둔다.</p>
-<a href="../review/WebDetail.dc.html" style="white-space:nowrap;font-size:13px;font-weight:700">검토 B로 →</a></div>
-{src_line("근거: 작업 지시(2026-12-10 사용자 방향) · <code>research/web-interface.md</code>(브랜치 <code>claude/google-login-web-integration-f562be</code>) · 범위 결정 「웹 버전 · Google Drive 연동」(같은 브랜치 <code>docs/00-scope.md</code>).")}
-"""
-    return page(here, "확정 7 · 웹 방향", W, 1240, body, "confirmed", "확정 영역 · 7 / 7",
-                "확정 7 · 웹 방향", "웹 버전에서 확정된 것은 방향 셋뿐이다. 세부 화면은 이 판에 넣지 않았다.")
 
 
 # ════════════════════════════════════════════════════════════
@@ -527,40 +480,7 @@ def board_pick():
 
 
 # ════════════════════════════════════════════════════════════
-# 검토 B · 웹 세부 화면
-# ════════════════════════════════════════════════════════════
-
-def board_webdetail():
-    here = "review/WebDetail.dc.html"
-    items = [
-        ("원고 화면 = 대화 화면 틀", "가운데 좁은 고정 폭 단에 블록이 쌓이고 입력란은 아래. 처음엔 가운데 → 쓰기 시작하면 아래(ChatGPT · Gemini식).", applied()),
-        ("위키 문서 = Notion식 본문", "가운데 약 720px 단, 마우스를 올리면 블록 옵션, 오른쪽 떠 있는 판에 목차 · 관계.", applied()),
-        ("새 문서 · 새 프로젝트", "바닥 시트 대신 가운데 작은 창 또는 그 자리 입력.", applied()),
-        ("마우스 · 키보드", "줄 높이 · 단추를 마우스 크기로, 올림 상태 · 툴팁 · 오른쪽 클릭 메뉴 · 흔한 단축키 · Esc로 닫기.", applied()),
-        ("주소", "화면마다 주소가 바뀌어 새로고침 · 브라우저 뒤로 · 앞으로가 됨.", applied()),
-        ("웹 첫 화면", "휴대폰 「사무소」 무대 대신 할 일이 바로 보이는 화면.", applied()),
-        ("사이드바 너비", "너비 조절 · 마우스를 올리면 전체 제목.", applied()),
-        ("웹 전용 알림 · 「불러오는 중…」", "웹 이식 때 시안 없이 임시로 넣음(2026-12-10 세션 기록).", applied("앱에 들어감 · 시안 없음")),
-        ("로그인 · 동기화 설정 · 충돌 창 · 웹 파일 열기", "Google 로그인 + Drive 연동 화면. 범위 문서에 「시안 → 확인 → 반영」으로 적힘. 시안 아직 없음.", wait("시안 전")),
-    ]
-    rows = "".join(
-        f'<div style="display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:16px;padding:12px 0;border-bottom:1px solid {SEL};align-items:baseline">'
-        f'<b style="font-size:13.5px">{t}</b><span style="font-size:13px;line-height:1.6">{d}</span><span>{s}</span></div>'
-        for t, d, s in items)
-    body = f"""
-<div class="dcard" style="display:flex;flex-direction:column;gap:10px">
- <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{applied()}{chk("세부 목록은 Mac 세션 기록으로 맞출 것")}</div>
- <p style="margin:0;font-size:13.5px;line-height:1.65">아래는 <code>research/web-interface.md</code>(2026-12-10) 1 · 2절에서 나온 세부 항목이다. Mac 세션이 지금 앱에 반영 중이라 이 세션은 실제로 무엇이 들어갔는지 앱 저장소에서 확인하지 못했다. 사용자가 웹에서 보고 고르기 전까지 모두 미확정이다.</p>
-</div>
-{section("세부 항목", "", f'<div class="dcard">{rows}</div>')}
-{section("세부 배치 그림 (참고)", "확정 7의 개념도와 같은 틀. 단 폭 · 팝업 내용 · 프로필 자리는 고르기 전.", f'<div style="border:1.5px dashed {OUT};border-radius:18px;padding:14px">{web_schematic()}</div>')}
-"""
-    return page(here, "검토 B · 웹 세부 화면", W, 1460, body, "review", "검토 영역 · B",
-                "검토 B · 웹 세부 화면", "웹 버전의 화면별 세부. 방향 셋(확정 7)을 뺀 나머지는 여기 있다.")
-
-
-# ════════════════════════════════════════════════════════════
-# 검토 C · 확정 여부 확인 필요
+# 검토 B · 확정 여부 확인 필요
 # ════════════════════════════════════════════════════════════
 
 def mini_lib(btn_bg, btn_fg, plus_bg, plus_fg, label):
@@ -605,8 +525,8 @@ def board_check():
       for n, d in (("사무소", "범위 문서"), ("수사 본부", "탐정 README 제안"), ("응접실", "탐정 README 질문 35"))) + '</div>')}
 {card("홈 빛 색의 또렷함", "모래시계 가운데 빛이 하얗게 차서 프로젝트 색이 은은하다(채도 1.9배로 올림). 더 또렷해야 하는지 답 없음(탐정 README 질문 34).", "")}
 """
-    return page(here, "검토 C · 확정 여부 확인 필요", W, 1580, body, "review", "검토 영역 · C",
-                "검토 C · 확정 여부 확인 필요", "기록끼리 엇갈리거나 결정 기록을 찾지 못한 것. 애매한 것은 확정 판에 넣지 않고 모두 여기 두었다.")
+    return page(here, "검토 B · 확정 여부 확인 필요", W, 1580, body, "review", "검토 영역 · B",
+                "검토 B · 확정 여부 확인 필요", "기록끼리 엇갈리거나 결정 기록을 찾지 못한 것. 애매한 것은 확정 판에 넣지 않고 모두 여기 두었다.")
 
 
 # ════════════════════════════════════════════════════════════
@@ -632,6 +552,7 @@ def board_dropped():
         ("색상 시안지 목록 블록 · 헥스 늘 보임 · 「다음」 이어 쓰기", "2026-12-09", "시안 19 설문 「접어 둔 것」"),
         ("연필 편집 모드 · 블록 밀기 · ⋮", "2026-12-08", "자물쇠 · 꾹 누르기로"),
         ("아이디어 노트(따로)", "2026-12-08", "조사 노트로 합침"),
+        ("기각됨(2026-12-10): 웹 버전(github.io) · Google 로그인 · Drive 동기화 — 웹 화면 방향 · 세부 포함", "2026-12-10", "사용자 기각 · 앱 0.4.0.4로 되돌림(앱 PR #5)"),
     ]
     hold = [
         ("탐정 5판 재질 키트(17재질 × 23부품)", "2026-12-09", "「각 요소들이 너무 과한 느낌」"),
@@ -663,10 +584,8 @@ BOARDS = [
     ("confirmed/Wiki.dc.html", board_wiki, "c4", "■ 확정 4 · 위키 · 사건 · 조사 노트"),
     ("confirmed/Settings.dc.html", board_settings, "c5", "■ 확정 5 · 설정"),
     ("confirmed/Motion.dc.html", board_motion, "c6", "■ 확정 6 · 모션 · 연출"),
-    ("confirmed/Web.dc.html", board_web, "c7", "■ 확정 7 · 웹 방향 (12-10)"),
     ("review/Pick.dc.html", board_pick, "rA", "□ 검토 A · 고르기 전 후보안"),
-    ("review/WebDetail.dc.html", board_webdetail, "rB", "□ 검토 B · 웹 세부 (앱 반영 · 확인 전)"),
-    ("review/Check.dc.html", board_check, "rC", "□ 검토 C · 확정 여부 확인 필요"),
+    ("review/Check.dc.html", board_check, "rB", "□ 검토 B · 확정 여부 확인 필요"),
     ("archive/Dropped.dc.html", board_dropped, "x", "— 보관 · 쓰지 않음 · 보류"),
 ]
 

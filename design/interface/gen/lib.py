@@ -122,10 +122,8 @@ NAV = [
     ("확정 4", "confirmed/Wiki.dc.html"),
     ("확정 5", "confirmed/Settings.dc.html"),
     ("확정 6", "confirmed/Motion.dc.html"),
-    ("확정 7", "confirmed/Web.dc.html"),
     ("검토 A", "review/Pick.dc.html"),
-    ("검토 B", "review/WebDetail.dc.html"),
-    ("검토 C", "review/Check.dc.html"),
+    ("검토 B", "review/Check.dc.html"),
     ("보관", "archive/Dropped.dc.html"),
 ]
 
