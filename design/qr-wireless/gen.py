@@ -52,6 +52,8 @@ I_CHECK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
 I_CHEV = '<path d="M9 6l6 6-6 6"/>'
 I_BACK = '<path d="M15 6l-6 6 6 6"/>'
 I_OFF = '<path d="M4 4l16 16"/><path d="M10 14a4 4 0 0 0 4.2.9M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66"/><path d="M15.66 14l3-3a4 4 0 0 0-5.66-5.66l-1 1"/>'
+I_UNLOCK = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.5-1.9"/>'
+I_FINGER = '<path d="M12 11v3.5a6 6 0 0 1-1.2 3.6"/><path d="M8.5 10.5a3.5 3.5 0 0 1 7 0v2.5"/><path d="M6 9.5a6 6 0 0 1 12 0v3a10 10 0 0 1-.8 3.9"/><path d="M15.5 16.5a8 8 0 0 1-1.4 3"/><path d="M5.5 14.5v-1"/>'
 I_LOCK = '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'
 
 def qr(size=216, n=25):
@@ -289,6 +291,62 @@ def phone_connected():
 </div>'''
     return phone("휴대폰 · 웹에서 고치는 중", inner)
 
+DECIDED = "정해진 방향 · 가안 · 화면은 미확정"
+
+def phone_hidden():
+    inner = f'''<div style="position: absolute; inset: 0; background: {C['bg']}">
+<div style="padding: 24px 24px 8px">{badge(DECIDED)}</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 28px 32px 20px">
+<div style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid {C['line']}; display: flex; align-items: center; justify-content: center; background: {C['surf']}">{ico(I_LINK, 26)}</div>
+<div style="font-family: {SERIF}; font-size: 22px; font-weight: 700">웹에서 고치는 중</div>
+<div style="font-size: 13px; color: {C['ink2']}">Chrome · macOS · 같은 와이파이</div>
+</div>
+<div style="margin: 0 20px; background: {C['surf']}; border: 1px solid {C['line']}; border-radius: 16px">
+<div style="padding: 12px 16px 4px; font-size: 13px; color: {C['ink2']}; font-weight: 500">웹에 보이는 것</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">{ico(I_CHECK, 20)}<div style="flex: 1 1 0">서재 · 즐겨찾기 · 조사 수첩</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid {C['line']}">{ico(I_LOCK, 20)}<div style="flex: 1 1 0"><div>기밀 서고</div><div style="font-size: 13px; color: {C['ink2']}">잠김 · 웹에 안 보여요</div></div>{btn("웹에서도 열기", small=True)}</div>
+</div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(17,17,17,.32)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: {C['surf']}; border-radius: 28px 28px 0 0; padding: 28px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<h1 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">웹에서도 기밀 서고를 열까요?</h1>
+<p style="margin: 0; font-size: 14px; color: {C['ink2']}">인증하면 연결된 Chrome · macOS에도 기밀 서고가 보여요. 웹에서 5분 동안 쓰지 않거나 연결이 끊기면 다시 잠겨요. 웹에서는 화면 캡처를 막지 못해요.</p>
+<div style="width: 64px; height: 64px; border-radius: 50%; background: {C['pc']}; color: {C['onPc']}; display: flex; align-items: center; justify-content: center; margin: 8px 0">{ico(I_FINGER, 32, C['onPc'])}</div>
+<div style="font-size: 13px; color: {C['ink2']}">지문을 대거나 화면 잠금을 풀어 주세요</div>
+{btn("취소", small=True)}
+</div>'''
+    return phone("휴대폰 · 웹에서도 기밀 서고 열기", inner)
+
+def web_hidden():
+    projects = "".join(f'<div style="padding: 8px 12px; border-radius: 8px">{t}</div>' for t in ["유리등 항로", "붉은 서고", "겨울 기록"])
+    body = f'''{web_top(badge(DECIDED))}
+<div style="height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: {C['inv']}; color: {C['onInv']}; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 10px">{ico(I_PHONE, 18, C['onInv'])}<b style="font-weight: 500">Galaxy Z Fold8</b>과 연결됨 · 같은 와이파이 · 고치면 휴대폰에 바로 저장</div>
+<button type="button" style="background: transparent; color: {C['onInv']}; border: 1px solid #646464; border-radius: 999px; padding: 4px 12px; font-size: 12px; min-height: 28px; cursor: pointer">연결 끊기</button>
+</div>
+<div style="display: flex; height: 700px">
+<div style="width: 248px; flex: none; border-right: 1px solid {C['line']}; padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; background: {C['sc']}">
+<div style="font-size: 12px; color: {C['ink2']}; padding: 0 12px 8px">휴대폰 서재</div>
+{projects}
+<div style="height: 1px; background: {C['line']}; margin: 12px 4px"></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 12px 4px; font-size: 12px; color: {C['ink2']}">{ico(I_UNLOCK, 16)}<span style="flex: 1 1 0">기밀 서고 · 열림</span><span style="color: {C['mark']}; font-weight: 500">4:12</span></div>
+<div style="padding: 8px 12px; border-radius: 8px; background: {C['sc2']}; font-weight: 500">검은 장부</div>
+<div style="padding: 8px 12px; border-radius: 8px">이름 없는 섬</div>
+<div style="margin: 8px 4px 0; padding: 10px 12px; border: 1px solid {C['line']}; border-radius: 10px; font-size: 12px; color: {C['ink2']}; background: {C['surf']}">웹에서는 화면 캡처를 막지 못해요. 4분 12초 동안 쓰지 않으면 다시 잠겨요.</div>
+<button type="button" style="margin: 8px 4px 0; background: transparent; color: {C['ink']}; border: 1px solid {C['line']}; border-radius: 999px; padding: 6px 12px; font-size: 13px; min-height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">{ico(I_LOCK, 16)}지금 잠그기</button>
+</div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; justify-content: center; padding: 48px 32px">
+<div style="width: 680px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; color: {C['ink2']}">기밀 서고 › 검은 장부 › 원고</div>
+<h1 style="margin: 0; font-family: {SERIF}; font-size: 28px">2장 · 장부의 빈칸</h1>
+<div style="background: {C['sc2']}; padding: 10px 14px; border-radius: 6px">세관 창고. 마지막 장에만 이름이 지워져 있다.</div>
+<div><b style="font-weight: 500">서윤</b><br>지운 게 아니라, 처음부터 비워 둔 거야.</div>
+<div style="margin-top: auto; padding: 14px 16px; border: 1px dashed {C['line']}; border-radius: 12px; font-size: 13px; color: {C['ink2']}">다시 잠기면(시간이 다 되거나 휴대폰에서 잠그거나 연결이 끊기면) 기밀 서고가 사이드바에서 사라지고, 열려 있던 문서는 「잠겼어요 — 휴대폰에서 다시 열어 주세요」로 바뀌어요. 고친 내용은 그때까지 휴대폰에 저장돼 있어요.</div>
+</div>
+</div>
+</div>'''
+    return page("웹 · 기밀 서고가 열린 상태", 1280, 800, body)
+
 BOARDS = [
     ("Main.dc.html", main, 0, 0, 1440, 1240, "흐름과 결정할 것"),
     ("WebConnect.dc.html", web_connect, 0, 1360, 1280, 800, "웹 · 연결 QR"),
@@ -297,6 +355,8 @@ BOARDS = [
     ("PhoneSettings.dc.html", phone_settings, 0, 2280, 390, 844, "휴대폰 · 설정 › 웹에 연결"),
     ("PhoneConfirm.dc.html", phone_confirm, 470, 2280, 390, 844, "휴대폰 · 연결 확인"),
     ("PhoneConnected.dc.html", phone_connected, 940, 2280, 390, 844, "휴대폰 · 웹에서 고치는 중"),
+    ("PhoneHidden.dc.html", phone_hidden, 1410, 2280, 390, 844, "휴대폰 · 웹에서도 기밀 서고 열기(가안)"),
+    ("WebHidden.dc.html", web_hidden, 1880, 2280, 1280, 800, "웹 · 기밀 서고가 열린 상태(가안)"),
 ]
 
 if __name__ == "__main__":
