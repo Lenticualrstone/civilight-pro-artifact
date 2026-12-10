@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Civilight Pro 인터페이스 — 확정과 검토</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#3A4A8C}a:hover{color:#202020}
+.ph{width:260px;height:540px;border:1px solid #bbbbbb;border-radius:28px;background:#fcfcfc;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.08);flex:none}
+.tb{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;font-weight:700;border-bottom:1px solid #e8e8e8;flex:none}
+.row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:12px}
+.mt{color:#646464;font-size:11px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:12px;font-weight:700;padding:4px 11px;white-space:nowrap;line-height:1.4}
+.ok{background:#202020;color:#fcfcfc}
+.wait{border:1.5px dashed #646464;color:#202020;background:#fcfcfc}
+.chk{border:1px solid #646464;color:#202020;background:#fcfcfc}
+.off{border:1px solid #bbbbbb;color:#646464;background:#f0f0f0;text-decoration:line-through}
+.card{background:#fcfcfc;border:1px solid #d9d9d9;border-radius:16px;padding:18px}
+.dcard{background:#fcfcfc;border:1.5px dashed #bbbbbb;border-radius:16px;padding:18px}
+.seg{display:inline-flex;background:#e8e8e8;border-radius:999px;padding:2px;font-size:11px;flex:none}
+.seg span{padding:3px 9px;border-radius:999px;color:#646464;white-space:nowrap}
+.seg .on{background:#fcfcfc;color:#202020;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px #d9d9d9}
+.ul{margin:0;padding-left:18px;font-size:13px;line-height:1.65}
+.ul li{margin:2px 0}
+.band{background:#202020;color:#fcfcfc}
+.sf{font-family:'Noto Serif KR',serif}
+.h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.h3{margin:0;font-size:15px;font-weight:700}
+</style>
+</helmet>
+<div style="width:1600px;min-height:1650px;background:#f9f9f9;font-family:'Noto Sans KR',sans-serif;color:#202020">
+<header class="band" style="padding:30px 48px 22px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px"><div><div style="font-size:13px;color:#cecece;letter-spacing:.06em">목차 · 2026-12-10 정리</div><h1 style="margin:6px 0 0;font-size:34px;letter-spacing:-.02em">Civilight Pro 인터페이스 — 확정과 검토</h1><p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#cecece;max-width:1000px">기존 디자인 캔버스에 쌓인 시안을 확정된 것과 아직 고르지 않은 것으로 나눴다. 확정은 왼쪽 먹 묶음, 검토는 오른쪽 점선 묶음 — 페이지도 따로다.</p></div><span class="pill" style="background:#fcfcfc;color:#202020;font-size:14px;padding:6px 14px">확정 · 검토를 나눈 목차</span></div><nav aria-label="판 이동" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px"><a href="Main.dc.html" style="font-size:12px;padding:2px 0;color:#fcfcfc;font-weight:700;border-bottom:2px solid #fcfcfc">목차</a><a href="confirmed/Base.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 1</a><a href="confirmed/Structure.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 2</a><a href="confirmed/Editor.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 3</a><a href="confirmed/Wiki.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 4</a><a href="confirmed/Settings.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 5</a><a href="confirmed/Motion.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 6</a><a href="confirmed/Web.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">확정 7</a><a href="review/Pick.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">검토 A</a><a href="review/WebDetail.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">검토 B</a><a href="review/Check.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">검토 C</a><a href="archive/Dropped.dc.html" style="font-size:12px;padding:2px 0;color:#cecece;text-decoration:none">보관</a></nav></header>
+<main style="padding:36px 48px 56px;display:flex;flex-direction:column;gap:36px">
+
+<section style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start">
+  <div class="band" style="border-radius:20px;padding:28px 30px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 class="h2" style="color:#fcfcfc">확정 영역</h2>
+      <span class="pill" style="background:#fcfcfc;color:#202020"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#202020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m5 12 4.5 4.5L19 7"/></svg>7판</span>
+    </div>
+    <p style="margin:6px 0 10px;font-size:13px;color:#cecece;line-height:1.6">사용자가 고른 것만 있다. 판마다 맨 위가 먹 띠이고, 항목마다 확정 날짜와 근거가 붙는다. 후보 · 미확정은 한 줄도 들어오지 않는다.</p>
+    <a href="confirmed/Base.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 1 · 기조와 색</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">조용한 잉크 · 하지 말 것 · 흑백 주색 · 강조 역할 · 띠 · 고르기 막대</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Structure.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 2 · 화면 구조 · 홈 · 서재</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">홈(사무소) · 서재 · 두 패널 · 개요 · 새 문서 시트 · 표지 · 가린 항목</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Editor.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 3 · 원고 · 노드</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">블록 셋 · 모드별 입력바 · 꾹 메뉴 · 노드 캔버스</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Wiki.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 4 · 위키 · 사건 · 조사 노트</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">자물쇠 제자리 편집 · 글쇠판 위 막대 · 본문 블록 8종 · 색상 시안지 · 연표 · 메모</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Settings.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 5 · 설정</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">테마 · 앱 아이콘 · 시작 장면 · 용어 · 말투 · 화면 효과</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Motion.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 6 · 모션 · 연출</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">시트 · 패널 · 페이드 · 순간 효과 · 탐정 전환 셋 · 홈 녹음</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="confirmed/Web.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #3a3a3a;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#fcfcfc">확정 7 · 웹 방향</span><span style="display:block;font-size:12.5px;color:#cecece;margin-top:2px">2026-12-10 방향 셋만 — 웹 서비스식 · 떠 있는 오른쪽 팝업 · 로그인 프로필</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cecece" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="border:2px dashed #646464;border-radius:20px;padding:26px 28px;background:#f0f0f0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 class="h2">검토 영역</h2><span class="pill wait">고르기 전 · 확인 전</span>
+      </div>
+      <p style="margin:6px 0 10px;font-size:13px;color:#202020;line-height:1.6">후보안을 나란히 놓은 판과, 확정인지 기록으로 가릴 수 없는 판. 여기 있는 것은 앱에 새로 넣지 않는다.</p>
+      <a href="review/Pick.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #e8e8e8;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#202020">검토 A · 고르기 전 후보안</span><span style="display:block;font-size:12.5px;color:#646464;margin-top:2px">후보를 나란히 — 탐정 1판 9화면 × 3안 · 모션 어휘 · 관계 행/칩 · 프로필 원</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="review/WebDetail.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #e8e8e8;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#202020">검토 B · 웹 세부 화면</span><span style="display:block;font-size:12.5px;color:#646464;margin-top:2px">앱에 반영됨 · 사용자 확인 전 — 화면별 세부 · 로그인 · 동기화</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="review/Check.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #e8e8e8;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#202020">검토 C · 확정 여부 확인 필요</span><span style="display:block;font-size:12.5px;color:#646464;margin-top:2px">기록이 엇갈리거나 시안 없이 앱에 들어간 것</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div style="border:1px solid #bbbbbb;border-radius:20px;padding:20px 28px;background:#f4f4f4">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 class="h3" style="color:#646464">보관 · 쓰지 않음 · 보류</h2><span class="pill off">기록만</span>
+      </div>
+      <a href="archive/Dropped.dc.html" style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #e8e8e8;text-decoration:none"><span><span style="display:block;font-size:16px;font-weight:700;color:#202020">보관</span><span style="display:block;font-size:12.5px;color:#646464;margin-top:2px">쓰지 않기로 한 안 · 보류한 안 · 대체된 안</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:18px"><div><h2 class="h2">표식 읽는 법</h2><p class="mt" style="margin:4px 0 0;font-size:13px">같은 표식을 모든 판에서 쓴다. 강조색은 작은 점 · 선으로만 — 보라 점 = 사용자가 답할 차례, 금 선 = 앱에 들어간 것.</p></div><div style="display:flex;gap:24px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:6px;width:260px"><span class="pill ok" style="align-self:flex-start"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m5 12 4.5 4.5L19 7"/></svg>확정</span><span class="mt" style="font-size:12px">사용자 결정이 기록에 있다. 날짜와 근거 파일을 함께 단다.</span></div><div style="display:flex;flex-direction:column;gap:6px;width:260px"><span style="align-self:flex-start"><span class="pill wait">고르기 전</span></span><span class="mt" style="font-size:12px">후보가 여럿이고 아직 고르지 않았다. 점선 테 · 빈 동그라미.</span></div><div style="display:flex;flex-direction:column;gap:6px;width:260px"><span style="align-self:flex-start"><span class="pill chk"><span style="width:7px;height:7px;border-radius:50%;background:#4B3AA6;display:inline-block"></span>확정 여부 확인 필요</span></span><span class="mt" style="font-size:12px">기록이 엇갈리거나 결정 기록을 찾지 못했다. 사용자에게 물을 것.</span></div><div style="display:flex;flex-direction:column;gap:6px;width:260px"><span style="align-self:flex-start"><span class="pill chk"><span style="width:9px;height:2px;background:#A08F7C;display:inline-block"></span>앱에 반영됨 · 사용자 확인 전</span></span><span class="mt" style="font-size:12px">앱에는 들어갔지만 사용자가 아직 보지 않았다.</span></div><div style="display:flex;flex-direction:column;gap:6px;width:260px"><span style="align-self:flex-start"><span class="pill off">쓰지 않음</span></span><span class="mt" style="font-size:12px">사용자가 쓰지 않기로 했거나 보류했다. 기록으로만.</span></div></div></section>
+<section style="display:flex;flex-direction:column;gap:18px"><div><h2 class="h2">무엇을 확정으로 봤나</h2></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div class="card"><h3 class="h3">확정</h3><ul class="ul" style="margin-top:8px">
+<li>사용자의 선택 · 결정이 <b>패치 노트 · 세션 기록 · 디자인 브리프 · 범위 문서</b>에 적힌 것</li>
+<li>시안 README의 「확정 요약표」에 사용자 답이 있는 것</li>
+<li>사용자가 「반영해」 · 「시안 전부」라고 해서 앱에 넣은 것</li></ul></div>
+<div class="dcard"><h3 class="h3">고르기 전</h3><ul class="ul" style="margin-top:8px">
+<li>시안이 둘 이상이고 사용자 답이 기록에 없는 것</li>
+<li>추천안만 있고 사용자가 고르지 않은 것</li></ul></div>
+<div class="dcard"><h3 class="h3">확정 여부 확인 필요</h3><ul class="ul" style="margin-top:8px">
+<li>문서끼리 값이 엇갈리는 것</li>
+<li>시안 없이 앱에 먼저 들어간 것</li>
+<li>애매하면 이쪽에 둔다 (작업 지시)</li></ul></div></div></section>
+<p class="mt" style="margin:0;font-size:12px">근거 파일: <code>docs/00-scope.md</code> · <code>docs/01-design-brief.md</code> · <code>notes/patch-notes.md</code> · <code>logs/sessions/*.md</code> · <code>design/*/README.md</code> · <code>design/features/project/canvas.json</code> · 생성기 <code>design/features/gen/*.py</code> (2026-12-10 기준). 원본 시안: 기능별 시안 캔버스 <a href="https://claude.ai/artifact/GmdnWFGCktkZnQxPfj1xNc">https://claude.ai/artifact/GmdnWFGCktkZnQxPfj1xNc</a>(그대로 둠) · 탐정 시안 <a href="https://claude.ai/artifact/E7GrSaaiRHt7fFAiwFVX3D">https://claude.ai/artifact/E7GrSaaiRHt7fFAiwFVX3D</a>. 그림은 약식 다시 그림.</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1650}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
