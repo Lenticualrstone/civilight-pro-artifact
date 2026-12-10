@@ -1,4 +1,4 @@
-"""QR 무선 연결 시안(미확정) 생성기. 실행: python3 gen.py <출력 폴더>  → <출력>/project/*.dc.html, canvas.json"""
+"""QR 무선 연결 시안(확정 2026-12-10) 생성기. 실행: python3 gen.py <출력 폴더>  → <출력>/project/*.dc.html, canvas.json"""
 import json, sys, os, datetime
 
 # 탐정 테마(라일락 레이븐 · 밝게): 흰 종이 + 검은 띠, 강조 여섯은 한 가지 일씩 — tokens/themes/lilac-raven/accent-roles.json
@@ -46,7 +46,7 @@ renderVals() {{ return {{}}; }}
 </html>
 '''
 
-def badge(text="미확정 시안 · 고르기 전", on_band=False):
+def badge(text="확정 시안 · 2026-12-10", on_band=False):
     col = C["subBand"] if on_band else C["meta"]
     return f'<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 10px; border: 1px dashed {col}; border-radius: 999px; font-size: 12px; color: {col}; font-weight: 500">{text}</span>'
 
@@ -109,7 +109,7 @@ def btn(label, primary=False, small=False):
         st = f"background: transparent; color: {C['ink']}; border: 1px solid {C['line']}"
     return f'<button type="button" style="{st}; border-radius: 999px; padding: {pad}; font-size: {13 if small else 15}px; font-weight: 500; min-height: {36 if small else 44}px; cursor: pointer">{label}</button>'
 
-# ───────── 1. 흐름 · 결정할 것 ─────────
+# ───────── 1. 흐름 · 정한 것 ─────────
 def main():
     steps = [
         ("웹", "QR을 띄워요", "일회용 · 5분 뒤 새 코드. 파일은 이 브라우저에 남기지 않아요.", I_QR),
@@ -132,8 +132,11 @@ def main():
     def decision(no, q, opts):
         rows = []
         for label, desc, rec in opts:
-            mark = f'<span style="font-size: 11px; color: {C["onPc"]}; background: {C["pc"]}; border-radius: 6px; padding: 1px 6px; margin-left: 6px">추천</span>' if rec else ""
-            rows.append(f'<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 14px; height: 14px; border: 1.5px solid {C["ink2"]}; border-radius: 50%; margin-top: 4px; flex: none"></span><div><div style="font-weight: 500">{label}{mark}</div><div style="font-size: 13px; color: {C["ink2"]}">{desc}</div></div></div>')
+            mark = f'<span style="font-size: 11px; color: {C["onPc"]}; background: {C["pc"]}; border-radius: 6px; padding: 1px 6px; margin-left: 6px">확정</span>' if rec else ""
+            dot = (f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["p"]}; border-radius: 50%; margin-top: 4px; flex: none; display: inline-flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: {C["p"]}"></span></span>'
+                   if rec else f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["line"]}; border-radius: 50%; margin-top: 4px; flex: none"></span>')
+            fade = "" if rec else f"; color: {C['meta']}"
+            rows.append(f'<div style="display: flex; gap: 10px; align-items: flex-start{fade}">{dot}<div><div style="font-weight: 500">{label}{mark}</div><div style="font-size: 13px; color: {C["ink2"] if rec else C["meta"]}">{desc}</div></div></div>')
         return f'''<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 1px solid {C['line']}">
 <div style="font-weight: 700">{no}. {q}</div>
 {''.join(rows)}
@@ -165,7 +168,7 @@ def main():
 </div>
 <div style="display: flex; gap: 56px; align-items: flex-start">
 <div style="flex: 3 1 0; min-width: 0">
-<div style="font-size: 13px; color: {C['ink2']}; font-weight: 500; margin-bottom: 4px">결정할 것</div>
+<div style="font-size: 13px; color: {C['ink2']}; font-weight: 500; margin-bottom: 4px">정한 것 · 2026-12-10 사용자 확정</div>
 {decisions}
 </div>
 <div style="flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -176,7 +179,7 @@ def main():
 </div>
 </div>
 </div>'''
-    return page("QR 무선 연결 · 흐름과 결정할 것", 1440, 1240, body)
+    return page("QR 무선 연결 · 흐름과 정한 것", 1440, 1240, body)
 
 # ───────── 웹 공통(탐정 테마: 왼쪽 검은 띠 + 흰 종이) ─────────
 def band_brand(sub=""):
@@ -364,7 +367,7 @@ def phone_connected():
 </div>'''
     return phone("휴대폰 · 웹에서 고치는 중", inner)
 
-DECIDED = "정해진 방향 · 가안 · 화면은 미확정"
+DECIDED = "확정 시안 · 2026-12-10"
 
 def phone_hidden():
     card = f'''<div style="margin: 0 20px; background: {C['surf']}; border: 1px solid {C['line']}; border-radius: 16px">
@@ -400,15 +403,15 @@ def web_hidden():
     return page("웹 · 기밀 서고가 열린 상태", 1280, 800, body)
 
 BOARDS = [
-    ("Main.dc.html", main, 0, 0, 1440, 1240, "흐름과 결정할 것"),
+    ("Main.dc.html", main, 0, 0, 1440, 1240, "흐름과 정한 것"),
     ("WebConnect.dc.html", web_connect, 0, 1360, 1280, 800, "웹 · 연결 QR"),
     ("WebConnected.dc.html", web_connected, 1360, 1360, 1280, 800, "웹 · 연결되어 고치는 중"),
     ("WebLost.dc.html", web_lost, 2720, 1360, 1280, 800, "웹 · 연결 끊김"),
     ("PhoneSettings.dc.html", phone_settings, 0, 2280, 390, 844, "휴대폰 · 설정 › 웹에 연결"),
     ("PhoneConfirm.dc.html", phone_confirm, 470, 2280, 390, 844, "휴대폰 · 연결 확인"),
     ("PhoneConnected.dc.html", phone_connected, 940, 2280, 390, 844, "휴대폰 · 웹에서 고치는 중"),
-    ("PhoneHidden.dc.html", phone_hidden, 1410, 2280, 390, 844, "휴대폰 · 웹에서도 기밀 서고 열기(가안)"),
-    ("WebHidden.dc.html", web_hidden, 1880, 2280, 1280, 800, "웹 · 기밀 서고가 열린 상태(가안)"),
+    ("PhoneHidden.dc.html", phone_hidden, 1410, 2280, 390, 844, "휴대폰 · 웹에서도 기밀 서고 열기"),
+    ("WebHidden.dc.html", web_hidden, 1880, 2280, 1280, 800, "웹 · 기밀 서고가 열린 상태"),
 ]
 
 if __name__ == "__main__":
@@ -420,7 +423,7 @@ if __name__ == "__main__":
         boards[name] = {"x": x, "y": y, "w": w, "h": h, "title": btitle}
         order.append(name)
     canvas = {"v": 3, "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
-              "title": "QR 무선 연결 시안 (미확정)", "launch": {"view": "canvas"}, "pages": [],
+              "title": "QR 무선 연결 시안 (확정)", "launch": {"view": "canvas"}, "pages": [],
               "boards": boards, "order": order, "notes": {}, "designSystems": []}
     json.dump(canvas, open(os.path.join(root, "project", "canvas.json"), "w"), ensure_ascii=False, indent=1)
     print("ok", len(order))
