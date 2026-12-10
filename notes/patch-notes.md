@@ -3,6 +3,7 @@
 문서·시안 변경과 앱 버전(0.1.0.0부터)을 함께 기록합니다. 최신이 위.
 
 ## 2026-12-10
+- **웹 버전 첫 배포**: 웹 이식을 앱 `main`에 합침(PR #1) · GitHub Pages 켬 → https://lenticualrstone.github.io/civilight-pro/ (`main`에 올리면 자동 배포). 안드로이드 버전은 그대로 0.4.0.4(폴드8 확인 전).
 - **웹 이식(앱 브랜치, 릴리스 전)**: 앱 모듈 전부를 멀티플랫폼으로 옮기고 웹 앱(`:web`)이 브라우저에서 돎 — 저장은 브라우저 저장소, Esc = 뒤로, 셰이더 연출은 정지 그림 대체. 안드로이드는 그대로(빌드 · 시험 통과). 배포 방법 · 한글 글꼴은 사용자 확인 대기(`research/google-login-web-sync.md` 8절).
 - **범위 결정**: 웹 버전(github.io, 앱 화면을 Compose Multiplatform으로 옮김) · Google Drive 연동(자체 서버 없음)을 범위에 넣음(`docs/00-scope.md`). 웹 먼저, 그다음 안드로이드 연동.
 - **기록**: Google 로그인 · 웹 버전 연동 조사(`research/google-login-web-sync.md`) · 개선 노트 한 줄. 범위 밖이라 앱은 그대로.

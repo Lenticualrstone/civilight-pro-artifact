@@ -88,3 +88,12 @@ Kotlin 2.4.21 + Compose Multiplatform 1.13.0 + wasmJs로 빌드됨: material3 1.
 - **시안 없이 들어간 웹 전용 화면**: 알림(화면 아래 작은 글 상자) · 「불러오는 중…」 첫 화면. 둘 다 임시 — 시안 → 컨펌 대상.
 - **아직 웹에 없음**: 한글 글꼴(내려받기 허락 대기 — 지금은 브라우저 대체 글꼴), 사진 색 뽑기 · 사진 자르기, 숨긴 항목 기기 인증, 앱 아이콘 바꾸기(웹엔 해당 없음 · 숨김), 셰이더 연출.
 - **빌드 메모**: settings가 `FAIL_ON_PROJECT_REPOS`라 Kotlin 플러그인이 받는 Node.js · Yarn · Binaryen 주소를 settings에 직접 둠. wasm 링크 단계는 Kotlin 데몬 메모리 3g 필요. 결과 크기: 개발 빌드 45MB, 배포용 빌드 17MB(압축 전송 시 약 5MB — 앱 wasm 2.1MB + skiko 2.9MB + js 0.1MB).
+
+## 9. 배포 (2026-12-10)
+
+- 방법: 앱 저장소 `civilight-pro`에서 GitHub Actions로 Pages 배포(사용자 결정, 새 저장소 안 만듦). 주소 https://lenticualrstone.github.io/civilight-pro/ — `main`에 올리면 자동.
+- 워크플로: `.github/workflows/web-pages.yml` (빌드 `:web:wasmJsBrowserDistribution` → `actions/upload-pages-artifact` → `actions/deploy-pages`).
+  - https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+  - https://medium.com/@schott12521/deploy-kotlin-mutliplatform-wasmjs-to-github-pages-fe295d8b420f
+- 첫 배포: PR #1을 `main`에 합침 → 빌드 · 배포 성공, 실제 주소에서 화면 · 한글 입력 확인. 남은 오류는 한글 글꼴 파일 404 하나(글꼴 허락 대기).
+- 주의: GitHub 사용자 이름을 바꾸면 Pages 주소도 바뀌고 예전 주소는 넘겨 주지 않음 → 브라우저 저장소(출처별)와 OAuth 허용 출처가 끊김. 고정하려면 개인 도메인. https://docs.github.com/en/account-and-profile/concepts/username-changes
