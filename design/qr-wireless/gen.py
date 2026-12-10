@@ -48,7 +48,7 @@ renderVals() {{ return {{}}; }}
 
 def badge(text="미확정 시안 · 고르기 전", on_band=False):
     col = C["subBand"] if on_band else C["meta"]
-    return f'<span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px dashed {col}; border-radius: 999px; font-size: 12px; color: {col}; font-weight: 500">{text}</span>'
+    return f'<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 10px; border: 1px dashed {col}; border-radius: 999px; font-size: 12px; color: {col}; font-weight: 500">{text}</span>'
 
 def hair(w=48, color=None, top=8):
     """제목 밑 짧은 금 머리카락 선(탐정 테마 표식)."""
