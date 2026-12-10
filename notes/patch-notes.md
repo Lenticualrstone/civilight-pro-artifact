@@ -115,3 +115,5 @@
 - 기본 테마 토큰 초안 (라이트/다크) — 이후 `tokens/themes/civilight-default/` 모듈로 이동
 - 리서치 요약 3건 (`research/`)
 - 디자인 시안 3종 브리프 (`design/briefs/`: a-quiet-ink, b-night-lumen, c-silver-expressive) — 클라우드 세션 3개 시작 요청
+- 2026-12-10: Google 로그인 · Drive 동기화 · 웹 버전 기각, 앱 main을 0.4.0.4 상태로 되돌림(앱 PR #5). 웹 사이트(Pages)는 남겨 둠.
+- 2026-12-10: QR 무선 연결(웹에서 휴대폰 파일 편집) 조사 `research/qr-wireless-edit.md` · 시안 `design/qr-wireless/`(미확정).
