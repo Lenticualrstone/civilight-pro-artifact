@@ -113,7 +113,9 @@
   - 휴대폰은 잠긴 동안 가린 프로젝트 경로 · `settings.json`에 오는 put/del을 `nak`.
 - 웹은 받은 파일을 메모리에만 두고 끊기면 비운다. 웹 설정(테마 등)은 브라우저 저장소 `web-link/settings.json`에 따로, 가린 프로젝트 목록은 저장하지 않는다.
 
-## 7. 안드로이드에 넣는 계획 (생각해 둔 것 · 아직 코드 없음)
+## 7. 안드로이드에 넣는 계획
+> **1단계 초안 있음**(2026-12-10, 클라우드 세션): 앱 저장소 브랜치 `claude/youthful-ramanujan-llu9hv` · 초안 PR #7. main(0.4.0.4)에서 갈라 **가안(단독 모듈 `:core:link`)** 쪽으로 만들었다 — 사용자가 가 · 나를 아직 고르지 않아 되돌리기 쉬운 쪽. 순서 1(연결만 해 보기)과 2의 연결 부분(MQTT · HKDF/AES-GCM · WebRTC 피어 · ping/pong)까지, 쪽지 나누기/잇기 · 파일은 아직. 디버그 빌드 전용 화면 「연결 시험」. 암호 · MQTT 바이트가 웹과 같음은 단위 테스트로 확인, **실기기 연결은 미확인** — 다음은 맥에서 빌드해 폴드8로. WebRTC 라이브러리 고른 기록: [`webrtc-android-library.md`](webrtc-android-library.md).
+
 ### 먼저 사용자가 고를 것 — 코드를 어디에 둘까
 - **가. 단독 모듈(추천)**: 지금 main(0.4.0.4, 안드로이드 전용 구조)에 `:core:link` 하나를 더한다. 웹 쪽은 `link.js` 그대로, 안드로이드는 같은 규약을 Kotlin으로 따로 구현. 되돌린 멀티플랫폼 구조를 다시 들이지 않아도 된다.
 - 나. 공통 코드: 앱을 다시 멀티플랫폼으로 바꾸고(되돌린 웹 이식) 규약 코드를 한 벌로. 이번 주에 되돌린 구조라 사용자 결정이 필요.
@@ -131,12 +133,12 @@
 | 무엇 | 후보 | 확인할 것 |
 | --- | --- | --- |
 | QR 찍기 | Google 코드 스캐너 `com.google.android.gms:play-services-code-scanner` — 카메라 권한 불필요 | Play 서비스 약관 |
-| WebRTC | `io.github.webrtc-sdk:android`(Maven Central, LiveKit 등이 사용, https://github.com/webrtc-sdk/android) · 대안 `io.getstream:stream-webrtc-android`(https://github.com/GetStream/webrtc-android) · Google 공식 `org.webrtc:google-webrtc`는 오래전에 멈춤 | 라이선스 파일(원본 WebRTC는 BSD 계열) · 용량(수 MB, 앱 크기 증가) |
+| WebRTC | **골랐음: `io.github.webrtc-sdk:android` 150.7871.10(BSD-3, arm64 `.so` 12.3 MB) — [기록](webrtc-android-library.md)**. 후보였던 것: `io.github.webrtc-sdk:android`(Maven Central, LiveKit 등이 사용, https://github.com/webrtc-sdk/android) · 대안 `io.getstream:stream-webrtc-android`(https://github.com/GetStream/webrtc-android) · Google 공식 `org.webrtc:google-webrtc`는 오래전에 멈춤 | 라이선스 파일(원본 WebRTC는 BSD 계열) · 용량(수 MB, 앱 크기 증가) |
 | 웹소켓 | OkHttp(Apache-2.0) | 이미 쓰는지 |
 | 암호 | `javax.crypto`(기본) | — |
 
 ### 매니페스트 · Play
-- `INTERNET`(지금 없음 — 처음으로 인터넷 권한이 생긴다는 점을 사용자에게 알림), `ACCESS_NETWORK_STATE`.
+- `INTERNET`(지금 없음 — 처음으로 인터넷 권한이 생긴다는 점을 사용자에게 알림), `ACCESS_NETWORK_STATE`. → 1단계 초안은 `:core:link` 매니페스트에 선언하고 앱이 `debugImplementation`으로만 써서 **디버그 빌드에만** 들어간다(릴리스 매니페스트에 없음 확인).
 - 포그라운드 서비스: `FOREGROUND_SERVICE` + 종류 하나.
   - `connectedDevice` + `FOREGROUND_SERVICE_CONNECTED_DEVICE` — 실행 조건 목록(네트워크 · 블루투스 권한 중 하나 등)을 넣기 전에 공식 문서에서 확인. https://developer.android.com/develop/background-work/services/fgs/service-types
   - `dataSync` — 실행 조건 없음, 대신 Android 15부터 하루 6시간 제한(`onTimeout`). https://developer.android.com/develop/background-work/services/fgs/timeout
