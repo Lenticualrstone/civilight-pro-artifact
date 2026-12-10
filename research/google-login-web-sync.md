@@ -1,0 +1,70 @@
+# Google 로그인 · 웹 버전(github.io) 연동 — 조사
+
+2026-12-10. 사용자: 「이 앱에 Google 로그인 등을 사용하고, 이 앱을 기반으로 한 웹 버전(github.io)과 연동해서 사용해 볼 수는 없을까?」 → 세 가지 방법 설명 → 사용자: 「일단 기록. 2번이 가장 괜찮을 것 같은데. 3번은 이상적이긴 하지만 서버 유지비용 같은 게 발생할 수 있으니까.」
+
+**상태: 범위 밖 · 기록만.** `docs/00-scope.md` 「범위 밖」에 클라우드 동기화 · 협업이 들어 있다. 하게 되면 범위 문서를 먼저 고친다.
+
+## 1. 지금 앱 (코드 확인, 0.4.0.4)
+
+- **인터넷 권한이 없다.** `AndroidManifest.xml`에는 `USE_BIOMETRIC`만 있다. 완전 오프라인 앱.
+- 프로젝트 = `.cvlt`(zip 안에 JSON 항목 + `media/`). 열 때 앱 안 작업 폴더로 풀고, 저장할 때 SAF로 원래 URI에 다시 묶어 쓴다(`docs/02-architecture.md` 3절).
+- `core:model` — kotlinx.serialization만 씀. Kotlin Multiplatform으로 옮기기 쉽다.
+- `core:format` — `java.util.zip` · `java.io.File` · `java.nio.file.Files`에 묶여 있다. 웹에서 같이 쓰려면 zip · 파일 읽기 부분을 갈아 끼울 수 있게 나눠야 한다.
+
+## 2. 세 가지 방법
+
+| | 방법 | 서버 | 앱 코드 | 비고 |
+| --- | --- | --- | --- | --- |
+| 1 | 로그인 없이 SAF로 Drive 폴더에 `.cvlt` 저장, 웹은 파일을 직접 열기 | 없음 | 0 | 지금도 됨. 자동 동기화 없음, Drive 쪽 파일 제공 기능이 가끔 불안정 |
+| **2** | **Google 로그인 + Drive API(`drive.file`)로 양쪽이 같은 파일을 읽고 씀** | **없음** | 새 모듈 + 웹 앱 | **사용자가 가장 괜찮다고 봄** |
+| 3 | Firebase 로그인 + 실시간 DB | Firebase | 큼 | 실시간 · 협업까지 되지만 서버 의존 · 유지 비용 · 개인정보 부담 (사용자: 이상적이지만 비용 걱정) |
+
+## 3. 2번에 필요한 것 (공식 문서)
+
+### 안드로이드
+- **로그인은 Credential Manager, Drive 권한은 `AuthorizationClient`로 따로 받는다.** 예전 Google Sign-In(`play-services-auth`의 GoogleSignIn)은 지원 중단 예정. Drive 권한은 사용자가 처음 동기화를 켤 때 `AuthorizationClient.authorize()`로 `DriveScopes.DRIVE_FILE`을 받고, 끊을 때 `revokeAccess()`. — 검색 요약으로 확인.
+  - https://developer.android.com/identity/authorization
+  - https://developer.android.com/identity/sign-in/legacy-gsi-migration
+- 인터넷 권한 추가 → Play 데이터 보안 양식 고침.
+
+### 웹 (github.io, 정적 페이지)
+- **Google Identity Services 토큰 모델**(`initTokenClient` → `requestAccessToken`). 서버에 갱신 토큰을 둘 필요가 없어 정적 사이트에 맞다. 토큰 수명이 짧고 자동 갱신이 없어서, 만료되면 사용자 동작(누르기)으로 다시 받아야 한다. — 검색 요약으로 확인, 정확한 수명은 문서에서 다시 볼 것.
+  - https://developers.google.com/identity/oauth2/web/guides/use-token-model
+  - https://developers.google.com/identity/oauth2/web/guides/overview
+- Google Cloud 콘솔에 `https://<사용자>.github.io`를 허용된 JavaScript 출처로 등록.
+
+### Drive 권한 고르기
+- **`drive.file`**: 앱이 만들었거나 사용자가 고른 파일만. **민감하지 않은 범위**라 기본 앱 확인만 거친다. 사용자 Drive에 보이는 폴더(예: 「Civilight」)에 `.cvlt`를 그대로 두면 사용자가 직접 백업 · 옮기기도 할 수 있다.
+- `drive.appdata`: 숨은 앱 전용 폴더. 역시 민감하지 않음. 사용자 눈에 안 보여서 「내 파일」 느낌이 약하다.
+- 안드로이드 · 웹 클라이언트를 **같은 Cloud 프로젝트**에 만들어야 서로가 만든 파일을 `drive.file`로 볼 수 있을 것으로 보인다 — **확인 필요**.
+  - https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+  - https://developers.google.com/workspace/drive/api/guides/appdata
+  - https://support.google.com/cloud/answer/13807380
+
+## 4. 참고 앱 (서버 없이 사용자 Drive에 저장하는 웹 앱)
+
+| 앱 | 무엇을 볼까 | 라이선스 | 확인 |
+| --- | --- | --- | --- |
+| **draw.io (diagrams.net)** | 「자기 저장소 가져오기」 모델 — 앱은 저장하지 않고 사용자의 Drive에 파일을 둔다. Drive 파일을 앱으로 열기 | Apache-2.0 (https://github.com/jgraph/drawio) | 공식 문서 검색 요약. 라이선스는 저장소 기준, 본문 다시 확인 필요 |
+| **StackEdit** | 브라우저 IndexedDB에 작업본, 파일을 Drive에 연결하면 3분마다 동기화 + 「지금 동기화」. 서버 없는 포크(stackedit-serverless)가 정적 페이지로 돈다 | Apache-2.0 (https://github.com/benweet/stackedit) | 검색 요약 |
+
+- draw.io: https://www.drawio.com/docs/integrations/google/google-drive-diagrams/ · https://www.drawio.com/docs/security/secure-diagramming-storage/
+- StackEdit 서버 없는 포크: https://github.com/privapps/stackedit-serverless
+
+채용 시 가져올 것: 「앱은 저장소를 갖지 않고 사용자 Drive가 원본」(draw.io), 「로컬 작업본 + 주기 동기화 + 수동 동기화 단추」(StackEdit). 코드는 아직 채용하지 않음.
+
+## 5. 2번을 한다면 — 최소 구조 제안 (확인 전)
+
+- **동기화 단위 = 프로젝트 `.cvlt` 한 파일.** 지금 저장 흐름(작업 폴더 → `.cvlt`로 묶기)을 그대로 두고, 묶은 결과를 SAF 대신 Drive에 올린다. 파일 형식은 바꾸지 않는다.
+- **새 모듈 하나**(예: `core:sync`)에 로그인 · Drive 올리기/받기를 가둔다. 다른 기능은 「저장 대상」 공개 API만 본다.
+- **충돌**: 올리기 전에 Drive 파일의 수정 시각/판 번호를 비교, 다른 기기에서 바뀌었으면 「이 기기 것 / Drive 것 / 둘 다 남기기」를 묻는다. 실시간 합치기는 하지 않는다(3번 영역).
+- **켜는 곳**: 설정 › 동기화 한 줄(꺼짐이 처음 값). 로그인하지 않아도 앱은 지금처럼 다 된다.
+- **가린 프로젝트**: 동기화에서 빼는 게 맞아 보인다(가림은 이 기기 설정이고 암호화가 아님) — 결정 필요.
+- **웹 버전**: 처음에는 **읽기 전용 뷰어**(개요 · 위키 · 원고 읽기). `core:model` · `core:format`을 Kotlin Multiplatform으로 나눠 Compose Multiplatform(Wasm) 또는 Kotlin/JS에서 같이 쓰면 형식 읽기를 두 번 만들지 않는다. 편집은 그 뒤.
+
+## 6. 남은 질문
+
+- 범위를 바꿀지(동기화를 핵심 기능 밖 「선택 모듈」로 둘지).
+- `drive.file`(보이는 폴더) vs `drive.appdata`(숨은 폴더).
+- 웹은 뷰어만인지, 편집까지인지.
+- 같은 Cloud 프로젝트에서 안드로이드 · 웹이 `drive.file` 파일을 공유하는지 실험으로 확인.
