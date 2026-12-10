@@ -75,3 +75,14 @@ Kotlin 2.4.21 + Compose Multiplatform 1.13.0 + wasmJs로 빌드됨: material3 1.
 - https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html
 - https://kotlinlang.org/docs/multiplatform/multiplatform-project-agp-9-migration.html (AGP 9에서는 `com.android.kotlin.multiplatform.library` 플러그인)
 - https://developer.android.com/kotlin/multiplatform/plugin
+
+## 8. 웹 이식 진행 (2026-12-10, 앱 저장소 브랜치 `claude/google-login-web-integration-6356f8`)
+
+앱 모듈을 차례로 멀티플랫폼(안드로이드 + wasmJs)으로 바꿈: model · plugin · format · data → navigation · designsystem · brand · 기능 api → core:ui · core:effects → 기능 다섯(home · wiki · mindmap · scenario · settings) → 앱 껍데기 `:shell` → 웹 앱 `:web`.
+
+- **나눈 방법**: 공통 코드 + 플랫폼마다 다른 부분만 `expect`/`actual`(정렬 · 날짜, 파일 열기 · 내보내기, 알림, 화면 보호, 키보드 높이, 클립보드). 안드로이드 쪽은 원래 코드 그대로.
+- **웹 저장**: 안드로이드 작업 폴더와 같은 경로 · 같은 파일을 브라우저 저장소(IndexedDB)에 한 파일씩 저장. 시작할 때 다 읽어 메모리에 두고, 바뀐 파일만 다시 씀. 나중에 Drive 동기화는 이 「바뀐 파일」 알림을 그대로 받으면 됨.
+- **웹 효과**: 셰이더 연출은 안드로이드 10~12와 같은 정지 그림 대체(동작 줄이기와 같은 시간). SkSL로 옮기는 것은 다음.
+- **로컬 확인**(브라우저 미리보기): 새 프로젝트 만들기 · 개요 · 원고 · 새 문서 시트 · 검색 · 새로고침 뒤 서재 유지 · Esc 뒤로(시트 닫기 포함). 안드로이드 빌드 · 단위 시험 34개 통과.
+- **아직 웹에 없음**: 한글 글꼴(내려받기 허락 대기 — 지금은 브라우저 대체 글꼴), 사진 색 뽑기 · 사진 자르기, 숨긴 항목 기기 인증, 앱 아이콘 바꾸기(웹엔 해당 없음 · 숨김), 셰이더 연출.
+- **빌드 메모**: settings가 `FAIL_ON_PROJECT_REPOS`라 Kotlin 플러그인이 받는 Node.js · Yarn · Binaryen 주소를 settings에 직접 둠. wasm 링크 단계는 Kotlin 데몬 메모리 3g 필요. 결과 크기(개발 빌드): 앱 wasm 33MB + skiko 7MB — 배포용(최적화) 빌드에서 줄어듦, 확인 전.
