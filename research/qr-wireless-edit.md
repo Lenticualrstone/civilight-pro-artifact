@@ -57,3 +57,79 @@
 ## 4. 구현 전제
 - 웹 코드는 앱 main에서 되돌려 뺐다(앱 PR #5). 만들기로 하면 웹 이식(PR #1 · #2 · #4)을 되살린 뒤 붙인다.
 - 범위: `docs/00-scope.md` 밖 기능이므로 확정되면 범위 문서를 고친다.
+
+## 5. 만든 것 — 웹 시험판 (2026-12-10, 앱 저장소 브랜치 `claude/qr-wireless-web`, main 반영 · 배포 안 함)
+사용자 「제작하고」. 결정할 것 1–3은 답을 받지 않아 **추천안으로 두고** 만들었다: ① 연결 전용(브라우저 서재는 지우지 않고 화면에서만 뺌 — 되돌릴 수 있음) ② 공개 중계 + WebRTC ③ 휴대폰 입구는 안드로이드 차례.
+
+- 앱 main(0.4.0.4)은 건드리지 않았다. 브랜치는 되돌리기 전 커밋(웹 이식 PR #1 · #2 · #4가 있는 상태)에서 시작.
+- 연결 층 `web/src/wasmJsMain/resources/link.js` — 외부 라이브러리 없이 직접 씀(아래 규약).
+- QR 그리기 `QrCode.kt` — 바이트 방식 · 오류 정정 M · 버전 1–9. 연결 코드(44자)는 버전 4(33칸). 브라우저 BarcodeDetector로 읽어 원문과 같음을 확인.
+- 공개 중계 시험(이 맥 · 2026-12-10): `wss://broker.emqx.io:8084/mqtt` 1.2초 · `wss://broker.hivemq.com:8884/mqtt` 1.3초 연결됨, `wss://test.mosquitto.org:8081`은 시간 초과 → 앞의 둘을 함께 쓴다(하나만 붙어도 됨). 둘 다 계정 없이 쓰는 공개 시험용 브로커라 **언제든 막힐 수 있다** — 막히면 다른 중계를 추가하거나 자체 중계를 둔다.
+- STUN: `stun:stun.l.google.com:19302`(Google). 공유기 넘어 연결할 때 바깥 주소를 알아내는 데만 쓴다. 파일은 지나가지 않지만 Google이 접속 주소를 보게 된다.
+- 시험(브라우저 탭 둘, 한쪽은 휴대폰 역할 `web/tools/phone-sim.html`): 연결 · 서재 받기 · 고친 파일 저장 확인(ack) · 설정 파일 거절(nak) · 큰 파일 나눠 보내기(20만 자) · 기밀 서고 열기 · 웹/휴대폰 양쪽에서 잠그기 · 휴대폰이 갑자기 사라짐(15초 뒤 끊김 화면, 닿지 않은 파일 표시) · 다시 연결하면 닿지 않은 것을 먼저 보낸 뒤 서재 받기 · 좁은 화면 연결 띠 · 웹에서 끊기.
+- **증명하지 못한 것**: 탭 둘은 같은 기기 · 같은 브라우저라 규약만 증명한다. 실제 휴대폰과 노트북이 같은 와이파이에서 붙는지(브라우저는 mDNS로 로컬 주소를 숨김 — 안드로이드 WebRTC가 이를 풀어야 함), 다른 망에서 STUN만으로 붙는 비율은 **실제 휴대폰을 붙여 봐야** 안다. 그 전에는 「동작한다」고 하지 않는다.
+- 시안과 다른 점: 기밀 서고는 시안처럼 사이드바에 남은 시간이 보이는 칸이 아니라, 앱의 기존 「기밀 서고」 화면을 그대로 쓰고 안내 문구만 웹용으로 바꿨다(「웹에서는 화면 캡처를 막지 못해요」). 시안이 확정되면 맞춘다.
+- 사이드바 아래 칸: 「Google 드라이브 연결은 준비 중이에요」 문구를 지우고 연결 칸(휴대폰 이름 · 저장 상태 · 기밀 서고 잠그기 · 연결 끊기)으로 바꿈.
+
+### QR 만들기 출처
+- ISO/IEC 18004(QR 표준)의 구조, Project Nayuki 「QR Code generator library」 설명(MIT, https://www.nayuki.io/page/qr-code-generator-library)을 따라 Kotlin으로 다시 씀(코드 복사 아님). 마스크 고르기 벌점은 셋(같은 색 줄 · 2×2 · 흑백 비율)만 — 표준의 넷째(찾기 무늬 닮은 꼴)는 뺐다. 어느 마스크든 표준에 맞는 QR이라 읽기에는 지장 없다.
+- 다른 길(쓰지 않음, Gradle 내려받기 필요): `io.github.goquati:qr`(MIT, wasm 지원) · QRose(MIT, Compose). 나중에 바꿔도 된다.
+
+## 6. 규약 (웹 ↔ 휴대폰) — 안드로이드는 이것만 맞추면 된다
+### QR
+`CVL1.<방 12바이트 base64url>.<비밀 16바이트 base64url>` — 예: `CVL1.qMBgdb70AIEtqVh4.fNW8uOaiuyUHlLL9k0ievQ`. 5분마다 새로, 한 번 들어오면 그 방은 닫는다.
+
+### 처음 찾기(중계)
+- MQTT 3.1.1, QoS 0, 주제 `civilight/link/v1/<방 hex>`. 웹 · 휴대폰 모두 중계 둘에 붙고 같은 쪽지를 둘 다에 보낸다(받는 쪽은 `id`로 한 번만).
+- 쪽지 = `IV(12) ‖ AES-256-GCM(JSON)`, 열쇠 = HKDF-SHA256(비밀, salt = 방 바이트, info = `civilight-link-v1`). 못 여는 쪽지 · 2분 넘은 쪽지는 버린다.
+- JSON 공통: `from`(`web`|`phone`), `id`(무작위), `ts`(밀리초).
+  1. 휴대폰 → `{t:"join", peer, device}` (2초마다, 응답 올 때까지 최대 30초)
+  2. 웹 → `{t:"offer", to: peer, sdp}` (ICE 모두 모은 뒤, 최대 2.5초)
+  3. 휴대폰 → `{t:"answer", peer, sdp}`
+  - 휴대폰이 「취소」하면 → `{t:"decline", peer}` (웹은 새 코드)
+- 데이터 채널(웹이 만듦, 이름 `civ`, 순서 보장)이 열리면 둘 다 중계를 끊는다.
+
+### 데이터 채널(JSON 글)
+- 큰 내용(`b`, base64)은 48,000자씩 나눠 `more: true …, 마지막 false`. 이어 붙이는 열쇠 = `t` + (`s` 또는 `p`).
+- 생존: 4초마다 `{t:"ping"}` → `{t:"pong"}`, 15초 동안 아무것도 안 오면 끊김.
+- 웹 → 휴대폰
+  - `{t:"put", s, p, b}` 파일 쓰기 · `{t:"del", s, p}` 지우기 — `s`는 번호, 휴대폰은 저장한 **뒤에** `{t:"ack", s}`, 거절하면 `{t:"nak", s, why}`.
+  - `{t:"ready"}` — 끊기기 전 닿지 않은 put/del을 다 보낸 뒤. 휴대폰은 이것을 받은 뒤 서재를 보낸다.
+  - `{t:"vaultLock"}` — 웹에서 「지금 잠그기」.
+  - `{t:"bye"}`
+- 휴대폰 → 웹
+  - `{t:"hello", device}`
+  - 서재: `{t:"file", p, b}` 여러 개 → `{t:"snapEnd"}`. **휴대폰에서 거른다**: `settings.json`(가린 프로젝트 목록이 들어 있음)과 가린 프로젝트 폴더 `projects/<id>/`는 보내지 않는다.
+  - 기밀 서고 열기: `{t:"vaultOpen", ids}` → `{t:"file", p, b, v:1}` 여러 개 → `{t:"vaultEnd"}`. 잠금: `{t:"vaultClose"}`.
+  - 휴대폰은 잠긴 동안 가린 프로젝트 경로 · `settings.json`에 오는 put/del을 `nak`.
+- 웹은 받은 파일을 메모리에만 두고 끊기면 비운다. 웹 설정(테마 등)은 브라우저 저장소 `web-link/settings.json`에 따로, 가린 프로젝트 목록은 저장하지 않는다.
+
+## 7. 안드로이드에 넣는 계획 (생각해 둔 것 · 아직 코드 없음)
+### 먼저 사용자가 고를 것 — 코드를 어디에 둘까
+- **가. 단독 모듈(추천)**: 지금 main(0.4.0.4, 안드로이드 전용 구조)에 `:core:link` 하나를 더한다. 웹 쪽은 `link.js` 그대로, 안드로이드는 같은 규약을 Kotlin으로 따로 구현. 되돌린 멀티플랫폼 구조를 다시 들이지 않아도 된다.
+- 나. 공통 코드: 앱을 다시 멀티플랫폼으로 바꾸고(되돌린 웹 이식) 규약 코드를 한 벌로. 이번 주에 되돌린 구조라 사용자 결정이 필요.
+
+### 순서
+1. **연결만 해 보기(가장 먼저, Z 폴드8에서)**: 숨은 개발 화면에서 QR 글을 붙여 넣고 연결 → 데이터 채널 → ping/pong. 같은 와이파이 · 휴대폰 데이터(다른 망) 둘 다 기록. 여기서 막히면 방식(나안: 로컬 서버)을 다시 본다.
+2. **`:core:link` 모듈**: MQTT 최소 클라이언트(OkHttp 웹소켓, `link.js`를 옮김) · HKDF/AES-GCM(`javax.crypto`) · WebRTC 피어(웹 쪽이 만든 채널을 받음) · 쪽지 나누기/잇기. 앱 자료형을 모른다(파일 경로 · 바이트만).
+3. **파일 연결**: `ProjectRepository`가 쓰는 폴더(`files/`)를 그대로 읽어 서재를 보내고, put/del은 같은 원자적 쓰기로 저장한 뒤 ack. 경로 검사(`..` · 절대 경로 거절).
+4. **휴대폰은 읽기만**: 연결된 동안 `ProjectStore.readOnly`를 `repo.isReadOnly(id) || LinkLock.active`로 넓힌다(지금 읽기 전용 가져오기와 같은 길). 웹이 고친 파일은 저장소가 다시 읽게 알린다.
+5. **기밀 서고**: 기존 `HiddenSession` · `rememberDeviceAuth`(BiometricPrompt) 재사용. 「웹에서도 열기」 = 인증 성공 → vaultOpen 보냄. 휴대폰 화면 잠금 · 5분 · 연결 끊김 · 웹 vaultLock에 vaultClose.
+6. **화면**: 설정 › 「웹에 연결」(QR 찍기 → 「이 브라우저와 연결할까요?」 → 연결된 브라우저 · 끊기) + 앱 패널 바로 가기, 「웹에서 고치는 중」 화면 — 시안 `design/qr-wireless` 확정 뒤.
+7. **포그라운드 서비스**: 앱을 닫아도 알림 막대 「웹과 연결됨 · 끊기」.
+
+### 넣을 것(내려받기 · 라이선스는 넣기 전에 확인)
+| 무엇 | 후보 | 확인할 것 |
+| --- | --- | --- |
+| QR 찍기 | Google 코드 스캐너 `com.google.android.gms:play-services-code-scanner` — 카메라 권한 불필요 | Play 서비스 약관 |
+| WebRTC | `io.github.webrtc-sdk:android`(Maven Central, LiveKit 등이 사용, https://github.com/webrtc-sdk/android) · 대안 `io.getstream:stream-webrtc-android`(https://github.com/GetStream/webrtc-android) · Google 공식 `org.webrtc:google-webrtc`는 오래전에 멈춤 | 라이선스 파일(원본 WebRTC는 BSD 계열) · 용량(수 MB, 앱 크기 증가) |
+| 웹소켓 | OkHttp(Apache-2.0) | 이미 쓰는지 |
+| 암호 | `javax.crypto`(기본) | — |
+
+### 매니페스트 · Play
+- `INTERNET`(지금 없음 — 처음으로 인터넷 권한이 생긴다는 점을 사용자에게 알림), `ACCESS_NETWORK_STATE`.
+- 포그라운드 서비스: `FOREGROUND_SERVICE` + 종류 하나.
+  - `connectedDevice` + `FOREGROUND_SERVICE_CONNECTED_DEVICE` — 실행 조건 목록(네트워크 · 블루투스 권한 중 하나 등)을 넣기 전에 공식 문서에서 확인. https://developer.android.com/develop/background-work/services/fgs/service-types
+  - `dataSync` — 실행 조건 없음, 대신 Android 15부터 하루 6시간 제한(`onTimeout`). https://developer.android.com/develop/background-work/services/fgs/timeout
+  - 추천: `connectedDevice`(긴 편집에 6시간 제한이 걸리지 않게). Play Console에 종류 · 이유 신고.
+- 빌드는 맥에서, 초안은 클라우드 세션(사용자 지시) — 1번 「연결만 해 보기」부터.
