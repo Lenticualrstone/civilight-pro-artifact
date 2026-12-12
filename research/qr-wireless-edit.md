@@ -178,3 +178,9 @@
 - **다시 찍기: 성공.** 경로 host ↔ prflx(같은 와이파이 직접), 데이터 채널 4.1초, 서재 15개 파일 보냄. 휴대폰 「웹에서 고치는 중」 · 「웹에 보이는 것」 카드, 포그라운드 서비스(connectedDevice) 알림 막대 동작. 휴대폰에서 기밀 서고 「웹에서도 열기」 → 웹에 「서고 잠그기」.
 - 정식에 넣을 때 정할 것: 근거리 네트워크 권한 창(「주변 기기」)을 사용자에게 어떻게 설명할지, 구글 스캐너 지표 전송 · Play 포그라운드 서비스 신고(클라우드 세션 질문, research/qr-scanner-and-link-service.md).
 
+## 8. 남은 결정 시안의 참고안 (2026-12-12)
+시안: 캔버스 「결정 대기」 4판(`design/qr-wireless/gen.py` Pending*).
+- **앱 패널 바로 가기 자리** — WhatsApp은 설정 › 연결된 기기 말고도 첫 화면 ⋮ 메뉴에 「연결된 기기」 한 줄을 둔다(https://faq.whatsapp.com/1317564962315842?cms_platform=android, https://gulfnews.com/lifestyle/your-whatsapp-could-still-be-linked-to-a-device-you-dont-use-or-dont-own-heres-how-to-check-1.500694345). Telegram은 설정 › 기기 › 데스크톱 기기 연결 한 곳(https://laptops251.com/how-to-link-desktop-device-on-telegram). → 추천: 앱 패널 아래 끝 「설정」 바로 위 한 줄, 이어져 있으면 같은 자리에 연결 상태. 프로젝트 패널은 그대로.
+- **브라우저 이름** — WhatsApp 연결된 기기 목록은 「Chrome (Mac OS)」처럼 브라우저 · OS 이름을 보인다(위 FAQ). 우리 QR에는 이름이 없으므로, 추천: 웹이 offer에 「Chrome · macOS」(브라우저 · OS만)를 붙이고 휴대폰 확인 창은 그 이름을 받은 뒤 띄운다(answer 전). 경로 표시는 이어진 뒤에만 — host면 「같은 와이파이」, 아니면 「인터넷으로 연결」.
+- **근거리 네트워크 권한 안내** — Android 지침: 권한은 기능을 쓰려는 자리에서 묻고, 시스템 창은 바꿀 수 없으니 설명은 앱 화면에, 닫을 수 있게, 거절해도 기능이 줄어든 채로 돌아가게(https://developer.android.com/training/permissions/requesting, https://developer.android.com/training/permissions/best-practices). ACCESS_LOCAL_NETWORK는 「주변 기기」 권한 묶음에 들어간다(https://developer.android.com/privacy-and-security/local-network-permission). → 추천: 확인 창 안 한 줄(권한이 없을 때만), 거절 뒤에는 설정 › 웹에 연결 아래 「권한 켜기」.
+

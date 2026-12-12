@@ -402,6 +402,123 @@ def web_hidden():
     body = web_shell(side, main, top_badge=False).replace('<div style="flex: 1 1 0; min-width: 0; position: relative">', f'<div style="flex: 1 1 0; min-width: 0; position: relative"><div style="position: absolute; top: 16px; right: 20px">{badge(DECIDED)}</div>', 1)
     return page("웹 · 기밀 서고가 열린 상태", 1280, 800, body)
 
+
+# ───────── 결정 대기(2026-12-12): 앱 패널 바로 가기 · 브라우저 이름 · 주변 기기 권한 안내 ─────────
+PENDING = "결정 대기 · 2026-12-12"
+I_HOME = '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'
+I_BOOK = '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'
+I_GEAR = '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
+I_WIFI = '<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><path d="M12 19.5v.01"/>'
+
+def pdecision(no, q, why, opts):
+    rows = []
+    for label, desc, rec in opts:
+        mark = f'<span style="font-size: 11px; color: {C["onPc"]}; background: {C["pc"]}; border-radius: 6px; padding: 1px 6px; margin-left: 6px">추천</span>' if rec else ""
+        dot = (f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["p"]}; border-radius: 50%; margin-top: 4px; flex: none"></span>'
+               if rec else f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["line"]}; border-radius: 50%; margin-top: 4px; flex: none"></span>')
+        rows.append(f'<div style="display: flex; gap: 10px; align-items: flex-start">{dot}<div><div style="font-weight: 500">{label}{mark}</div><div style="font-size: 13px; color: {C["ink2"]}">{desc}</div></div></div>')
+    return f'''<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 1px solid {C['line']}">
+<div style="font-weight: 700">{no}. {q}</div>
+<div style="font-size: 13px; color: {C['meta']}">{why}</div>
+{''.join(rows)}
+</div>'''
+
+def ref_card(t, d):
+    return f'<div style="background: {C["surf"]}; border: 1px solid {C["line"]}; border-radius: 14px; padding: 16px 18px"><div style="font-weight: 700">{t}</div><div style="font-size: 13px; color: {C["ink2"]}">{d}</div></div>'
+
+def pending_main():
+    decisions = (
+        pdecision(1, "앱 패널 바로 가기를 어디에 둘까요?", "결정 3(설정 › 웹에 연결 + 앱 패널 바로 가기)은 확정, 자리는 판이 없었어요.", [
+            ("앱 패널 아래 끝, 「설정」 바로 위 한 줄", "평소 「웹에 연결」, 이어져 있으면 같은 자리가 「웹과 연결됨 · Chrome · macOS」(남보라 점). 프로젝트 패널은 그대로.", True),
+            ("앱 패널 + 프로젝트 패널(「앱 설정」 위) 둘 다", "프로젝트 안에서도 한 번에 열 수 있지만, 장 · 문서 목록이 있는 프로젝트 패널이 한 줄 길어져요.", False),
+        ]) +
+        pdecision(2, "연결 확인 창 · 연결된 브라우저에 무엇을 보일까요?", "QR에는 브라우저 이름이 없어서 지금 시험판은 「웹 브라우저」로만 보여요. 「같은 와이파이」도 실제 경로와 다를 수 있어요.", [
+            ("웹이 「Chrome · macOS」를 보내고, 확인 창은 그 이름을 받은 뒤에", "QR을 찍으면 먼저 서로 찾고, 웹 이름이 오면 「이 브라우저와 연결할까요? Chrome · macOS」 → 「연결」. 브라우저 · OS 이름만 보내요. 경로는 이어진 뒤에만: 같은 와이파이로 바로 이어지면 「같은 와이파이」, 아니면 「인터넷으로 연결」.", True),
+            ("이름 없이 「웹 브라우저 · 방금 찍은 QR」", "지금 시험판 그대로. 어느 브라우저인지 휴대폰에서 알 수 없어요.", False),
+        ]) +
+        pdecision(3, "「주변 기기」 권한 창 앞에 설명을 둘까요?", "Android 17부터 같은 와이파이로 바로 이으려면 근거리 네트워크 권한(시스템 창에는 「주변 기기」)이 필요해요. 폴드8에서 확인. 시스템 창 문구는 앱이 바꿀 수 없어요.", [
+            ("확인 창 안에 한 줄", "권한이 아직 없을 때만: 「다음에 ‘주변 기기’ 권한을 물어요. 허용하면 같은 와이파이에서 바로 이어지고, 거절해도 휴대폰 데이터로 이어져요.」 거절된 뒤에는 설정 › 웹에 연결 아래에 「권한 켜기」.", True),
+            ("설명 시트 한 장을 따로", "확인 창 다음에 이유 · 「계속」 · 「나중에」 시트 → 시스템 창. 화면이 하나 늘어요.", False),
+            ("설명 없이 시스템 창만", "지금 시험판. 왜 「주변 기기」인지 알기 어려워요.", False),
+        ])
+    )
+    body = f'''<div style="padding: 64px 72px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+{badge(PENDING)}
+<div><h1 style="margin: 0; font-family: {SERIF}; font-size: 36px; line-height: 1.3; font-weight: 700">남은 결정 세 가지</h1>{hair(64)}</div>
+<p style="margin: 0; color: {C['ink2']}; max-width: 820px">폴드8에서 「설정 › 웹에 연결」로 QR을 찍어 같은 와이파이로 바로 이어지는 것까지 확인했어요(2026-12-12). 정식 앱에 넣기 전에 정할 것만 모았어요. 확정된 아홉 판은 그대로예요.</p>
+</div>
+<div style="display: flex; gap: 56px; align-items: flex-start">
+<div style="flex: 3 1 0; min-width: 0">{decisions}</div>
+<div style="flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; color: {C['ink2']}; font-weight: 500">참고한 것</div>
+{ref_card("WhatsApp 연결된 기기", "설정 밖, 첫 화면 ⋮ 메뉴에 「연결된 기기」 한 줄을 더 둬요. 목록에는 「Chrome (Mac OS)」처럼 브라우저 · OS 이름이 보여요.")}
+{ref_card("Telegram 기기", "설정 › 기기 › 「데스크톱 기기 연결」에서 QR을 찍어요. 입구는 설정 안 한 곳.")}
+{ref_card("Android 권한 안내 지침", "권한은 기능을 쓰려는 그 자리에서 묻고, 시스템 창 앞의 설명은 앱 화면에 두며 닫을 수 있게. 거절해도 기능이 줄어든 채로 돌아가게.")}
+<div style="font-size: 13px; color: {C['ink2']}">출처: <span style="font-family: ui-monospace, monospace; font-size: 12px">research/qr-wireless-edit.md</span> 8절</div>
+</div>
+</div>
+</div>'''
+    return page("QR 무선 연결 · 남은 결정", 1440, 1040, body)
+
+def panel_item(label, icon, selected=False, trail="", sub="", live=False):
+    bar = f'<span style="position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: {C["accBand"]}"></span>' if selected else ""
+    bg = f"background: {C['selBand']};" if selected else ""
+    tr = f'<span style="font-size: 12px; color: {C["subBand"]}">{trail}</span>' if trail else ""
+    sb = f'<div style="font-size: 12px; color: {C["subBand"]}">{sub}</div>' if sub else ""
+    lead = live_dot(C["linkBand"]) if live else f'<span style="color: {C["accBand"] if selected else C["subBand"]}; display: flex">{ico(icon, 20)}</span>'
+    return f'<div style="position: relative; display: flex; align-items: center; gap: 14px; margin: 0 12px; padding: 12px 14px 12px 16px; min-height: 48px; box-sizing: border-box; border-radius: 12px; {bg} color: {C["onBand"]}">{bar}<span style="width: 20px; display: flex; justify-content: center">{lead}</span><div style="flex: 1 1 0; min-width: 0"><div>{label}</div>{sb}</div>{tr}</div>'
+
+def app_panel(connected=False):
+    link = (panel_item("웹과 연결됨", I_LINK, sub="Chrome · macOS", live=True) if connected
+            else panel_item("웹에 연결", I_QR))
+    return f'''<div style="position: absolute; inset: 0 70px 0 0; background: {C['band']}; display: flex; flex-direction: column; padding: 40px 0 24px">
+<div style="padding: 8px 28px 18px"><div style="font-family: {SERIF}; font-weight: 700; font-size: 22px; color: {C['onBand']}">Civilight</div>{hair(48, C['goldBand'], 8)}</div>
+{panel_item("홈", I_HOME)}
+{panel_item("서재", I_BOOK, selected=True, trail="진행 중 1")}
+{panel_item("즐겨찾기", ICON_STAR)}
+{panel_item("조사 수첩", ICON_NOTE)}
+<div style="height: 1px; background: #343434; margin: 8px 24px"></div>
+{panel_item("기밀 서고", I_LOCK)}
+<div style="flex: 1 1 0"></div>
+{link}
+{panel_item("설정", I_GEAR)}
+</div>
+<div style="position: absolute; top: 0; right: 0; bottom: 0; width: 70px; background: rgba(17,17,17,.32)"></div>'''
+
+def two_phones(left, right, l_cap, r_cap):
+    def frame(inner, cap):
+        return f'<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; color: {C["ink2"]}; font-weight: 500">{cap}</div><div style="width: 390px; height: 844px; position: relative; overflow: hidden; border: 1px solid {C["line"]}; border-radius: 28px; background: {C["bg"]}">{inner}</div></div>'
+    return f'<div style="padding: 32px 36px; display: flex; flex-direction: column; gap: 16px">{badge(PENDING)}<div style="display: flex; gap: 40px">{frame(left, l_cap)}{frame(right, r_cap)}</div></div>'
+
+def pending_panel():
+    return page("결정 1 · 앱 패널 바로 가기", 896, 1000, two_phones(app_panel(False), app_panel(True), "평소 — 「설정」 바로 위 「웹에 연결」", "이어져 있을 때 — 같은 자리에 연결 상태"))
+
+def pending_confirm():
+    under = f'<div style="position: absolute; inset: 0">{p_top("설정")}{sect("연결")}{row("웹에 연결", "연결하는 중…", icon=I_QR, icon_col=C["p"])}</div>'
+    perm = f'''<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px dashed {C['line']}; border-radius: 12px; font-size: 13px; color: {C['ink2']}"><span style="color: {C['subtle']}; display: flex; margin-top: 1px">{ico(I_WIFI, 18)}</span><div>다음에 Android가 <b style="font-weight: 500; color: {C['ink']}">‘주변 기기’</b> 권한을 물어요. 허용하면 같은 와이파이에서 바로 이어지고, 거절해도 휴대폰 데이터로 이어져요.</div></div>'''
+    content = f'''{badge(PENDING)}
+<div><h1 style="margin: 0; font-family: {SERIF}; font-size: 22px; line-height: 1.4; font-weight: 700">이 브라우저와 연결할까요?</h1>{hair(36, top=6)}</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid {C['line']}; border-radius: 14px; background: {C['linkC']}"><span style="color: {C['link']}; display: flex">{ico(I_LINK, 22)}</span><div><div style="font-weight: 500">Chrome · macOS</div><div style="font-size: 13px; color: {C['meta']}">방금 찍은 QR</div></div></div>
+<p style="margin: 0; font-size: 14px; color: {C['ink2']}">연결하면 그 브라우저에서 이 휴대폰의 서재를 열고 고칠 수 있어요. 연결하는 동안 휴대폰에서는 읽기만 돼요. 직접 띄운 QR이 아니면 연결하지 마세요.</p>
+{perm}
+<div style="display: flex; gap: 10px">{wide(btn("취소"))}{wide(btn("연결", primary=True))}</div>'''
+    return phone("결정 2 · 3 · 이름을 받은 뒤 확인 + 권한 한 줄", under + sheet(content))
+
+def pending_denied():
+    note = f'''<div style="margin: 4px 24px 0; padding: 12px 14px; border: 1px dashed {C['line']}; border-radius: 12px; font-size: 13px; color: {C['ink2']}; display: flex; gap: 10px; align-items: flex-start"><span style="color: {C['subtle']}; display: flex; margin-top: 1px">{ico(I_WIFI, 18)}</span><div style="flex: 1 1 0">‘주변 기기’ 권한이 없어 같은 와이파이에서도 휴대폰 데이터로 이어져요.<div style="margin-top: 6px"><span style="color: {C['p']}; font-weight: 500">권한 켜기</span></div></div></div>'''
+    inner = f'''{p_top("설정")}
+<div style="padding: 8px 24px 4px">{badge(PENDING)}</div>
+{sect("연결")}
+{row("<b style='font-weight:500'>웹에 연결</b>", "QR을 찍어 브라우저에서 이 휴대폰의 파일을 고쳐요", ico(I_CHEV, 20), icon=I_QR, icon_col=C['p'])}
+{sect("연결된 브라우저")}
+{row("Chrome · macOS", "지금 연결됨 · 인터넷으로 연결", btn("끊기", small=True), icon=I_LINK, icon_col=C['link'])}
+{note}
+{sect("화면")}
+{row("테마", "탐정 · 라일락 레이븐", dim=True)}
+{row("화면 효과", "", dim=True)}'''
+    return phone("결정 2 · 3 · 권한을 거절했을 때 설정", inner)
+
 BOARDS = [
     ("Main.dc.html", main, 0, 0, 1440, 1240, "흐름과 정한 것"),
     ("WebConnect.dc.html", web_connect, 0, 1360, 1280, 800, "웹 · 연결 QR"),
@@ -412,6 +529,11 @@ BOARDS = [
     ("PhoneConnected.dc.html", phone_connected, 940, 2280, 390, 844, "휴대폰 · 웹에서 고치는 중"),
     ("PhoneHidden.dc.html", phone_hidden, 1410, 2280, 390, 844, "휴대폰 · 웹에서도 기밀 서고 열기"),
     ("WebHidden.dc.html", web_hidden, 1880, 2280, 1280, 800, "웹 · 기밀 서고가 열린 상태"),
+    # 결정 대기(2026-12-12) — 확정된 판은 건드리지 않고 아래에 붙인다.
+    ("PendingMain.dc.html", pending_main, 0, 3320, 1440, 1040, "결정 대기 · 남은 결정 세 가지"),
+    ("PendingPanel.dc.html", pending_panel, 1560, 3320, 896, 1000, "결정 1 · 앱 패널 바로 가기"),
+    ("PendingConfirm.dc.html", pending_confirm, 2536, 3320, 390, 844, "결정 2 · 3 · 이름 받은 뒤 확인 + 권한 한 줄"),
+    ("PendingDenied.dc.html", pending_denied, 3006, 3320, 390, 844, "결정 2 · 3 · 권한 거절 뒤 설정"),
 ]
 
 if __name__ == "__main__":
@@ -423,7 +545,7 @@ if __name__ == "__main__":
         boards[name] = {"x": x, "y": y, "w": w, "h": h, "title": btitle}
         order.append(name)
     canvas = {"v": 3, "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
-              "title": "QR 무선 연결 시안 (확정)", "launch": {"view": "canvas"}, "pages": [],
+              "title": "QR 무선 연결 시안 (확정 + 결정 대기)", "launch": {"view": "canvas"}, "pages": [],
               "boards": boards, "order": order, "notes": {}, "designSystems": []}
     json.dump(canvas, open(os.path.join(root, "project", "canvas.json"), "w"), ensure_ascii=False, indent=1)
     print("ok", len(order))
