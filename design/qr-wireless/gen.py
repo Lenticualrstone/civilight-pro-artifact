@@ -404,7 +404,7 @@ def web_hidden():
 
 
 # ───────── 결정 대기(2026-12-12): 앱 패널 바로 가기 · 브라우저 이름 · 주변 기기 권한 안내 ─────────
-PENDING = "결정 대기 · 2026-12-12"
+PENDING = "확정 시안 · 2026-12-12"
 I_HOME = '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'
 I_BOOK = '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'
 I_GEAR = '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
@@ -413,7 +413,7 @@ I_WIFI = '<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13
 def pdecision(no, q, why, opts):
     rows = []
     for label, desc, rec in opts:
-        mark = f'<span style="font-size: 11px; color: {C["onPc"]}; background: {C["pc"]}; border-radius: 6px; padding: 1px 6px; margin-left: 6px">추천</span>' if rec else ""
+        mark = f'<span style="font-size: 11px; color: {C["onPc"]}; background: {C["pc"]}; border-radius: 6px; padding: 1px 6px; margin-left: 6px">확정</span>' if rec else ""
         dot = (f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["p"]}; border-radius: 50%; margin-top: 4px; flex: none"></span>'
                if rec else f'<span style="width: 14px; height: 14px; border: 1.5px solid {C["line"]}; border-radius: 50%; margin-top: 4px; flex: none"></span>')
         rows.append(f'<div style="display: flex; gap: 10px; align-items: flex-start">{dot}<div><div style="font-weight: 500">{label}{mark}</div><div style="font-size: 13px; color: {C["ink2"]}">{desc}</div></div></div>')
@@ -445,8 +445,8 @@ def pending_main():
     body = f'''<div style="padding: 64px 72px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 {badge(PENDING)}
-<div><h1 style="margin: 0; font-family: {SERIF}; font-size: 36px; line-height: 1.3; font-weight: 700">남은 결정 세 가지</h1>{hair(64)}</div>
-<p style="margin: 0; color: {C['ink2']}; max-width: 820px">폴드8에서 「설정 › 웹에 연결」로 QR을 찍어 같은 와이파이로 바로 이어지는 것까지 확인했어요(2026-12-12). 정식 앱에 넣기 전에 정할 것만 모았어요. 확정된 아홉 판은 그대로예요.</p>
+<div><h1 style="margin: 0; font-family: {SERIF}; font-size: 36px; line-height: 1.3; font-weight: 700">남은 결정 세 가지 — 확정</h1>{hair(64)}</div>
+<p style="margin: 0; color: {C['ink2']}; max-width: 820px">폴드8에서 「설정 › 웹에 연결」로 QR을 찍어 같은 와이파이로 바로 이어지는 것까지 확인했어요(2026-12-12). 정식 앱에 넣기 전에 정할 것을 모았고, 2026-12-12 사용자가 추천안대로 확정했어요. 앞의 아홉 판은 그대로예요.</p>
 </div>
 <div style="display: flex; gap: 56px; align-items: flex-start">
 <div style="flex: 3 1 0; min-width: 0">{decisions}</div>
@@ -530,7 +530,7 @@ BOARDS = [
     ("PhoneHidden.dc.html", phone_hidden, 1410, 2280, 390, 844, "휴대폰 · 웹에서도 기밀 서고 열기"),
     ("WebHidden.dc.html", web_hidden, 1880, 2280, 1280, 800, "웹 · 기밀 서고가 열린 상태"),
     # 결정 대기(2026-12-12) — 확정된 판은 건드리지 않고 아래에 붙인다.
-    ("PendingMain.dc.html", pending_main, 0, 3320, 1440, 1040, "결정 대기 · 남은 결정 세 가지"),
+    ("PendingMain.dc.html", pending_main, 0, 3320, 1440, 1040, "남은 결정 세 가지(확정 2026-12-12)"),
     ("PendingPanel.dc.html", pending_panel, 1560, 3320, 896, 1000, "결정 1 · 앱 패널 바로 가기"),
     ("PendingConfirm.dc.html", pending_confirm, 2536, 3320, 390, 844, "결정 2 · 3 · 이름 받은 뒤 확인 + 권한 한 줄"),
     ("PendingDenied.dc.html", pending_denied, 3006, 3320, 390, 844, "결정 2 · 3 · 권한 거절 뒤 설정"),
@@ -545,7 +545,7 @@ if __name__ == "__main__":
         boards[name] = {"x": x, "y": y, "w": w, "h": h, "title": btitle}
         order.append(name)
     canvas = {"v": 3, "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
-              "title": "QR 무선 연결 시안 (확정 + 결정 대기)", "launch": {"view": "canvas"}, "pages": [],
+              "title": "QR 무선 연결 시안 (확정)", "launch": {"view": "canvas"}, "pages": [],
               "boards": boards, "order": order, "notes": {}, "designSystems": []}
     json.dump(canvas, open(os.path.join(root, "project", "canvas.json"), "w"), ensure_ascii=False, indent=1)
     print("ok", len(order))
