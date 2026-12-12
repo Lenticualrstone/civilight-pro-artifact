@@ -47,3 +47,24 @@
 - 클라우드 빌드 · 단위 테스트 20개 통과. artifact는 `docs/qr-wireless`를 이 브랜치에 합침(7절 충돌은 두 쪽 다 살림).
 
 남은 일: 맥에서 다시 빌드 · 폴드8 재시험 → 기록으로 원인 가르기.
+
+## 이어서 (2026-12-12 오후) — 4–7번 초안
+요청: 맥 쪽 세션이 전함 — 폴드8 재시험 성공(`aebb12e`, 데이터 4.5초 · 와이파이 3.8초 · 저장 81번 거절 0 · 서재 15개). 7절 4–7번을 차례로, 단계마다 커밋 하나 · 푸시. 모두 디버그 빌드만, 버전 올리지 않음, 다른 시안 건드리지 않음, UI 문구는 확정 시안대로, 애매하면 추측하지 말고 커밋 · 세션 기록에 질문.
+
+한 일(PR #7, 단계마다 커밋 · 푸시)
+- `ecdc949` 4번 읽기만 잠금 + 「웹에서 고치는 중」. `core:data` `WebEditLock`(+ 단위 테스트 4개).
+- `f7ed1c1` 5번 기밀 서고 vaultOpen/vaultEnd/vaultClose/vaultLock(+ 경로 규칙 테스트 1개, core:link 21개).
+- artifact `e903fff` 조사: 구글 코드 스캐너 약관 · 지표 전송, connectedDevice 포그라운드 서비스 조건(공식 문서 — `developers.google.com` · `support.google.com`을 이 세션 환경에 허용해 읽음).
+- `aa6916c` 6번 설정 › 「웹에 연결」(QR 찍기 → 확인 시트 → 연결된 브라우저 · 끊기).
+- `eecbd42` 7번 포그라운드 서비스 「웹과 연결됨 · 끊기」.
+- 매번 `:core:data:testDebugUnitTest :core:link:testDebugUnitTest :app:assembleDebug` 통과, 릴리스 병합 매니페스트에 INTERNET 없음(7번 뒤 FOREGROUND_SERVICE · POST_NOTIFICATIONS · CHANGE_NETWORK_STATE도 없음), `compileReleaseKotlin` 통과.
+
+결정
+- 릴리스에서 빠지게: 화면 · 서비스 · 스캐너는 `src/debug` · `debugImplementation`. 메인 코드는 빈 연결 고리만 — `src/release`의 같은 이름 `WebLinkHooks`(빈 것), 설정은 `core:ui` `LocalWebLinkSlots`(릴리스 null), 잠금 `WebEditLock`은 `core:data`에 있지만 릴리스에는 부르는 곳이 없음.
+- 잠그는 순간 쓰던 글이 버려지지 않게 「바람(wanted) → 화면을 내림 → 잠금(active)」 두 걸음.
+- 휴대폰 쪽 기밀 서고 5분은 따로 세지 않음(웹이 입력 기준으로 세어 `vaultLock`) — 질문으로 남김.
+- 앱 패널 바로 가기는 자리가 정해지지 않아 넣지 않음 — 질문으로 남김.
+
+질문 — 조사 문서 7절 「4–7번 초안」에 8개(앱 패널 자리 · 브라우저 이름 · 「같은 와이파이」 · 시안에 없는 문구 · 5분 · 잠긴 동안 공유 받기 · 스캐너 못 쓰는 기기 · 정식 넣기 전 신고들).
+
+남은 일: 맥에서 빌드 · 폴드8 확인(7절 「폴드8에서 볼 것」), 질문 답 받기, 앱 패널 바로 가기.

@@ -168,7 +168,32 @@
   - 휴대폰이 ICE 후보를 하나도 내지 않음(`내 후보: 없음`, offer 뒤 30~40ms에 모으기 끝). STUN 바깥 주소(srflx)도 없음 → 약 18초 뒤 `failed`.
   - 와이파이를 꺼도 같음 → 와이파이 · Android 17 근거리 네트워크 권한(https://developer.android.com/privacy-and-security/local-network-permission) 문제가 아님. 휴대폰 앱의 WebRTC 후보 모으기 자체 문제로 봄. 원인 미확인.
 - 진단 패치(네이티브 로그 · 후보 · 후보 오류 기록)를 클라우드 세션에 요청. 받으면 맥에서 빌드해 다시 시험.
-- 진단 · 대응 올림(PR #7, 같은 날 클라우드 세션 · 실기기 미확인):
-  - `5a2af40` 진단: 네이티브 로그 Logcat, ICE 모으기 상태 · 후보 · 후보 오류 · Java 쪽 망 목록을 「연결 시험」 기록과 Logcat `CivLink`에.
-  - `aebb12e` 대응(추정): 안드로이드가 망 목록을 늦게 넘겨 첫 모으기가 「망 없음」으로 끝나는 경우(react-native-webrtc PR #79 https://github.com/GetStream/react-native-webrtc/pull/79) → `GATHER_CONTINUALLY` · 연결 시작 때 미리 데우기 PeerConnection · answer 전 후보 기다리기(srflx 또는 최대 6초).
-  - 다른 가능성: API 30+ 앱의 netlink 망 찾기 제한(https://github.com/rustdesk/rustdesk/pull/17303 · https://issues.chromium.org/issues/40144363) — 그 경우엔 이 대응으로 안 풀림. 재시험 기록의 「미리 데우기 후보」 · 「Java 인터페이스」 · 「answer에 담는 후보」로 가른다.
+- **다시 시험(같은 날, PR #7 `aebb12e`): 둘 다 연결됨.**
+  - 클라우드 세션 진단(`5a2af40`): 네이티브 로그 · 후보 · 후보 오류 · Java 망 목록 기록. 대응(`aebb12e`): `GATHER_CONTINUALLY`, 연결 준비 중 버릴 PeerConnection으로 모으기 미리 데우기, answer 전 후보가 실제로 생길 때까지 최대 6초 기다리기. 근거: 안드로이드가 망 목록을 늦게 넘기면 첫 모으기가 「망 없음」으로 바로 끝난다는 보고(react-native-webrtc PR #79 등).
+  - 휴대폰 데이터: 후보 4개(host 2 · srflx 2), 경로 srflx ↔ srflx, 데이터 채널 4.5초. 웹 「예시 세계 만들기」 → 폴드8에 저장 81번 · 거절 0.
+  - 같은 와이파이: 후보 5개(host 2 · srflx 3), 경로 srflx ↔ srflx, 데이터 채널 3.8초. 폴드8 서재 15개 파일을 웹에 보냄 → 웹에 예시 세계가 뜸.
+  - 같은 와이파이인데 host ↔ host가 아니라 srflx ↔ srflx로 붙음(웹 host 후보가 mDNS라 휴대폰이 못 푸는 듯). 중계(TURN) 없이 직접 연결이라 지금은 문제 아님.
+  - 세 가지 대응 중 어느 것이 풀었는지는 따로 가르지 않음. 확인 못 한 것: QR 5분 바뀜, 긴 연결 · 화면 꺼짐, 기밀 서고(4 · 5단계 전).
+
+
+### 4–7번 초안 (2026-12-12, 클라우드 세션 · 실기기 미확인)
+맥 세션 요청(폴드8 재시험 성공 뒤): 4–7번을 차례로, 단계마다 커밋 하나 · 푸시. 모두 **디버그 빌드만**(core:link · 새 화면 · 서비스 · 권한은 `debugImplementation` · `src/debug`), 버전 올리지 않음. 단계마다 단위 테스트 · `assembleDebug`, 릴리스 병합 매니페스트에 INTERNET 없음 확인.
+
+| 번 | 커밋 | 한 것 |
+| --- | --- | --- |
+| 4 | `ecdc949` | `core:data` `WebEditLock`: 데이터 채널이 열리면 휴대폰은 읽기만(프로젝트 · 조사 노트 · 테마 저장 막음, `ProjectStore.readOnly` · 서재 만들기/지우기/가져오기 · 메모 보내기 · 테마 불러오기/지우기). 잠금이 걸리거나 풀릴 때 Root가 화면을 한 번 내렸다(쓰던 글 저장) 다시 그림. 잠글 때 · 풀 때 · 웹이 저장할 때(0.8초 모아) 열린 저장소를 디스크에서 다시 읽음. 「웹에서 고치는 중」 화면(시안 PhoneConnected) · 「읽기 전용으로 둘러보기」 · 「연결 끊기」. 연결은 앱에 하나(`WebLink`, 연결 시험 화면도 같은 것). |
+| 5 | `f7ed1c1` | 기밀 서고: 「웹에 보이는 것」 카드(시안 PhoneHidden) → 「웹에서도 기밀 서고를 열까요?」 + 기기 인증(가린 항목과 같은 `authenticateDevice`, 성공하면 `HiddenSession.unlock`) → `vaultOpen{ids}` · 가린 프로젝트 파일 `v:1` · `vaultEnd`. 그 뒤로만 가린 프로젝트 put/del을 받음. `vaultClose`: 화면 꺼짐 · 카드 「잠그기」 · 웹 `vaultLock` · 끊김. 웹 link.js · phone-sim과 같은 순서. |
+| 6 | `aa6916c` | 설정 맨 위 「연결」 › 「웹에 연결」(시안 PhoneSettings) → 구글 코드 스캐너로 QR 찍기 → 「이 브라우저와 연결할까요?」(시안 PhoneConfirm) → 「연결」. 이어지면 「연결된 브라우저」 · 「끊기」. 설정에는 `core:ui` `LocalWebLinkSlots`(릴리스 null)로 끼움. 스캐너 조사: [`qr-scanner-and-link-service.md`](qr-scanner-and-link-service.md) 1절. |
+| 7 | `eecbd42` | 포그라운드 서비스 connectedDevice: 알림 「웹과 연결됨」 · 「<브라우저>에서 고치는 중」 · 「끊기」, 앱을 닫아도 연결 유지. `FOREGROUND_SERVICE` · `FOREGROUND_SERVICE_CONNECTED_DEVICE` · 실행 전 조건 `CHANGE_NETWORK_STATE` · `POST_NOTIFICATIONS`(「연결」 누를 때 물음). 조사: 같은 문서 2절. |
+
+**질문(추측하지 않고 남김 — 커밋 설명과 같음)**
+1. 앱 패널 바로 가기 자리: 시안 README는 「설정 › 웹에 연결 + 앱 패널 바로 가기」뿐 판이 없음. 서재 패널 「설정」 위 / 프로젝트 패널 「앱 설정」 위 / 둘 다? — 정해지기 전이라 **넣지 않음**.
+2. 브라우저 이름: 웹(link.js)이 자기 이름을 보내지 않아 시안의 「Chrome · macOS」를 휴대폰이 모름 → 「웹 브라우저」로 보임. 웹이 `offer`에 `device`를 붙여 주면 휴대폰은 바로 씀(받을 준비 됨, `LinkStatus.browser`).
+3. 「· 같은 와이파이」: 같은 와이파이도 srflx↔srflx로 붙어 휴대폰이 경로를 확실히 말할 수 없음 → 뺌. 뺄지 다른 말로 할지?
+4. 시안에 없는 문구: 「연결하는 중…」 · 실패/끊김 이유 · 열린 기밀 서고 카드(「열림 · 웹에도 보여요」 · 「잠그기」) · 알림 제목(시스템이 머리에 앱 이름을 붙여 「웹과 연결됨」만).
+5. 기밀 서고 5분: 웹이 입력 기준으로 세어 `vaultLock`을 보냄 → 휴대폰은 `vaultClose`. 휴대폰은 웹 입력을 볼 수 없어 따로 세지 않음. 휴대폰 가린 항목 자물쇠 · 휴대폰 5분 잠금에도 같이 닫을지?
+6. 잠긴 동안 「공유하기」로 받은 메모는 저장되지 않음(조사 노트도 잠김). 받기를 미룰지 안내만 할지?
+7. Google Play 서비스가 없거나 스캐너 모듈을 못 받은 기기: 「QR을 찍지 못했어요」만. 설정에도 연결 코드 붙여 넣기를 둘지?
+8. 정식(릴리스)에 넣기 전에 정할 것: ML Kit 사용 지표 전송(개인정보 처리방침 · Play 데이터 보안), Play 포그라운드 서비스 신고(설명 · 영향 · 시연 영상).
+
+**폴드8에서 볼 것**: 연결 → 「웹에서 고치는 중」 · 앱의 고치기 막힘 · 웹 저장이 휴대폰 화면에 바로 반영 · 끊으면 풀림 / 기밀 서고 열기 · 화면 끄면 잠김 · 웹 「서고 잠그기」 / 설정에서 QR 찍기(스캐너 모듈 내려받기) / 알림 막대 「끊기」 · 앱을 최근 앱에서 밀어 닫아도 이어지는지(One UI 절전).
