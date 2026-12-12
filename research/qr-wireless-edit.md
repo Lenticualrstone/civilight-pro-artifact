@@ -159,3 +159,16 @@
   - 기밀 서고는 아직 — 가린 프로젝트 쓰기는 늘 `locked`. `files`를 안 넘기면 1단계 연결 시험 그대로.
   - 「연결 시험」 화면이 **디버그 앱의 저장 폴더**를 씀(applicationId `.debug`라 정식 앱과 따로). 앱 화면이 떠 있으면 웹이 고친 파일을 바로 다시 읽지는 않는다 — 4번(읽기 전용 · 다시 읽기 알림)에서.
   - 남은 것: 서재 보내기는 파일을 한꺼번에 메모리에 읽는다(사진이 많으면 나눠 읽기 필요).
+
+### 폴드8 실기기 시험 (2026-12-12)
+- 3번 초안(PR #7 `6e24eaa`)을 맥에서 빌드 — 단위 테스트 20개 통과. 디버그 APK를 폴드8(Android 17)에 USB로 설치(정식 앱과 따로 깔림).
+- 웹 시험판(`?linkdebug`)은 맥 브라우저, 코드는 adb로 「연결 시험」 화면에 넣음.
+- **결과: 같은 와이파이 · 휴대폰 데이터 둘 다 실패.**
+  - 중계 · join · offer · answer는 됨 — 웹에 휴대폰 이름이 뜨고 「연결하는 중」까지 감(실기기에서 처음 확인).
+  - 휴대폰이 ICE 후보를 하나도 내지 않음(`내 후보: 없음`, offer 뒤 30~40ms에 모으기 끝). STUN 바깥 주소(srflx)도 없음 → 약 18초 뒤 `failed`.
+  - 와이파이를 꺼도 같음 → 와이파이 · Android 17 근거리 네트워크 권한(https://developer.android.com/privacy-and-security/local-network-permission) 문제가 아님. 휴대폰 앱의 WebRTC 후보 모으기 자체 문제로 봄. 원인 미확인.
+- 진단 패치(네이티브 로그 · 후보 · 후보 오류 기록)를 클라우드 세션에 요청. 받으면 맥에서 빌드해 다시 시험.
+- 진단 · 대응 올림(PR #7, 같은 날 클라우드 세션 · 실기기 미확인):
+  - `5a2af40` 진단: 네이티브 로그 Logcat, ICE 모으기 상태 · 후보 · 후보 오류 · Java 쪽 망 목록을 「연결 시험」 기록과 Logcat `CivLink`에.
+  - `aebb12e` 대응(추정): 안드로이드가 망 목록을 늦게 넘겨 첫 모으기가 「망 없음」으로 끝나는 경우(react-native-webrtc PR #79 https://github.com/GetStream/react-native-webrtc/pull/79) → `GATHER_CONTINUALLY` · 연결 시작 때 미리 데우기 PeerConnection · answer 전 후보 기다리기(srflx 또는 최대 6초).
+  - 다른 가능성: API 30+ 앱의 netlink 망 찾기 제한(https://github.com/rustdesk/rustdesk/pull/17303 · https://issues.chromium.org/issues/40144363) — 그 경우엔 이 대응으로 안 풀림. 재시험 기록의 「미리 데우기 후보」 · 「Java 인터페이스」 · 「answer에 담는 후보」로 가른다.
