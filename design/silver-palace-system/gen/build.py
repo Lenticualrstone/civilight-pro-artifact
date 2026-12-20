@@ -18,7 +18,7 @@ OUT = HERE.parent / "index.html"
 # 화면 모듈(있는 것만). 순서 = 페이지 순서
 SCREEN_MODULES = ["screens_ref", "screens_home", "screens_library", "screens_overview", "screens_manuscript",
                   "screens_node", "screens_wiki", "screens_system", "screens_wide"]
-V3_MODULES = ["v3_board"]   # 3판 — 실물 대조 시안(하나만 먼저, 확인 뒤 넓힘)
+V3_MODULES = ["v3_kit", "v3_home", "v3_library", "v3_overview", "v3_manuscript", "v3_board", "v3_wiki"]   # 3판 — 실물 대조 시안(하나만 먼저, 확인 뒤 넓힘)
 HERO_MODULES = ["doc_depth", "hero_board", "hero_home", "hero_library", "hero_manuscript", "hero_wiki", "hero_overview", "hero_motion"]   # 2판 정밀 시안(있는 것만)
 DOC_BEFORE = ["doc"]      # 0–7절 (표지 · 조사 · 원칙 · 다이얼 · 색 · 글꼴 · 장식 · 부품)
 MOTION = ["motion"]       # 8절
@@ -50,6 +50,8 @@ VIEWS = [  # (해시 이름, 머리 탭, 상태 꼬리표)
 ]
 
 VIEW_BANNER = {
+    "v3": ('<div class="vbn"><b>3판 — 확인 대기.</b> 화면 구성 · 요소 · 누르는 순서 · 글은 지금 앱 코드 그대로(화면마다 표 오른쪽 칸), 겉모습만 게임 실물 프레임에 있는 것(표 가운데 칸). '
+           '앱에 없는 것은 넣지 않았고, 새로 더한 움직임도 없다 — 앱에 있던 효과(모래시계 · 현상 액자 · 녹는 전환 · 저장 물결 · 밀랍 봉인 · 금 리본 · 연결 은 줄)는 그 자리에 그대로. 근거: research/sp-v3-frame-map.md</div>'),
     "v2": ('<div class="vbn bad"><b>2판 — 기각.</b> 사용자 평 「실버 팰리스 풍이 아니라 난잡한 판타지 테마」. '
            '「더 화려하게」를 화면마다 무대 소품(장미창 · 천문 고리 · 빛 원뿔 · 먼지 · 안개 · 막 · 밀랍 · 리본 · 핀 · 실린더)으로 풀어 게임의 실제 UI에서 멀어졌다. '
            '다시 쓰지 않는 기록이다. 지금 앱 효과를 띄운 부분(3D 모래시계 · 액체 은 · 밀랍 봉인)만 참고로 남는다.</div>'),
@@ -65,7 +67,7 @@ def build(only=None):
     global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT, HERO_MODULES, V3_MODULES
     if only:
         HERO_MODULES = [only] if (only.startswith("hero_") or only == "doc_depth") else []
-        V3_MODULES = [only] if only.startswith("v3_") else []
+        V3_MODULES = ["v3_kit", only] if only.startswith("v3_") else []
         SCREEN_MODULES = ["screens_ref", only] if only.startswith("screens_") else []
         DOC_BEFORE = [only] if only in ("doc",) else []
         MOTION = [only] if only == "motion" else []
@@ -118,19 +120,19 @@ def build(only=None):
     hub = ""
     if not only:
         import v3_board
-        prev = v3_board.board_live().replace('class="pf v3 v3-live"', 'class="pf v3 v3-live hubph"', 1)
+        prev = v3_board.board_live().replace('class="pf v3 v3b-live"', 'class="pf v3 v3b-live hubph"', 1)
         tl = [("v1", "1판", "기록", "무대 여섯 · 장식 24 · 모션 데모 21을 정하고 화면을 선 그림으로", "「겉보기만 · 평면 · 이펙트가 죽음 · 지금 앱이 더 화려함」", views["v1"]["n"]),
               ("v2", "2판", "기각", "지금 앱 효과를 바닥으로 깔고 화면마다 무대 층 · 빛 · 먼지 · 소품을 쌓음", "「실버 팰리스 풍이 아니라 난잡한 판타지 테마」", views["v2"]["n"]),
-              ("v3", "3판", "확인 대기", "게임 단서판 실물 프레임에 있는 것만으로 추리 보드 하나를 다시 그림", "— 지금 여쭙는 것", views["v3"]["n"])]
+              ("v3", "3판", "확인 대기", "겉모습은 게임 실물 프레임에 있는 것만, 화면 구성 · 누르는 순서는 지금 앱 코드 그대로 — 화면 여섯", "「기존 앱의 사용성을 잃지 않는 방향으로」(추리 보드 견본 승인 뒤)", views["v3"]["n"])]
         tlh = "".join(f'<a class="tl {k}" href="#{k}"><span class="tg">{t}</span><b>{n}</b><p>{d}</p><q>{q}</q><small>화면 {c}장 보기 →</small></a>'
                       for k, n, t, d, q, c in tl)
         hub = f"""<div class="view" data-view="start">
 <section class="hub">
  <div class="hl"><p class="ey">Civilight Pro · 인터페이스 개편 시안 · 《실버 팰리스》 모티브</p>
-  <h1>지금 확인할 것은 하나 —<br>3판 추리 보드</h1>
-  <p class="ld">게임 단서판 화면에 실제로 있는 것(숯빛 판 · 회백 종이 카드 · 가는 점선 · 세리프 제목 · 새긴 액자 단추)만 써서 추리 보드를 다시 그렸습니다. 옆 휴대폰은 실제로 눌러 볼 수 있습니다 — 「실버리움」 쪽지 → 「연결」 → 「리안」.</p>
-  <p class="ask"><b>여쭙는 것</b> · 이 방향(게임 실물 문법만, 소품 없음)이 맞으면 홈 · 서재 · 원고 · 위키 · 개요를 같은 방식으로 다시 그립니다.</p>
-  <a class="go" href="#v3">3판 시안 전체 보기 — 화면 6장 →</a></div>
+  <h1>3판 — 겉은 게임,<br>쓰는 법은 지금 앱</h1>
+  <p class="ld">사무소 · 서재 · 개요 · 원고 · 추리 보드 · 위키를 다시 그렸습니다. 화면마다 있는 것 · 위치 · 누르는 순서 · 글은 지금 앱 코드 그대로이고, 겉모습만 게임 화면에 실제로 보이는 것(먹 막대 · 세리프 제목 · 새긴 액자 단추 · 뾰족한 알약 · 회백 종이 · 흰 테 사진)으로 바꿨습니다. 누르는 것은 48dp, 글은 14sp 이상. 옆 휴대폰은 눌러 볼 수 있습니다 — 「실버리움」 → 「연결」 → 「리안」.</p>
+  <p class="ask"><b>여쭙는 것</b> · 쓰기 불편해진 곳이 없는지, 겉모습이 실버 팰리스답게 맞는지. 확인되면 앱에 옮길 순서를 정합니다.</p>
+  <a class="go" href="#v3">3판 시안 전체 보기 — 화면 {views["v3"]["n"]}장 →</a></div>
  <div class="hr">{prev}</div>
 </section>
 <section class="hub2"><h2>지금까지의 판</h2><div class="tls">{tlh}</div></section>
