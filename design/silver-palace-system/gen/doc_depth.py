@@ -45,7 +45,7 @@ def ladder():
     body = (layer('<div style="position:absolute;inset:0;background:var(--grain,none) 0 0/90px"></div>', 0, "z0 판")
             + layer(cone("18%", "140%", "90%", "24deg", "rgba(255,226,180,.10)"), 2, "z2 빛 — 왼쪽 위 30°")
             + layer(cards, 3, "z3 종이 네 장")
-            + '<div class="dd-k" style="left:22px;top:40px"><b>들림 사다리</b>빛이 왼쪽 위 30°에서 오므로 그림자는 모두 오른쪽 아래로 x = 0.35 × y</div>')
+            + '<div class="dd-k" style="left:22px;top:40px"><b>들림 사다리</b>빛이 왼쪽 위에서 오므로 그림자는 모두 오른쪽 아래로(가로 : 세로 ≈ 1 : 2)</div>')
     f = phone(body, "board", True, cls="dd", label="들림 사다리 e0–e3", sub="종이가 판에서 떨어진 높이 = 그림자 겹 수 · 번짐 · 거리. 들 때 1.045배 · 기울기 0°로 펴짐, 놓을 때 스프링(넘침 6%).")
     return f.replace('class="ph ', 'class="ph live ', 1).replace('<figure class="pf dd">', f'<figure class="pf dd">{xp_button()}', 1)
 
@@ -96,9 +96,9 @@ def ambient():
 TOK = [
     ("빛", "화면마다 하나 · 왼쪽 위 30°(금고는 위 가운데)", "감쇠 원 130%×90% · 비네팅 안쪽 70px(밝게 13% · 어둡게 55%)", "<code>Brush.radialGradient</code> 한 장 + 가장자리 <code>drawRect</code>"),
     ("결", "고운 점 180px(알파 0–15) · 섬유 240px(선 260개)", "모든 판 · 종이에 깔림", "비트맵 2장 → <code>ImageShader(REPEAT)</code>"),
-    ("들림 e0–e3", "e0 1–2px · e1 4겹 14px · e2 4겹 36px · e3 70px + 1.045배", "그림자 색 = 밝게 갈색 20–30% · 어둡게 먹 55–72%", "<code>graphicsLayer { shadowElevation; spotShadowColor; ambientShadowColor }</code>"),
+    ("들림 e0–e3", "e0 1–2px · e1 4겹 14px · e2 4겹 36px · e3 70px + 1.045배", "그림자 색 = 밝게 갈색 20–30% · 어둡게 먹 55–72%", "<code>Modifier.dropShadow</code>(Compose 1.9+, 방향 있는 그림자 — <code>shadowElevation</code>은 머리 위 고정 광원이라 방향이 안 맞음), 들림은 미리 그린 e1/e2 세트의 알파만 교차"),
     ("두께", "종이 아래 1px 어둠 · 왼쪽 1px 밝음 · 모서리 들림 38%×28%", "—", "<code>drawLine</code> 두 줄 + 작은 그라디언트"),
-    ("시차", "층마다 z × 1.4px(가로) · 1.1px(세로), 0.5초 표준 곡선", "z0 고정 · z5 최대 ±7px", "앱 <code>DeviceTilt</code>(이미 있음) → <code>graphicsLayer.translationX/Y</code>"),
+    ("시차", "층마다 z × 1.4px(가로) · 1.1px(세로), 0.5초 표준 곡선 — 「거의 알아채지 못할 만큼」(tvOS HIG)", "z0 고정 · z5 최대 ±7px. 기기 기울기는 지금 앱처럼 <b>설정에서 켤 때만</b>(늘 켜 둔 센서 시차는 피한다는 앞선 결정). 늘 살아 있는 움직임은 시간 표류(뒤 ±4 · 앞 ±8dp, 24–40초)", "앱 <code>DeviceTilt</code>(이미 있음) → <code>graphicsLayer.translationX/Y</code>"),
     ("늘 도는 것", "장미창 180초 · 천문 240초 · LS 점 2–3초 · 먼지 6–18px/초", "밝기 변화 없음", "<code>rememberInfiniteTransition</code> · 비용 A–B"),
     ("층 펼쳐 보기", "rotateX 56° · rotateZ −30° · 층 간격 34px", "이 페이지 전용(검토용)", "—"),
 ]
@@ -110,5 +110,5 @@ SECTIONS = [
      "items": [floor(), ladder(), materials()] + lights() + [ambient()],
      "notes": '<h3 style="margin-top:20px">깊이 토큰</h3><table class="dd-t"><tr><th>항목</th><th>값</th><th>색 · 범위</th><th>앱(Compose)</th></tr>'
               + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in TOK) + "</table>"
-              + '<p class="note">휴대폰 위에서 포인터를 움직이면 층이 깊이만큼 따라온다(앱에서는 이미 있는 「기울이면 따라 움직임」 설정). 「층 펼쳐 보기」 단추는 그 휴대폰의 층을 공중에 벌려 이름을 보여 준다.</p>'},
+              + '<p class="note">근거: <code>research/sp-depth-material-light.md</code>(겹 그림자 · 빛 웅덩이 · 먼지 · 시차 값 — 실버 팰리스의 깊이를 글로 적은 자료는 거의 없어 프레임 관찰 + 같은 계열 게임 + 공개 기법에서 정함). 휴대폰 위에서 포인터를 움직이면 층이 깊이만큼 따라온다(앱에서는 이미 있는 「기울이면 따라 움직임」 설정). 「층 펼쳐 보기」 단추는 그 휴대폰의 층을 공중에 벌려 이름을 보여 준다.</p>'},
 ]
