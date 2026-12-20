@@ -18,6 +18,11 @@ OUT = HERE.parent / "index.html"
 # 화면 모듈(있는 것만). 순서 = 페이지 순서
 SCREEN_MODULES = ["screens_ref", "screens_home", "screens_library", "screens_overview", "screens_manuscript",
                   "screens_node", "screens_wiki", "screens_system", "screens_wide"]
+# 4판 변형 아티팩트(gen/variant.py로 만들어 따로 올린 것) — 이름 · 꼬리표 · 한 줄 · 주소
+VARIANT_LINKS = [
+    ("변형 A — 남흑 밤하늘", "확인 대기", "게임 바탕 남흑 위에 공통 문법 그대로 — 붓질 띠 · 괘선이 그어지며 나타남, 스플래시는 타이틀 화면 문법을 모래시계로. 부품 · 아이콘 71 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/QCUbFgGMHPp5mUrvyYa9vj"),
+    ("변형 B — 먹과 아이보리", "확인 대기", "바탕은 지금 앱의 먹, 읽고 쓰는 면은 흰 종이 + 남청 머리 띠 — 종이가 아래에서 올라와 펴짐, 스플래시는 종이 한 장 + 깃펜 획. 부품 · 아이콘 74 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/SmqmNnZ9AnDRAaJzqwSyFz"),
+]
 V4_MODULES = ["v4_kit", "v4_grammar", "v4_library"]   # 4판 — 게임 화면 전체에서 3곳 이상 되풀이되는 문법, 견본(서재)부터
 V3_MODULES = ["v3_kit", "v3_home", "v3_library", "v3_overview", "v3_manuscript", "v3_board", "v3_wiki"]   # 3판 — 실물 대조 시안(하나만 먼저, 확인 뒤 넓힘)
 HERO_MODULES = ["doc_depth", "hero_board", "hero_home", "hero_library", "hero_manuscript", "hero_wiki", "hero_overview", "hero_motion"]   # 2판 정밀 시안(있는 것만)
@@ -146,6 +151,8 @@ def build(only=None):
               ("v4", "4판", "견본 · 확인 대기", "게임 화면 18곳을 대조해 세 곳 이상 되풀이되는 부품만 공통 문법으로 — 문법 판 + 서재 견본", "「기존 앱의 사용성을 잃지 않는 방향으로」는 그대로", views["v4"]["n"])]
         tlh = "".join(f'<a class="tl {k}" href="#{k}"><span class="tg">{t}</span><b>{n}</b><p>{d}</p><q>{q}</q><small>화면 {c}장 보기 →</small></a>'
                       for k, n, t, d, q, c in tl)
+        vlh = "".join(f'<a class="tl v4" href="{u}" target="_blank" rel="noopener"><span class="tg">{t}</span><b>{n}</b><p>{d}</p><small>새 창으로 열기 →</small></a>'
+                      for n, t, d, u in VARIANT_LINKS)
         hub = f"""<div class="view" data-view="start">
 <section class="hub">
  <div class="hl"><p class="ey">Civilight Pro · 인터페이스 개편 시안 · 《실버 팰리스》 모티브</p>
@@ -155,6 +162,7 @@ def build(only=None):
   <a class="go" href="#v4">4판 문법 판 · 서재 견본 보기 — 화면 {views["v4"]["n"]}장 →</a></div>
  <div class="hr">{prev}</div>
 </section>
+<section class="hub2"><h2>4판 변형 — 따로 연 아티팩트(같은 문법, 바탕 · 움직임 성격이 다름)</h2><div class="tls">{vlh}</div></section>
 <section class="hub2"><h2>지금까지의 판</h2><div class="tls">{tlh}</div></section>
 <section class="hub2"><h2>바탕 자료</h2>
  <a class="tl base" href="#base"><span class="tg">1판 때 정함</span><b>조사 · 원칙 · 색 · 글꼴 · 장식 · 부품 · 모션 · 정해 주실 것</b><p>조사 문서 13개(출처 · 라이선스)는 그대로 유효. 원칙 · 장식 목록은 1판 기준이라 시안이 확정되면 다시 씁니다.</p><small>바탕 자료 보기 →</small></a>
@@ -176,7 +184,7 @@ def build(only=None):
 <head>
 <meta charset="utf-8">
 <title>은빛 궁전 모티브 — Civilight 디자인 시스템 시안</title>
-<meta name="claude:search" content="Civilight Pro 인터페이스 개편 시안: 《실버 팰리스》 UI를 모티브로 한 시안을 판별(3판 확인 대기 · 2판 기각 · 1판 기록)로 나누어 보여 준다. 첫 화면 안내판에서 지금 확인할 추리 보드 시안을 바로 눌러 볼 수 있고, 지난 판과 조사 · 색 · 글꼴 · 모션 같은 바탕 자료는 탭으로 따로 연다.">
+<meta name="claude:search" content="Civilight Pro 인터페이스 개편 시안: 《실버 팰리스》 UI를 모티브로 한 시안을 판별(4판 확인 대기 · 3판 · 2판 기각 · 1판 기록, 4판 변형은 따로 연 아티팩트)로 나누어 보여 준다. 첫 화면 안내판에서 지금 확인할 추리 보드 시안을 바로 눌러 볼 수 있고, 지난 판과 조사 · 색 · 글꼴 · 모션 같은 바탕 자료는 탭으로 따로 연다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {css.FONTS_HEAD}
 <style>{css.CSS}
