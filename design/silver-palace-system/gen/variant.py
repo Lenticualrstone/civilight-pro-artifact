@@ -2,6 +2,7 @@
 
 python3 design/silver-palace-system/gen/variant.py <vid>      → design/silver-palace-system/variants/<vid>/index.html
 python3 design/silver-palace-system/gen/variant.py --all      → var_*.py 전부
+python3 design/silver-palace-system/gen/variant.py <vid> --only <모듈> → variants/<vid>/preview-<모듈>.html (v4_kit 포함, 미리보기)
 
 변형 정의 = gen/var_<vid>.py
   META    = {"name": "…", "idea": "…(한두 줄)", "diff": ["다른 변형과 다른 점", …], "asks": ["정해 주실 것", …]}
@@ -49,13 +50,19 @@ def section_html(no, s):
             f'{s.get("pre", "")}<div class="grid">{items}</div>{s.get("notes", "")}</section>')
 
 
-def build(vid):
+def build(vid, only=None):
     spec = importlib.import_module(f"var_{vid}")
     meta = spec.META
+    mods = [m for m in spec.MODULES if (not only or m == only or m.startswith("v4_"))]
     extra_css, secs, nav, uses_dm = [], [], [], False
     seen = set()
-    for name in spec.MODULES:
-        m = importlib.import_module(name)
+    for name in mods:
+        try:
+            m = importlib.import_module(name)
+        except ModuleNotFoundError as e:
+            if e.name == name:
+                continue
+            raise
         if name not in seen:
             extra_css.append(getattr(m, "CSS", ""))
             seen.add(name)
@@ -104,10 +111,13 @@ document.querySelectorAll('.mv').forEach(mv=>io.observe(mv));
 <script>{depth.JS}</script>
 <script>{dm_js}</script>
 </body></html>"""
-    out = OUT_DIR / vid / "index.html"
+    out = OUT_DIR / vid / (f"preview-{only}.html" if only else "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
+    fl = out.parent / "fonts"   # 로컬 미리보기용 글꼴 연결(저장소 제외 · 아티팩트에는 파일로 함께 올림)
+    if not fl.exists() and not fl.is_symlink():
+        fl.symlink_to("../../fonts")
     out.write_text(page, encoding="utf-8")
-    print(f"variants/{vid}/index.html: {len(page)//1024} KB · 구역 {len(secs)}")
+    print(f"variants/{vid}/{out.name}: {len(page)//1024} KB · 구역 {len(secs)}")
     return out
 
 
@@ -116,6 +126,6 @@ if __name__ == "__main__":
         for p in sorted(HERE.glob("var_*.py")):
             build(p.stem[4:])
     elif len(sys.argv) > 1:
-        build(sys.argv[1])
+        build(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--only" else None)
     else:
         print(__doc__)

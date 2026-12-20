@@ -19,3 +19,5 @@ design/silver-palace-system/fonts/
 *.woff2
 # 디자이너별 확인용 생성물
 design/silver-palace-system/preview-*.html
+design/silver-palace-system/variants/*/fonts
+design/silver-palace-system/variants/*/preview-*.html
