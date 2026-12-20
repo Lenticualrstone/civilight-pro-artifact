@@ -1,0 +1,385 @@
+{
+  "id": "silver-palace-draft",
+  "status": "시안 — 확인 대기. 앱 tokens/에 넣지 않음",
+  "registers": {
+    "ink": {
+      "name": "조용한 잉크",
+      "light": {
+        "bg": "#f9f9f9",
+        "sf": "#fcfcfc",
+        "sf2": "#f0f0f0",
+        "ink": "#202020",
+        "ink2": "#646464",
+        "ln": "#bbbbbb",
+        "hl": "#d9d9d9",
+        "pp": "#fcfcfc",
+        "ppi": "#202020",
+        "mk": "#76685A",
+        "ac": "#4B3AA6",
+        "lk": "#3A4A8C",
+        "sb": "#6E6491",
+        "mt": "#6F727A",
+        "gl": "#6C46C4",
+        "cr": "#8E2A35",
+        "ls": "#3D63C9",
+        "pr": "#202020",
+        "onpr": "#fcfcfc"
+      },
+      "dark": {
+        "bg": "#111111",
+        "sf": "#191919",
+        "sf2": "#222222",
+        "ink": "#eeeeee",
+        "ink2": "#b4b4b4",
+        "ln": "#606060",
+        "hl": "#3a3a3a",
+        "pp": "#191919",
+        "ppi": "#eeeeee",
+        "mk": "#C2AE98",
+        "ac": "#C4B8F4",
+        "lk": "#8FB2F2",
+        "sb": "#BDB6CF",
+        "mt": "#ADB0B7",
+        "gl": "#8F72E6",
+        "cr": "#C2475A",
+        "ls": "#7DA2F5",
+        "pr": "#eeeeee",
+        "onpr": "#111111"
+      }
+    },
+    "board": {
+      "name": "숯빛 단서판",
+      "light": {
+        "bg": "#E7E6E2",
+        "sf": "#F1F0EC",
+        "sf2": "#DDDCD7",
+        "ink": "#1E1E22",
+        "ink2": "#5C5C63",
+        "ln": "#B9B8B2",
+        "hl": "#D0CFC9",
+        "pp": "#FBFAF7",
+        "ppi": "#26262B",
+        "mk": "#8C7550",
+        "ac": "#4B3AA6",
+        "lk": "#3E4C9A",
+        "sb": "#6E6491",
+        "mt": "#6F727A",
+        "gl": "#6C46C4",
+        "cr": "#8E2A35",
+        "ls": "#3D63C9",
+        "pr": "#1E1E22",
+        "onpr": "#F1F0EC"
+      },
+      "dark": {
+        "bg": "#151518",
+        "sf": "#1D1E22",
+        "sf2": "#26272C",
+        "ink": "#E7E6E1",
+        "ink2": "#9B9BA3",
+        "ln": "#4A4B52",
+        "hl": "#2E2F35",
+        "pp": "#D8D7D2",
+        "ppi": "#23232A",
+        "mk": "#B39A6B",
+        "ac": "#A797EC",
+        "lk": "#8C9BEA",
+        "sb": "#B7AED6",
+        "mt": "#8D9099",
+        "gl": "#8F72E6",
+        "cr": "#B23A47",
+        "ls": "#6E95E8",
+        "pr": "#E7E6E1",
+        "onpr": "#151518"
+      }
+    },
+    "brass": {
+      "name": "황동 진열장",
+      "light": {
+        "bg": "#F2EEE5",
+        "sf": "#FAF7F0",
+        "sf2": "#E8E2D4",
+        "ink": "#1B1E30",
+        "ink2": "#5D5D6B",
+        "ln": "#C9BEA5",
+        "hl": "#DDD5C3",
+        "pp": "#FFFDF8",
+        "ppi": "#1B1E30",
+        "mk": "#8A6A35",
+        "ac": "#4B3AA6",
+        "lk": "#2F4A8F",
+        "sb": "#6E6491",
+        "mt": "#6F727A",
+        "gl": "#6C46C4",
+        "cr": "#8E1E2B",
+        "ls": "#2F5FC7",
+        "pr": "#1B1E30",
+        "onpr": "#F2EEE5"
+      },
+      "dark": {
+        "bg": "#0F1428",
+        "sf": "#161C35",
+        "sf2": "#1E2542",
+        "ink": "#EEE7D6",
+        "ink2": "#A9A390",
+        "ln": "#5E5236",
+        "hl": "#2A2F49",
+        "pp": "#1A2040",
+        "ppi": "#EEE7D6",
+        "mk": "#CBAA6B",
+        "ac": "#BBA8F2",
+        "lk": "#8FB2F2",
+        "sb": "#BDB6CF",
+        "mt": "#A7ABB8",
+        "gl": "#8F72E6",
+        "cr": "#C2475A",
+        "ls": "#7DA2F5",
+        "pr": "#EEE7D6",
+        "onpr": "#0F1428"
+      },
+      "ruleExceptionDark": "넓은 남색 면"
+    },
+    "vault": {
+      "name": "기억 금고",
+      "light": {
+        "bg": "#EEEEF1",
+        "sf": "#F8F8FA",
+        "sf2": "#E2E2E7",
+        "ink": "#18181D",
+        "ink2": "#63636D",
+        "ln": "#BDBDC6",
+        "hl": "#D6D6DD",
+        "pp": "#FFFFFF",
+        "ppi": "#18181D",
+        "mk": "#8C7A5E",
+        "ac": "#5A45B8",
+        "lk": "#3A4A8C",
+        "sb": "#6E6491",
+        "mt": "#6F727A",
+        "gl": "#6C46C4",
+        "cr": "#8E2A35",
+        "ls": "#3D63C9",
+        "pr": "#18181D",
+        "onpr": "#FFFFFF"
+      },
+      "dark": {
+        "bg": "#09090B",
+        "sf": "#121215",
+        "sf2": "#1A1A1F",
+        "ink": "#ECECF0",
+        "ink2": "#8E8E99",
+        "ln": "#34343C",
+        "hl": "#1F1F25",
+        "pp": "#C9CBD3",
+        "ppi": "#121215",
+        "mk": "#B8A47E",
+        "ac": "#AE9CF5",
+        "lk": "#7F9AF0",
+        "sb": "#B9B1D8",
+        "mt": "#8F929C",
+        "gl": "#9479EC",
+        "cr": "#B23A47",
+        "ls": "#7DA2F5",
+        "pr": "#ECECF0",
+        "onpr": "#09090B"
+      }
+    },
+    "lilac": {
+      "name": "라일락 선화",
+      "light": {
+        "bg": "#F6F4F9",
+        "sf": "#FFFFFF",
+        "sf2": "#ECE8F2",
+        "ink": "#26232E",
+        "ink2": "#6F6A7B",
+        "ln": "#CFC8DD",
+        "hl": "#E3DEEB",
+        "pp": "#FFFFFF",
+        "ppi": "#26232E",
+        "mk": "#8E7D66",
+        "ac": "#6A4CC6",
+        "lk": "#3A4A8C",
+        "sb": "#7A6FA0",
+        "mt": "#777A84",
+        "gl": "#7B57D6",
+        "cr": "#8E2A35",
+        "ls": "#4A6FD0",
+        "pr": "#26232E",
+        "onpr": "#FFFFFF"
+      },
+      "dark": {
+        "bg": "#17151C",
+        "sf": "#1F1C26",
+        "sf2": "#28242F",
+        "ink": "#EEEAF5",
+        "ink2": "#A9A3B6",
+        "ln": "#4A4458",
+        "hl": "#2E2A36",
+        "pp": "#24212B",
+        "ppi": "#EEEAF5",
+        "mk": "#C2AE98",
+        "ac": "#C4B8F4",
+        "lk": "#8FB2F2",
+        "sb": "#BDB6CF",
+        "mt": "#ADB0B7",
+        "gl": "#8F72E6",
+        "cr": "#C2475A",
+        "ls": "#7DA2F5",
+        "pr": "#EEEAF5",
+        "onpr": "#17151C"
+      }
+    },
+    "book": {
+      "name": "동화책 · 왕궁",
+      "light": {
+        "bg": "#F7F4EC",
+        "sf": "#FFFDF7",
+        "sf2": "#EEE8DA",
+        "ink": "#1B2142",
+        "ink2": "#5B5E73",
+        "ln": "#D2C7AE",
+        "hl": "#E6DFCD",
+        "pp": "#FFFDF7",
+        "ppi": "#1B2142",
+        "mk": "#9A7A43",
+        "ac": "#4B3AA6",
+        "lk": "#2C3F86",
+        "sb": "#6E6491",
+        "mt": "#6F727A",
+        "gl": "#6C46C4",
+        "cr": "#8C1D2C",
+        "ls": "#2F5FC7",
+        "pr": "#1B2142",
+        "onpr": "#F7F4EC"
+      },
+      "dark": {
+        "bg": "#111735",
+        "sf": "#18204A",
+        "sf2": "#202A57",
+        "ink": "#F2EBDC",
+        "ink2": "#AFA996",
+        "ln": "#5B5033",
+        "hl": "#27305E",
+        "pp": "#18204A",
+        "ppi": "#F2EBDC",
+        "mk": "#D6B676",
+        "ac": "#C4B8F4",
+        "lk": "#9DBBF5",
+        "sb": "#C7BFDB",
+        "mt": "#AEB3C2",
+        "gl": "#8F72E6",
+        "cr": "#D0566A",
+        "ls": "#8BB0FF",
+        "pr": "#F2EBDC",
+        "onpr": "#111735"
+      },
+      "ruleExceptionDark": "넓은 남색 면"
+    }
+  },
+  "roles": [
+    "bg",
+    "sf",
+    "sf2",
+    "ink",
+    "ink2",
+    "ln",
+    "hl",
+    "pp",
+    "ppi",
+    "mk",
+    "ac",
+    "lk",
+    "sb",
+    "mt",
+    "gl",
+    "cr",
+    "ls",
+    "pr",
+    "onpr"
+  ],
+  "motion": {
+    "easing": {
+      "standard": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "emphasizedDecelerate": [
+        0.05,
+        0.7,
+        0.1,
+        1
+      ],
+      "emphasizedAccelerate": [
+        0.3,
+        0,
+        0.8,
+        0.15
+      ],
+      "stage(후보)": [
+        0.65,
+        0,
+        0.35,
+        1
+      ]
+    },
+    "durationsMs": [
+      150,
+      300,
+      450,
+      900
+    ],
+    "springs": {
+      "mech.tick": {
+        "dampingRatio": 0.6,
+        "stiffness": 2500,
+        "settleMs": 232
+      },
+      "mech.detent": {
+        "dampingRatio": 0.7,
+        "stiffness": 1500,
+        "settleMs": 230
+      },
+      "mech.cylinder": {
+        "dampingRatio": 0.55,
+        "stiffness": 800,
+        "settleMs": 385
+      },
+      "mech.gauge": {
+        "dampingRatio": 0.8,
+        "stiffness": 300,
+        "settleMs": 438
+      },
+      "liquid.merge": {
+        "dampingRatio": 0.8,
+        "stiffness": 380,
+        "settleMs": 401
+      },
+      "paper.flip": {
+        "dampingRatio": 0.85,
+        "stiffness": 400,
+        "settleMs": 298
+      }
+    }
+  },
+  "fonts": {
+    "display": [
+      "Silvernia Display(시안 전용)",
+      "Song Myung",
+      "Hahmlet",
+      "Noto Serif KR"
+    ],
+    "body": [
+      "Pretendard",
+      "Noto Sans KR"
+    ],
+    "numeralsLatin": [
+      "EB Garamond"
+    ]
+  },
+  "ornamentLevels": {
+    "o1": "머리카락 선 · 별 · 꺾쇠",
+    "o2": "괘선 · 메달 · 종이 · 덩굴",
+    "o3": "무대 바탕 · 재질 · 큰 연출"
+  }
+}

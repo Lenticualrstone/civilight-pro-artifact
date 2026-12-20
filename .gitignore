@@ -17,3 +17,5 @@ design/silver-palace-system/fonts/
 *.otf
 *.woff
 *.woff2
+# 디자이너별 확인용 생성물
+design/silver-palace-system/preview-*.html
