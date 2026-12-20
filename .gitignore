@@ -10,3 +10,10 @@ __pycache__/
 
 # 탐정 모션 시안의 참고 이미지(저작권자 자료 · 아티팩트에만 둠, 공개 저장소 제외)
 design/detective-motion/refs/
+
+# 실버니아 제목체(Silvernia Display) — 개인 비영리 · 재배포 금지 글꼴. 비공개 시안 아티팩트 파일로만 쓰고 저장소에는 넣지 않는다
+design/silver-palace-system/fonts/
+*.ttf
+*.otf
+*.woff
+*.woff2
