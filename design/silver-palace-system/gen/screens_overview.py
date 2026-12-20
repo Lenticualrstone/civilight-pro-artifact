@@ -297,6 +297,9 @@ CATS = [  # (이름, 아이콘, 개수, 예시)
 ]
 
 
+_CVN = 0
+
+
 def cover(tone="ink"):
     """표지 그림 — 밤의 왕궁 정면(선 · 면 몇 개). 16:9로 그리고 slice로 어떤 틀에도 맞춘다."""
     P = {
@@ -305,7 +308,9 @@ def cover(tone="ink"):
         "dusk": ("#b9b2cd", "#eeebf4", "#ffffff", "#4b4560", "#6e6491", "#fff6dc", "#d4cee2"),
     }[tone]
     sky0, sky1, moon, bld, bld2, win, mist = P
-    gid = f"ovg{tone}"
+    global _CVN
+    _CVN += 1
+    gid = f"ovg{tone}{_CVN}"
     arches = "".join(
         f'<path d="M{112+i*14} 140v-16a5 5 0 0 1 10 0v16z" fill="{win}" opacity="{.18 if i % 3 else .42}"/>' for i in range(7))
     upper = "".join(f'<rect x="{116+i*20}" y="98" width="4" height="9" fill="{win}" opacity=".3"/>' for i in range(5))

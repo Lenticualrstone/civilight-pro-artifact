@@ -294,6 +294,11 @@ def quill(s=40, col="currentColor"):
 
 
 # ───────── 휴대폰 틀 ─────────
+def _tagcls(tag):
+    """규칙 예외가 섞이면 붉게, 흐름 변경만이면 남색."""
+    return "tag flow" if ("흐름 변경" in tag and "규칙 예외" not in tag) else "tag"
+
+
 def phone(body, reg="ink", dark=False, cls="", label="", sub="", status=True, w=300, h=620, tag=""):
     """커버 화면(380dp를 300px로 줄여 그림). body는 .scr 안에 들어갈 HTML."""
     sb = ('<div class="sbar"><span>9:41</span><span class="sbi">'
@@ -304,7 +309,7 @@ def phone(body, reg="ink", dark=False, cls="", label="", sub="", status=True, w=
     cap = ""
     if label:
         cap = f'<figcaption><b>{label}</b>{f"<span>{sub}</span>" if sub else ""}</figcaption>'
-    tg = f'<em class="tag">{tag}</em>' if tag else ""
+    tg = f'<em class="{_tagcls(tag)}">{tag}</em>' if tag else ""
     return (f'<figure class="pf {cls}">{tg}<div class="ph r-{reg} {mode}" style="--w:{w}px;--h:{h}px">'
             f'<div class="scr">{sb}{body}</div></div>{cap}</figure>')
 
@@ -314,7 +319,7 @@ def wide(body, reg="ink", dark=False, label="", sub="", w=640, h=460, tag=""):
     mode = "dk" if dark else "lt"
     if dark and REG[reg].get("exc_dark") and not tag:
         tag = "(규칙 예외) " + REG[reg]["exc_dark"]
-    tg = f'<em class="tag">{tag}</em>' if tag else ""
+    tg = f'<em class="{_tagcls(tag)}">{tag}</em>' if tag else ""
     cap = f'<figcaption><b>{label}</b>{f"<span>{sub}</span>" if sub else ""}</figcaption>' if label else ""
     return (f'<figure class="pf wide">{tg}<div class="ph r-{reg} {mode}" style="--w:{w}px;--h:{h}px">'
             f'<div class="scr">{body}</div></div>{cap}</figure>')

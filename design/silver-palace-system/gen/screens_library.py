@@ -1,6 +1,6 @@
-"""서재 묶음 — 서재 · 서재 패널 · 조사 노트 목록 · 가린 항목 잠금 · 펼친 서재.
+"""서재 묶음 — 서재 · 서재 패널 · 조사 수첩 목록 · 기밀 서고 잠금 · 펼친 서재.
 
-범위 근거: docs/00-scope.md 1절 「서재」 · 「서재 패널」 · 「즐겨찾기」 · 「가린 항목」 · 「조사 노트」 · 「표지」.
+범위 근거: docs/00-scope.md 1절 「서재」 · 「서재 패널」 · 「즐겨찾기」 · 「기밀 서고」 · 「조사 수첩」 · 「표지」.
 시각 근거: research/sp-visual-survey.md 「다섯 무대」(③ 기억 금고 · ① 숯빛 단서판 · ② 황동 진열장),
 research/bioshock-and-victorian-game-ui.md 16.2 서재 행(이름판 라벨 · 모서리 45° 컷),
 research/kindred-aesthetic-ui-survey.md 4절(Q9 은유는 겉옷 · S5 층과 등급은 모양만),
@@ -247,7 +247,7 @@ CSS = """
 .lb-cab .foot{position:relative;margin-top:auto;display:flex;align-items:center;gap:12px;padding:10px 6px 2px;font-size:12.5px}
 .lb-cab .foot .ic{color:var(--ink2)}
 
-/* ── 조사 노트 ── */
+/* ── 조사 수첩 ── */
 .lb-sec{font-size:10.5px;letter-spacing:.06em;color:var(--ink2);font-weight:500;padding:10px 0 2px;display:flex;align-items:center;gap:6px}
 .lb-nrow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--hl)}
 .lb-nrow .ri{width:28px;height:28px;flex:none;display:grid;place-items:center;color:var(--ink2);margin-top:1px}
@@ -276,7 +276,7 @@ CSS = """
 .lb-shot .im{height:62px;background:linear-gradient(160deg,#6A6458,#2E2B27);display:grid;place-items:center;color:#D9D4C8}
 .lb-shot .cp{font-family:var(--fsr);font-size:10px;margin-top:4px;padding:0 2px;line-height:1.3}
 
-/* ── 가린 항목 잠금 ── */
+/* ── 기밀 서고 잠금 ── */
 .lb-lock{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
 .lb-dial{position:relative;width:200px;height:200px;margin-top:26px;display:grid;place-items:center}
 .lb-dial>svg{position:absolute;inset:0}
@@ -457,7 +457,7 @@ def under_lib():
             f'{tabs_ink(0)}<div class="lb-shelf">{shelf}</div></div></div>')
 
 
-NAV = [("home", "홈", ""), ("book", "서재", "9"), ("star", "즐겨찾기", "5"), ("note", "조사 노트", "12"), ("lock", "가린 항목", "")]
+NAV = [("home", "홈", ""), ("book", "서재", "9"), ("star", "즐겨찾기", "5"), ("note", "조사 수첩", "12"), ("lock", "기밀 서고", "")]
 
 
 def panel_ink(dark=True):
@@ -473,11 +473,11 @@ def panel_ink(dark=True):
   <div class="foot"><div class="nv">{ic('set', 19)}<span>설정</span></div></div>
 </div>"""
     return phone(body, "ink", dark, label="서재 패널 · 조용한 잉크 · 다섯 줄 + 아래 설정",
-                 sub="지금 앱 패널 그대로. 고른 줄은 면 한 겹 + 보라 아이콘. 숫자는 실제 개수(프로젝트 · 즐겨찾기 · 메모). 가린 항목은 개수를 보이지 않음(있다는 것도 드러내지 않게). 장식 0.")
+                 sub="지금 앱 패널 그대로. 고른 줄은 면 한 겹 + 보라 아이콘. 숫자는 실제 개수(프로젝트 · 즐겨찾기 · 메모). 기밀 서고은 개수를 보이지 않음(있다는 것도 드러내지 않게). 장식 0.")
 
 
 def panel_rail(dark=True):
-    sub = {"홈": "모래시계", "서재": "프로젝트 9", "즐겨찾기": "5개", "조사 노트": "메모 12", "가린 항목": "본인 확인 뒤"}
+    sub = {"홈": "모래시계", "서재": "프로젝트 9", "즐겨찾기": "5개", "조사 수첩": "메모 12", "기밀 서고": "본인 확인 뒤"}
     rows = "".join(
         f'<div class="lb-ri{" on" if t == "서재" else ""}">'
         f'{f"<span class=mkd>{dia(7)}</span>" if t == "서재" else ""}'
@@ -497,7 +497,7 @@ def panel_rail(dark=True):
 
 
 def panel_cab(dark=True):
-    tiles = [("home", "홈", ""), ("star", "즐겨찾기", "5"), ("note", "조사 노트", "12"), ("lock", "가린 항목", "")]
+    tiles = [("home", "홈", ""), ("star", "즐겨찾기", "5"), ("note", "조사 수첩", "12"), ("lock", "기밀 서고", "")]
     th = "".join(
         f'<div class="lb-tile">{ic(i, 24, 0 if i == "star" else 1.3)}<span>{t}{f"<span class=n>{n}</span>" if n else ""}</span></div>'
         for i, t, n in tiles)
@@ -516,7 +516,7 @@ def panel_cab(dark=True):
                  sub="게임 메뉴의 정사각 선 아이콘 타일을 진열장 막대(위아래 금 겹선) 안에 — 타일은 넷만(X3 「메뉴가 너무 복잡」 반면교사). 지금 있는 서재는 타일이 아니라 큰 제목으로. 천문 시계 문자판 · 덩굴은 장식(o2).")
 
 
-# ───────── 3. 조사 노트 ─────────
+# ───────── 3. 조사 수첩 ─────────
 NOTES_PIN = [
     ("note", "실버리움 설정 메모", "액체 상태의 은. 빛에 닿으면 표면부터 굳는다는 설정으로…", "12월 18일", None),
     ("nodes", "왕궁 평면도 구상", "노드 노트 · 카드 7", "12월 16일", None),
@@ -558,13 +558,13 @@ def notes_ink(dark=False):
     pin = "".join(_nrow(*n, pinned=True) for n in NOTES_PIN)
     rest = "".join(_nrow(*n) for n in NOTES)
     body = f"""
-<div class="top"><span class="ib">{ic('menu')}</span><span class="t">조사 노트</span><span class="ib">{ic('search')}</span></div>
+<div class="top"><span class="ib">{ic('menu')}</span><span class="t">조사 수첩</span><span class="ib">{ic('search')}</span></div>
 <div class="body">
   <div class="lb-sec">{ic('tack', 12, 1.5)}고정</div>{pin}
   <div class="lb-sec" style="padding-top:14px">최근 고친 순</div>{rest}
 </div>
 {wbar()}"""
-    return phone(body, "ink", dark, label="조사 노트 · 조용한 잉크 · 고정 → 최근 고친 순 목록",
+    return phone(body, "ink", dark, label="조사 수첩 · 조용한 잉크 · 고정 → 최근 고친 순 목록",
                  sub="메모는 첫 줄이 제목, 둘째 줄은 본문 앞부분. 노드 노트 · 공유한 링크 · 사진은 앞 아이콘만 다름. 프로젝트로 보낸 메모는 남보라 「…에 보냄」. 아래 「메모 적기…」 막대 하나로 바로 적기.")
 
 
@@ -589,16 +589,16 @@ def notes_board(dark=True):
           + pc("에드먼드 말버릇", "말끝을 흐리며 맺는다.", "12월 14일", tilt="tilt3"))
     body = f"""
 <div class="lb-bd"><div class="rose o2">{use('sy-rose', 340, 340, style='opacity:.09')}</div></div>
-<div class="top"><span class="ib">{ic('menu')}</span><span class="t fd">조사 노트</span><span class="ib">{ic('search')}</span></div>
+<div class="top"><span class="ib">{ic('menu')}</span><span class="t fd">조사 수첩</span><span class="ib">{ic('search')}</span></div>
 <div class="body">
   <div class="lb-mas"><div class="col">{c1}</div><div class="col" style="padding-top:8px">{c2}</div></div>
 </div>
 {wbar()}"""
-    return phone(body, "board", dark, label="조사 노트 · 숯빛 단서판 · 판에 꽂은 쪽지 두 줄",
+    return phone(body, "board", dark, label="조사 수첩 · 숯빛 단서판 · 판에 꽂은 쪽지 두 줄",
                  sub="단서판의 찢긴 종이 카드 · 흰 테 사진을 메모 카드로. 고정은 오른쪽 위 압정 아이콘(맨 앞 두 장), 그 뒤 최근 고친 순으로 두 줄에 번갈아. 노드 노트 카드는 작은 판 그림. 장미창은 장식(o2).")
 
 
-# ───────── 4. 가린 항목 잠금 ─────────
+# ───────── 4. 기밀 서고 잠금 ─────────
 def vault_dial(s=200):
     c = s / 2
     t = []
@@ -625,27 +625,27 @@ def lock_vault(dark=True):
 <div class="lb-void"><div class="lb-cone o2" style="height:360px"></div>
  <div class="lb-frag o2" style="left:40px;top:120px;width:18px;height:24px;transform:rotate(-12deg)"></div>
  <div class="lb-frag o2" style="left:244px;top:200px;width:14px;height:11px;transform:rotate(18deg)"></div></div>
-<div class="top"><span class="ib">{ic('menu')}</span><span class="t">가린 항목</span></div>
+<div class="top"><span class="ib">{ic('menu')}</span><span class="t">기밀 서고</span></div>
 <div class="lb-lock">
   <div class="lb-dial"><span class="o2" style="position:absolute;inset:0">{vault_dial(200)}</span><span class="core">{ic('lock', 24, 1.5)}</span></div>
-  <div class="h2">가린 항목</div>
+  <div class="h2">기밀 서고</div>
   <p>본인 확인 뒤에 열려요</p>
 </div>
 <div class="lb-sysdim"></div>
 <div class="lb-bio">
   <div class="ap"><i></i>Civilight</div>
-  <b>가린 항목 열기</b>
+  <b>기밀 서고 열기</b>
   <div class="fp">{ic('finger', 28, 1.4)}</div>
   <div class="s">지문 센서를 만져 주세요</div>
   <div class="bt"><span>PIN 사용</span><span>취소</span></div>
 </div>"""
-    return phone(body, "vault", dark, label="가린 항목 잠금 · 기억 금고 · 금고 문 다이얼 뒤로 뜨는 본인 확인",
+    return phone(body, "vault", dark, label="기밀 서고 잠금 · 기억 금고 · 금고 문 다이얼 뒤로 뜨는 본인 확인",
                  sub="들어가자마자 시스템 생체 인증 시트가 뜬다(모양은 안드로이드 것, 앱이 못 바꿈). 뒤 바탕만 앱이 그림: 검은 허공 + 멈춰 있는 금고 다이얼 선화(돌지 않음, 장식 o2) + 자물쇠 하나. 가린 프로젝트 이름 · 개수는 확인 전에 보이지 않음.")
 
 
 def lock_quiet(dark=False):
     body = f"""
-<div class="top"><span class="ib">{ic('menu')}</span><span class="t">가린 항목</span></div>
+<div class="top"><span class="ib">{ic('menu')}</span><span class="t">기밀 서고</span></div>
 <div class="lb-ql">
   <span class="lc">{ic('lock', 26, 1.4)}</span>
   <b>잠겨 있어요</b>
@@ -653,7 +653,7 @@ def lock_quiet(dark=False):
   <span class="btn">{ic('finger', 16, 1.6)} 본인 확인</span>
   <div class="fine">5분 동안 보거나 고치지 않으면 다시 잠겨요.</div>
 </div>"""
-    return phone(body, "ink", dark, label="가린 항목 잠금 · 조용한 잉크 · 인증을 닫았을 때",
+    return phone(body, "ink", dark, label="기밀 서고 잠금 · 조용한 잉크 · 인증을 닫았을 때",
                  sub="시스템 시트에서 「취소」를 누른 뒤 남는 화면. 자물쇠 하나 · 한 줄 · 먹 주 단추 「본인 확인」. 다시 잠기는 규칙은 작은 글 한 줄(카운트다운 · 게이지 없음). 장식 0.")
 
 
@@ -720,17 +720,17 @@ SECTIONS = [
               '<p class="d">숯빛 단서판은 「새 프로젝트 = 판 위 빈 액자」라 + 단추가 따로 없다. 황동 진열장은 2열이라 한 화면에 네 권 — 이름판을 읽기 쉬운 대신 책이 적게 보인다.</p>'
               '<p class="d">보관 탭은 기억 금고의 밝은 판(옅은 회색)에 흑백 표지 목록 — 조명 · 조각 없이 「넣어 둔 것」을 색 빼기로만 말한다.</p>'},
     {"id": "lb-panel", "title": "서재 패널",
-     "lede": "서재 위 막대 ≡로 여는 왼쪽 패널. 홈 · 서재 · 즐겨찾기 · 조사 노트 · 가린 항목, 아래 끝 설정. 할 일 = 다른 곳으로 가기 하나.",
+     "lede": "서재 위 막대 ≡로 여는 왼쪽 패널. 홈 · 서재 · 즐겨찾기 · 조사 수첩 · 기밀 서고, 아래 끝 설정. 할 일 = 다른 곳으로 가기 하나.",
      "items": [panel_ink(True), panel_rail(True), panel_cab(True)],
      "notes": '<p class="d">줄 목록(조용한 잉크)이 가장 빨리 읽힌다. 원형 아이콘 줄은 같은 다섯 줄에 게임의 레일 문법만 입힌 것 — 고른 원의 금 고리 하나가 유일한 강조.</p>'
               '<p class="d">타일 격자는 넷으로 줄였지만 「지금 어디」를 큰 제목으로 따로 말해야 해서 한 단계 더 읽힌다. 순서는 범위 문서의 최신 줄(홈 · 서재 · …)을 따라 홈을 맨 위에 넣었다.</p>'},
-    {"id": "lb-notes", "title": "조사 노트 목록",
+    {"id": "lb-notes", "title": "조사 수첩 목록",
      "lede": "프로젝트에 넣기 전 자료를 모아 두는 곳. 고정 → 최근 고친 순 목록, 아래 「메모 적기…」 막대 하나로 바로 쓴다.",
      "items": [notes_ink(False), notes_board(True)],
      "notes": '<p class="d">목록형은 한 화면에 여섯 개, 판형은 다섯–여섯 장이지만 노드 노트 · 사진이 한눈에 구별된다. 두 안 모두 「…에 보냄」은 남보라 한 줄(이어짐 색).</p>'
               '<p class="d">노드 노트를 새로 만드는 자리는 범위 문서에 없어 그리지 않았다(막대는 메모만) — 개선 노트 후보.</p>'},
-    {"id": "lb-lock", "title": "가린 항목 잠금",
-     "lede": "가린 항목에 들어가면 생체 인증(없으면 기기 PIN)이 저절로 뜬다. 앱이 그리는 것은 그 뒤 바탕과, 취소했을 때 남는 화면뿐.",
+    {"id": "lb-lock", "title": "기밀 서고 잠금",
+     "lede": "기밀 서고에 들어가면 생체 인증(없으면 기기 PIN)이 저절로 뜬다. 앱이 그리는 것은 그 뒤 바탕과, 취소했을 때 남는 화면뿐.",
      "items": [lock_vault(True), lock_quiet(False)],
      "notes": '<p class="d">금고 다이얼은 모양으로만 쓴 정지 선화다 — 돌리거나 번호를 맞추는 동작은 없고, 조용히 단계에서는 자물쇠 하나만 남는다.</p>'},
     {"id": "lb-wide", "title": "펼친 서재",

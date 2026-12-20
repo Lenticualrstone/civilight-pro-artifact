@@ -329,6 +329,7 @@
       450,
       900
     ],
+    "springSettle": "목표 ±0.8% 안 · 속도 < 0.08 (조사 문서의 ±2% 안착 값보다 김)",
     "springs": {
       "mech.tick": {
         "dampingRatio": 0.6,

@@ -377,7 +377,7 @@ SECTIONS = [{
 <p class="lede">지금 앱의 길이 사다리 150 · 300 · 450 · 900ms를 그대로 두고, <b>성격(기계 · 액체 · 종이 · 무대)마다 감쇠비만 다른</b> 스프링을 얹는다. 길이 사다리는 Compose 기본 강성과 거의 맞물린다(Medium ≈162 · MediumLow ≈314 · Low ≈444 · VeryLow ≈889ms). 늘 도는 움직임은 두지 않고, 한 화면에 큰 움직임은 하나.</p>
 <div class="note"><b>원칙</b> · 누를 때 한 번 · 큰 연출은 드물게, 건너뛸 수 있게 · 밝기 깜빡임 금지(WCAG 2.3.1) — 필름 느낌은 위치 흔들림으로 · 넘침 15% 넘는 토큰은 한 화면에 하나 · 동작 줄이기면 교차 페이드나 끝 상태로. 새 곡선은 무대용 <code>cubic-bezier(.65,0,.35,1)</code> 하나만 후보.</div>
 <h3>토큰</h3>
-<p class="d">곡선 칸에 마우스를 올리면 그 토큰으로 점이 움직인다. 스프링 값은 이 페이지가 직접 시뮬레이션해 CSS <code>linear()</code>로 바꾼 것 — Compose <code>spring(dampingRatio, stiffness)</code>와 같은 모양.</p>
+<p class="d">곡선 칸에 마우스를 올리면 그 토큰으로 점이 움직인다. 스프링 값은 이 페이지가 직접 시뮬레이션해 CSS <code>linear()</code>로 바꾼 것 — Compose <code>spring(dampingRatio, stiffness)</code>와 같은 모양. ms는 <b>목표의 ±0.8% 안에 들고 속도가 거의 0이 된 때</b>까지(꼬리 포함)라서, 조사 문서의 「안착」 값(±2% 기준, 예: mech.tick ≈153)보다 길다. 길이 칸(150 · 300 …)은 사다리 자리이고 실제 길이는 스프링이 정한다.</p>
 <table class="t"><tr><th>성격</th><th>이름</th><th>값</th><th>곡선</th><th>쓰임</th><th>동작 줄이기</th></tr>{''.join(rows)}</table>
 <h3>데모 21개</h3>
 <p class="d">화면에 들어오면 한 번 재생, 「다시」로 되풀이. 위 막대 「동작 줄이기」를 켜면 줄인 결과를 본다. 「규칙 예외」 표시는 넓은 은빛 · 깨짐처럼 시안 A 규칙과 부딪히는 것 — 비교용으로만 둔다.</p>
