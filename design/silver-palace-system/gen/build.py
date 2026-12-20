@@ -18,6 +18,7 @@ OUT = HERE.parent / "index.html"
 # 화면 모듈(있는 것만). 순서 = 페이지 순서
 SCREEN_MODULES = ["screens_ref", "screens_home", "screens_library", "screens_overview", "screens_manuscript",
                   "screens_node", "screens_wiki", "screens_system", "screens_wide"]
+V4_MODULES = ["v4_kit", "v4_grammar", "v4_library"]   # 4판 — 게임 화면 전체에서 3곳 이상 되풀이되는 문법, 견본(서재)부터
 V3_MODULES = ["v3_kit", "v3_home", "v3_library", "v3_overview", "v3_manuscript", "v3_board", "v3_wiki"]   # 3판 — 실물 대조 시안(하나만 먼저, 확인 뒤 넓힘)
 HERO_MODULES = ["doc_depth", "hero_board", "hero_home", "hero_library", "hero_manuscript", "hero_wiki", "hero_overview", "hero_motion"]   # 2판 정밀 시안(있는 것만)
 DOC_BEFORE = ["doc"]      # 0–7절 (표지 · 조사 · 원칙 · 다이얼 · 색 · 글꼴 · 장식 · 부품)
@@ -43,14 +44,17 @@ def section_html(no, s):
 
 
 VIEWS = [  # (해시 이름, 머리 탭, 상태 꼬리표)
-    ("v3", "3판 · 지금 확인", "확인 대기"),
+    ("v4", "4판 · 지금 확인", "견본 · 확인 대기"),
+    ("v3", "3판", "기각"),
     ("v2", "2판", "기각"),
     ("v1", "1판", "기록"),
     ("base", "바탕 자료", "1판 때 정함"),
 ]
 
 VIEW_BANNER = {
-    "v3": ('<div class="vbn"><b>3판 — 확인 대기.</b> 화면 구성 · 요소 · 누르는 순서 · 글은 지금 앱 코드를 따랐고(화면마다 표 오른쪽 칸), 겉모습만 게임 실물 프레임에 있는 것으로 바꿨다(표 가운데 칸). 앱에 없는 기능은 넣지 않았고 새 움직임도 없다. 근거: research/sp-v3-frame-map.md</div>'
+    "v4": ('<div class="vbn"><b>4판 — 견본 · 확인 대기.</b> 게임 화면 18곳을 대조해 세 곳 이상 되풀이되는 부품만 공통 문법으로 썼다(문법 판에 부품마다 나오는 게임 화면 · 횟수). 서재 하나만 먼저 그렸고, 확인되면 나머지 다섯 화면을 같은 문법으로. 화면 구성 · 누르는 순서는 3판과 같이 지금 앱 코드 그대로. 근거: research/sp-v4-whole-ui-grammar.md</div>'),
+    "v3": ('<div class="vbn"><b>3판 — 기각.</b> 「왜 기능 하나에만 꽂혀서 그걸 테마로 한정지은거야? 게임의 전반적인 인터페이스...라니까?」 — 단서판 한 화면의 문법을 모든 화면에 덮은 판. 화면 구성 · 누르는 순서(앱 코드 대조)는 4판이 이어받는다.</div>'
+           '<div class="vbn"><b>3판 당시 기록.</b> 화면 구성 · 요소 · 누르는 순서 · 글은 지금 앱 코드를 따랐고(화면마다 표 오른쪽 칸), 겉모습만 게임 실물 프레임에 있는 것으로 바꿨다(표 가운데 칸). 앱에 없는 기능은 넣지 않았고 새 움직임도 없다. 근거: research/sp-v3-frame-map.md</div>'
            '<div class="vbn v3sum"><b>앱과 다르게 그린 곳</b><ul>'
            '<li>개요 「새 문서」 종류 고르기 — 앱은 한 줄 칩, 시안은 알약 두 줄(흐름 변경)</li>'
            '<li>위 막대 — 작은 글(구역 이름)이 위, 제목이 아래(원고 · 위키 문서는 앱과 순서가 바뀜)</li>'
@@ -74,10 +78,11 @@ VIEW_BANNER = {
 
 def build(only=None):
     """only = 모듈 하나 → preview-<이름>.html(디자이너 각자 확인용)."""
-    global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT, HERO_MODULES, V3_MODULES
+    global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT, HERO_MODULES, V3_MODULES, V4_MODULES
     if only:
         HERO_MODULES = [only] if (only.startswith("hero_") or only == "doc_depth") else []
         V3_MODULES = ["v3_kit", only] if only.startswith("v3_") else []
+        V4_MODULES = ["v4_kit", only] if only.startswith("v4_") else []
         SCREEN_MODULES = ["screens_ref", only] if only.startswith("screens_") else []
         DOC_BEFORE = [only] if only in ("doc",) else []
         MOTION = [only] if only == "motion" else []
@@ -115,6 +120,7 @@ def build(only=None):
             v["nav"].append((s["id"], s.get("nav") or s["title"].split(" — ")[0].split(",")[0]))
             v["n"] += len(s.get("items", []))
 
+    add_modules(V4_MODULES, "v4", "4판")
     add_modules(V3_MODULES, "v3", "3판")
     add_modules(HERO_MODULES, "v2", "2판")
     add_modules(SCREEN_MODULES, "v1", "1판")
@@ -129,25 +135,29 @@ def build(only=None):
     # ── 안내판(첫 화면) ──
     hub = ""
     if not only:
-        import v3_board
-        prev = v3_board.board_live().replace('class="pf v3 v3b-live"', 'class="pf v3 v3b-live hubph"', 1)
+        try:
+            import v4_library
+            prev = v4_library.SECTIONS[0]["items"][0].replace('class="pf', 'class="pf hubph', 1)
+        except Exception:
+            prev = ""
         tl = [("v1", "1판", "기록", "무대 여섯 · 장식 24 · 모션 데모 21을 정하고 화면을 선 그림으로", "「겉보기만 · 평면 · 이펙트가 죽음 · 지금 앱이 더 화려함」", views["v1"]["n"]),
               ("v2", "2판", "기각", "지금 앱 효과를 바닥으로 깔고 화면마다 무대 층 · 빛 · 먼지 · 소품을 쌓음", "「실버 팰리스 풍이 아니라 난잡한 판타지 테마」", views["v2"]["n"]),
-              ("v3", "3판", "확인 대기", "겉모습은 게임 실물 프레임에 있는 것만, 화면 구성 · 누르는 순서는 지금 앱 코드 그대로 — 화면 여섯", "「기존 앱의 사용성을 잃지 않는 방향으로」(추리 보드 견본 승인 뒤)", views["v3"]["n"])]
+              ("v3", "3판", "기각", "화면 구성 · 누르는 순서는 앱 코드 그대로, 겉은 단서판(추리 보드) 한 화면의 문법을 모든 화면에 — 화면 여섯", "「왜 기능 하나에만 꽂혀서 그걸 테마로 한정지은거야? 게임의 전반적인 인터페이스...라니까?」", views["v3"]["n"]),
+              ("v4", "4판", "견본 · 확인 대기", "게임 화면 18곳을 대조해 세 곳 이상 되풀이되는 부품만 공통 문법으로 — 문법 판 + 서재 견본", "「기존 앱의 사용성을 잃지 않는 방향으로」는 그대로", views["v4"]["n"])]
         tlh = "".join(f'<a class="tl {k}" href="#{k}"><span class="tg">{t}</span><b>{n}</b><p>{d}</p><q>{q}</q><small>화면 {c}장 보기 →</small></a>'
                       for k, n, t, d, q, c in tl)
         hub = f"""<div class="view" data-view="start">
 <section class="hub">
  <div class="hl"><p class="ey">Civilight Pro · 인터페이스 개편 시안 · 《실버 팰리스》 모티브</p>
-  <h1>3판 — 겉은 게임,<br>쓰는 법은 지금 앱</h1>
-  <p class="ld">사무소 · 서재 · 개요 · 원고 · 추리 보드 · 위키를 다시 그렸습니다. 화면마다 있는 것 · 위치 · 누르는 순서 · 글은 지금 앱 코드를 따랐고(다르게 그린 몇 곳은 3판 탭 맨 위에 모아 둠), 겉모습만 게임 화면에 실제로 보이는 것(먹 막대 · 세리프 제목 · 새긴 액자 단추 · 뾰족한 알약 · 회백 종이 · 흰 테 사진)으로 바꿨습니다. 누르는 것 48dp · 글 14sp를 기준으로 했습니다. 처음 그린 3판 추리 보드는 「앱 흐름 그대로」라고 했지만 게임에만 있는 것이 섞여 있어, 앱 코드와 대조해 다시 그렸습니다. 옆 휴대폰은 눌러 볼 수 있습니다 — 「실버리움」 → 「연결」 → 「리안」.</p>
-  <p class="ask"><b>여쭙는 것</b> · 쓰기 불편해진 곳이 없는지, 겉모습이 실버 팰리스답게 맞는지. 확인되면 앱에 옮길 순서를 정합니다.</p>
-  <a class="go" href="#v3">3판 시안 전체 보기 — 화면 {views["v3"]["n"]}장 →</a></div>
+  <h1>4판 — 게임 화면 전체의<br>공통 문법으로</h1>
+  <p class="ld">3판은 단서판(추리 보드) 한 화면의 겉모습 — 찢긴 종이 · 흰 테 사진 · 숯빛 판 — 을 모든 화면에 덮었습니다. 4판은 게임 화면 18곳(설정 · 메인 메뉴 · 확인 창 · 일정 · 의뢰 · 캐릭터 · 대화 · 관찰 · 뽑기 · 상점 · 신문 · 단서판 …)을 대조해, <b>세 곳 이상에서 되풀이되는 부품만</b> 앱 전체의 문법으로 씁니다 — 2단 머리 · 남청 붓질 띠 제목 · 양 끝 뾰족한 아이보리/먹 알약 · 고른 것의 가는 금 테 · 괘선 사이 알림 · 큰 가는 숫자 · 바늘 ✕. 한 화면에만 있는 것은 그 기능의 앱 화면에만 둡니다(단서판 종이는 추리 보드에만). 화면 구성 · 누르는 순서는 그대로 지금 앱입니다.</p>
+  <p class="ask"><b>여쭙는 것</b> · ① 바탕을 게임처럼 남흑(짙은 남색 검정)으로 할지, 지금 앱처럼 먹으로 둘지(서재 견본에 나란히). ② 이 문법이 「게임 인터페이스 전반」에 맞는지. 맞으면 나머지 다섯 화면을 같은 문법으로 그립니다.</p>
+  <a class="go" href="#v4">4판 문법 판 · 서재 견본 보기 — 화면 {views["v4"]["n"]}장 →</a></div>
  <div class="hr">{prev}</div>
 </section>
 <section class="hub2"><h2>지금까지의 판</h2><div class="tls">{tlh}</div></section>
 <section class="hub2"><h2>바탕 자료</h2>
- <a class="tl base" href="#base"><span class="tg">1판 때 정함</span><b>조사 · 원칙 · 색 · 글꼴 · 장식 · 부품 · 모션 · 정해 주실 것</b><p>조사 문서 13개(출처 · 라이선스)는 그대로 유효. 원칙 · 장식 목록은 1판 기준이라 3판이 확정되면 다시 씁니다.</p><small>바탕 자료 보기 →</small></a>
+ <a class="tl base" href="#base"><span class="tg">1판 때 정함</span><b>조사 · 원칙 · 색 · 글꼴 · 장식 · 부품 · 모션 · 정해 주실 것</b><p>조사 문서 13개(출처 · 라이선스)는 그대로 유효. 원칙 · 장식 목록은 1판 기준이라 시안이 확정되면 다시 씁니다.</p><small>바탕 자료 보기 →</small></a>
  <p class="warn">이 아티팩트에는 실버니아 제목체 파일이 들어 있습니다(개인 · 비영리 팬 작품 전용, 재배포 금지). 공유하지 마세요 — 공유가 필요하면 글꼴을 뺀 판을 따로 만듭니다.</p>
 </section></div>"""
 
@@ -274,7 +284,7 @@ nav.sub a:hover{color:var(--ink)}
 .tl{display:block;text-decoration:none;color:inherit;padding:16px 18px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
 .tl:hover{border-color:var(--ink2)}
 .tl .tg{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:10px;background:var(--sf2);color:var(--ink2)}
-.tl.v2 .tg{color:var(--cr)}.tl.v3{border-color:var(--ac)}.tl.v3 .tg{background:var(--ac);color:var(--bg)}
+.tl.v2 .tg,.tl.v3 .tg{color:var(--cr)}.tl.v4{border-color:var(--ac)}.tl.v4 .tg{background:var(--ac);color:var(--bg)}
 .tl b{display:block;font:400 24px/1.2 var(--fd);margin:8px 0 4px}
 .tl.base b{font:500 16px/1.4 var(--fs)}
 .tl p{font-size:14px;color:var(--ink2);margin:0 0 6px;line-height:1.55}
