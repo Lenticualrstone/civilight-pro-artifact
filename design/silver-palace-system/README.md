@@ -16,6 +16,8 @@
   - B 「먹과 아이보리」 https://claude.ai/artifact/SmqmNnZ9AnDRAaJzqwSyFz
   - C 「의뢰 서류철」 https://claude.ai/artifact/9dHK2hkU8JRfBGTuVoV6BL
   - D 「밝은 종이 우세」 https://claude.ai/artifact/Hd4biWtp5SECP4aXw4aWxw
+  - E 「화면마다 제 장면」 https://claude.ai/artifact/NkwKVLb6FarPo3Uofy9q1m
+  - F 「깊이 있는 판」 https://claude.ai/artifact/4s3F2nhB7HMQcAEfo1GQSr
 - 로컬 미리보기는 `variants/<v>/fonts` → `../../fonts` 연결(생성기가 만듦, 저장소 제외).
 
 ## 3판 — 기각 (2026-12-21)
