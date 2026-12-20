@@ -42,8 +42,26 @@ def section_html(no, s):
             f'{s.get("pre", "")}<div class="grid">{items}</div>{notes}</section>')
 
 
+VIEWS = [  # (해시 이름, 머리 탭, 상태 꼬리표)
+    ("v3", "3판 · 지금 확인", "확인 대기"),
+    ("v2", "2판", "기각"),
+    ("v1", "1판", "기록"),
+    ("base", "바탕 자료", "1판 때 정함"),
+]
+
+VIEW_BANNER = {
+    "v2": ('<div class="vbn bad"><b>2판 — 기각.</b> 사용자 평 「실버 팰리스 풍이 아니라 난잡한 판타지 테마」. '
+           '「더 화려하게」를 화면마다 무대 소품(장미창 · 천문 고리 · 빛 원뿔 · 먼지 · 안개 · 막 · 밀랍 · 리본 · 핀 · 실린더)으로 풀어 게임의 실제 UI에서 멀어졌다. '
+           '다시 쓰지 않는 기록이다. 지금 앱 효과를 띄운 부분(3D 모래시계 · 액체 은 · 밀랍 봉인)만 참고로 남는다.</div>'),
+    "v1": ('<div class="vbn"><b>1판 — 기록.</b> 사용자 평 「겉보기만 가져온 느낌 · 지나치게 평면 · 이펙트가 죽어 단조로운 미니멀리즘 · 지금 앱이 더 화려하다」. '
+           '화면 구성(무엇이 어디 있는가)은 지금 앱 흐름을 따른 것이라 3판에서도 참고한다. 겉모습은 참고하지 않는다.</div>'),
+    "base": ('<div class="vbn"><b>바탕 자료 — 1판 때 정한 것.</b> 조사 · 원칙 · 색 · 글꼴 · 장식 · 부품 · 모션 · 적용 순서 · 정해 주실 것. '
+             '조사(출처)는 그대로 유효하다. 원칙 · 장식 목록은 1판 기준이라 3판이 확정되면 다시 쓴다 — 지금 이 페이지의 시안 판정 기준은 3판 쪽 「실물에서 가져온 것」 표다.</div>'),
+}
+
+
 def build(only=None):
-    """only = 화면 모듈 이름 하나 → preview-<이름>.html 에 기준 화면 + 그 모듈만(디자이너 각자 확인용)."""
+    """only = 모듈 하나 → preview-<이름>.html(디자이너 각자 확인용)."""
     global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT, HERO_MODULES, V3_MODULES
     if only:
         HERO_MODULES = [only] if (only.startswith("hero_") or only == "doc_depth") else []
@@ -54,8 +72,8 @@ def build(only=None):
         DOC_AFTER = [only] if only == "doc_end" else []
         OUT = HERE.parent / f"preview-{only}.html"
     extra_css = []
-    secs = []
-    nav = []
+    views = {k: {"secs": [], "nav": [], "n": 0} for k, _, _ in VIEWS}
+    uses_dm = False
 
     def add_doc(mod):
         m = load(mod)
@@ -63,98 +81,101 @@ def build(only=None):
             return
         extra_css.append(getattr(m, "CSS", ""))
         for s in m.SECTIONS:
-            secs.append(s["html"])
+            if s["id"] == "top":
+                continue   # 옛 표지 — 안내판이 대신함
+            views["base"]["secs"].append(s["html"])
             if s.get("nav"):
-                nav.append((s["id"], s["nav"]))
+                views["base"]["nav"].append((s["id"], s["nav"]))
 
-    for mname in DOC_BEFORE:
+    def add_modules(names, key, label):
+        nonlocal uses_dm
+        out = []
+        for mname in names:
+            m = load(mname)
+            if not m:
+                continue
+            extra_css.append(getattr(m, "CSS", ""))
+            uses_dm = uses_dm or getattr(m, "USES_DM", False)
+            out += m.SECTIONS
+        v = views[key]
+        for i, s in enumerate(out, 1):
+            v["secs"].append(section_html(f"{label} · {i}", s))
+            v["nav"].append((s["id"], s.get("nav") or s["title"].split(" — ")[0].split(",")[0]))
+            v["n"] += len(s.get("items", []))
+
+    add_modules(V3_MODULES, "v3", "3판")
+    add_modules(HERO_MODULES, "v2", "2판")
+    add_modules(SCREEN_MODULES, "v1", "1판")
+    for mname in DOC_BEFORE + MOTION + DOC_AFTER:
         add_doc(mname)
 
-    # 2판 정밀 시안 — 표지 바로 뒤에
-    hero = []
-    uses_dm = False
-    for mname in HERO_MODULES:
-        m = load(mname)
-        if not m:
-            continue
-        extra_css.append(getattr(m, "CSS", ""))
-        uses_dm = uses_dm or getattr(m, "USES_DM", False)
-        for s in m.SECTIONS:
-            count_h = len(s.get("items", []))
-            hero.append((s, count_h))
-    if hero:
-        if V3_MODULES:
-            hero[0][0].setdefault("pre", "")
-            hero[0][0]["pre"] = ('<div class="note" style="border-left-color:var(--cr,#8E2A35)"><b>2판은 기각 — 기록으로만 둔다.</b> '
-                                 '사용자 평: 「실버 팰리스 풍이 아니라 난잡한 판타지 테마」. 화면마다 장미창 · 천문 고리 · 빛 원뿔 · 먼지 · 안개 · 막 · 밀랍 · 리본 · 핀을 얹어 게임의 실제 UI 문법(흑백 판 · 가는 괘선 · 큰 세리프 숫자 · 금은 한 군데)에서 멀어졌다. '
-                                 '「화면마다 늘 도는 것 하나 이상」 규칙도 거둔다.</div>' + hero[0][0]["pre"])
-        hs = [section_html(f"2판 · {i}", s) for i, (s, _) in enumerate(hero, 1)]
-        at = 1 if secs else 0
-        secs[at:at] = hs
-        nav.insert(1 if nav else 0, (hero[0][0]["id"], "2판(기각)"))
-    v3 = []
-    for mname in V3_MODULES:
-        m = load(mname)
-        if not m:
-            continue
-        extra_css.append(getattr(m, "CSS", ""))
-        uses_dm = uses_dm or getattr(m, "USES_DM", False)
-        v3 += m.SECTIONS
-    if v3:
-        at = 1 if secs else 0
-        secs[at:at] = [section_html(f"3판 · {i}", s) for i, s in enumerate(v3, 1)]
-        nav.insert(1 if nav else 0, (v3[0]["id"], "3판 시안"))
     dm_css = dm_js = ""
     if uses_dm:
         import dm
         dm_css, dm_js = dm.bundle()
-    for mname in MOTION:
-        add_doc(mname)
 
-    # 9절 — 화면 시안
-    screen_secs = []
-    count = 0
-    for mname in SCREEN_MODULES:
-        m = load(mname)
-        if not m:
+    # ── 안내판(첫 화면) ──
+    hub = ""
+    if not only:
+        import v3_board
+        prev = v3_board.board_live().replace('class="pf v3 v3-live"', 'class="pf v3 v3-live hubph"', 1)
+        tl = [("v1", "1판", "기록", "무대 여섯 · 장식 24 · 모션 데모 21을 정하고 화면을 선 그림으로", "「겉보기만 · 평면 · 이펙트가 죽음 · 지금 앱이 더 화려함」", views["v1"]["n"]),
+              ("v2", "2판", "기각", "지금 앱 효과를 바닥으로 깔고 화면마다 무대 층 · 빛 · 먼지 · 소품을 쌓음", "「실버 팰리스 풍이 아니라 난잡한 판타지 테마」", views["v2"]["n"]),
+              ("v3", "3판", "확인 대기", "게임 단서판 실물 프레임에 있는 것만으로 추리 보드 하나를 다시 그림", "— 지금 여쭙는 것", views["v3"]["n"])]
+        tlh = "".join(f'<a class="tl {k}" href="#{k}"><span class="tg">{t}</span><b>{n}</b><p>{d}</p><q>{q}</q><small>화면 {c}장 보기 →</small></a>'
+                      for k, n, t, d, q, c in tl)
+        hub = f"""<div class="view" data-view="start">
+<section class="hub">
+ <div class="hl"><p class="ey">Civilight Pro · 인터페이스 개편 시안 · 《실버 팰리스》 모티브</p>
+  <h1>지금 확인할 것은 하나 —<br>3판 추리 보드</h1>
+  <p class="ld">게임 단서판 화면에 실제로 있는 것(숯빛 판 · 회백 종이 카드 · 가는 점선 · 세리프 제목 · 새긴 액자 단추)만 써서 추리 보드를 다시 그렸습니다. 옆 휴대폰은 실제로 눌러 볼 수 있습니다 — 「실버리움」 쪽지 → 「연결」 → 「리안」.</p>
+  <p class="ask"><b>여쭙는 것</b> · 이 방향(게임 실물 문법만, 소품 없음)이 맞으면 홈 · 서재 · 원고 · 위키 · 개요를 같은 방식으로 다시 그립니다.</p>
+  <a class="go" href="#v3">3판 시안 전체 보기 — 화면 6장 →</a></div>
+ <div class="hr">{prev}</div>
+</section>
+<section class="hub2"><h2>지금까지의 판</h2><div class="tls">{tlh}</div></section>
+<section class="hub2"><h2>바탕 자료</h2>
+ <a class="tl base" href="#base"><span class="tg">1판 때 정함</span><b>조사 · 원칙 · 색 · 글꼴 · 장식 · 부품 · 모션 · 정해 주실 것</b><p>조사 문서 13개(출처 · 라이선스)는 그대로 유효. 원칙 · 장식 목록은 1판 기준이라 3판이 확정되면 다시 씁니다.</p><small>바탕 자료 보기 →</small></a>
+ <p class="warn">이 아티팩트에는 실버니아 제목체 파일이 들어 있습니다(개인 · 비영리 팬 작품 전용, 재배포 금지). 공유하지 마세요 — 공유가 필요하면 글꼴을 뺀 판을 따로 만듭니다.</p>
+</section></div>"""
+
+    tabs = "".join(f'<a href="#{k}" data-tab="{k}">{t}<i>{st}</i></a>' for k, t, st in VIEWS if views[k]["secs"])
+    body_views = ""
+    for k, t, st in VIEWS:
+        v = views[k]
+        if not v["secs"]:
             continue
-        extra_css.append(getattr(m, "CSS", ""))
-        for s in m.SECTIONS:
-            count += len(s.get("items", []))
-            screen_secs.append(s)
-    if screen_secs:
-        nav.append((screen_secs[0]["id"], "1판 화면"))
-        for i, s in enumerate(screen_secs, 1):
-            secs.append(section_html(f"1판 9.{i}", s))
-
-    for mname in DOC_AFTER:
-        add_doc(mname)
-
-    navhtml = "".join(f'<a href="#{i}">{t}</a>' for i, t in nav)
+        sub = "".join(f'<a href="#{i}">{n}</a>' for i, n in v["nav"])
+        body_views += (f'<div class="view" data-view="{k}"><nav class="sub">{sub}</nav>{VIEW_BANNER.get(k, "")}'
+                       f'{"".join(v["secs"])}</div>')
+    count = sum(v["n"] for v in views.values())
     html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>은빛 궁전 모티브 — Civilight 디자인 시스템 시안</title>
-<meta name="claude:search" content="Civilight Pro 인터페이스 개편 시안: 《실버 팰리스》 UI를 모티브로 한 디자인 시스템 — 무대 팔레트, 실버니아 제목체, 장식 문법, 모션 토큰, 화면별 다수 시안">
+<meta name="claude:search" content="Civilight Pro 인터페이스 개편 시안: 《실버 팰리스》 UI를 모티브로 한 시안을 판별(3판 확인 대기 · 2판 기각 · 1판 기록)로 나누어 보여 준다. 첫 화면 안내판에서 지금 확인할 추리 보드 시안을 바로 눌러 볼 수 있고, 지난 판과 조사 · 색 · 글꼴 · 모션 같은 바탕 자료는 탭으로 따로 연다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {css.FONTS_HEAD}
 <style>{css.CSS}
 {depth.CSS}{dm_css}
-{''.join(extra_css)}</style>
+{''.join(extra_css)}
+{VIEW_CSS}</style>
 </head>
 <body class="r-ink" data-lv="2" data-fd="silvernia" data-ph="">
 {base.symbols()}{depth.DEFS}
 <header class="bar">
- <b>은빛 궁전 시안</b>
+ <a class="home" href="#start"><b>은빛 궁전 시안</b></a>
+ <nav class="tabs"><a href="#start" data-tab="start">안내판</a>{tabs}</nav>
+ <details class="opt"><summary>보기 설정</summary><div class="optp">
  <div class="grp"><span>장식</span><button data-k="lv" data-v="1">조용히</button><button data-k="lv" data-v="2" aria-pressed="true">기본</button><button data-k="lv" data-v="3">풍부</button></div>
- <div class="grp"><span>시안 화면</span><button data-k="ph" data-v="" aria-pressed="true">시안대로</button><button data-k="ph" data-v="lt">모두 밝게</button><button data-k="ph" data-v="dk">모두 어둡게</button></div>
+ <div class="grp"><span>휴대폰</span><button data-k="ph" data-v="" aria-pressed="true">시안대로</button><button data-k="ph" data-v="lt">모두 밝게</button><button data-k="ph" data-v="dk">모두 어둡게</button></div>
  <div class="grp"><span>제목체</span><button data-k="fd" data-v="silvernia" aria-pressed="true">실버니아</button><button data-k="fd" data-v="song">송명</button><button data-k="fd" data-v="hahmlet">함렛</button><button data-k="fd" data-v="noto">본명조</button></div>
  <div class="grp"><button id="rmb" aria-pressed="false">동작 줄이기</button><span id="fst" style="margin-left:6px"></span></div>
- <nav>{navhtml}</nav>
+ </div></details>
 </header>
 <main>
-{''.join(secs)}
+{hub}{body_views}
 </main>
 <script>
 (()=>{{
@@ -170,6 +191,19 @@ document.fonts.load("20px 'Silvernia Display'","가").then(()=>{{
   const ok=document.fonts.check("20px 'Silvernia Display'","가");
   fst.textContent=ok?'실버니아 불러옴':'실버니아 없음 → 송명으로 대신';fst.style.color=ok?'var(--ink2)':'var(--cr)';
 }});
+// 보기 나누기 — #start(안내판) · #v3 · #v2 · #v1 · #base, 또는 구역 id(#hb 등)면 그 구역이 든 보기를 연다
+const views=[...document.querySelectorAll('.view')];
+const show=()=>{{
+  const h=decodeURIComponent(location.hash.slice(1));
+  let v=views.find(x=>x.dataset.view===h), target=null;
+  if(!v&&h){{target=document.getElementById(h);v=target&&target.closest('.view');}}
+  v=v||views.find(x=>x.dataset.view==='start')||views[0];
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===v.dataset.view?'page':'false'));
+  document.title=(v.dataset.view==='start'?'':(document.querySelector(`.tabs a[data-tab="${{v.dataset.view}}"]`)?.firstChild.textContent+' — '))+'은빛 궁전 모티브 — Civilight 시안';
+  requestAnimationFrame(()=>{{ if(target) target.scrollIntoView(); else window.scrollTo(0,0); window.dispatchEvent(new Event('resize')); }});
+}};
+addEventListener('hashchange',show); show();
 // 모션 데모: 화면에 들어오면 한 번, 「다시」로 되풀이
 const play=mv=>{{mv.classList.remove('go');void mv.offsetWidth;mv.classList.add('go')}};
 document.querySelectorAll('.mv').forEach(mv=>{{
@@ -187,6 +221,52 @@ document.querySelectorAll('.mv').forEach(mv=>io.observe(mv));
 """
     OUT.write_text(html, encoding="utf-8")
     print(f"{OUT.name}: {len(html)//1024} KB · 화면 {count}장")
+
+
+VIEW_CSS = r"""
+.view{display:none}.view.on{display:block}
+.bar .home{text-decoration:none;color:inherit}
+.bar .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:4px}
+.bar .tabs a{color:var(--ink2);text-decoration:none;font-size:13px;padding:5px 11px;border-radius:15px;display:flex;gap:6px;align-items:baseline}
+.bar .tabs a i{font-style:normal;font-size:10.5px;opacity:.7}
+.bar .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.bar .tabs a[data-tab=v3] i{color:var(--ac)}.bar .tabs a[data-tab=v3][aria-current=page] i{color:inherit}
+.bar .tabs a[data-tab=v2] i{color:var(--cr)}
+.bar details.opt{margin-left:auto;position:relative}
+.bar details.opt summary{cursor:pointer;color:var(--ink2);font-size:12.5px;list-style:none;padding:4px 10px;border:1px solid var(--ln);border-radius:14px}
+.bar details.opt summary::-webkit-details-marker{display:none}
+.bar .optp{position:absolute;right:0;top:34px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px;display:grid;gap:9px;box-shadow:0 12px 30px -12px rgba(0,0,0,.4);white-space:nowrap}
+nav.sub{display:flex;gap:6px 14px;flex-wrap:wrap;padding:18px 0 0;font-size:13px}
+nav.sub a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hl)}
+nav.sub a:hover{color:var(--ink)}
+.vbn{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--mk);background:var(--sf2);font-size:14px;line-height:1.6;max-width:980px;color:var(--ink2)}
+.vbn b{color:var(--ink)}.vbn.bad{border-left-color:var(--cr)}
+.view>section.sec:first-of-type{padding-top:40px}
+/* 안내판 */
+.hub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:54px 0 30px}
+.hub .ey{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.hub h1{font:400 clamp(32px,4.4vw,52px)/1.12 var(--fd);margin:0 0 18px}
+.hub .ld{font-size:16.5px;line-height:1.65;color:var(--ink2);max-width:600px;margin:0 0 14px}
+.hub .ask{font-size:15px;line-height:1.6;max-width:600px;padding:10px 14px;border-left:3px solid var(--ac);background:var(--sf2);margin:0 0 20px}
+.hub .go{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:12px 20px;border-radius:24px;font-size:15px}
+.hub .hr{display:flex;justify-content:center}
+.hub .hr figure{margin:0}.hub .hr figcaption{max-width:300px}
+.hub2{padding:30px 0 10px;border-top:1px solid var(--hl)}
+.hub2 h2{font:400 26px/1.2 var(--fd);margin:0 0 16px}
+.tls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tl{display:block;text-decoration:none;color:inherit;padding:16px 18px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
+.tl:hover{border-color:var(--ink2)}
+.tl .tg{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:10px;background:var(--sf2);color:var(--ink2)}
+.tl.v2 .tg{color:var(--cr)}.tl.v3{border-color:var(--ac)}.tl.v3 .tg{background:var(--ac);color:var(--bg)}
+.tl b{display:block;font:400 24px/1.2 var(--fd);margin:8px 0 4px}
+.tl.base b{font:500 16px/1.4 var(--fs)}
+.tl p{font-size:14px;color:var(--ink2);margin:0 0 6px;line-height:1.55}
+.tl q{display:block;font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.tl small{font-size:12.5px;color:var(--ink2)}
+.hub2 .warn{font-size:13px;color:var(--cr);margin:14px 0 0}
+@media(max-width:900px){.hub{grid-template-columns:1fr}.tls{grid-template-columns:1fr}}
+@media(max-width:600px){.bar{position:static}}
+"""
 
 
 if __name__ == "__main__":
