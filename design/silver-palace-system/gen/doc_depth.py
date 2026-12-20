@@ -43,7 +43,7 @@ def ladder():
                                           (164, 320, "e3", "e3 끄는 중", "70px · 1.045배 · 기울기 0°")]):
         cards += (f'<div class="ppr {e} dd-c{" curl" if i == 1 else ""}" style="left:{x}px;top:{y}px;{"scale:1.045;box-shadow:var(--e3)" if e == "e3" else ""}"><b>{t}</b>{d}</div>')
     body = (layer('<div style="position:absolute;inset:0;background:var(--grain,none) 0 0/90px"></div>', 0, "z0 판")
-            + layer(cone("18%", "140%", "90%", "24deg", "rgba(255,226,180,.10)"), 2, "z2 빛 — 왼쪽 위 30°")
+            + layer(cone("18%", "140%", "90%", "24deg", "rgba(255,226,180,.10)"), 2, "z2 빛 — 왼쪽 위")
             + layer(cards, 3, "z3 종이 네 장")
             + '<div class="dd-k" style="left:22px;top:40px"><b>들림 사다리</b>빛이 왼쪽 위에서 오므로 그림자는 모두 오른쪽 아래로(가로 : 세로 ≈ 1 : 2)</div>')
     f = phone(body, "board", True, cls="dd", label="들림 사다리 e0–e3", sub="종이가 판에서 떨어진 높이 = 그림자 겹 수 · 번짐 · 거리. 들 때 1.045배 · 기울기 0°로 펴짐, 놓을 때 스프링(넘침 6%).")

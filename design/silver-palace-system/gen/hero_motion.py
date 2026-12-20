@@ -471,7 +471,7 @@ def c1():
              f'<canvas class="lqo" aria-hidden="true"></canvas></div>'
              + zlab(4, "z4 액체 은 덮개 — 지금 앱 셰이더(LiqOverlay)", 300))
     cls = "hx hx-c1"
-    fig = phone(hosts, "ink", True, cls=cls, tag="(규칙 예외) 넓은 은빛 — 지금 앱",
+    fig = phone(hosts, "ink", True, cls=cls, tag="",
                 label="① 장 넘기기 물결 · 수은 막 — 지금 앱 그대로",
                 sub="「물결」은 원고 제2장 → 제3장, 「수은 막」은 패널로 개요 → 원고. 「앞으로」 · 「뒤로」 · 「한 단계씩」을 눌러 보세요 — 앱 셰이더 원본이 이 휴대폰 안에서 그대로 돕니다.")
     b = (btn("kind:wave", "물결 · 장 → 장") + btn("kind:veil", "수은 막 · 패널") + '<span class="sep"></span>'
@@ -575,7 +575,7 @@ def c4():
             + layer(light, 2, "z2 스탠드 빛 + 먼지") + layer(doc, 3, "z3 위키 문서 · 인포박스(종이)")
             + layer(top("사건", "back", [("star", "", ""), ("lock", "", ""), ("more", "", "")]), 5, "z5 조작") + band + snk)
     cls = "hx hx-c4"
-    fig = phone(body, "ink", True, cls=cls, tag="(규칙 예외) 금 리본 — 지금 앱",
+    fig = phone(body, "ink", True, cls=cls, tag="",
                 label="④ 사건 해결 — 문서를 종결(보관)한 순간 한 번",
                 sub="「종결」을 눌러 보세요 — 문서 가운데 220dp 띠에 금 액체 리본이 감기고(실시간 3D) 양 끝 은 줄기가 맞붙습니다. 1.8초 뒤 350ms에 사라지고 알림만 남음. 동작 줄이기면 띠 없이 알림만.")
     b = btn("solve", "종결", True) + btn("reset", "처음으로")
@@ -1238,12 +1238,12 @@ LAY_N2 = [
 
 def all_table():
     rows = [
-        ("① 장 넘기기 물결", "지금 앱", "960 / 700", "대칭(0.4,0,0.2,1) · 세 박자", "150 교차 페이드", "<code>LiquidTransitionHost(PageWave)</code>", "D", "규칙 예외(넓은 은빛)"),
-        ("① 수은 막", "지금 앱", "760 / 570", "대칭", "150 교차 페이드", "<code>LiquidTransitionHost(MercuryVeil)</code>", "D", "규칙 예외(넓은 은빛)"),
+        ("① 장 넘기기 물결", "지금 앱", "960 / 700", "대칭(0.4,0,0.2,1) · 세 박자", "150 교차 페이드", "<code>LiquidTransitionHost(PageWave)</code>", "D", "지금 앱(바닥선)"),
+        ("① 수은 막", "지금 앱", "760 / 570", "대칭", "150 교차 페이드", "<code>LiquidTransitionHost(MercuryVeil)</code>", "D", "지금 앱(바닥선)"),
         ("② 밀랍 봉인 → 검은 태양", "지금 앱", "1100 + 900 / 650 + 1500", "선형 · 강조 감속 · 대칭", "끝 그림 150", "<code>WaxSeal</code> → <code>BlackSun</code>", "C + D", "진홍 밀랍(정해진 색)"),
         ("③ 저장 · 연결 · 새 단서", "지금 앱", "900 · 900 · 700", "강조 가속 → 감속 / 스프링", "끝 상태 150", "<code>SaveMoment</code> · <code>LinkMoment</code> · <code>ClueMoment</code>", "C", "—"),
         ("③ 스플래시 「C」", "지금 앱", "1600 + 350", "강조 감속 · 가속", "장면 없이 서재", "<code>SplashMoment</code>", "D", "—"),
-        ("④ 사건 해결(금 리본)", "지금 앱", "1800 + 350(해결 900)", "강조 감속 · 가속", "띠 없이 알림만", "<code>CaseSolvedBand</code>", "D(3D)", "규칙 예외(금 띠)"),
+        ("④ 사건 해결(금 리본)", "지금 앱", "1800 + 350(해결 900)", "강조 감속 · 가속", "띠 없이 알림만", "<code>CaseSolvedBand</code>", "D(3D)", "지금 앱(바닥선)"),
         ("⑤ 막이 걷힘", "2판 새로", "1400 / 1130", "가속 → 멈춤 → 무대(0.65,0,0.35,1)", "150 교차 페이드", "두 Box <code>scaleX · translationX</code>", "A", "—"),
         ("⑥ 기억 금고로 들어가기", "2판 새로", "950 / 700", "가속 → 스프링 ζ0.8 · k380", "150 교차 페이드", "스냅숏 15조각 <code>drawLayer</code>", "A–B", "—"),
         ("⑦ 사고 공간 탈색", "2판 새로", "870 / 150", "강조 감속 · 표준", "탈색 즉시(원 퍼짐 없음)", "<code>ColorMatrix</code> + 원 <code>clipPath</code>", "C", "—"),

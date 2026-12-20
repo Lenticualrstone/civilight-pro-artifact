@@ -87,7 +87,7 @@ def cover():
 <div class="k">Civilight Pro · interface overhaul · draft</div>
 <h1>은빛 궁전 —<br>모티브 디자인 시스템</h1>
 <p>《실버 팰리스》 출시판의 단서판 · 메인 메뉴 · 기억 금고 · 관찰 모드 · 동화책 오프닝에서 반복되는 시각 문법을 골라, 지금 앱의 「조용한 잉크」 위에 <b>여섯 무대</b>로 다시 짰다. 이 페이지는 <b>시안</b>이다 — 아무것도 앱에 반영하지 않았고, 확인을 받은 것만 다음 단계로 간다.</p>
-<div class="dc-stat"><div><b>12</b><span>조사 문서</span></div><div><b>6</b><span>무대 팔레트</span></div><div><b>21</b><span>모션 데모</span></div><div><b id="dc-n">—</b><span>화면 시안</span></div></div>
+<div class="dc-stat"><div><b>13</b><span>조사 문서</span></div><div><b>8</b><span>2판 정밀 구역</span></div><div><b>6</b><span>무대 팔레트</span></div><div><b>21</b><span>모션 데모</span></div><div><b id="dc-n">—</b><span>화면 시안</span></div></div>
 <div class="note" style="margin-top:22px;border-left-color:var(--ac)"><b>2판에서 달라진 것</b> · 1판은 「겉보기만 가져오고 평평하며, 지금 앱보다 효과가 죽어 있었다」. 2판은 <b>지금 앱의 실제 효과(3D 유리 모래시계 · 액체 은 전환 · 밀랍 봉인 · 아크릴 액자)를 바닥</b>으로 그대로 띄우고, 화면을 <b>무대의 여섯 층</b>(바탕 판 · 무대 장식 · 빛 · 종이 · 금속 · 조작)으로 다시 쌓았다. 바로 아래 「2판 정밀 시안」이 이번 판이고, 그 아래 1판 화면들은 같은 깊이 바탕(결 · 빛 · 그림자)만 입힌 기록이다. 정밀 시안의 휴대폰은 끌어 놓기 · 눌러 재생 · 「층 펼쳐 보기」가 된다.</div>
 <div class="note" style="margin-top:22px"><b>읽는 법</b> · 위 막대 「장식」으로 같은 시안의 장식 세기를 바꿔 본다(조용히 = 머리카락 선만, 기본 = 장식 한 겹, 풍부 = 재질 · 큰 연출까지). 「시안 화면」으로 모든 휴대폰을 밝게/어둡게. 「제목체」로 실버니아 대신 공개 글꼴을 비교. 붉은 꼬리표 = 규칙 예외, 남색 꼬리표 = 흐름 변경.</div>
 <div class="note warn"><b>글꼴 주의</b> · 실버니아 제목체는 팬 사이트가 만든 「개인 · 비영리 팬 작품 전용, 재배포 금지」 글꼴이다. 이 시안 아티팩트에만 별도 파일로 들어 있고 저장소에는 넣지 않았다. <b>이 아티팩트를 다른 사람과 공유하면 글꼴을 재배포하는 셈</b>이고, 허락 없이 앱에 넣을 수 없다. 연락처를 찾지 못했다. 앱에는 송명 · 함렛 · 본명조(OFL) 중에서 고르는 것을 전제로 한다.</div>
@@ -132,6 +132,7 @@ def research():
              ("bioshock-and-victorian-game-ui.md", "바이오쇼크 인피니트 · 프로스트펑크 · 선리스 스카이 · P의 거짓"),
              ("kindred-aesthetic-ui-survey.md", "메타포 · 클레르 옵스퀴르 · 명일방주 · Project Moon"),
              ("reverse1999-ui.md", "리버스:1999 — 저채도 80%, 접힌 종이 대화 상자"),
+             ("sp-depth-material-light.md", "2판 — 깊이 · 재질 · 빛(겹 그림자 · 빛 웅덩이 · 먼지 · 시차 · Compose 대응)"),
              ("sp-gap-fill-browser.md", "브라우저로 메운 빈 곳 — 한국어판 화면 용어 · 서체, 타이틀 · 확인 창 · 신문 빈 상태, 리버스 · 클레르 · P의 거짓")]
     fl = "".join(f'<tr><td><a href="{GH}research/{f}">{f}</a></td><td>{d}</td></tr>' for f, d in files)
     lessons = [
