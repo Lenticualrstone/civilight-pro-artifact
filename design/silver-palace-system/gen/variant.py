@@ -34,7 +34,7 @@ PAGE_CSS = """
 .vh .box ul{margin:0;padding-left:18px}
 .vh table.rv{border-collapse:collapse;width:100%;font-size:13px;margin-top:4px}
 .vh table.rv td,.vh table.rv th{border-bottom:1px solid var(--ln);padding:5px 6px;text-align:left;vertical-align:top}
-.vh table.rv td.ok{color:var(--ink)}.vh table.rv td.ng{color:var(--cr)}
+.vh table.rv td:nth-child(1),.vh table.rv td:nth-child(3),.vh table.rv th{white-space:nowrap}.vh table.rv td:nth-child(2){min-width:9em}.vh table.rv td.ok{color:var(--ink)}.vh table.rv td.ng{color:var(--cr)}
 .vh .warn{font-size:12.5px;color:var(--cr);margin:10px 0 0}
 .vbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding:8px 32px;display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px}
 .vbar b{font-family:var(--fd);font-weight:400;margin-right:8px}

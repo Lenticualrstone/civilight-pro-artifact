@@ -71,7 +71,7 @@ CSS = r"""
 .va-2-v .v4-pill.sm>span::before,.va-2-v .v4-pill.sm>span::after{display:none}
 .va-2-v .v4-pill.tx>span::before,.va-2-v .v4-pill.tx>span::after{display:none}
 .va-2-v :focus-visible{outline:1.5px solid var(--v4-t1);outline-offset:2px}
-.va-2-mi{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 10px 0 8px;font-size:11.5px;color:var(--v4-t1);cursor:pointer}
+.va-2-mi{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px 0 8px;font-size:11.5px;color:var(--v4-t1);cursor:pointer}
 .va-2-mi .ico{width:20px;display:grid;place-items:center;color:var(--v4-t2);flex:none}
 .va-2-mi .tx{flex:1;min-width:0}
 .va-2-mi+.va-2-mi{border-top:1px solid var(--v4-ln)}
@@ -97,7 +97,7 @@ CSS = r"""
 .va-2-lbl{font-size:9px;color:var(--v4-t3);margin:12px 2px 5px;letter-spacing:.02em}
 
 /* ── 움직임(변형 A 성격 = 붓질 띠 · 괘선이 그어지며 나타남) ──
-   시트 0.26초 올라옴 → 그 안 붓질 띠 0.42초 왼쪽에서 오른쪽으로 그어짐 / 창 0.2초 / 메뉴 0.16초 / 알림 괘선 0.26초 가운데서 양옆으로 → 글 0.18초 */
+   시트 0.45초 올라옴 → 그 안 붓질 띠 0.45초 왼쪽에서 오른쪽으로 그어짐 / 창 0.3초 / 메뉴 0.16초 / 알림 괘선 0.3초 가운데서 양옆으로 → 글 0.18초 */
 @keyframes va2-brush{from{background-size:0% 72%}to{background-size:100% 72%}}
 @keyframes va2-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes va2-fade{from{opacity:0}to{opacity:1}}
@@ -107,13 +107,13 @@ CSS = r"""
 @keyframes va2-save{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @keyframes va2-new{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
 @keyframes va2-sel{from{box-shadow:0 0 0 1px transparent}to{box-shadow:0 0 0 1px var(--v4-gold)}}
-.va-2-in.v4-sheet,.pf.go .va-2-a.v4-sheet{animation:va2-rise .26s cubic-bezier(.2,0,0,1) both}
-.va-2-in .v4-band,.pf.go .va-2-a .v4-band{animation:va2-brush .42s cubic-bezier(.3,0,.1,1) .1s both}
+.va-2-in.v4-sheet,.pf.go .va-2-a.v4-sheet{animation:va2-rise .45s cubic-bezier(.05,.7,.1,1) both}
+.va-2-in .v4-band,.pf.go .va-2-a .v4-band{animation:va2-brush .45s cubic-bezier(.05,.7,.1,1) .15s both}
 .pf.mv:not(.go) .va-2-a .v4-band{background-size:0% 72%}
-.va-2-in.v4-dlg{animation:va2-pop .2s cubic-bezier(.2,0,0,1) both}
+.va-2-in.v4-dlg{animation:va2-pop .3s cubic-bezier(.05,.7,.1,1) both}
 .va-2-in.va-2-menu{animation:va2-drop .16s cubic-bezier(.2,0,0,1) both}
 .va-2-in.v4-dim{animation:va2-fade .2s both}
-.va-2-in.v4-toast .rl{animation:va2-rule .26s cubic-bezier(.2,0,0,1) both}
+.va-2-in.v4-toast .rl{animation:va2-rule .3s cubic-bezier(.2,0,0,1) both}
 .va-2-in.v4-toast b,.va-2-in.v4-toast .v4-pill{animation:va2-fade .18s .12s both}
 .va-2-new{animation:va2-new .24s cubic-bezier(.2,0,0,1) both}
 body.rm .va-2-v .v4-band,body.rm .va-2-v .rl,body.rm .va-2-v .va-2-new{animation:none!important;background-size:100% 72%}
@@ -506,7 +506,7 @@ MS_REF = [
     ("고른 블록", "가는 금 테 1px(나타날 때 0.15초)", "대화 선택지 · 단서판 빈 칸 · 뽑기 배너 · 초상 줄 · 탭 — 5+", "앱은 보라 테 — <b>바꿈</b>"),
     ("장 목록", "짙은 반투명 행 + 1px 테(줄 58px) · 아이보리 알약 「새 장」", "설정 행 · 대화 선택지 · 의뢰 상세 — 3 / 알약 — 5", "제목 · 「블록 N · 마지막 줄」 · ⋮ · FAB 「새 장」(Manuscript.kt 72 · 198)"),
     ("펼친 화면 패널", "남흑 판 · 지금 자리 남청 판 + 세로 띠 · 장 번호 가는 세리프", "의뢰 목록 · 캐릭터 레일 · 일정 · 상점 탭 — 4 / 큰 숫자 — 7", "패널 280dp 늘 보임(Root.kt 287) · 순서 · 「쓰는 중」"),
-    ("움직임", "시트 · 창 · 메뉴 · 알림이 나타날 때 붓질 띠 0.42초 · 괘선 0.26초가 그어짐 「(새 효과)」 · 새 블록 0.24초 떠오름", "—", "저장 순간 900ms(밑선으로 다시 그림) · 칸 줄어듦 0.24초 · 화자 고리 — 앱 효과 자리 그대로"),
+    ("움직임", "시트 · 창 · 메뉴 · 알림이 나타날 때 붓질 띠 0.45초 · 괘선 0.3초가 그어짐 「(새 효과)」 · 새 블록 0.24초 떠오름", "—", "저장 순간 900ms(밑선으로 다시 그림) · 칸 줄어듦 0.24초 · 화자 고리 — 앱 효과 자리 그대로"),
 ]
 
 MS_SPEC = [
@@ -515,7 +515,7 @@ MS_SPEC = [
     ("육각 알약", "높이 48dp · 양 끝 14dp 뾰족 · 끝 마름모 5dp · 테 1dp", "기본 · 눌림(바탕 14% 밝게) · 고름(금 테) · 끔(38%) · 포커스(1.5dp 흰 테 2dp 바깥)", "—"),
     ("입력칸", "최소 46dp · 대사 육각 · 지침 점선 1dp · 장면 실선 2dp 각진", "빈 칸 · 쓰는 중(테 밝게) · 수정 중(위에 「수정 중」 줄)", "칸 모양 바뀜 즉시 · 왼쪽 칸 240ms(앱)"),
     ("메뉴", "폭 240dp · 줄 58dp(목록 줄 하한) · 아이콘 20dp · 줄 사이 1dp 괘선", "기본 · 눌림(옅은 면) · 끔 38% · 위험(붉은 글)", "0.16초 4dp 내려오며 나타남"),
-    ("확인 창 · 알림", "창 좌우 여백 24dp · 제목 붓질 띠 19sp · 알림 괘선 1dp + 가운데 마름모 6dp", "—", "창 200ms 0.97→1 · 띠 420ms(100ms 늦게) · 괘선 260ms → 글 180ms"),
+    ("확인 창 · 알림", "창 좌우 여백 24dp · 제목 붓질 띠 19sp · 알림 괘선 1dp + 가운데 마름모 6dp", "—", "창 300ms 0.97→1 · 띠 450ms(150ms 늦게) · 괘선 260ms → 글 180ms"),
     ("동작 줄이기", "—", "—", "띠 · 괘선 · 떠오름 없음, 투명도 120ms만"),
 ]
 
@@ -828,7 +828,7 @@ def board_add():
               + f'<div class="v4-pn v4-sheet va-2-sh va-2-a"><span class="hdl"></span>{band("노드 추가")}<div style="margin-top:12px">{rows_}</div></div>')
     return fig(body, cls="mv",
                label="② 「노드 추가」 → 시트",
-               sub="떠 있는 아이보리 알약(앱 FAB 자리) → 남흑 시트가 0.26초 올라오고 제목 뒤 붓질 띠가 0.42초 그어진다. 줄 = 짙은 반투명 행 + 1px 테 52px. 글 · 순서는 앱 그대로(Dialogs.kt AddSheet 195–230). " + replay())
+               sub="떠 있는 아이보리 알약(앱 FAB 자리) → 남흑 시트가 0.45초 올라오고 제목 뒤 붓질 띠가 0.45초 그어진다. 줄 = 짙은 반투명 행 + 1px 테 52px. 글 · 순서는 앱 그대로(Dialogs.kt AddSheet 195–230). " + replay())
 
 
 def row_(title, sub, icon, cls=""):
@@ -1368,7 +1368,7 @@ WK_REF = [
     ("각주 · 관계 · 사건", "세리프 소제목 + 1px 괘선 줄 38px, 번호 · 관계 이름 link 색", "—", "순서 그대로. <b>사건 시점 금 글씨 → 흰 굵은 글</b>"),
     ("⋮ 메뉴", "남흑 판 + 1px 테 + 괘선 줄 46px, 삭제만 붉은 글", "설정 행 · 확인 창 판 — 3+", "추리 보드에서 보기 · 프로필 변경 · 분류 변경 · 보관 · 삭제"),
     ("편집 막대 · 블록 넣기", "먹 띠 38px(48dp) / 남흑 판 + 붓질 띠 제목 + 바늘 ✕ + 타일 4 × 2(짙은 반투명 + 1px 테)", "확인 창 · 도움말 창 — 5 / 바늘 ✕ — 3+", "블록 · 링크 · 각주 · 유형 변경 · 키보드 내리기 / 판과 막대는 번갈아(EditorChrome.kt 80–104, 361–)"),
-    ("움직임", "블록 넣기 판이 열릴 때 붓질 띠 0.42초 「(새 효과)」 · ⋮ 메뉴 0.16초", "—", "사건 해결 금 리본(CaseSolvedBand) — 앱 효과 그대로(이 시안엔 자리만)"),
+    ("움직임", "블록 넣기 판이 열릴 때 붓질 띠 0.45초 「(새 효과)」 · ⋮ 메뉴 0.16초", "—", "사건 해결 금 리본(CaseSolvedBand) — 앱 효과 그대로(이 시안엔 자리만)"),
 ]
 
 WK_SPEC = [
@@ -1376,7 +1376,7 @@ WK_SPEC = [
     ("카드", "최소 높이 148dp · 안쪽 12dp · 제목 17sp 세리프 · 설명 14sp 2줄 · 소속 11sp", "기본 · 눌림(옅은 면) · 즐겨찾기(금 별 14dp)", "—"),
     ("인포박스", "줄 40dp(링크 줄 48dp) · 라벨 11sp 폭 84dp · 값 14sp · 종이 #F4F1EA / 밝게 #FCFCFC", "—", "—"),
     ("섹션 제목", "48dp · 세리프 20sp · 아래 1dp 괘선 · 접기 48dp", "펼침 · 접힘(화살표 뒤집힘)", "접기 200ms(앱 그대로)"),
-    ("편집 막대 · 블록 판", "막대 48dp · 판 = 글쇠판 높이 · 타일 최소 92dp", "기본 · 눌림", "판 열림 즉시(높이 같음) · 띠 420ms"),
+    ("편집 막대 · 블록 판", "막대 48dp · 판 = 글쇠판 높이 · 타일 최소 92dp", "기본 · 눌림", "판 열림 즉시(높이 같음) · 띠 450ms"),
     ("동작 줄이기", "—", "—", "띠 · 메뉴 내려옴 없음, 투명도 120ms"),
 ]
 

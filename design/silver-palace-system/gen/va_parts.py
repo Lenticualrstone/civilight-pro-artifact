@@ -172,9 +172,9 @@ def vi_dp(name, dp, cls=""):
 # ═════════════════════════════ CSS ═════════════════════════════
 CSS = r"""
 /* ═════ 변형 A · 부품(va-p-) ═════ */
-/* 변수 보정 — 밝게의 3단 글 #7a7a7a는 아이보리 위 3.8:1이라 #6c6c6c(4.7:1)로. 누르는 것의 테(입력 · 체크 · 스위치)는 3:1 넘게 --va-ln3 */
+/* 변수 보정 — 밝게의 3단 글 #7a7a7a는 아이보리 위 3.8:1이라 #6b6b6b(4.7:1)로. 누르는 것의 테(입력 · 체크 · 스위치)는 3:1 넘게 --va-ln3 */
 .va-p-v{--va-in:#12131b;--va-ln3:rgba(238,238,238,.46);--va-wash:rgba(238,238,238,.10);--va-acc:#C4B8F4;--va-mk:#A08F7C}
-.ph.lt .va-p-v,.va-p-v.lt{--va-in:#fcfcfc;--v4-t3:#6c6c6c;--va-ln3:rgba(32,32,32,.52);--va-wash:rgba(32,32,32,.08);--va-acc:#4B3AA6;--va-mk:#A08F7C}
+.ph.lt .va-p-v,.va-p-v.lt{--va-in:#fcfcfc;--v4-t3:#6b6b6b;--va-ln3:rgba(32,32,32,.52);--va-wash:rgba(32,32,32,.08);--va-acc:#4B3AA6;--va-mk:#A08F7C}
 .va-p-v button{background:none;padding:0;margin:0;outline:none;-webkit-tap-highlight-color:transparent}
 .va-p-v .va-p-i{display:block;flex:none}
 
@@ -406,15 +406,15 @@ table.va-p-spec code{font-size:.92em}
 .va-p-dlg{top:50%;transform:translateY(-50%)}
 .va-p-dlg .v4-band{font-size:15px;line-height:1.55}
 .va-p-pchip{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 8px;border:1px solid var(--v4-ln);font:400 12px var(--fsr)}
-/* 붓질 띠가 그어지며 나타남(시트 · 확인 창 제목) — 붓을 왼쪽에서 오른쪽으로 360ms */
-.va-p-go .v4-band{animation:va-p-brush .36s cubic-bezier(.05,.7,.1,1) .12s both}
+/* 붓질 띠가 그어지며 나타남(시트 · 확인 창 제목) — 붓을 왼쪽에서 오른쪽으로 450ms(va.band.draw) */
+.va-p-go .v4-band{animation:va-p-brush .45s cubic-bezier(.05,.7,.1,1) .15s both}
 @keyframes va-p-brush{from{background-size:0% 72%}to{background-size:100% 72%}}
-.va-p-go .v4-sheet{animation:va-p-rise .3s cubic-bezier(.05,.7,.1,1) both}
+.va-p-go .v4-sheet{animation:va-p-rise .45s cubic-bezier(.05,.7,.1,1) both}
 @keyframes va-p-rise{from{transform:translateY(100%)}to{transform:none}}
-/* 괘선 사이 알림 — 위 · 아래 괘선이 가운데에서 양쪽으로 그어지고(240ms) 글이 뒤따른다 */
+/* 괘선 사이 알림 — 위 · 아래 괘선이 가운데에서 양쪽으로 그어지고(300ms, va.rule.draw) 글이 뒤따른다 */
 .va-p-v .v4-toast .rl{transform-origin:50% 50%}
 .va-p-v .v4-toast.static{left:auto;right:auto}
-.va-p-tgo .v4-toast .rl{animation:va-p-rule .24s cubic-bezier(.05,.7,.1,1) both}
+.va-p-tgo .v4-toast .rl{animation:va-p-rule .3s cubic-bezier(.2,0,0,1) both}
 .va-p-tgo .v4-toast .rl::after{animation:va-p-pop .12s .2s both}
 .va-p-tgo .v4-toast b,.va-p-tgo .v4-toast .v4-pill{animation:va-p-fade .15s .12s both}
 .va-p-tgo .v4-toast{animation:va-p-bg .2s both}
@@ -556,7 +556,7 @@ def p_topbar():
         ("높이", "64dp", px(64), "바탕 투명(화면 바탕 그대로) — 앱 surfaceMap topBar 자리"),
         ("앞 칸 ≡ · ←", "48dp 칸 · 그림 24dp · 선 1.3", f"{px(48)} · {px(24)}", "글 1단 <code>--v4-t1</code>"),
         ("앞 칸 뒤 세로 선", "1dp × 28dp, 좌우 11dp", "1 · 22", "<code>--v4-ln</code> rgba(238,238,238,.16) / rgba(32,32,32,.16)"),
-        ("2단 머리 위(상위 이름)", "11.5sp 명조 400 · 자간 0.06em · 줄 1.3", "9", "<code>--v4-t3</code> #8c8c94 / #6c6c6c"),
+        ("2단 머리 위(상위 이름)", "11.5sp 명조 400 · 자간 0.06em · 줄 1.3", "9", "<code>--v4-t3</code> #8c8c94 / #6b6b6b"),
         ("2단 머리 아래(지금 이름)", "19sp 명조 400 · 한 줄 말줄임", "15", "<code>--v4-t1</code> #eeeeee / #202020"),
         ("저장 상태", "그림 16dp + 4dp + 11.5sp 고딕 500", "13 · 9", "저장됨 · 저장 중 = <code>--v4-t2</code>, 저장 실패 = <code>--v4-danger</code> #F2B8B5 / #B3261E"),
         ("눌림 · 포커스", "원 48dp 덮개 10% / 8% · 안쪽 2dp 고리", "38", "덮개 = 글자색, 고리 = <code>--v4-curbar</code> #8FB2F2 / #3A4A8C"),
@@ -857,7 +857,7 @@ def p_toasts():
         ("괘선", "위 · 아래 1dp, 양 끝 14%씩 사라짐 + 가운데 6dp 마름모", "1 · 5", "선 <code>--v4-ln2</code> · 마름모 <code>--v4-t2</code>"),
         ("글", "14.5sp 고딕 · 두 줄까지", "11.5", "<code>--v4-t1</code>"),
         ("되돌리기", "보조 알약 48dp", "38", "앱은 보라 글 → 이 변형은 보조 알약(보라는 보내기 · 화자 · 링크에만)"),
-        ("나타남", "괘선이 가운데에서 양쪽으로 240ms → 마름모 120ms → 글 150ms", "—", "<code>EmphasizedDecelerate</code>(0.05,0.7,0.1,1) · 동작 줄이기면 투명도 150ms만"),
+        ("나타남", "괘선이 가운데에서 양쪽으로 300ms → 마름모 120ms → 글 150ms", "—", "<code>EmphasizedDecelerate</code>(0.05,0.7,0.1,1) · 동작 줄이기면 투명도 150ms만"),
         ("사라짐 · 자리", "투명도 150ms · 아래 16dp 위(떠 있는 단추가 있으면 그 위)", "—", "앱 SnackbarHost 자리 그대로"),
     ]
     return plate("⑪ 알림(토스트) + 되돌리기 — 앱 CvSnackbarHost", b, rows,
@@ -911,7 +911,7 @@ def ph_sheet(dark):
              '<div class="v4-acts half">' + pb("취소") + pb("만들기", "pr") + '</div></div>')
     body = tbar("서재", "CIVILIGHT", "menu", ib("fileopen", label="파일 열기")) + lib_rows() + '<div class="v4-dim"></div>' + sheet
     return _ph(body, dark, "⑬ 바텀 시트 — 앱 CvModalBottomSheet · 「새 프로젝트」" + (" · 어둡게" if dark else " · 밝게"),
-               ("판 위 테 1dp + 손잡이 32 × 3dp(모서리 0). 제목 = 남청 붓질 띠 — 시트가 오른 뒤 120ms 쉬고 붓이 왼쪽에서 오른쪽으로 360ms 그어진다. "
+               ("판 위 테 1dp + 손잡이 32 × 3dp(모서리 0). 제목 = 남청 붓질 띠 — 시트가 오른 뒤 150ms 쉬고 붓이 왼쪽에서 오른쪽으로 450ms 그어진다. "
                 "「다시 보기」로 재생. 글 · 단추 순서는 앱 그대로(Library.kt 485–523). 뒤 화면은 부품을 보이려는 간이 목록이다(실제 서재는 이어 쓰기 카드 + 책장 — 화면 견본 참고).") if dark else
                "밝게: 붓질 띠 #8FB2F2 → #ECEEF7, 주 단추는 먹 알약 + 아이보리 글로 뒤집음.",
                cls="va-p-live va-p-shph" + (" va-p-play" if dark else ""), h=460)
@@ -950,7 +950,7 @@ def ph_toast():
             + '<div class="v4-toast" data-va-toast style="bottom:74px"><i class="rl t"></i><i class="rl b"></i><b>「동쪽 회랑의 편지」를 보관했어요</b>'
             + pb("되돌리기", attrs="data-va-undo") + '</div>')
     return _ph(body, True, "⑯ 알림이 나타남 — 괘선이 그어지며(눌러 보기)",
-               "「다시 보기」 또는 되돌리기를 누른다. 괘선 240ms → 가운데 마름모 → 글 150ms. 떠 있는 「새 프로젝트」 위 16dp에 뜬다. "
+               "「다시 보기」 또는 되돌리기를 누른다. 괘선 300ms → 가운데 마름모 → 글 150ms. 떠 있는 「새 프로젝트」 위 16dp에 뜬다. "
                "앱은 4초 뒤 투명도 150ms로 사라진다(견본은 남겨 둠). 뒤 화면은 부품을 보이려는 간이 목록이다(실제 서재는 이어 쓰기 카드 + 책장 — 화면 견본 참고).", cls="va-p-live va-p-tph", h=420)
 
 
@@ -1070,9 +1070,9 @@ MOTION = [
     ("눌림 덮개 들어옴 · 빠짐", "100ms · 150ms", "Standard (0.2, 0, 0, 1)", "즉시"),
     ("고름 테 · 스위치 · 체크 · 라디오", "150ms", "Standard", "즉시"),
     ("메뉴 펼침", "150ms(위에서 아래로 열림)", "Standard", "즉시"),
-    ("시트 오름", "300ms", "EmphasizedDecelerate (0.05, 0.7, 0.1, 1)", "즉시"),
-    ("붓질 띠 그어짐(시트 · 확인 창 제목)", "120ms 쉼 + 360ms", "EmphasizedDecelerate", "없음(띠가 처음부터 있음)"),
-    ("괘선 그어짐(알림)", "240ms → 마름모 120ms → 글 150ms", "EmphasizedDecelerate", "투명도 150ms"),
+    ("시트 오름", "450ms(닫힘 300ms 강조 가속)", "EmphasizedDecelerate (0.05, 0.7, 0.1, 1)", "즉시"),
+    ("붓질 띠 그어짐(시트 · 확인 창 제목)", "150ms 쉼 + 450ms", "EmphasizedDecelerate", "없음(띠가 처음부터 있음)"),
+    ("괘선 그어짐(알림)", "300ms → 마름모 120ms → 글 150ms", "EmphasizedDecelerate", "투명도 150ms"),
     ("알림 사라짐", "150ms", "투명도", "투명도"),
     ("진행 고리", "1100ms 한 바퀴 linear, 불러오는 동안만", "—", "멈춤"),
 ]
@@ -1082,7 +1082,7 @@ COLORS = [
     ("판", "#1d1f2c", "#fcfcfc", "<code>--v4-pn</code>", ""),
     ("1단 글", "#eeeeee", "#202020", "onSurface", "14.5 / 14.4"),
     ("2단 글", "#b4b4b4", "#646464", "onSurfaceVariant", "8.1 / 5.3"),
-    ("3단 글", "#8c8c94", "#6c6c6c", "<code>--v4-t3</code>(밝게 #7a7a7a → #6c6c6c)", "5.1 / 4.7"),
+    ("3단 글", "#8c8c94", "#6b6b6b", "<code>--v4-t3</code>(밝게 #7a7a7a → #6b6b6b)", "5.1 / 4.7"),
     ("금(고름 · 큰 숫자 · 앱 표식)", "#C2AE98", "#76685A", "mark", "7.9 / 4.8"),
     ("남청(붓질 띠 · 지금 · 포커스)", "#3A4A8C → #283152 · 띠 #8FB2F2", "#8FB2F2 → #ECEEF7 · 띠 #3A4A8C", "linkOnBand · linkContainer · link", "7.9 / 7.3(띠)"),
     ("보라(보내기 · 지금 화자 · 링크)", "#C4B8F4", "#4B3AA6", "accent", "9.2 / 7.6"),
@@ -1095,7 +1095,7 @@ def tokens_html():
     t = ('<h3>글꼴</h3><table class="va-p-tk"><tr><th>역할</th><th>지금 앱(M3 이름 · sp)</th><th>이 변형</th><th>크기 sp → px</th><th>줄 높이</th><th>비고</th><th>견본(어둡게)</th><th>견본(밝게)</th></tr>')
     for role, app, fam, sp, lh, note, s, st in TYPE:
         t += (f'<tr><td>{role}</td><td>{app}</td><td>{fam}</td><td>{sp} → {px(sp)}</td><td>{lh}</td><td>{note}</td>'
-              f'<td class="smp"><span style="{st}">{s}</span></td><td class="smp lt"><span style="{st.replace("#8c8c94", "#6c6c6c").replace("#C2AE98", "#76685A")}">{s}</span></td></tr>')
+              f'<td class="smp"><span style="{st}">{s}</span></td><td class="smp lt"><span style="{st.replace("#8c8c94", "#6b6b6b").replace("#C2AE98", "#76685A")}">{s}</span></td></tr>')
     t += "</table>"
     t += '<p class="note v4-ref" style="max-width:1000px">글꼴 집합: 명조 = 시스템 Serif(앱 SerifFamily, 한글 Noto Serif CJK), 고딕 = 시스템 Sans(SansFamily). 큰 숫자만 Silvernia(라틴 숫자) — 시안 페이지에만 들어 있고 앱에 넣으려면 글꼴 허락이 필요하다(개인 · 비영리 팬 글꼴). 앱에서는 Noto Serif CJK ExtraLight로 대신할 수 있다.</p>'
     s = '<h3>간격 — 4dp 격자</h3><table class="va-p-tk"><tr><th>dp</th><th>px</th><th>견본</th><th>쓰는 곳</th></tr>'
@@ -1192,7 +1192,7 @@ SECTIONS = [
      "notes": '<h3 style="margin-top:28px">앱 부품 → 이 변형 대응표</h3>' + map_table()
               + '<p class="note v4-ref" style="max-width:1000px"><b>일부러 다르게 한 것</b> · ① 앱이 보라로 칠한 라디오 줄 고름 테 · 체크 · 라디오 · 스낵바 동작 글을 금 테 / 보조 알약으로 바꿨다(보라는 보내기 · 지금 화자 · 링크에만). '
                 '② 모든 모서리를 0으로, 알약 · 칩 · 찾기 칸 · 떠 있는 단추 · 스위치 홈은 양 끝 깎음으로. ③ 화면 제목 · 단추 글을 굵은 명조 → 보통 굵기 명조로(게임 세리프). '
-                '④ 밝게의 3단 글을 #7a7a7a → #6c6c6c로(대비 3.8 → 4.7:1), 누르는 것의 테를 .30 → .46 / .52로(3:1 넘김) — v4_kit 값과 다르다. '
+                '④ 밝게의 3단 글을 #7a7a7a → #6b6b6b로(대비 3.8 → 4.7:1), 누르는 것의 테를 .30 → .46 / .52로(3:1 넘김) — v4_kit 값과 다르다. '
                 '⑤ 빈 화면에 가는 선 그림 하나를 더함(앱 EmptyState에는 없음, 찾기 결과 없음은 그림 없이). '
                 '⑥ 색 규칙 밖 사용 — 남청을 포커스 고리(키보드 · 스위치 접근)에도 썼다(「지금 여기」라는 뜻으로 넓힘). 금을 스위치 켬의 홈 면(18%) · 입력 커서에도 썼다(「고른 칸」의 연장). 둘 다 정해 주실 것.</p>'
               + JS},

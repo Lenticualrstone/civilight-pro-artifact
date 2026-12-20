@@ -70,12 +70,12 @@ CSS = r"""
 @keyframes va-1-pop{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%)}}
 @keyframes va-1-drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes va-1-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.va-1-in .v4-band{animation:va-1-brush .42s cubic-bezier(.2,0,0,1) .14s both}
-.va-1-in.v4-sheet{animation:va-1-up .3s cubic-bezier(.05,.7,.1,1) both}
-.va-1-in.va-1-dlg{animation:va-1-pop .2s cubic-bezier(.05,.7,.1,1) both}
+.va-1-in .v4-band{animation:va-1-brush .45s cubic-bezier(.05,.7,.1,1) .15s both}
+.va-1-in.v4-sheet{animation:va-1-up .45s cubic-bezier(.05,.7,.1,1) both}
+.va-1-in.va-1-dlg{animation:va-1-pop .3s cubic-bezier(.05,.7,.1,1) both}
 .va-1-in.va-1-mn{animation:va-1-drop .15s cubic-bezier(.2,0,0,1) both}
 .va-1-in.v4-toast{animation:va-1-rise .2s cubic-bezier(.2,0,0,1) both}
-.va-1-in.v4-toast .rl{animation:va-1-rule .28s cubic-bezier(.2,0,0,1) both}
+.va-1-in.v4-toast .rl{animation:va-1-rule .3s cubic-bezier(.2,0,0,1) both}
 .va-1-in.v4-toast b,.va-1-in.v4-toast .v4-pill{animation:va-1-fade .16s linear .16s both}
 .va-1-in.v4-drw{animation:va-1-drw .26s cubic-bezier(.05,.7,.1,1) both}
 @keyframes va-1-drw{from{transform:translateX(-100%)}to{transform:none}}
@@ -502,7 +502,7 @@ def home_end():
 def home_sheet():
     body = ('<div class="v4-v v4-s">' + sw(stage(0, N, static=True)) + home_ui(N) + new_sheet() + "</div>")
     return fig(body, cls="va-1-h", label="③ 「새 프로젝트」 시트 — 붓질 띠 제목",
-               sub="남흑 판 + 위 1px 테, 손잡이 32×3px. 제목 「새 프로젝트」 뒤로 남청 붓질 띠가 왼→오로 그어진다(420ms · 표준 감속 · 시트가 오른 뒤 140ms — 새 효과). "
+               sub="남흑 판 + 위 1px 테, 손잡이 32×3px. 제목 「새 프로젝트」 뒤로 남청 붓질 띠가 왼→오로 그어진다(450ms · 강조 감속 · 시트가 오른 뒤 140ms — 새 효과). "
                    "고른 칸 = 금 테 + 라벨이 테에 얹힘(앱 OutlinedTextField). 취소(먹) | 만들기(아이보리) 반반 38px. 글은 앱 그대로(Library.kt 485–523). 글쇠판은 그리지 않음.",
                tag="(새 효과) 붓질 띠 그어짐")
 
@@ -655,7 +655,7 @@ HOME_REF = [
     ("새 프로젝트 시트", "남흑 판 · 붓질 띠 제목 · 금 테 고른 칸 · 먹 | 아이보리 알약", "붓질 띠 — 5 · 금 테 — 5+ · 알약 — 5", "제목 · 한 줄 소개 · 취소 | 만들기(NewProjectSheet)"),
     ("사무소 정리", "2단 머리 · 바늘 ✕ · 짙은 행 57px · 판 메뉴 · 괘선 알림 · 빈 칸 끝 줄", "2단 머리 — 5 · 바늘 ✕ — 3+ · 행 — 3 · 괘선 알림 — 4", "글 · 메뉴 넷 · 꺼짐 조건 · 알림 · 되돌리기(HomeArrange.kt)"),
     ("펼친 화면", "앱 패널(지금 = 남청) · 남흑 무대 · 남흑 요약 판 + 붓질 띠 제목", "지금 항목 남청 — 4 · 붓질 띠 — 5", "패널 늘 보임 · 요약 판 구성(Home.kt 752–) · 패널 280dp · 무대 58%(3·4판 모듈에서 옮김, 재확인 안 함)"),
-    ("움직임", "시트가 뜰 때 붓질 띠 420ms · 알림 괘선 280ms(새 효과)", "—", "무대 효과 · 녹는 전환 · 넘기기 곡선은 앱 그대로"),
+    ("움직임", "시트가 뜰 때 붓질 띠 450ms · 알림 괘선 300ms(새 효과)", "—", "무대 효과 · 녹는 전환 · 넘기기 곡선은 앱 그대로"),
 ]
 
 HOME_SPEC = [
@@ -663,7 +663,7 @@ HOME_SPEC = [
     ("‹ ›", "38px 원 · 1px 테 rgba(238,238,238,.30) · 속 rgba(5,6,12,.38) · 간격 11px(14dp)", "꺼짐 .35 · 눌림 밝기 .9", "—"),
     ("「열기」 알약", "높이 38px(36 + 테 1px×2) · 양 끝 11px 뾰족 · 마름모 점 4px · 세리프 12.5px", "눌림 밝기 .9 · 포커스 2px 테두리", "—"),
     ("빈 칸 「+」", "50px(64dp) · 1px 테 .36 · 속 rgba(5,6,12,.42) · + 22px", "—", "빛이 반쯤 꺼진 뒤 0.92 → 1배 + 페이드(앱 home.js 그대로)"),
-    ("시트", "판 #1d1f2c · 위 테 1px · 안쪽 8 · 16 · 16px · 칸 사이 13px · 단추 위 16px", "고른 칸 = 금 테 #C2AE98 · 라벨 9px 금", "오름 300ms (0.05, 0.7, 0.1, 1) → 붓질 띠 420ms (0.2, 0, 0, 1) 140ms 뒤 · 동작 줄이기 = 150ms 투명도만"),
+    ("시트", "판 #1d1f2c · 위 테 1px · 안쪽 8 · 16 · 16px · 칸 사이 13px · 단추 위 16px", "고른 칸 = 금 테 #C2AE98 · 라벨 9px 금", "오름 450ms (0.05, 0.7, 0.1, 1) → 붓질 띠 420ms (0.2, 0, 0, 1) 140ms 뒤 · 동작 줄이기 = 150ms 투명도만"),
     ("괘선 알림", "높이 ≥ 38px · 위 · 아래 1px 선(양 끝 옅게) + 가운데 마름모 5px · 글 11.5px", "「되돌리기」 먹 알약 38px", "오름 6px 200ms + 괘선 가운데에서 양쪽 280ms + 글 160ms 뒤 페이드 · 4초 뒤 사라짐"),
     ("정리 줄", "57px(72dp) · 손잡이 38×46 · 표지 32×43 · ⋮ 38×46", "꺼진 메뉴 줄 .38", "메뉴 150ms 4px 내려오며 페이드"),
 ]
