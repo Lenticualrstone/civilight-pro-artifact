@@ -5,7 +5,7 @@
 
 앱 코드에서 확인한 것(읽기 전용, 앱 저장소):
 - 길이 · 곡선: core/designsystem Components.kt 79–88 CvMotion(150 · 300 · 450 · 900, 표준 · 강조 감속 · 강조 가속),
-  core/effects Motion.kt Ease.SP(.4,0,.2,1), backdrop/Backdrop.kt BackdropMotion(열기 200 · 닫기 150 · 스크림 .32 / .40)
+  core/effects Motion.kt Ease.SP(.4,0,.2,1), backdrop/Backdrop.kt BackdropMotion(열기 200 · 닫기 150 · 스크림 검정 .32 — .40은 흐림 못 하는 기기만)
 - 화면 이동: app Root.kt 404–418(밀어 넣기 = 폭 1/8 + 나타남 300 강조 감속, 나가는 화면 150 사라짐 / 뒤로 = 200 강조 가속)
 - 시작 장면: app Root.kt 250–268 · 451–467(액체 은 스플래시 1600ms + 교차 페이드 350ms, 강제 재생, 첫 화면 = HomeKey(Root.kt 197)),
   res values/themes.xml(시스템 스플래시 = 바탕만 · 아이콘 투명 splash_blank, 바탕 #F9F9F9 / 밤 #111111)

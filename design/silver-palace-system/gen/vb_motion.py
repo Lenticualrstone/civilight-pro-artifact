@@ -780,13 +780,13 @@ def m_next():
     fid = "next"
     TR[fid] = {
         "next": [S(".dA", [{"transform": "scale(1)"}, {"transform": "scale(.97)"}], 0, 300, "emd", "", lab="앞 문서 종이가 0.97배로 물러남"),
-                 S(".vb-m-scrim", [{"opacity": 0}, {"opacity": .45}], 0, 300, "lin", "", lab="앞 문서가 어두워짐(먹 45%)"),
+                 S(".vb-m-scrim", [{"opacity": 0}, {"opacity": .32}], 0, 200, "lin", "", lab="앞 문서가 어두워짐(앱 덮개 검정 32%)"),
                  S(".t1", [{"opacity": 1}, {"opacity": 0}], 0, 150, "lin", "", lab="위 막대 제목이 바뀜(교차 페이드)"),
                  S(".t2", [{"opacity": 0}, {"opacity": 1}], 100, 150, "lin", ""),
                  S(".dB", [{"opacity": 0, "transform": "translateY(64px)"}, {"opacity": 1, "offset": .3}, {"opacity": 1, "transform": "translateY(0)"}], 60, 300, "emd", "in",
                    lab="다음 문서 종이가 앞 종이 위로 올라와 겹침(vb.rise)")],
         "back": [S(".dB", [{"opacity": 1, "transform": "translateY(0)"}, {"opacity": 0, "transform": "translateY(64px)"}], 0, 200, "ema", "out", lab="위 종이가 내려가며 빠짐(vb.sink)"),
-                 S(".vb-m-scrim", [{"opacity": .45}, {"opacity": 0}], 0, 300, "lin", "", lab="아래 종이가 밝아짐"),
+                 S(".vb-m-scrim", [{"opacity": .32}, {"opacity": 0}], 0, 300, "lin", "", lab="아래 종이가 밝아짐"),
                  S(".dA", [{"transform": "scale(.97)"}, {"transform": "scale(1)"}], 0, 300, "emd", "", lab="아래 종이가 제 크기로"),
                  S(".t2", [{"opacity": 1}, {"opacity": 0}], 0, 150, "lin", ""), S(".t1", [{"opacity": 0}, {"opacity": 1}], 100, 150, "lin", "")],
     }
@@ -797,7 +797,7 @@ def m_next():
     body = scr(top('<span class="t1">에드먼드 그레이</span><span class="t2">식기장</span>', small="위키", lead="back", right=("vbm_staro", "lock", "vbm_more"), lead_attrs='data-vbm-go="back"')
                + A + '<div class="vb-m-scrim"></div>' + B)
     c = ctl(fid, [("next", "링크 「식기장」 → 문서"), ("back", "← 뒤로")], tables=[("next", "다음 문서"), ("back", "뒤로")],
-            compose="NavDisplay 같은 위키 문서끼리: 들어옴 slideInVertically { 64.dp } + fadeIn · 아래 화면 graphicsLayer { scale = .97f } + 먹 45% 덮개",
+            compose="NavDisplay 같은 위키 문서끼리: 들어옴 slideInVertically { 64.dp } + fadeIn · 아래 화면 graphicsLayer { scale = .97f } + 앱 덮개 검정 32%",
             note="앱 위키에는 좌우로 넘기는 기능이 없다 — 문서 사이를 「넘기는」 길은 본문 · 인포박스의 링크를 눌러 다른 문서로 가는 것뿐이라 그 길을 그렸다(새 기능 아님). 본문의 보라 밑줄 「식기장」을 눌러 보세요.")
     f = fig(fid, body, "⑩ 위키 문서 넘기기 — 링크로 다음 문서: 종이가 겹쳐 쌓임 (새 효과)",
             "문서 안 링크를 누르면 다음 문서 종이가 지금 종이 위로 올라와 겹친다. 아래 종이는 살짝 물러나며 어두워진다 — 책상 위에 편지를 한 장 더 얹는 느낌. ←는 위 종이를 내린다.",

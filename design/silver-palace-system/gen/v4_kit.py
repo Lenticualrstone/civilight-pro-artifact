@@ -160,8 +160,8 @@ CSS = r"""
 .v4-pn .v4-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .v4-pn .v4-acts.half>.v4-pill{flex:1}.v4-pn .v4-acts.half>.v4-pill>span{width:100%;box-sizing:border-box}
 .v4-pn hr{border:0;height:1px;background:var(--v4-ln);margin:6px 4px}
-.v4-dim{position:absolute;inset:0;background:rgba(4,5,10,.6);z-index:4}
-.ph.lt .v4-dim{background:rgba(32,32,32,.32)}
+.v4-dim{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:4}
+.ph.lt .v4-dim{background:rgba(0,0,0,.32)}
 .ph.lt .v4-pn.v4-dlg{box-shadow:0 14px 30px rgba(0,0,0,.16)}
 
 /* 입력칸 — 짙은 칸 + 가는 테, 고른 칸은 금 테. 라벨은 칸 위 테에 얹는다(앱 OutlinedTextField) */

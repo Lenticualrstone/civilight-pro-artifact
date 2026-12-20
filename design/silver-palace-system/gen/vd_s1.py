@@ -89,9 +89,9 @@ body.rm .pf.vd-1 .v4-pill:active,body.rm .pf.vd-1 .vd-1-p:active{transform:none;
 
 /* ── 종이 · 판 ── */
 .vd-1-paper{background:var(--v4-row);border:1px solid var(--v4-ln)}
-/* 덮개 = 앱 BackdropMotion(Backdrop.kt 59–64): 검정, 밝게 .32 / 어둡게 .40(흐림 없음 값), 열기 200ms · 닫기 150ms 표준. 무대 위도 같은 값 */
+/* 덮개 = 앱 BackdropMotion(Backdrop.kt 59–64): 검정 .32(흐림 되는 기기는 + 흐림 16dp, .40은 흐림 못 하는 기기만), 열기 200ms · 닫기 150ms 표준. 무대 위도 같은 값 */
 .pf.vd-1 .ph.lt .v4-dim{background:rgba(0,0,0,.32)}
-.pf.vd-1 .ph.dk .v4-dim{background:rgba(0,0,0,.40)}
+.pf.vd-1 .ph.dk .v4-dim{background:rgba(0,0,0,.32)}
 .pf.vd-1 .v4-pn.v4-sheet{border:1px solid var(--v4-ln);border-width:1px 0 0;padding:8px 16px 16px}
 .pf.vd-1 .ph.lt .v4-pn.v4-sheet{box-shadow:0 -4px 16px rgba(0,0,0,.07)}
 .pf.vd-1 .ph.dk .v4-pn.v4-sheet{box-shadow:0 -6px 18px rgba(0,0,0,.45)}
@@ -1039,7 +1039,7 @@ LIB_SPEC = [
     ("종이 메뉴", "폭 176px · 위아래 4px · 줄 38px · 아이콘 17px · 글 11.5px · 그림자 0 8 20 .12", "삭제 붉은 글 #B3261E · 눌림 면 .05", "150ms 4px 내려오며 페이드"),
     ("떠 있는 단추", "먹 육각 알약 44px(56dp) · 그림자 0 3 6 .16", "어둡게 = 아이보리 알약", "vd.press"),
     ("확인 창", "좌우 20px · 머리 띠 안쪽 11 · 16 · 10px 세리프 15px #EEEEEE · 본문 11px 줄 1.6 · 단추 38px", "위험 = 종이 + #B3261E", "창 250ms 0.97 → 1배 · 띠 60ms 뒤 300ms 왼→오 · 제목 190ms 뒤 150ms 찍힘 · 닫힘 150ms"),
-    ("덮개", "앱 BackdropMotion 그대로: 검정 밝게 .32 · 어둡게 .40 (무대 위도 같음)", "—", "열기 200ms · 닫기 150ms 표준 (0.2, 0, 0, 1)"),
+    ("덮개", "앱 BackdropMotion 그대로: 검정 .32, 밝게 · 어둡게 같음(흐림 못 하는 기기만 .40, 무대 위도 같음)", "—", "열기 200ms · 닫기 150ms 표준 (0.2, 0, 0, 1)"),
     ("서재 패널", "폭 240px(304dp) · #202020 · 이름 세리프 18px · 금 선 38×1 · 줄 46px · 글 12px", "지금 = #283152 면 + 3dp #8FB2F2", "300ms 왼쪽에서 / 200ms"),
 ]
 

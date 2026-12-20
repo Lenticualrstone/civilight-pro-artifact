@@ -72,7 +72,7 @@ CSS = r"""
   --v4-in:#FFFFFF;--v4-t1:#202020;--v4-t2:#646464;--v4-t3:#6b6b6b;--vc-cur:#ECEEF7;--vc-bar:#3A4A8C;--vc-ac:#4B3AA6;--vc-gold:#76685A;--vc-lift:#202020}
 .pf.vc-m .v4-in.on{border-color:var(--vc-ac)}.pf.vc-m .v4-in.on .lb{color:var(--vc-ac)}
 .pf.vc-m .v4-in .lb{background:var(--v4-pn)}
-.pf.vc-m .v4-dim{background:rgba(0,0,0,.40);opacity:0}
+.pf.vc-m .v4-dim{background:rgba(0,0,0,.32);opacity:0}
 .pf.vc-m .ph.lt .v4-dim{background:rgba(0,0,0,.32)}
 .pf.vc-m .v4-num{color:var(--vc-gold)}
 .vc-m-sc{position:absolute;left:0;right:0;top:74px;bottom:0;padding:6px 12px 0}
@@ -789,7 +789,7 @@ TOKENS = [
     ("vc.rule (새 효과)", "300 표준 — 가운데 마름모에서 양쪽 · 글 150(+150)", "= Medium + Standard. 괘선 알림 · 시작 장면", "다 그린 선"),
     ("vc.count (새 효과)", "200 강조 감속 — 늘면 아래에서, 줄면 위에서", "<b>200은 사다리 밖</b>. 값이 바뀌는 순간에만", "즉시"),
     ("vc.collapse · restore (이 모듈에서 정함)", "접힘: 투명도 150 → 높이 200 강조 가속 / 되돌림: 높이 200 강조 감속 → 투명도", "브리프 표에 없는 값 — vc.rows와 같은 200에 맞춤", "즉시"),
-    ("스크림", "열기 200 · 닫기 150 표준 · 어둡게 .40(흐림 없음)", "앱 BackdropMotion(Backdrop.kt 59–65) 그대로", "즉시"),
+    ("스크림", "열기 200 · 닫기 150 표준 · 검정 .32(흐림 되는 기기는 + 흐림 16dp, .40은 흐림 못 하는 기기만 — 시안은 흐림 없이)", "앱 BackdropMotion(Backdrop.kt 59–65) 그대로", "즉시"),
     ("화면 이동", "앞 = 1/8 + 나타남 300 강조 감속 · 나감 150 / 뒤 = 1/8 + 사라짐 200 강조 가속 · 들어옴 300", "앱 Root.kt 404–413 그대로", "즉시"),
     ("끌어 옮기기", "들림 = 그림자 6dp + 1.5dp 테 · 비켜남 160", "앱 HomeArrange.kt 257 · 318–321 그대로", "비켜남 즉시"),
     ("시작 장면 (새 효과)", "멈춤 150 → 괘선 300 → 글 150 → 멈춤 650 → 교차 350 = 1600", "앱 1600 + 350 = 1950보다 짧음", "장면 없음"),
