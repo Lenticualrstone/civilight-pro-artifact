@@ -22,6 +22,8 @@ SCREEN_MODULES = ["screens_ref", "screens_home", "screens_library", "screens_ove
 VARIANT_LINKS = [
     ("변형 A — 남흑 밤하늘", "확인 대기", "게임 바탕 남흑 위에 공통 문법 그대로 — 붓질 띠 · 괘선이 그어지며 나타남, 스플래시는 타이틀 화면 문법을 모래시계로. 부품 · 아이콘 71 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/QCUbFgGMHPp5mUrvyYa9vj"),
     ("변형 B — 먹과 아이보리", "확인 대기", "바탕은 지금 앱의 먹, 읽고 쓰는 면은 흰 종이 + 남청 머리 띠 — 종이가 아래에서 올라와 펴짐, 스플래시는 종이 한 장 + 깃펜 획. 부품 · 아이콘 74 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/SmqmNnZ9AnDRAaJzqwSyFz"),
+    ("변형 C — 의뢰 서류철", "확인 대기", "바탕은 앱 먹, 게임 의뢰 · 일정 목록 문법 — 지금 항목 ▶ + 남청 띠, 개수는 큰 가는 숫자, 요약은 ◆. 앱의 보라 · 금 상태 색은 그대로(A · B와 비교용). 부품 · 아이콘 106 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/9dHK2hkU8JRfBGTuVoV6BL"),
+    ("변형 D — 밝은 종이 우세", "확인 대기", "밝게가 주 화면 — 아이보리 바탕 · 흰 종이, 위 막대는 전체 폭 남청 띠, 눌리고 찍히는 움직임. 어둡게는 반전판, 사무소 무대는 앱처럼 어둡다. 부품 · 아이콘 102 · 스플래시 · 모션 · 효과 · 여섯 화면", "https://claude.ai/artifact/Hd4biWtp5SECP4aXw4aWxw"),
 ]
 V4_MODULES = ["v4_kit", "v4_grammar", "v4_library"]   # 4판 — 게임 화면 전체에서 3곳 이상 되풀이되는 문법, 견본(서재)부터
 V3_MODULES = ["v3_kit", "v3_home", "v3_library", "v3_overview", "v3_manuscript", "v3_board", "v3_wiki"]   # 3판 — 실물 대조 시안(하나만 먼저, 확인 뒤 넓힘)

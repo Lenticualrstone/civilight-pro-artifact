@@ -14,6 +14,8 @@
 - 변형(사용자: 「다양한 시안을 계속 뽑아봐. 내가 중단하라고 할때까지」): `python3 gen/variant.py <v>` → `variants/<v>/index.html`, 정의 `gen/var_<v>.py`(MODULES · 정해 주실 것 · 검토 표), 모듈 `gen/v<v>_parts · _motion · _s1 · _s2`. 변형마다 따로 연 아티팩트(비공개, 글꼴 파일 함께):
   - A 「남흑 밤하늘」 https://claude.ai/artifact/QCUbFgGMHPp5mUrvyYa9vj
   - B 「먹과 아이보리」 https://claude.ai/artifact/SmqmNnZ9AnDRAaJzqwSyFz
+  - C 「의뢰 서류철」 https://claude.ai/artifact/9dHK2hkU8JRfBGTuVoV6BL
+  - D 「밝은 종이 우세」 https://claude.ai/artifact/Hd4biWtp5SECP4aXw4aWxw
 - 로컬 미리보기는 `variants/<v>/fonts` → `../../fonts` 연결(생성기가 만듦, 저장소 제외).
 
 ## 3판 — 기각 (2026-12-21)
