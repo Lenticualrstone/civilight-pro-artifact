@@ -11,12 +11,14 @@ sys.path.insert(0, str(HERE))
 
 import base  # noqa: E402
 import css  # noqa: E402
+import depth  # noqa: E402
 
 OUT = HERE.parent / "index.html"
 
 # 화면 모듈(있는 것만). 순서 = 페이지 순서
 SCREEN_MODULES = ["screens_ref", "screens_home", "screens_library", "screens_overview", "screens_manuscript",
                   "screens_node", "screens_wiki", "screens_system", "screens_wide"]
+HERO_MODULES = ["doc_depth", "hero_board", "hero_home", "hero_library", "hero_manuscript", "hero_wiki", "hero_overview", "hero_motion"]   # 2판 정밀 시안(있는 것만)
 DOC_BEFORE = ["doc"]      # 0–7절 (표지 · 조사 · 원칙 · 다이얼 · 색 · 글꼴 · 장식 · 부품)
 MOTION = ["motion"]       # 8절
 DOC_AFTER = ["doc_end"]   # 10–11절
@@ -41,8 +43,9 @@ def section_html(no, s):
 
 def build(only=None):
     """only = 화면 모듈 이름 하나 → preview-<이름>.html 에 기준 화면 + 그 모듈만(디자이너 각자 확인용)."""
-    global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT
+    global SCREEN_MODULES, DOC_BEFORE, MOTION, DOC_AFTER, OUT, HERO_MODULES
     if only:
+        HERO_MODULES = [only] if (only.startswith("hero_") or only == "doc_depth") else []
         SCREEN_MODULES = ["screens_ref", only] if only.startswith("screens_") else []
         DOC_BEFORE = [only] if only in ("doc",) else []
         MOTION = [only] if only == "motion" else []
@@ -64,6 +67,28 @@ def build(only=None):
 
     for mname in DOC_BEFORE:
         add_doc(mname)
+
+    # 2판 정밀 시안 — 표지 바로 뒤에
+    hero = []
+    uses_dm = False
+    for mname in HERO_MODULES:
+        m = load(mname)
+        if not m:
+            continue
+        extra_css.append(getattr(m, "CSS", ""))
+        uses_dm = uses_dm or getattr(m, "USES_DM", False)
+        for s in m.SECTIONS:
+            count_h = len(s.get("items", []))
+            hero.append((s, count_h))
+    if hero:
+        hs = [section_html(f"2판 · {i}", s) for i, (s, _) in enumerate(hero, 1)]
+        at = 1 if secs else 0
+        secs[at:at] = hs
+        nav.insert(1 if nav else 0, (hero[0][0]["id"], "2판 정밀 시안"))
+    dm_css = dm_js = ""
+    if uses_dm:
+        import dm
+        dm_css, dm_js = dm.bundle()
     for mname in MOTION:
         add_doc(mname)
 
@@ -79,9 +104,9 @@ def build(only=None):
             count += len(s.get("items", []))
             screen_secs.append(s)
     if screen_secs:
-        nav.append((screen_secs[0]["id"], "화면 시안"))
+        nav.append((screen_secs[0]["id"], "1판 화면"))
         for i, s in enumerate(screen_secs, 1):
-            secs.append(section_html(f"9.{i}", s))
+            secs.append(section_html(f"1판 9.{i}", s))
 
     for mname in DOC_AFTER:
         add_doc(mname)
@@ -96,10 +121,11 @@ def build(only=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {css.FONTS_HEAD}
 <style>{css.CSS}
+{depth.CSS}{dm_css}
 {''.join(extra_css)}</style>
 </head>
 <body class="r-ink" data-lv="2" data-fd="silvernia" data-ph="">
-{base.symbols()}
+{base.symbols()}{depth.DEFS}
 <header class="bar">
  <b>은빛 궁전 시안</b>
  <div class="grp"><span>장식</span><button data-k="lv" data-v="1">조용히</button><button data-k="lv" data-v="2" aria-pressed="true">기본</button><button data-k="lv" data-v="3">풍부</button></div>
@@ -135,6 +161,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{play
 document.querySelectorAll('.mv').forEach(mv=>io.observe(mv));
 }})();
 </script>
+<script>{depth.JS}</script>
+<script>{dm_js}</script>
 </body>
 </html>
 """
