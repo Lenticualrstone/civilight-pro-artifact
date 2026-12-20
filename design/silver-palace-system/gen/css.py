@@ -28,7 +28,7 @@ body[data-fd=noto]{--fd:'Noto Serif KR',serif}
 """ + reg_css() + """
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font-family:var(--fs);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-synthesis:none}
+body{font-family:var(--fs);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-synthesis:none}
 a{color:var(--lk)}
 .fd{font-family:var(--fd);font-weight:400;font-synthesis:none}
 .ser{font-family:var(--fsr)}

@@ -110,7 +110,8 @@ def topbar(title="사무소", fd=False, left=True, right=True):
     l = f'<span class="ib">{ic("menu")}</span>' if left else '<span class="ib" style="visibility:hidden"></span>'
     r = f'<span class="ib">{ic("book")}</span>' if right else '<span class="ib" style="visibility:hidden"></span>'
     t = f'<span class="t{" fd" if fd else ""}">{title}</span>'
-    return f'<div class="top">{l}{t}{r}</div>'
+    c = " hm-ctr" if not (left or right) else ""
+    return f'<div class="top{c}">{l}{t}{r}</div>'
 
 
 def dots(k=CUR, n=len(PROJ)):
@@ -149,7 +150,7 @@ CSS = """
  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:1}
 .hm-txt{position:absolute;left:24px;right:24px;text-align:center;z-index:3}
 .hm-nm{font-family:var(--fd);font-weight:400;font-size:23px;line-height:1.2;display:block}
-.hm-in{display:block;font-family:var(--fsr);font-size:12.5px;color:var(--ink2);margin-top:6px}
+.hm-in{display:block;font-family:var(--fsr);font-size:12.5px;color:var(--ink2);margin-top:6px;word-break:keep-all}
 .hm-me{display:block;font-size:11px;color:var(--mt);margin-top:3px}
 .hm-cta{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:3}
 .hm-open{height:40px;padding:0 26px;font-size:13px;gap:7px}
@@ -176,10 +177,11 @@ CSS = """
 .hm-shelf>span{width:50px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--ink2);white-space:nowrap}
 .hm-shelf>span b{width:38px;height:38px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink);font-weight:400}
 .hm-vine{position:absolute;z-index:1;opacity:.75}
+.hm-ctr .t{text-align:center;padding-left:0}
 
 /* 3 · 기억 금고 */
 .hm-spot{position:absolute;left:50%;top:-40px;width:300px;height:470px;transform:translateX(-50%);z-index:0;pointer-events:none;
- background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 16%,transparent),color-mix(in srgb,var(--ink) 5%,transparent) 70%,transparent);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 11%,transparent),color-mix(in srgb,var(--ink) 3%,transparent) 70%,transparent);
  clip-path:polygon(43% 0,57% 0,88% 100%,12% 100%)}
 .hm-pool{position:absolute;left:50%;width:210px;height:34px;transform:translateX(-50%);border-radius:50%;z-index:0;
  background:radial-gradient(closest-side,color-mix(in srgb,var(--ink) 13%,transparent),transparent)}
@@ -194,7 +196,8 @@ CSS = """
 /* 4 · 동화책 */
 .hm-cover{position:absolute;left:28px;right:28px;top:10px;bottom:112px;z-index:1}
 .hm-cover>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mk)}
-.hm-cvc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:26px 22px 22px;text-align:center}
+.hm-cvc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:26px 14px 22px;text-align:center}
+.hm-cvc .hm-in{font-size:12px;word-break:keep-all}
 .hm-cvc .cap{color:var(--mk);letter-spacing:.2em}
 .hm-cvc .hm-nm{font-size:24px;margin-top:6px}
 .hm-cvc .hm-in{margin-top:4px}
@@ -209,8 +212,6 @@ CSS = """
 .hm-rose{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);color:var(--ink);z-index:0}
 .hm-plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:40px;height:40px;border-radius:50%;
  background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink2);display:grid;place-items:center;color:var(--ink)}
-.hm-peek{position:absolute;top:34%;width:34px;height:120px;z-index:1;opacity:.5}
-.hm-peek.l{left:-12px}
 
 /* 7 · 정리 모드 */
 .hm-dim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:6}
@@ -277,7 +278,8 @@ def v_quiet():
 def v_brass():
     p = PROJ[CUR]
     tiles = [("book", "서재"), ("star", "즐겨찾기"), ("note", "조사 수첩"), ("lock", "기밀 서고"), ("set", "앱 설정")]
-    shelf = "".join(f'<span><b>{ic(i, 18, 1.3)}</b>{t}</span>' for i, t in tiles)
+    olic = lambda i: ic(i, 18, 1.3).replace('fill="currentColor" stroke="none"', 'fill="none"')
+    shelf = "".join(f'<span><b>{olic(i)}</b>{t}</span>' for i, t in tiles)
     area = f"""
 <div class="hm-area" style="--hy:36%">
   <div class="hm-astro o2" style="top:36%">{astrolabe(258, hand=False)}</div>
@@ -291,7 +293,7 @@ def v_brass():
 <div class="hm-shelf">{shelf}</div>"""
     body = stage(topbar("사무소", fd=True, left=False, right=False) + area)
     return phone(body, "brass", True, status=False,
-                 tag="(규칙 예외) 넓은 남색 면 · (흐름 변경) 패널 목적지를 아래 진열장 막대로",
+                 tag="(규칙 예외) 넓은 남색 면 · (흐름 변경) 진열장 막대",
                  label="홈 · 황동 진열장 · 문자판이 모래시계를 두르고, 목적지는 진열장에",
                  sub="게임 메인 메뉴의 거대한 천문 시계 문자판(바늘 없이) · 세리프 옛 숫자 「3 / 7」 · 가로 진열장 막대의 정사각 선 아이콘. 막대에는 사이드 패널에 이미 있는 다섯 곳만 — 그 대신 이 홈에는 ≡가 없음(독 금지 규칙과 부딪혀 흐름 변경).")
 
@@ -301,7 +303,7 @@ def v_vault():
     p = PROJ[CUR]
     shards = [(30, 96, 20, 13, -14, ""), (236, 70, 26, 16, 11, ""), (252, 250, 14, 18, -22, "p"), (40, 300, 18, 11, 19, "p"),
               (214, 170, 10, 7, 34, ""), (64, 196, 9, 12, -30, "p")]
-    sh = "".join(f'<i class="hm-shard o2 {c}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"></i>'
+    sh = "".join(f'<i class="hm-shard o3 {c}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"></i>'
                  for x, y, w, h, r, c in shards)
     area = f"""
 <div class="hm-area" style="--hy:39%">
@@ -316,9 +318,9 @@ def v_vault():
   <div class="hm-cta" style="bottom:34px">{open_btn()}</div>
 </div>"""
     body = stage(topbar("", right=True) + area)
-    return phone(body, "vault", True, status=False,
+    return phone(body, "vault", True, status=False, tag="(규칙 예외) 빛줄기 · 떠 있는 조각(풍부에서만)",
                  label="홈 · 기억 금고 · 스포트라이트 아래 떠 있는 모래시계, 이름은 알약 라벨",
-                 sub="검은 허공 · 떠 있는 종이 · 은 조각(평면, 광택 없음) · 「3/7 ◆ 이름」 알약. 큰 제목을 없애 무대를 비움. 빛줄기는 지난번 거절(뽑기 배경 연출)과 닮아 「풍부」(o3)에서만, 기본은 바닥 빛 웅덩이만.")
+                 sub="검은 허공 · 스포트라이트 · 떠 있는 종이 · 은 조각(평면, 광택 없음) · 「3/7 ◆ 이름」 알약. 큰 제목을 없애 무대를 비움. 빛줄기 · 조각은 탐정 시안 9판에서 「쓰지 않음」(뽑기 배경 연출)이라 「풍부」(o3)에서만 — 기본은 바닥 빛 웅덩이와 알약만.")
 
 
 # ───────── 4 · 동화책 ─────────
@@ -342,7 +344,6 @@ def v_book():
 <div class="hm-area">
   <div class="hm-cover">{_cover_svg()}{meds}
     <div class="hm-cvc">
-      <span class="cap">제 3 권 · 일곱 권 가운데</span>
       {rule('center', cls='o2')}
       <div style="flex:1;position:relative;width:100%;--hy:50%">{hourglass_block(78)}</div>
       <span class="hm-nm">{p[0]}</span>
@@ -355,7 +356,7 @@ def v_book():
     body = stage(topbar() + area)
     return phone(body, "book", True, status=False,
                  label="홈 · 동화책 · 남색 표지 금박 틀 안의 모래시계",
-                 sub="오프닝 동화책 표지: 오목 모서리 금 겹괘 틀(안쪽 선 · 모서리 메달은 o2), 위 작은 대문자 라벨, 가운데 메달 괘선. 자리는 마름모 줄(지금 칸만 금). 넘기면 책이 바뀌는 은유 — 표지 그림은 쓰지 않음.")
+                 sub="오프닝 동화책 표지: 오목 모서리 금 겹괘 틀(안쪽 선 · 모서리 메달은 o2), 위 가운데 메달 괘선. 자리는 마름모 줄(지금 칸만 금). 넘기면 책이 바뀌는 은유 — 표지 그림은 쓰지 않음.")
 
 
 # ───────── 5 · 현상 액자(보기 옵션) ─────────
@@ -415,7 +416,7 @@ def v_frame():
     body = stage(topbar() + area, cls="")
     return phone(body, "lilac", True, status=False,
                  label="홈 · 현상 액자(보기 옵션) · 라일락 선화 표지",
-                 sub="설정 › 화면 효과 › 홈 보기 「현상 액자」. 맑은 아크릴 두 장(네 모서리 45°, 뒤판은 윤곽만 3° 돌아감), 빛 받는 변만 밝은 선. 표지 그림은 라일락 선화 궁전 — 사관 무대의 「탈색된 선화 건물」. 무지개 띠 · 광택 면은 정지 화면에서 뺌.")
+                 sub="설정 › 화면 효과 › 홈 보기 「현상 액자」. 맑은 아크릴 두 장(네 모서리 45°, 뒤판은 윤곽만 3° 돌아감), 빛 받는 변만 밝은 선. 표지 그림은 라일락 선화 궁전 — 관찰 · 사고 공간 무대의 「탈색된 선화 건물」. 무지개 띠 · 광택 면은 정지 화면에서 뺌.")
 
 
 # ───────── 6 · 끝 칸(새 프로젝트) ─────────
@@ -423,7 +424,6 @@ def v_end():
     area = f"""
 <div class="hm-area" style="--hy:40%">
   <div class="hm-rose o2" style="top:40%">{use('sy-rose', 300, 300, style='opacity:.08')}</div>
-  <div class="hm-peek l o2" style="--hp:{PROJ[-1][3]}">{hg(60)}</div>
   {hourglass_block(98, lit=False, extra='<span class="hm-plus">' + ic('plus', 20, 1.8) + '</span>')}
   <div class="hm-txt" style="top:64%"><span class="hm-nm">새 프로젝트</span><span class="hm-in">서재에 넣고 바로 열어요</span></div>
   <div class="hm-cta" style="bottom:56px"><span class="btn hm-open chf">{ic('plus', 15)}만들기</span></div>
@@ -432,7 +432,7 @@ def v_end():
     body = stage(topbar() + area)
     return phone(body, "board", True, status=False,
                  label="홈 · 끝 칸 · 숯빛 단서판 — 빛 꺼진 모래시계와 「+」",
-                 sub="일곱째 다음 칸. 모래 없는 회색 유리 + 단서판의 원 「+」 칸, 장미창 원 8%(o2). 왼쪽 끝에 앞 프로젝트가 살짝 보여 「끝까지 왔다」를 알림. 만들면 새 프로젝트가 바로 열리고 「서재에 넣었어요 · 즐겨찾기하면 사무소에 떠요」 알림 — 이 화면에는 없음.")
+                 sub="일곱째 다음 칸. 모래 없는 회색 유리 + 단서판의 원 「+」 칸, 장미창 원 8%(o2). 끝이라는 것은 자리 점의 「+」로만. 만들면 새 프로젝트가 바로 열리고 「서재에 넣었어요 · 즐겨찾기하면 사무소에 떠요」 알림 — 이 화면에는 없음.")
 
 
 # ───────── 7 · 정리 모드 ─────────
@@ -442,20 +442,21 @@ def v_arrange():
     n = 0
     for i in order:
         if i is None:
+            n += 1
             rows.append('<div class="hm-r gap"></div>')
             continue
-        n += 1
         nm, _, _, hp = PROJ[i]
         out = i == 5
+        n += 0 if out else 1
         sw = (f'<span class="sw" style="--hp:{hp}"><svg width="10" height="16" viewBox="0 0 10 16"><path d="M1 1h8L5.6 8 9 15H1l3.4-7z" '
               f'fill="{"none" if out else "var(--hp)"}" stroke="{"var(--ink2)" if out else "var(--hp)"}" stroke-width=".9" stroke-linejoin="round"/></svg></span>')
-        star = ic("star", 16, 1.4, "fill:var(--mk)") if not out else ic("star", 16, 1.4)
-        rows.append(f'<div class="hm-r{" out" if out else ""}"><span class="k">{n}</span>{sw}<span class="nm">{nm}</span>'
+        star = ic("star", 16, 1.4) if not out else ic("star", 16, 1.3).replace('fill="currentColor" stroke="none"', 'fill="none"')
+        rows.append(f'<div class="hm-r{" out" if out else ""}"><span class="k">{"–" if out else n}</span>{sw}<span class="nm">{nm}</span>'
                     f'<span class="st">{star}</span><span class="hd2">{ic("menu", 16)}</span></div>')
     nm, _, _, hp = PROJ[CUR]
-    lift = (f'<div class="hm-r lift" style="position:absolute;left:0;right:0;top:{38*2+10}px"><span class="k">·</span>'
+    lift = (f'<div class="hm-r lift" style="position:absolute;left:0;right:0;top:{38*2+10}px"><span class="k">3</span>'
             f'<span class="sw"><svg width="10" height="16" viewBox="0 0 10 16"><path d="M1 1h8L5.6 8 9 15H1l3.4-7z" fill="{hp}" stroke="{hp}" stroke-width=".9"/></svg></span>'
-            f'<span class="nm">{nm}</span><span class="st">{ic("star", 16, 1.4, "fill:var(--mk)")}</span><span class="hd2" style="color:var(--ink)">{ic("menu", 16)}</span></div>')
+            f'<span class="nm">{nm}</span><span class="st">{ic("star", 16, 1.4)}</span><span class="hd2" style="color:var(--ink)">{ic("menu", 16)}</span></div>')
     sheet = f"""
 <div class="hm-sheet">
   <div class="grab"></div>
@@ -489,8 +490,7 @@ def v_wide():
 </div>"""
     stg = stage(f"""
 <div class="hm-area" style="--hy:44%">
-  <i class="hm-ring o2" style="width:220px;height:220px;left:31%;top:44%"></i>
-  <div style="position:absolute;inset:0;right:42%">{hourglass_block(104)}</div>
+  <div style="position:absolute;inset:0;right:42%"><i class="hm-ring o2" style="width:220px;height:220px;top:44%"></i>{hourglass_block(104)}</div>
   <div class="hm-cta" style="bottom:26px;right:42%">{dots()}</div>
 </div>{summ}""").replace(SBAR, "")
     body = f'<div class="hm-w">{pan}<div class="hm-wst">{stg}</div></div>'
@@ -504,7 +504,7 @@ SECTIONS = [
      "lede": "앱 첫 화면. 즐겨찾기 프로젝트를 좌우로 넘겨 고르고, 주 단추 「열기」 하나로 개요에 들어간다. 무대는 라이트 · 다크 모두 먹(정해진 규칙 예외)이라 라이트 · 다크 섞기 대신 무대 문법을 바꿔 그렸다. 용어는 처음 값 「탐정」(홈 = 사무소 · 조사 수첩 · 기밀 서고).",
      "items": [v_quiet(), v_brass(), v_vault(), v_book(), v_frame()],
      "notes": '<p class="d"><b>조용한 잉크</b>가 지금 앱에 가장 가깝고, 「조용히」 다이얼에서도 그대로 성립한다. <b>황동 진열장</b>이 가장 강하다 — 문자판 · 진열장 막대 · 덩굴이 함께 나와 남색 면과 함께 흐름 변경(≡ 대신 막대)까지 건드린다.</p>'
-              '<p class="d"><b>기억 금고</b>는 큰 제목을 알약 라벨로 줄여 무대를 가장 비운 안. 스포트라이트는 지난번 「빛기둥」 거절과 닮아 「풍부」에서만 — 기본에서는 바닥 웅덩이만 남는다. <b>동화책</b>은 넘기기를 「책이 바뀜」으로 읽히게 하는 대신 표지 틀이 무대를 좁힌다.</p>'
+              '<p class="d"><b>기억 금고</b>는 큰 제목을 알약 라벨로 줄여 무대를 가장 비운 안. 스포트라이트 · 떠 있는 조각은 탐정 시안 9판의 「빛기둥 · 파편 쓰지 않음」과 겹쳐 「풍부」에서만(규칙 예외 꼬리표) — 기본에서는 바닥 웅덩이만 남는다. 금고 무대를 홈에 쓸지는 열린 질문. <b>동화책</b>은 넘기기를 「책이 바뀜」으로 읽히게 하는 대신 표지 틀이 무대를 좁힌다.</p>'
               '<p class="d"><b>현상 액자</b>는 새 생각이 아니라 이미 있는 보기 옵션을 라일락 선화 무대에 입힌 것. 모든 안에서 이름 · 소개 · 「열기」 · 자리 표시의 자리와 순서는 같다(황동만 자리 표시를 숫자로).</p>'},
     {"id": "home-states", "title": "홈 — 끝 칸 · 정리 모드 · 펼친 화면",
      "lede": "끝 칸은 「만들기」 하나, 정리 모드는 「완료」 하나, 펼친 화면은 요약 판 안 「열기」 하나.",

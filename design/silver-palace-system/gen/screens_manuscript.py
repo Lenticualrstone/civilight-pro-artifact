@@ -39,7 +39,7 @@ CSS = """
 .ms-c-mg{--who:light-dark(#A23E5E,#E58FA9)}
 
 /* 공통: 아래에 붙는 원고 줄 */
-.ms-log{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 0 2px}
+.ms-log{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 0 2px;-webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}
 .ms-av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--fsr);font-size:12px;font-weight:500;
  background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln)}
 .ms-av.c{box-shadow:none;outline:1.5px solid var(--who);outline-offset:1.5px}
@@ -104,7 +104,7 @@ body[data-lv="1"] .ms-sb .ms-b.now::before{display:none}
 /* ④ 숯빛 단서판 — 장면 = 사건 카드 */
 .ms-bd .ms-rose{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:var(--ink);pointer-events:none}
 .ms-bd .ms-case{position:relative;margin:4px 6px 16px;padding:9px 12px 12px}
-.ms-bd .ms-case .k{font-size:9px;letter-spacing:.14em;color:color-mix(in srgb,var(--ppi) 62%,transparent);display:flex;gap:6px;align-items:center}
+.ms-bd .ms-case .k{font-size:9.5px;letter-spacing:.14em;color:color-mix(in srgb,var(--ppi) 85%,var(--pp));display:flex;gap:6px;align-items:center}
 .ms-bd .ms-case b{display:block;font-family:var(--fsr);font-size:13.5px;font-weight:600;margin:2px 0 3px}
 .ms-bd .ms-case .tx{font-size:12px;line-height:1.5}
 .ms-bd .ms-case .pin{position:absolute;left:50%;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink2);box-shadow:0 2px 3px -1px #000;transform:translateX(-50%)}
@@ -117,16 +117,18 @@ body[data-lv="1"] .ms-sb .ms-b.now::before{display:none}
 /* ⑤ 라일락 선화 — 지금 쓰는 장면만 또렷하게 */
 .ms-li .ms-b{display:flex;gap:8px;align-items:flex-start;margin:0 0 9px}
 .ms-li .ms-b .who{font-size:10.5px;color:var(--ink2);margin:0 0 2px 2px}
-.ms-li .ms-b .tx{border-radius:4px 14px 14px 14px;padding:6px 11px;font-size:12.5px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--hl)}
-.ms-li .past .ms-b .tx,.ms-li .past .ms-dir,.ms-li .past .ms-scn{color:var(--ink2);background:transparent;box-shadow:inset 0 0 0 1px var(--hl)}
+.ms-li .ms-b .tx{border-radius:4px 14px 14px 14px;padding:6px 11px;font-size:12.5px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.ms-li .past .ms-b .tx{color:var(--ink2);background:transparent;box-shadow:none;padding:1px 4px 0}
+.ms-li .past .ms-dir{color:var(--ink2);border-color:var(--hl)}
 .ms-li .past .ms-av{background:transparent;color:var(--ink2)}
 .ms-li .past .ms-scn{box-shadow:inset 0 0 0 1px var(--ln)}
 .ms-li .past{padding-bottom:4px}
 .ms-li .ms-dir{border:1px dashed var(--ln);border-radius:8px;padding:5px 10px;font-size:11.5px;color:var(--ink2);margin:0 0 9px}
 .ms-li .ms-scn{margin:2px 0 10px;padding:6px 11px;border-radius:1px;font-family:var(--fsr);font-size:11.5px;background:var(--sf2)}
-.ms-li .ms-scn.big{position:relative;padding:44px 12px 9px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ink);font-size:12px;overflow:hidden}
-.ms-li .ms-scn.big .art{position:absolute;left:0;right:0;top:0;height:40px;color:var(--ln)}
-.ms-li .ms-scn.big .k{position:absolute;left:12px;top:8px;font-family:var(--fs);font-size:9.5px;letter-spacing:.12em;color:var(--ink2);background:var(--sf);padding:0 4px 0 0}
+.ms-li .ms-scn.big{position:relative;padding:0 12px 9px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ink);font-size:12px;overflow:hidden}
+.ms-li .ms-scn.big .art{display:block;width:calc(100% + 24px);margin:0 -12px 6px;height:38px;color:var(--ln)}
+.ms-li .ms-scn.big .k{display:block;font-family:var(--fs);font-size:9.5px;letter-spacing:.12em;color:var(--ink2);margin-top:0}
+body[data-lv="1"] .ms-li .ms-scn.big .k{margin-top:8px}
 .ms-li .ms-fold{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--ink2);margin:0 0 8px}
 .ms-li .ms-fold i{flex:1;height:1px;background:var(--hl)}
 .ms-li .ms-av.now{outline:1.5px solid var(--ac);outline-offset:1.5px;box-shadow:none}
@@ -146,28 +148,34 @@ body[data-lv="1"] .ms-sb .ms-b.now::before{display:none}
 
 /* 꾹 누름 — 들린 블록 */
 .ms-dim{position:absolute;inset:0;z-index:6;background:color-mix(in srgb,#000 38%,transparent)}
-.ms-lift{position:absolute;z-index:8;left:12px;right:18px;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--bg);
- box-shadow:0 14px 28px -12px rgba(0,0,0,.55),0 0 0 1px var(--hl);transform:scale(1.02)}
+.ms-log.nm{-webkit-mask-image:none;mask-image:none}
+.ms-upw{position:relative;z-index:8;margin:0 -6px 10px}
+.ms-lift{display:flex;gap:8px;align-items:flex-start;padding:6px;border-radius:12px;background:var(--sf);
+ box-shadow:0 14px 28px -12px rgba(0,0,0,.55),0 0 0 1px var(--ln);transform:scale(1.03)}
 .ms-lift .who{font-size:10.5px;color:var(--ink2);margin:0 0 2px 2px}
 .ms-lift .tx{background:var(--sf2);border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:12.5px}
-.ms-lift.cnr{border-radius:0}
+.ms-lift.cnr{border-radius:0;transform:none;box-shadow:0 14px 28px -12px rgba(0,0,0,.7)}
 /* 조용히: 작은 메뉴 카드 */
-.ms-menu{position:absolute;z-index:8;right:18px;width:178px;background:var(--sf);border-radius:12px;padding:5px 0;box-shadow:0 14px 30px -14px rgba(0,0,0,.6),0 0 0 1px var(--hl)}
+.ms-menu{position:absolute;z-index:8;right:2px;top:calc(100% + 6px);width:178px;background:var(--sf);border-radius:12px;padding:5px 0;box-shadow:0 14px 30px -14px rgba(0,0,0,.6),0 0 0 1px var(--hl)}
 .ms-menu div{display:flex;align-items:center;gap:10px;height:35px;padding:0 14px;font-size:12.5px}
 .ms-menu div .ic{color:var(--ink2)}
 .ms-menu hr{border:0;height:1px;background:var(--hl);margin:4px 0}
 .ms-menu .dng,.ms-menu .dng .ic{color:var(--ms-dng)}
 /* 실버 팰리스: 오른쪽 어두운 반투명 선택지 막대 */
 .ms-chs{position:absolute;z-index:8;right:0;width:196px;display:flex;flex-direction:column;gap:5px}
+.ms-upw .ms-chs{right:-10px;top:calc(100% + 10px)}
 .ms-ch1{position:relative;display:flex;align-items:center;gap:9px;height:34px;padding:0 14px 0 22px;font-size:12.5px;
- background:color-mix(in srgb,light-dark(var(--ink),var(--bg)) 86%,transparent);color:light-dark(var(--bg),var(--ink));
+ background:light-dark(color-mix(in srgb,var(--ink) 88%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ink) 17%,var(--bg)) 94%,transparent));color:light-dark(var(--bg),var(--ink));
  clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
 .ms-ch1 .ic{opacity:.75}
 .ms-ch1.hi{box-shadow:inset 0 -1px 0 var(--mk)}
+body[data-lv="1"] .ms-ch1.hi::after{display:none}
 .ms-ch1.hi::after{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;margin-top:-2.5px;transform:rotate(45deg);background:var(--mk)}
 .ms-ch1.dng{color:light-dark(color-mix(in srgb,var(--cr) 35%,var(--bg)),var(--ms-dng))}
 .ms-ch1.dng .ic{opacity:1}
-.ms-hint{position:absolute;z-index:8;left:16px;right:16px;font-size:10.5px;color:#fff;opacity:.9;text-align:center}
+.ms-dim.deep{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,rgba(0,0,0,.9) 45%,rgba(0,0,0,.93) 100%)}
+.ms-dim.deep~.ms-chs .ms-ch1{background:color-mix(in srgb,#fff 15%,transparent);color:#fff}
+.ms-dim.deep~.ms-chs .ms-ch1.dng{color:color-mix(in srgb,var(--cr) 40%,#fff)}
 /* 지우기 확인 — 조용히 */
 .ms-cf{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);z-index:8;background:var(--sf);border-radius:16px;padding:18px 18px 10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .ms-cf b.t{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
@@ -208,14 +216,14 @@ body[data-lv="1"] .ms-sb .ms-b.now::before{display:none}
 .ms-wp .pt{font-family:var(--fd);font-size:19px;line-height:1.15;padding:0 4px}
 .ms-wp .ps{font-size:10px;opacity:.75;padding:2px 4px 10px}
 .ms-wp .b3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
-.ms-wp .b3 span{height:30px;border-radius:15px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 35%,transparent);display:grid;place-items:center}
+.ms-wp .b3 span{height:30px;font-size:10.5px;border-radius:15px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 35%,transparent);display:grid;place-items:center}
 .ms-wp .sr{height:28px;border-radius:14px;background:color-mix(in srgb,var(--bg) 12%,transparent);display:flex;align-items:center;gap:7px;padding:0 10px;font-size:11px;opacity:.9;margin-bottom:8px}
 .ms-wp .it{display:flex;align-items:center;gap:9px;height:28px;padding:0 8px;border-radius:6px;font-size:12px}
 .ms-wp .it.on{background:color-mix(in srgb,var(--bg) 14%,transparent);font-weight:500}
 .ms-wp .lb{font-size:9.5px;letter-spacing:.12em;opacity:.7;padding:8px 8px 2px}
 .ms-wp .dc{height:24px;display:flex;align-items:center;gap:7px;padding:0 8px;font-size:11.5px;opacity:.88;border-radius:5px}
 .ms-wp .dc.on{opacity:1;background:color-mix(in srgb,var(--bg) 10%,transparent)}
-.ms-wp .dc .n{font-family:var(--fl);font-size:12px;color:light-dark(color-mix(in srgb,var(--mk) 45%,var(--bg)),var(--mk));width:14px}
+.ms-wp .dc .n{font-family:var(--fl);font-size:12px;color:color-mix(in srgb,var(--mk) 50%,var(--bg));width:14px}
 .ms-wm{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .ms-wm .top{border-bottom:1px solid var(--hl)}
 .ms-wc{width:360px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column}
@@ -330,19 +338,37 @@ def v_book():
                  sub="장면 블록이 금 겹테 각진 칸 + 장소 이름 제목체 + 때(명조)로 펼친 책의 장 머리가 된다. 깃펜 · 가운데 메달 괘선 · 이름 앞 마름모는 장식(o2). 금 글자는 대비가 모자라 이름은 먹, 금은 테와 표식에만.")
 
 
-def v_board():
+def board_blocks(blocks, color=True):
     def case(a, t, tilt="tilt3"):
         place, tm = a.split(" · ")
         return (f'<div class="card tornb {tilt} ms-case"><span class="pin o2"></span><div class="k">장면 <span>·</span> {tm}</div>'
                 f'<b>{place}</b><div class="tx">{t}</div></div>')
     out = []
-    for kind, a, t in S1[1:] + S2:
+    for kind, a, t in blocks:
         if kind == "scene":
             out.append(case(a, t))
         elif kind == "dir":
             out.append(f'<div class="ms-dir"><span class="e o2" style="left:-4px"></span>{t}<span class="e o2" style="right:-4px"></span></div>')
         else:
-            out.append(f'<div class="ms-b">{av(a, "", True)}<div><div class="who ms-nm">{a}</div><div class="tx">{t}</div></div></div>')
+            out.append(f'<div class="ms-b">{av(a, "", color)}<div><div class="who ms-nm">{a}</div><div class="tx">{t}</div></div></div>')
+    return out
+
+
+def col_blocks(blocks, color=False, role=False):
+    out = []
+    for kind, a, t in blocks:
+        if kind == "scene":
+            out.append(f'<div class="ms-div o2">{star4(8, fill="var(--mk)")}<i></i></div><div class="ms-scn"><span class="k">장면</span><span>{a}. {t}</span></div>')
+        elif kind == "dir":
+            out.append(f'<div class="ms-dir">{t}</div>')
+        else:
+            ro = f' <span class="ms-ro">{WHO[a][0]}</span>' if role else ""
+            out.append(f'<div class="ms-b"><div class="hd">{av(a, "s", color)}<span class="ms-nm" style="color:var(--ink)">{a}</span>{ro}</div><p>{t}</p></div>')
+    return out
+
+
+def v_board():
+    out = board_blocks(S1[1:] + S2)
     body = f"""{top("제2장 · 연회 다음 날")}
 <div class="body ms-bd"><div class="ms-rose o2">{use('sy-rose', 300, 300, style='opacity:.07')}</div><div class="ms-log">{''.join(out)}</div></div>
 {composer("line", "리안", color=True)}"""
@@ -359,7 +385,7 @@ def lilac_art():
 
 def v_lilac():
     past = []
-    for kind, a, t in S1[2:]:
+    for kind, a, t in S1[1:]:
         if kind == "dir":
             past.append(f'<div class="ms-dir">{t}</div>')
         else:
@@ -379,14 +405,7 @@ def v_lilac():
 
 
 def v_column():
-    out = []
-    for kind, a, t in S1[1:] + S2:
-        if kind == "scene":
-            out.append(f'<div class="ms-div o2">{star4(8, fill="var(--mk)")}<i></i></div><div class="ms-scn"><span class="k">장면</span><span>{a}. {t}</span></div>')
-        elif kind == "dir":
-            out.append(f'<div class="ms-dir">{t}</div>')
-        else:
-            out.append(f'<div class="ms-b"><div class="hd">{av(a, "s")}<span class="ms-nm" style="color:var(--ink)">{a}</span></div><p>{t}</p></div>')
+    out = col_blocks(S1[1:] + S2)
     out[-1] = out[-1].replace('class="ms-b"', 'class="ms-b last"')
     body = f"""{top("제2장 · 연회 다음 날")}
 <div class="body ms-col"><div class="ms-log">{''.join(out)}</div></div>
@@ -396,14 +415,14 @@ def v_column():
 
 
 # ───────── 2 · 입력란 세 모드 ─────────
-SHORT = [S1[2], S1[3], S1[4]]
+SHORT = [("line", "리안", "은 식기는 모두 몇 벌이었죠?"), ("line", "에드먼드", "마흔여덟 벌입니다. 오늘 아침엔 마흔일곱이었고요."), S1[1], S1[2], S1[3], S1[4]]
 
 
 def in_line():
     body = f"""{top("제2장 · 연회 다음 날")}
 <div class="body ms-q"><div class="ms-log">{quiet_blocks([S1[0]] + SHORT, True)}</div></div>
 {composer("line", "리안", color=True, typed="그 열쇠는 누가 갖고 있죠")}"""
-    return phone(_v(body), "ink", False, label="입력란 · 대사 — 왼쪽은 화자 프로필",
+    return phone(_v(body), "ink", False, label="입력란 · 조용한 잉크 · 대사 — 왼쪽은 화자 프로필",
                  sub="입력란이 대사 블록처럼 알약. 왼쪽 프로필을 누르면 화자가 바뀐다(다음 장 ④). 모드 막대는 왼쪽에 짧게, 보내기 위는 비움. 대표색 켬이면 화자 원에 테.")
 
 
@@ -412,7 +431,7 @@ def in_dir():
     body = f"""{top("제2장 · 연회 다음 날")}
 <div class="body ms-q"><div class="ms-log">{quiet_blocks([S1[0]] + SHORT, True)}</div></div>
 {composer("dir", typed="리안이 식기장 앞에 무릎을 꿇는다", extra=att)}"""
-    return phone(_v(body), "ink", False, label="입력란 · 지침 — 왼쪽은 첨부",
+    return phone(_v(body), "ink", False, label="입력란 · 조용한 잉크 · 지침 — 왼쪽은 첨부",
                  sub="입력란이 지침 블록처럼 점선 사각. 왼쪽 클립 = 다른 문서 연결 · 이미지. 붙인 자료는 입력란 안 첫 줄에 작은 칩으로 들어가고 칸이 그만큼 커진다.")
 
 
@@ -420,7 +439,7 @@ def in_scn():
     body = f"""{top("제2장 · 연회 다음 날")}
 <div class="body ms-q"><div class="ms-log">{quiet_blocks([S1[0]] + SHORT, True)}</div></div>
 {composer("scn", typed="왕궁 연회장, 같은 날 정오")}"""
-    return phone(_v(body), "ink", False, label="입력란 · 장면 — 왼쪽 비움, 입력란이 넓어짐",
+    return phone(_v(body), "ink", False, label="입력란 · 조용한 잉크 · 장면 — 왼쪽 비움, 입력란이 넓어짐",
                  sub="왼쪽 버튼이 제자리 가운데로 작아져 사라지고 입력란이 그 자리까지 넓어진다(2026-12-08 확정). 모양은 장면 블록을 따라 각진 사각 + 왼쪽 먹 띠 한 줄, 글은 명조.")
 
 
@@ -431,9 +450,9 @@ def in_who():
         on = n == "에드먼드"
         rows += (f'<div class="r ms-c-{k}{" on" if on else ""}">{av(n, "", True)}<span><b>{n}</b><span class="s">{ro}</span></span>'
                  f'{"<span class=ck>" + ic("check", 16) + "</span>" if on else "<span class=dt></span>"}</div>')
-    pop = f'<div class="ms-pop" style="bottom:66px"><div class="h">화자</div>{rows}</div>'
+    pop = f'<div class="ms-pop" style="bottom:96px"><div class="h">화자</div>{rows}</div>'
     body = f"""{top("제2장 · 연회 다음 날")}
-<div class="body ms-bd"><div class="ms-log">{''.join(f'<div class="ms-b">{av(a, "", True)}<div><div class="who ms-nm">{a}</div><div class="tx">{t}</div></div></div>' for k, a, t in [S1[1], S1[2]])}</div></div>
+<div class="body ms-bd"><div class="ms-log">{''.join(board_blocks([S1[0]] + SHORT))}</div></div>
 {composer("line", "에드먼드", color=True)}{pop}"""
     return phone(_v(body), "board", True, label="입력란 · 화자 바꾸기 — 숯빛 단서판",
                  sub="대사 모드에서 왼쪽 프로필을 누르면 바로 위에 이 장의 인물 목록. 대표색은 오른쪽 작은 점 하나(켬일 때만), 고른 사람은 보라 체크. 막(어둡게)은 깔지 않는다 — 원고를 보며 고르도록.")
@@ -446,7 +465,7 @@ def in_attach():
              f'<div class="row"><span class="ri">{ic("term", 18)}</span><span class="rt"><b>실버리움</b><span>용어 · 액체 상태 은</span></span></div>'
              f'<div class="row"><span class="ri">{ic("people", 18)}</span><span class="rt"><b>왕립 감찰원</b><span>세력</span></span></div></div></div>')
     body = f"""{top("제2장 · 연회 다음 날")}
-<div class="body ms-col"><div class="ms-log">{''.join(f'<div class="ms-b"><div class="hd">{av(a, "s")}<span>{a}</span></div><p>{t}</p></div>' for k, a, t in [S1[1], S1[2]])}</div></div>
+<div class="body ms-col"><div class="ms-log">{''.join(col_blocks([S1[0]] + SHORT))}</div></div>
 {composer("dir")}<div class="scrim" style="z-index:7;background:rgba(0,0,0,.28)"></div>{sheet}"""
     return phone(_v(body), "brass", False, label="입력란 · 지침 첨부 — 황동",
                  sub="지침 모드의 클립을 누르면 아래 시트: 「문서 연결 | 이미지」 두 칸 + 최근 문서. 고르면 시트가 닫히고 입력란 첫 줄에 칩(앞 장). 장식 없음.")
@@ -460,28 +479,37 @@ def _mic(n):
     return ic(n, 16) if n in ("pen",) else mi(n, 16)
 
 
-def lifted(top_px, cnr=False):
+def lifted(cnr=False, extra=""):
     a, t = "리안", S1[2][2]
-    return (f'<div class="ms-lift{" cnr" if cnr else ""}" style="top:{top_px}px">{av(a)}<div><div class="who">{a}</div><div class="tx">{t}</div></div></div>')
+    return (f'<div class="ms-upw"><div class="ms-lift{" cnr" if cnr else ""}">{av(a)}<div><div class="who">{a}</div><div class="tx">{t}</div></div></div>{extra}</div>')
 
 
-def bg_editor():
+HOLD_LOG = S1 + S2[:2]
+
+
+def bg_editor(up=""):
+    """원고 배경. up = 들린 블록(리안의 대사 자리에 그대로 들림)."""
+    if up:
+        blocks = quiet_blocks(HOLD_LOG[:2]) + up + quiet_blocks(HOLD_LOG[3:])
+        log = f'<div class="ms-log nm">{blocks}</div>'
+    else:
+        log = f'<div class="ms-log">{quiet_blocks(HOLD_LOG)}</div>'
     return f"""{top("제2장 · 연회 다음 날")}
-<div class="body ms-q"><div class="ms-log">{quiet_blocks(S1 + S2[:2])}</div></div>
+<div class="body ms-q">{log}</div>
 {composer("line", "리안")}"""
 
 
 def hold_quiet():
-    menu = '<div class="ms-menu" style="top:286px">'
+    menu = '<div class="ms-menu">'
     for icn, t, _ in MENU:
         if t == "지우기":
             menu += f'<hr><div class="dng">{_mic(icn)}{t}</div>'
         else:
             menu += f'<div>{_mic(icn)}{t}</div>'
     menu += "</div>"
-    body = bg_editor() + f'<div class="ms-dim" style="background:color-mix(in srgb,#000 22%,transparent)"></div>{lifted(216)}{menu}'
-    return phone(_v(body), "ink", False, label="꾹 누름 메뉴 · 조용히",
-                 sub="꾹 누르면 블록이 살짝 커지며 들리고(짧은 진동) 바로 아래 작은 메뉴. 지우기만 선 아래로 떼고 진홍. 누른 채 움직이면 메뉴가 닫히고 끌기, 그냥 누르면 아무 일 없음.")
+    body = f'<div class="ms-dim" style="background:color-mix(in srgb,#000 22%,transparent)"></div>' + bg_editor(lifted(extra=menu))
+    return phone(_v(body), "ink", False, label="꾹 누름 메뉴 · 조용한 잉크 · 조용히",
+                 sub="꾹 누르면 블록이 제자리에서 살짝 커지며 들리고(짧은 진동) 바로 아래 작은 메뉴. 지우기만 선 아래로 떼고 진홍. 누른 채 움직이면 메뉴가 닫히고 끌기, 그냥 누르면 아무 일 없음.")
 
 
 def confirm_quiet():
@@ -489,30 +517,30 @@ def confirm_quiet():
     dlg = (f'<div class="ms-cf"><b class="t">블록을 지울까요?</b><div class="qt"><b>{a}</b> {t}</div>'
            f'<div class="nt">지우면 되돌릴 수 없어요.</div><div class="bt"><span>취소</span><span class="dng">지우기</span></div></div>')
     body = bg_editor() + f'<div class="scrim"></div>{dlg}'
-    return phone(_v(body), "ink", True, label="지우기 확인 · 조용히",
+    return phone(_v(body), "ink", True, label="지우기 확인 · 조용한 잉크 · 조용히",
                  sub="지금 앱의 확인 창 그대로. 지울 블록을 왼쪽 선 인용으로 한 번 더 보이고, 지우기 글자만 진홍(다크에서 대비 맞춘 값). 장식 0.")
 
 
 def hold_choice():
-    chs = '<div class="ms-chs" style="top:300px">'
+    chs = '<div class="ms-chs">'
     for icn, t, _ in MENU:
-        cls = " dng" if t == "지우기" else (" hi" if t == "수정" else "")
+        cls = " dng" if t == "지우기" else ""
         chs += f'<div class="ms-ch1{cls}">{_mic(icn)}<span>{t}</span></div>'
     chs += "</div>"
-    body = (bg_editor() + f'<div class="ms-dim"></div>{lifted(220, cnr=True)}{chs}')
-    return phone(_v(body), "ink", True, label="꾹 누름 메뉴 · 실버 팰리스 선택지 막대",
-                 sub="게임의 오른쪽 어두운 반투명 선택지 막대를 그대로: 화면 오른쪽 끝에 붙은 왼쪽 끝 깎인 막대 여섯. 들린 블록은 네 모서리 금 꺾쇠(N23 「고른 것」). 맨 위 막대에 금 마름모 = 엄지가 놓인 자리. 라이트에서도 막대는 어둡게.")
+    body = '<div class="ms-dim"></div>' + bg_editor(lifted(cnr=True, extra=chs))
+    return phone(_v(body), "ink", True, label="꾹 누름 메뉴 · 조용한 잉크 · 실버 팰리스 선택지 막대",
+                 sub="게임의 오른쪽 어두운 반투명 선택지 막대를 그대로: 화면 오른쪽 끝에 붙은, 왼쪽 끝이 깎인 막대 여섯. 들린 블록은 네 모서리 금 꺾쇠(N23 「고른 것」). 지우기만 진홍. 라이트에서도 막대는 어둡게.")
 
 
 def confirm_choice():
     a, t = "리안", S1[2][2]
-    q = (f'<div class="ms-sq" style="top:300px"><div class="hd"><span>블록 지우기</span><i class="o2"></i></div>'
+    q = (f'<div class="ms-sq" style="top:306px"><div class="hd"><span>블록 지우기</span><i class="o2"></i></div>'
          f'<p>이 블록을 지울까요?</p><div class="nt">지우면 되돌릴 수 없어요.</div><div class="qt"><b>{a}</b> {t}</div></div>')
-    chs = (f'<div class="ms-chs" style="top:470px"><div class="ms-ch1 dng">{mi("trash", 16)}<span>지우기</span></div>'
+    chs = (f'<div class="ms-chs" style="top:478px"><div class="ms-ch1 dng">{mi("trash", 16)}<span>지우기</span></div>'
            f'<div class="ms-ch1 hi">{ic("x", 16)}<span>그대로 두기</span></div></div>')
-    body = bg_editor() + f'<div class="ms-dim" style="background:color-mix(in srgb,#000 62%,transparent)"></div>{q}{chs}'
-    return phone(_v(body), "ink", False, label="지우기 확인 · 자막 질문 + 선택지 막대",
-                 sub="확인 창 상자 대신 게임 대화처럼: 진한 막 위에 질문을 자막 한 줄(흰 글자 · 대비 12:1 이상)로, 답은 오른쪽 막대 둘. 엄지 자리(마름모)는 안전한 「그대로 두기」에 먼저 놓인다.")
+    body = bg_editor() + f'<div class="ms-dim deep"></div>{q}{chs}'
+    return phone(_v(body), "ink", False, label="지우기 확인 · 조용한 잉크 · 자막 질문 + 선택지 막대",
+                 sub="확인 창 상자 대신 게임 대화처럼: 아래 절반을 거의 검게 덮고 질문을 자막 한 줄(흰 글자, 대비 15:1 안팎)로, 답은 오른쪽 막대 둘. 안전한 「그대로 두기」만 금 밑줄 · 마름모(장식)로 조금 더 드러낸다. 흰 글자 · 검은 막은 무대와 상관없는 고정 색.")
 
 
 # ───────── 4 · 펼친 화면 ─────────
@@ -522,7 +550,7 @@ def wide_ms():
     def dc(n, t, on=False):
         return f'<div class="dc{" on" if on else ""}"><span class="n">{n}</span><span>{t}</span></div>'
     panel = (f'<div class="ms-wp"><div class="pt">은빛 궁전의 밤</div><div class="ps">빅토리아풍 추리극</div>'
-             f'<div class="b3"><span title="서재로">{ic("book", 15)}</span><span title="프로젝트 설정">{ic("set", 15)}</span><span title="즐겨찾기">{ic("star", 14)}</span></div>'
+             '<div class="b3"><span>서재로</span><span>설정</span><span>즐겨찾기</span></div>'
              f'<div class="sr">{ic("search", 13)}<span>프로젝트 찾기</span></div>'
              + it("home", "개요") + it("pen", "원고", True) + it("nodes", "노드") + it("wiki", "위키")
              + '<div class="lb">장</div>' + dc("1", "은 식기") + dc("2", "연회 다음 날", True) + dc("3", "동쪽 회랑의 금고")
@@ -530,14 +558,7 @@ def wide_ms():
              + f'<div class="dc"><span class="n">{ic("person", 12)}</span><span>리안</span></div>'
              + f'<div class="dc"><span class="n">{ic("term", 12)}</span><span>실버리움</span></div>'
              + f'<div class="it mtop" style="opacity:.9">{ic("set", 16)}<span>앱 설정</span></div></div>')
-    out = []
-    for kind, a, t in S1 + S2:
-        if kind == "scene":
-            out.append(f'<div class="ms-div o2">{star4(8, fill="var(--mk)")}<i></i></div><div class="ms-scn"><span class="k">장면</span><span>{a}. {t}</span></div>')
-        elif kind == "dir":
-            out.append(f'<div class="ms-dir">{t}</div>')
-        else:
-            out.append(f'<div class="ms-b"><div class="hd">{av(a, "s", True)}<span class="ms-nm" style="color:var(--ink)">{a}</span> <span class="ms-ro">{WHO[a][0]}</span></div><p>{t}</p></div>')
+    out = col_blocks(S1 + S2, color=True, role=True)
     out[-1] = out[-1].replace('class="ms-b"', 'class="ms-b last"')
     main = (f'<div class="ms-wm"><div class="top" style="padding-left:14px"><span class="t"><span class="capk">제2장</span>&nbsp; 연회 다음 날</span>'
             f'<span class="ib">{ic("search")}</span><span class="ib">{ic("more")}</span></div>'
@@ -545,7 +566,7 @@ def wide_ms():
             f'{composer("line", "리안", color=True)}</div></div>')
     body = f'<div class="ms-w">{panel}{main}</div>'
     return wide(_v(body), "ink", False, label="원고 · 펼친 화면 · 늘 보이는 사이드 패널 + 가운데 읽기 기둥",
-                sub="패널(먹 띠, 지금 앱의 반대 색 띠)은 펼친 화면에서 늘 열려 있고, 원고는 남은 폭 가운데 360px 기둥에 — 줄 길이가 커버 화면과 비슷해 읽는 눈이 덜 움직인다. 입력란도 기둥 폭. 대표색 테 켬.")
+                sub="패널(먹 띠, 지금 앱의 반대 색 띠 — 위 버튼 셋 = 서재로 · 프로젝트 설정 · 즐겨찾기)은 펼친 화면에서 늘 열려 있고, 원고는 남은 폭 가운데 360px 기둥에 — 줄 길이가 커버 화면과 비슷해 읽는 눈이 덜 움직인다. 입력란도 기둥 폭. 대표색 테 켬.")
 
 
 SECTIONS = [
@@ -564,7 +585,7 @@ SECTIONS = [
      "lede": "블록 하나를 고치거나 옮기거나 지우는 곳. 꾹 누르면 들리고 메뉴, 누른 채 움직이면 끌기. 지우기는 늘 확인 창.",
      "items": [hold_quiet(), confirm_quiet(), hold_choice(), confirm_choice()],
      "notes": '<p class="d">조용히 안은 지금 앱과 같은 크기의 메뉴 카드라 엄지가 블록 바로 아래에서 고른다. 선택지 막대 안은 오른쪽 끝에 붙어 오른손 엄지에 가깝고 막대가 커서 누르기 쉽지만, 왼손으로 쥐면 멀다.</p>'
-              '<p class="d">선택지 막대 확인은 「지우기」와 「그대로 두기」의 자리가 메뉴와 같은 오른쪽 줄이라 두 번 연달아 눌러 지울 위험이 있어, 엄지 자리 표시를 안전한 쪽에 두고 지우기를 위로 떼었다 — 자리를 바꿀지 확인 필요.</p>'},
+              '<p class="d">선택지 막대 확인은 「지우기」와 「그대로 두기」의 자리가 메뉴의 「지우기」와 같은 오른쪽 줄이라 같은 자리를 두 번 눌러 지울 위험이 있다. 그래서 확인의 「지우기」는 메뉴보다 위에 두고, 안전한 「그대로 두기」를 메뉴의 「지우기」 자리 가까이 두었다 — 자리 배치는 확인 필요.</p>'},
     {"id": "ms-wide", "title": "펼친 화면",
      "lede": "펼친 내부 화면의 원고. 사이드 패널은 늘 보이고, 원고는 가운데 읽기 기둥.",
      "items": [wide_ms()],
