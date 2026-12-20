@@ -79,7 +79,7 @@ CSS = r"""
 .v3m-ir{display:flex;align-items:flex-end;gap:0}
 .v3m-slot{width:44px;height:38px;flex:none;position:relative;transition:width .24s cubic-bezier(.2,0,0,1) .06s}
 .v3m-slot>*{position:absolute;left:0;top:0;transition:transform .2s cubic-bezier(.2,0,0,1),opacity .2s}
-.v3m-who{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1.5px #d6d6da}
+.v3m-who{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1.5px #C4B8F4}
 .v3m-who .v3m-av{width:30px;height:30px;box-shadow:none}
 .v3m-att{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid #77777e;background:#141416;color:#d6d6da;opacity:0;transform:scale(.6)}
 .v3m-cp[data-m=dr] .v3m-who{opacity:0;transform:scale(.6);pointer-events:none}
@@ -100,7 +100,7 @@ CSS = r"""
 .v3m-cp[data-m=sc] .v3m-fi{clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 3px,100% calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,0 calc(100% - 3px),0 3px);
   box-shadow:inset 0 0 0 2px #121215,inset 0 0 0 2.6px #45454b;padding:6px 12px;font-family:var(--fsr);font-weight:600}
 .v3m-send{width:38px;height:38px;border-radius:50%;flex:none;margin-left:6px;display:grid;place-items:center;background:#1f1f23;color:#6e6e75}
-.v3m-send.go{background:#dcdbd7;color:#17171a}
+.v3m-send.go{background:#C4B8F4;color:#1d1838}
 body.rm .v3m-fi .cur{animation:none}
 @media (prefers-reduced-motion:reduce){.v3m-fi .cur{animation:none}.v3m-slot,.v3m-slot>*{transition:none}}
 
@@ -159,7 +159,7 @@ body.rm .v3m-fi .cur{animation:none}
 .ph.lt .v3m-cp{background:#f4f3f0;border-color:#d4d3cd}
 .ph.lt .v3m-ctx{background:#e4e3de;color:#26262b}
 .ph.lt .v3m-ctx .ic{color:#55555c}
-.ph.lt .v3m-who{box-shadow:inset 0 0 0 1.5px #1c1c20}
+.ph.lt .v3m-who{box-shadow:inset 0 0 0 1.5px #4B3AA6}
 .ph.lt .v3m-att{border-color:#77777e;background:#fff;color:#2a2a2f}
 .ph.lt .v3m-fd{background:#77777e}
 .ph.lt .v3m-fi{background:#fff;color:#1c1c20}
@@ -169,7 +169,7 @@ body.rm .v3m-fi .cur{animation:none}
 .ph.lt .v3m-cp[data-m=sc] .v3m-fd{background:#6c6c73}
 .ph.lt .v3m-cp[data-m=sc] .v3m-fi{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 2.6px #b9b8b2}
 .ph.lt .v3m-send{background:#e4e3de;color:#9a9aa0}
-.ph.lt .v3m-send.go{background:#1c1c20;color:#f4f3f0}
+.ph.lt .v3m-send.go{background:#4B3AA6;color:#FCFCFC}
 .ph.lt .v3m-ch::after{border-color:#d4d3cd}
 .ph.lt .v3m-ch .tx b{color:#141416}
 .ph.lt .v3m-ch .tx i{color:#5f5f66}
@@ -473,7 +473,7 @@ REF = [
     ("삭제 확인 · 알림", "먹 판 창 + 알약(취소 · 삭제) / 괘선 사이 알림 + 되돌리기", "선택지 알약 · 괘선 알림", "「블록을 삭제할까요?」 · 「블록을 삭제했어요」 되돌리기"),
     ("종류 고르기", "양 끝 뾰족한 알약 셋, 고른 것 밝은 테", "대화 선택지 알약", "대사 · 지침 · 장면 세그먼트(왼쪽, 보내기 위는 비움)"),
     ("입력칸", "대사 = 뾰족한 알약 · 지침 = 점선 · 장면 = 새긴 액자", "알약 · 액자", "대사 알약 · 지침 점선 · 장면 각진 굵은 테 — 모양이 모드를 따름"),
-    ("보내기 · 지금 화자 · 고른 블록", "흰 원 · 흰 고리 · 금 꺾쇠", "주 버튼 흰 알약 · 고른 칸 금 꺾쇠", "<b>앱은 보라</b>(보내기 원 · 화자 고리 · 고른 블록 테)"),
+    ("보내기 · 지금 화자 · 고른 블록", "보라 원 · 보라 고리(앱 색 그대로) · 고른 블록은 금 꺾쇠", "고른 칸 금 꺾쇠", "앱: 보라(보내기 원 · 화자 고리 · 고른 블록 테) — 고른 블록 테만 3판 꺾쇠로"),
     ("장 목록", "세리프 제목 + 두 줄 요약 + ⋮, 줄 사이 가는 괘선 · 액자 단추 「새 장」", "가는 괘선 줄 · 액자 단추", "제목 · 「블록 N · 마지막 줄」 · ⋮ · FAB 「새 장」"),
     ("펼친 화면", "프로젝트 패널 = 먹 판 서랍(지금 자리 금 꺾쇠) + 편집기", "서랍", "프로젝트 패널 280dp 늘 보임 · 편집기 칸 840dp 이상이면 장 목록 칸"),
     ("움직임", "새로 더한 것 없음", "—", "저장 순간 물결 · 블록 저장 순간 · 칸 줄어듦 0.24초 · 화자 고리 퍼짐 — 앱 효과 그대로"),
@@ -487,7 +487,7 @@ SECTIONS = [
              "누르는 것 38px(48dp) 이상, 대사 글 12.5px(16sp) · 지침 11px(14sp).",
      "items": [ed_live(), ed_menu(), ed_speaker(), ms_list(), ed_light(), wide_ed()],
      "notes": '<h3 style="margin-top:20px">실물에서 가져온 것 · 앱에서 그대로 둔 것</h3>' + ref_table(REF)
-              + '<p class="note v3-ref"><b>정해 주실 것</b> · 앱에서 보라(「지금 · 나의 동작」)였던 보내기 원 · 지금 화자 고리 · 고른 블록 테를 3판은 흰 원 · 흰 고리 · 금 꺾쇠로 옮겼다(3판 색 규칙: 금은 두 군데뿐, 보라는 새 것 별과 링크만). 이대로 갈지, 보내기만은 보라로 둘지. '
+              + '<p class="note v3-ref"><b>정해 주실 것</b> · 보내기 원 · 지금 화자 고리는 앱 보라 그대로 두고, 고른 블록 테만 3판 금 꺾쇠로 바꿨다. 고른 블록도 앱 보라 테로 돌릴지. '
                 '또 3판 공통 위 막대는 작은 글이 제목 위라서 앱의 「장 제목 / 원고」 순서가 「원고 / 장 제목」으로 바뀐다 — 공통 막대를 따를지, 원고만 앱 순서로 둘지.</p>'
               + '<p class="note v3-ref"><b>출처</b> · 프레임: 대화 화면(판 없는 자막 · 선택지 알약 — 1판 조사 문서), allthings.how 단서판 갤러리의 「Evidence Repository」 서랍(이미지 © Elementa Games, 저장소에 넣지 않음). '
                 '앱: feature/scenario Manuscript.kt(ManuscriptContent 72 · ChapterRow 198) · Editor.kt(ChapterContent 124 · 본문 468 · 알림 368 · 삭제 확인 536 · EditorTopBar 579 · BlockMenu 642) · Composer.kt(Composer 89 · ModeBar 147 · Field 285) · Blocks.kt(BlockItem 72 · 길게/끌기 148 · BlockBody 174) · Pickers.kt(SpeakerMenu 55) · Util.kt 103, app Root.kt 287(Expanded = 패널 늘 보임) · ProjectPanel.kt.</p>'

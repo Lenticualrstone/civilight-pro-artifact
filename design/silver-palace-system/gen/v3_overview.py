@@ -91,7 +91,7 @@ CSS = r"""
 .v3o-pi .ico{width:18px;display:grid;place-items:center;color:#9d9da4;flex:none}
 .v3o-pi .tx{flex:1}
 .v3o-pi .tr{font-size:9.5px;color:#9d9da4}
-.v3o-pi.on{background:linear-gradient(170deg,#d0d0d3,#c0c0c4);color:#17171a;font-weight:600;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.v3o-pi.on{background:linear-gradient(170deg,#d0d0d3,#c0c0c4);box-shadow:inset 3px 0 0 #4B3AA6;color:#17171a;font-weight:600;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .v3o-pi.on .ico,.v3o-pi.on .tr{color:#3a3a40}
 .v3o-pi .v3-sel{display:none}
 .ph.lt .v3o-pi{color:#26262b}.ph.lt .v3o-pi .ico{color:#55555c}.ph.lt .v3o-pi.on{color:#141416}
@@ -102,9 +102,9 @@ CSS = r"""
 .v3o-pd .no{width:20px;flex:none;font:600 11px var(--fsr);color:#cfcfd3}
 .v3o-pd .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .v3o-pd .t em{font:600 11px var(--fsr);font-style:normal;color:#e6e6e8}
-.v3o-pd .wr{flex:none;width:9px;height:9px;border-radius:50%;margin-left:7px;border:1.5px solid #cfcfd3;background:#141416;box-shadow:inset 0 0 0 1.5px #141416;background-color:#e6e6e8}
+.v3o-pd .wr{flex:none;width:9px;height:9px;border-radius:50%;margin-left:7px;border:1.5px solid #A08F7C;background:#141416;box-shadow:inset 0 0 0 1.5px #141416;background-color:#C2AE98}
 .ph.lt .v3o-pd{color:#55555c}.ph.lt .v3o-pd .no,.ph.lt .v3o-pd .t em{color:#1c1c20}
-.ph.lt .v3o-pd .wr{border-color:#3a3a40;background-color:#1c1c20;box-shadow:inset 0 0 0 1.5px #f6f5f2}
+.ph.lt .v3o-pd .wr{border-color:#A08F7C;background-color:#76685A;box-shadow:inset 0 0 0 1.5px #f6f5f2}
 .v3o-drw .v3o-pi.foot{flex:none;margin-top:4px}
 
 /* 새 문서 시트 */
@@ -295,7 +295,7 @@ def ov_panel():
     return phone(body, "board", True, cls="v3",
                  label="④ ≡ → 프로젝트 패널(서랍)",
                  sub="먹 판 서랍 + 세리프 프로젝트 이름 + 짧은 회색 선. 새긴 액자 단추 셋(서재 · 프로젝트 설정 · 즐겨찾기 — 켜진 별) · 「이 프로젝트 검색」 · 개요 · 원고 · 추리 보드 · 위키 · 즐겨찾기 2 · 「장」 · 「최근 위키 문서」(그 사이만 스크롤) · 아래 끝 「앱 설정」. "
-                     "지금 항목 「개요」 = 회백 종이 띠(앱의 보라 막대 자리, 서재 패널과 같음). 앱의 금 선 · 금 장 번호 · 「쓰는 중」 금 구슬은 무채로(쓰는 중 = 흰 점).")
+                     "지금 항목 「개요」 = 회백 종이 띠 + 왼쪽 보라 막대(앱 보라 막대 그대로, 서재 패널과 같음). 장식 금 선 · 금 장 번호는 무채로.")
 
 
 # ── ⑤ 밝게 — 목록 끝까지 내린 모습 ──
@@ -367,7 +367,7 @@ REF = [
     ("분류 목록", "회백 종이 띠 + 새긴 아이콘 칸, 줄 48px(60dp)", "「Evidence Repository」 종이 띠", "원고 · 분류들 · 추리 보드 · 분류 추가 · 보관한 문서, 펼침 2칸"),
     ("새 문서 시트", "먹 판 시트 + 세리프 제목 · 알약 종류 두 줄 · 먹 입력칸 · 취소 / 만들기 알약", "서랍 판 · 선택지 알약", "종류 캡슐 한 줄 · 종류별 칸 · 「기타 ▾」 메뉴 · 만들기 꺼짐"),
     ("패널", "먹 판 서랍 + 세리프 이름 + 회색 짧은 선 · 새긴 단추 셋 · 먹 줄", "「Evidence Repository」 서랍", "반대 색 띠 패널 300dp(펼침 280dp 늘 보임)"),
-    ("지금 항목", "패널 지금 항목은 회백 종이 띠(금 없음)", "서랍의 종이 띠", "앱: 보라 막대 · 금 선 · 금 장 번호 · 금 구슬 → 3판에선 무채"),
+    ("지금 항목 · 상태 표식", "회백 종이 띠 + 앱 보라 막대, 「쓰는 중」 금 구슬은 앱 그대로", "서랍의 종이 띠", "장식 금(금 선 · 금 장 번호)만 무채"),
     ("움직임", "새로 더한 것 없음", "—", "사무소에서 열 때 녹는 전환 · 패널 미끄러짐(그대로)"),
 ]
 
@@ -376,7 +376,7 @@ SECTIONS = [
     {"id": "v3-overview", "nav": "개요", "title": "개요 · 프로젝트 패널 · 새 문서 — 겉은 서랍, 쓰는 법은 지금 앱",
      "lede": "프로젝트 첫 화면(개요), 왼쪽 서랍(프로젝트 패널), 「새 문서」 시트. 무엇이 어디 있는지 · 누르는 순서 · 글은 지금 앱 코드 그대로 두고, "
              "겉만 게임 「Evidence Repository」 서랍 문법(먹 판 · 세리프 제목 · 회색 한 줄 · 회백 종이 띠)과 흰 테 사진 카드(표지)로 바꿨다. "
-             "누르는 것 48dp, 글 14sp 이상. 금은 쓰지 않았다(금은 추리 보드의 안내 말풍선 · 고른 것 꺾쇠에만).",
+             "누르는 것 48dp · 글 14sp 기준(예외는 3판 맨 위). 상태 표식(보라 막대 · 금 구슬)은 앱 색 그대로, 장식 금만 뺐다.",
      "items": [ov_main(), ov_search(), ov_sheet(), ov_panel(), ov_light(), ov_wide()],
      "notes": '<h3 style="margin-top:20px">실물에서 가져온 것 · 앱에서 그대로 둔 것</h3>' + ref_table(REF)
               + '<p class="note v3-ref"><b>예시 세계</b> · 사용자 분류 「물건」 하나를 둔 프로젝트로 그렸다 — 앱에서는 사용자 분류가 있어야 시트에 「기타 ▾」 칸과 그 안의 「분류 추가」가 생긴다. '

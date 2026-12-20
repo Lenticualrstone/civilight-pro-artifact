@@ -173,6 +173,7 @@ CSS = r"""
 .v3-acts{position:absolute;left:8px;right:8px;bottom:10px;z-index:5;background:#0b0b0d;border:1px solid #3a3a40;padding:7px 7px 7px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
 .v3-acts .hd{font:400 12px/1.3 var(--fsr);color:#ececee;padding:0 3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v3-acts .hd i{font:9px var(--fs);font-style:normal;color:#85858c;margin-left:5px}
+.v3-acts .v3-ac.off{opacity:.35;pointer-events:none}
 .v3-acts .row{display:flex;gap:4px}
 .v3-ac{flex:1;height:46px;display:flex!important;flex-direction:column;gap:3px;font-size:9.5px;cursor:pointer}
 .v3-ac.pr{background:#dcdbd7;color:#17171a;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 3px #dcdbd7,inset 0 0 0 3.6px #9c9b96}

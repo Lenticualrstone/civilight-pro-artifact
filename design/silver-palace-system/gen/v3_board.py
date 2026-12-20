@@ -91,6 +91,8 @@ def cards_html(skip=(), on=None):
         else:
             cid, _, x, y, w, kind, name, role = c
             h_ = photo(cid, x, y, w, kind, name, role)
+        kd = c[6] if c[1] == "note" else c[7]
+        h_ = h_.replace('class="v3-c', f'data-kind="{kd}" class="v3-c', 1)
         if on == cid:
             h_ = h_.replace('class="v3-c"', 'class="v3-c on"', 1)
         out.append(h_)
@@ -136,7 +138,7 @@ def board_live():
             + '</div>')
     return phone(body, "board", True, cls="v3 v3b-live",
                  label="① 추리 보드 — 고르기 · 연결 · 관계 이름 (눌러 보기)",
-                 sub="「실버리움」 쪽지를 누르면 금 꺾쇠와 아래 막대(열기 · 연결 · 각주 달기 · 분기 추가 · 삭제) → 「연결」 → 위 안내 + 취소 → 「리안」을 누르면 선이 그어지고 「관계 연결」 창(지금 앱 그대로: 이름 칸 · 여덟 칩 · 이름 없이 연결 · 저장). 빈 곳을 누르면 처음으로. 앱에서는 선이 그어질 때 지금의 은 줄 순간(900ms)이 그대로 나온다.")
+                 sub="「실버리움」 쪽지를 누르면 금 꺾쇠와 아래 막대(열기 · 연결 · 각주 달기 · 분기 추가 · 삭제) → 「연결」 → 위 안내 + 취소 → 「리안」을 누르면 선이 그어지고 「관계 연결」 창(지금 앱 그대로: 이름 칸 · 여덟 칩 · 이름 없이 연결 · 저장). 빈 곳을 누르면 처음으로. (이 시안에선 「실버리움」 → 「리안」 한 쌍만 이어 볼 수 있다 — 다른 노드에선 「연결」이 흐림.) 앱에서는 선이 그어질 때 지금의 은 줄 순간(900ms)이 그대로 나온다.")
 
 
 def board_add():
@@ -225,14 +227,14 @@ document.querySelectorAll('.pf.v3b-live .ph').forEach(ph=>{
     if(r){inp.textContent=r.dataset.rel;inp.classList.remove('ph0');ph.querySelectorAll('[data-rel]').forEach(x=>x.classList.toggle('on',x===r));return;}
     if(e.target.closest('.v3-hint')){set();unsel();return;}
     if(a){const v=a.dataset.v3;
-      if(v==='link'&&sel){set('linking');return;}
+      if(v==='link'&&sel&&sel.dataset.id==='c6'){set('linking');return;}
       if(v==='save'||v==='bare'){lb.textContent=(v==='save'&&!inp.classList.contains('ph0'))?inp.textContent:'';set();ph.classList.add('named');unsel();return;}
       return;}
     if(ph.classList.contains('asking')) return;
     if(c&&ph.classList.contains('linking')){
-      if(c.dataset.id!==(sel&&sel.dataset.id)&&!ph.classList.contains('linked')){ph.classList.add('linked');set();unsel();c.classList.add('on');setTimeout(()=>{unsel();set('asking');},550);}
+      if(c.dataset.id==='c5'&&!ph.classList.contains('linked')){ph.classList.add('linked');set();unsel();c.classList.add('on');setTimeout(()=>{unsel();set('asking');},550);}
       return;}
-    if(c){unsel();sel=c;c.classList.add('on');ph.querySelector('.v3-acts .hd').firstChild.textContent=c.querySelector('.cp')?c.querySelector('.cp').firstChild.textContent:c.textContent.replace(/^(사건|메모|용어)/,'').split(' — ')[0].slice(0,14);set('picked');return;}
+    if(c){unsel();sel=c;c.classList.add('on');ph.querySelector('.v3-acts .hd').firstChild.textContent=c.querySelector('.cp')?c.querySelector('.cp').firstChild.textContent:c.textContent.replace(/^(사건|메모|용어)/,'').split(' — ')[0].slice(0,14);ph.querySelector('.v3-acts .hd i').textContent=c.dataset.kind||'';ph.querySelector('.v3-acts [data-v3=link]').classList.toggle('off',c.dataset.id!=='c6');set('picked');return;}
     if(e.target.closest('.v3b-bd')){set();unsel();
       if(ph.classList.contains('named')){ph.classList.remove('linked','named');inp.textContent='예: 스승';inp.classList.add('ph0');ph.querySelectorAll('[data-rel]').forEach(x=>x.classList.remove('on'));}}
   });
@@ -255,7 +257,7 @@ REF = [
 
 SECTIONS = [
     {"id": "v3-board", "nav": "추리 보드", "title": "추리 보드 — 겉은 게임 단서판, 쓰는 법은 지금 앱",
-     "lede": "화면 구성과 누르는 순서는 지금 앱 추리 보드(코드 기준) 그대로 두고, 겉모습만 출시판 단서판 프레임에 있는 것으로 바꿨다. 1차 3판에 있던 것 중 앱에 없는 것(확대 막대 · 보관함 끌어 놓기 · 찾기 · 카드 크게 보기 · 이을 후보 「+」)은 뺐고, 빠져 있던 앱 기능(맞추기 · 목록으로 보기 · 각주 달기 · 분기 추가 · 관계 연결 창 · 노드 추가 시트)은 넣었다. 누르는 것은 48dp, 글은 14sp 이상.",
+     "lede": "화면 구성과 누르는 순서는 지금 앱 추리 보드(코드 기준) 그대로 두고, 겉모습만 출시판 단서판 프레임에 있는 것으로 바꿨다. 1차 3판에 있던 것 중 앱에 없는 것(확대 막대 · 보관함 끌어 놓기 · 찾기 · 카드 크게 보기 · 이을 후보 「+」)은 뺐고, 빠져 있던 앱 기능(맞추기 · 목록으로 보기 · 각주 달기 · 분기 추가 · 관계 연결 창 · 노드 추가 시트)은 넣었다. 누르는 것 48dp · 글 14sp 기준(예외는 3판 맨 위).",
      "items": [board_live(), board_add(), board_pick(), board_list(), board_light(), wide_board()],
      "notes": '<h3 style="margin-top:20px">실물에서 가져온 것 · 앱에서 그대로 둔 것</h3>' + ref_table(REF)
               + '<p class="note v3-ref"><b>출처</b> · 프레임: allthings.how 「Silver Palace: How to Solve the Evidence Board…」(2026-12-15, 이미지 © Elementa Games) 갤러리 2 · 3 · 7 · 8 · 9. 캡처는 저장소 · 아티팩트에 넣지 않았다. 앱: feature/mindmap NodesScreen.kt · Dialogs.kt · MapCanvas.kt.</p>'

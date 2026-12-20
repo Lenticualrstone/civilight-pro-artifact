@@ -50,8 +50,18 @@ VIEWS = [  # (해시 이름, 머리 탭, 상태 꼬리표)
 ]
 
 VIEW_BANNER = {
-    "v3": ('<div class="vbn"><b>3판 — 확인 대기.</b> 화면 구성 · 요소 · 누르는 순서 · 글은 지금 앱 코드 그대로(화면마다 표 오른쪽 칸), 겉모습만 게임 실물 프레임에 있는 것(표 가운데 칸). '
-           '앱에 없는 것은 넣지 않았고, 새로 더한 움직임도 없다 — 앱에 있던 효과(모래시계 · 현상 액자 · 녹는 전환 · 저장 물결 · 밀랍 봉인 · 금 리본 · 연결 은 줄)는 그 자리에 그대로. 근거: research/sp-v3-frame-map.md</div>'),
+    "v3": ('<div class="vbn"><b>3판 — 확인 대기.</b> 화면 구성 · 요소 · 누르는 순서 · 글은 지금 앱 코드를 따랐고(화면마다 표 오른쪽 칸), 겉모습만 게임 실물 프레임에 있는 것으로 바꿨다(표 가운데 칸). 앱에 없는 기능은 넣지 않았고 새 움직임도 없다. 근거: research/sp-v3-frame-map.md</div>'
+           '<div class="vbn v3sum"><b>앱과 다르게 그린 곳</b><ul>'
+           '<li>개요 「새 문서」 종류 고르기 — 앱은 한 줄 칩, 시안은 알약 두 줄(흐름 변경)</li>'
+           '<li>위 막대 — 작은 글(구역 이름)이 위, 제목이 아래(원고 · 위키 문서는 앱과 순서가 바뀜)</li>'
+           '<li>사무소 — 큰 가는 숫자 「01 / 04」(앱은 9칸 이상일 때만 「1 / 4」) · 무대는 정지 그림(아래 「아직 안 한 것」)</li>'
+           '<li>서재 「이어 쓰기」 인용 — 두 줄로 자름</li>'
+           '<li>크기 — 대부분 48dp · 14sp를 지켰지만, 작은 알약(취소 · 되돌리기 · 관계 칩) 34px≈43dp, 펼친 화면 패널 줄 38–42px(앱 48dp와 같은 비율), 보조 글 9px(11sp)는 하한 아래</li>'
+           '<li>색 — 앱의 상태 표식(즐겨찾기 별 · 「쓰는 중」 점 · 보내기 · 지금 화자 · 패널 지금 항목)은 앱 색(옅은 금 · 보라) 그대로, 장식 금(인포박스 금 선 · 글자표 · 인용 선 등)만 무채로. 새로 넣은 금은 추리 보드 두 군데(안내 말풍선 · 고른 것 꺾쇠)</li></ul>'
+           '<b>아직 안 한 것</b><ul><li>앱 효과(모래시계 무대 · 현상 액자 · 녹는 전환 · 저장 물결 · 밀랍 봉인 · 금 리본 · 연결 은 줄)는 3판 화면 안에서 아직 정지 그림 — 실제 움직임과 겹쳐 보기는 다음 차례(2판 탭에 움직이는 것이 있음)</li>'
+           '<li>실제 손가락 · 폴드8 화면에서 확인하지 않음</li></ul>'
+           '<b>정해 주실 것</b><ul><li>개요 종류 알약 두 줄로 바꿔도 되는지</li><li>위 막대 글 순서(작은 글 위)를 원고 · 위키에도 쓸지</li>'
+           '<li>밝은 테마 사무소에서 무대를 먹으로 둘지(앱은 밝은 무대)</li><li>원고 고른 블록 테 — 3판 금 꺾쇠 / 앱 보라 테</li><li>위키 카드 제목 13.5px(앱 17sp 비율) 그대로 둘지</li></ul></div>'),
     "v2": ('<div class="vbn bad"><b>2판 — 기각.</b> 사용자 평 「실버 팰리스 풍이 아니라 난잡한 판타지 테마」. '
            '「더 화려하게」를 화면마다 무대 소품(장미창 · 천문 고리 · 빛 원뿔 · 먼지 · 안개 · 막 · 밀랍 · 리본 · 핀 · 실린더)으로 풀어 게임의 실제 UI에서 멀어졌다. '
            '다시 쓰지 않는 기록이다. 지금 앱 효과를 띄운 부분(3D 모래시계 · 액체 은 · 밀랍 봉인)만 참고로 남는다.</div>'),
@@ -130,7 +140,7 @@ def build(only=None):
 <section class="hub">
  <div class="hl"><p class="ey">Civilight Pro · 인터페이스 개편 시안 · 《실버 팰리스》 모티브</p>
   <h1>3판 — 겉은 게임,<br>쓰는 법은 지금 앱</h1>
-  <p class="ld">사무소 · 서재 · 개요 · 원고 · 추리 보드 · 위키를 다시 그렸습니다. 화면마다 있는 것 · 위치 · 누르는 순서 · 글은 지금 앱 코드 그대로이고, 겉모습만 게임 화면에 실제로 보이는 것(먹 막대 · 세리프 제목 · 새긴 액자 단추 · 뾰족한 알약 · 회백 종이 · 흰 테 사진)으로 바꿨습니다. 누르는 것은 48dp, 글은 14sp 이상. 옆 휴대폰은 눌러 볼 수 있습니다 — 「실버리움」 → 「연결」 → 「리안」.</p>
+  <p class="ld">사무소 · 서재 · 개요 · 원고 · 추리 보드 · 위키를 다시 그렸습니다. 화면마다 있는 것 · 위치 · 누르는 순서 · 글은 지금 앱 코드를 따랐고(다르게 그린 몇 곳은 3판 탭 맨 위에 모아 둠), 겉모습만 게임 화면에 실제로 보이는 것(먹 막대 · 세리프 제목 · 새긴 액자 단추 · 뾰족한 알약 · 회백 종이 · 흰 테 사진)으로 바꿨습니다. 누르는 것 48dp · 글 14sp를 기준으로 했습니다. 처음 그린 3판 추리 보드는 「앱 흐름 그대로」라고 했지만 게임에만 있는 것이 섞여 있어, 앱 코드와 대조해 다시 그렸습니다. 옆 휴대폰은 눌러 볼 수 있습니다 — 「실버리움」 → 「연결」 → 「리안」.</p>
   <p class="ask"><b>여쭙는 것</b> · 쓰기 불편해진 곳이 없는지, 겉모습이 실버 팰리스답게 맞는지. 확인되면 앱에 옮길 순서를 정합니다.</p>
   <a class="go" href="#v3">3판 시안 전체 보기 — 화면 {views["v3"]["n"]}장 →</a></div>
  <div class="hr">{prev}</div>
@@ -185,6 +195,10 @@ const b=document.body;
 document.querySelectorAll('.bar button[data-k]').forEach(el=>el.addEventListener('click',()=>{{
   const k=el.dataset.k; b.dataset[k]=el.dataset.v;
   document.querySelectorAll(`.bar button[data-k="${{k}}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));
+  if(k==='ph') document.querySelectorAll('.pf.v3 .ph').forEach(p=>{{
+    if(p.dataset.lt0===undefined) p.dataset.lt0=p.classList.contains('lt')?'1':'';
+    p.classList.toggle('lt',el.dataset.v==='lt'||(el.dataset.v===''&&p.dataset.lt0==='1'));
+  }});
 }}));
 const rmb=document.getElementById('rmb');
 rmb.addEventListener('click',()=>{{const on=!b.classList.contains('rm');b.classList.toggle('rm',on);rmb.setAttribute('aria-pressed',on)}});
@@ -242,6 +256,7 @@ nav.sub{display:flex;gap:6px 14px;flex-wrap:wrap;padding:18px 0 0;font-size:13px
 nav.sub a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hl)}
 nav.sub a:hover{color:var(--ink)}
 .vbn{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--mk);background:var(--sf2);font-size:14px;line-height:1.6;max-width:980px;color:var(--ink2)}
+.vbn.v3sum{margin-top:10px}.vbn.v3sum ul{margin:2px 0 8px;padding-left:20px}.vbn.v3sum li{margin:1px 0}.vbn.v3sum b{color:var(--ink)}
 .vbn b{color:var(--ink)}.vbn.bad{border-left-color:var(--cr)}
 .view>section.sec:first-of-type{padding-top:40px}
 /* 안내판 */

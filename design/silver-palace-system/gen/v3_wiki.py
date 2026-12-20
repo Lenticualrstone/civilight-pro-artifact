@@ -81,9 +81,9 @@ CSS = r"""
 .v3w-pt svg.art{display:block}
 .v3w-bd{flex:none;width:25px;height:25px}
 .v3w-card .v3w-bd{background:#cfcfd2;color:#3a3a40;box-shadow:inset 0 0 0 1px #6c6c73,inset 0 0 0 3px #cfcfd2,inset 0 0 0 3.6px #a3a3a8}
-.v3w-fav{color:#ececee;flex:none}.ph.lt .v3w-fav{color:#1c1c20}
-.v3w-card .v3w-fav{color:#2a2a2f}
-.ph.lt .v3w-fav{color:#1c1c20}
+.v3w-fav{color:#C2AE98;flex:none}
+.v3w-card .v3w-fav{color:#76685A}
+.ph.lt .v3w-fav{color:#76685A}
 .v3w-empty{grid-column:1/-1;text-align:center;padding:40px 18px 0;display:none}
 .v3w-empty b{display:block;font:400 15px/1.35 var(--fsr);color:#e6e6e8;margin-bottom:6px}
 .v3w-empty span{font-size:11px;color:#8d8d94;line-height:1.5}
@@ -423,7 +423,7 @@ REF = [
 SECTIONS = [
     {"id": "v3-wiki", "nav": "위키", "title": "위키 — 겉은 인물 화면 · 단서판 종이, 쓰는 법은 지금 앱",
      "lede": "목록 · 문서 · 편집의 구성 · 글 · 누르는 순서는 지금 앱 위키(코드 기준) 그대로 두고, 겉모습만 게임 인물(장비) 화면과 단서판 종이 문법으로 바꿨다. "
-             "목록 카드는 회백 종이 한 장, 초상은 흰 테 사진, 인포박스는 폰에서 가는 괘선 표 · 펼친 화면에서 오른쪽 먹 칸. 누르는 것 48dp, 글 14sp 이상.",
+             "목록 카드는 회백 종이 한 장, 초상은 흰 테 사진, 인포박스는 폰에서 가는 괘선 표 · 펼친 화면에서 오른쪽 먹 칸. 누르는 것 48dp · 글 14sp 기준(예외는 3판 맨 위).",
      "items": [wiki_list(), doc_view(), doc_bottom(), doc_edit(), list_light(), wide_doc()],
      "notes": '<h3 style="margin-top:20px">실물에서 가져온 것 · 앱에서 그대로 둔 것</h3>' + ref_table(REF)
               + '<p class="note v3-ref"><b>열린 질문</b> · 앱의 금은 즐겨찾기 별 말고도 인포박스 위 2dp 선 · 사건 시점 글씨 · 인포박스 머리 라벨에 있다. 3판 금 규칙(두 군데 + 별)에 맞춰 이 시안에선 무채로 그렸다 — 앱에 반영할 때 그대로 뺄지 정해 주세요.</p>'

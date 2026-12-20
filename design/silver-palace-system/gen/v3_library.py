@@ -52,8 +52,8 @@ CSS = r"""
 .v3l-q>div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v3l-q b{font:600 9.5px var(--fs);color:#3a3a40;margin-right:6px}
 .v3l-hero .v3-pill{display:block;width:100%;padding:1px}
-/* 「쓰는 중」 점 — 앱에 있는 표식(무채) */
-.v3l-dot{width:9px;height:9px;border-radius:50%;border:1.3px solid #9a9aa1;background:#f2f2f4;flex:none;box-sizing:border-box}
+/* 「쓰는 중」 점 — 앱 표식 그대로(markLine 테 + 옅은 속) */
+.v3l-dot{width:9px;height:9px;border-radius:50%;border:1.3px solid #A08F7C;background:#F4F1EA;flex:none;box-sizing:border-box}
 /* 구역 머리 */
 .v3l-hd{display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;position:relative}
 .v3l-hd h3{margin:0;font:400 15px/1.2 var(--fsr);color:#ececee}
@@ -64,7 +64,7 @@ CSS = r"""
 .v3l-bk .v3l-cv{padding:3px 3px 0}
 .v3l-bk .v3l-cp{position:relative;display:block;padding:4px 18px 4px 2px;font-size:11px;line-height:1.3;color:#232327}
 .v3l-bk .v3l-cp .v3l-tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.v3l-bk .v3l-cp .v3l-st{display:inline-block;vertical-align:-1px;margin-right:2px;color:#3a3a40}
+.v3l-bk .v3l-cp .v3l-st{display:inline-block;vertical-align:-1px;margin-right:2px;color:#76685A}
 .v3l-bk .v3l-cp .v3l-dot{display:inline-block;vertical-align:0;margin-left:3px}
 .v3l-bk .v3l-cp i{display:block;font-style:normal;font-size:9px;color:#66666d;margin-top:1px}
 .v3l-bk .v3l-mo{position:absolute;right:-12px;top:-6px;width:38px;height:38px;display:grid;place-items:center;color:#55555c;cursor:pointer}
@@ -82,7 +82,7 @@ CSS = r"""
 .v3l-drw .v3l-rl{width:38px;height:1px;background:#55555c;margin:8px 0 10px 6px}
 .v3l-drw .v3-li{font-size:12px;padding:4px 6px;border-bottom:0}
 .v3l-drw .v3-li .end{font-size:9.5px;color:#8d8d94}
-.v3l-drw .v3-row{margin:0;font-size:12px;padding-left:10px}
+.v3l-drw .v3-row{margin:0;font-size:12px;padding-left:10px;box-shadow:inset 3px 0 0 #4B3AA6}
 .v3l-drw .v3-row .ico{width:20px;display:grid;place-items:center;color:#232327}
 .v3l-drw .v3-row .end{font-size:9.5px;color:#55555c;min-width:0;height:auto;padding-right:6px}
 .v3l-drw hr{margin:6px 6px}
@@ -333,7 +333,7 @@ REF = [
     ("표지", "흰 테 사진 카드(3:4) — 아래 흰 띠에 별 · 제목 두 줄 · ⋮ · 날짜", "단서판 흰 테 사진 카드(8 · 9)", "금 액자 표지 + 아래 별 · 제목 · ⋮ · 날짜(ShelfItem 194)"),
     ("이어 쓰기", "먹 판 + 표지 사진 카드 + 마지막 블록은 회백 종이 한 장(두 줄) + 흰 알약", "서랍 먹 판 · 질문 종이", "표지 · 라벨 · 제목 · 장 줄 · 메타 · 인용(금 선) · 단추(ContinueHero 257)"),
     ("즐겨찾기 별", "흰 띠 위 먹색 별(금 대신)", "—(금은 두 군데만)", "제목 앞 금 별"),
-    ("「쓰는 중」 점", "흰 작은 점 — 앱에 있는 표식이라 자리는 유지, 금은 무채로", "—", "WritingOrb(LibraryShelf.kt 147)"),
+    ("「쓰는 중」 점", "앱 표식 그대로(금빛 테 작은 점)", "—", "WritingOrb(LibraryShelf.kt 147)"),
     ("메뉴", "표지에 붙는 작은 먹 판 + 가는 줄(46px)", "「Evidence Repository」 먹 판", "드롭다운 네 줄 — 진행 중: 즐겨찾기 · 이름 · 내보내기 · 보관, 보관한 것: 이름 · 내보내기 · 되돌리기 · 삭제(붉은 글)(Library.kt 446)"),
     ("서재 패널", "먹 판 · 세리프 「Civilight」 · 짧은 회색 괘선 · 가는 줄, 지금 있는 곳 = 회백 종이 띠", "「Evidence Repository」 서랍", "같은 일곱 자리 · 구분선 · 아래로 내린 두 줄(ProjectPanel.kt 211)"),
     ("단추", "「새 프로젝트」 새긴 액자 단추 · 「이어 쓰기」 흰 알약", "액자 단추 · 밝은 알약", "InkFab · Button 48dp"),
@@ -345,7 +345,7 @@ SECTIONS = [
     {"id": "v3-library", "nav": "서재", "title": "서재 — 표지는 단서판 사진 카드, 쓰는 법은 지금 앱",
      "lede": "위 줄 · 「서재」 · 이어 쓰기 · 「진행 중」 책장 · 「보관 N ›」 · 「새 프로젝트」, 그리고 ≡로 여는 서재 패널까지 구성 · 글 · 누르는 순서는 지금 앱 그대로다. "
              "겉만 단서판의 흰 테 사진 카드(표지)와 「Evidence Repository」 서랍(먹 판 · 세리프 제목 · 가는 줄 · 종이 띠)으로 바꿨다. "
-             "글자표 · 즐겨찾기 별 · 「쓰는 중」 점 · 인용 선의 금은 무채로 돌렸다(금은 추리 보드의 두 군데에만).",
+             "상태 표식(즐겨찾기 별 · 「쓰는 중」 점 · 패널 지금 항목 보라 막대)은 앱 색 그대로 두고, 장식 금(글자표 · 인용 선)만 무채로 돌렸다.",
      "items": [lib_live(), drawer(), lib_archive(), lib_light(), lib_wide()],
      "notes": '<h3 style="margin-top:20px">실물에서 가져온 것 · 앱에서 그대로 둔 것</h3>' + ref_table(REF)
               + '<p class="note v3-ref"><b>출처</b> · 프레임: allthings.how 「Silver Palace: How to Solve the Evidence Board…」(2026-12-15, 이미지 © Elementa Games) 갤러리 7 · 8 · 9 — 흰 테 사진 카드 · 「Evidence Repository」 서랍. 캡처는 저장소 · 아티팩트에 넣지 않았다. '
