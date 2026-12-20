@@ -141,7 +141,7 @@ JS = r"""
   const mk = (w, f) => { const c = document.createElement('canvas'); c.width = c.height = w; const g = c.getContext('2d'); f(g, w); return c.toDataURL('image/png'); };
   const grain = mk(180, (g, w) => { const d = g.createImageData(w, w); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 15; } g.putImageData(d, 0, 0); });
   const fiber = mk(240, (g, w) => { for (let i = 0; i < 260; i++) { const x = Math.random() * w, y = Math.random() * w, a = Math.random() * Math.PI, l = 3 + Math.random() * 9;
-      g.strokeStyle = Math.random() < .5 ? 'rgba(90,70,40,.10)' : 'rgba(255,255,255,.16)'; g.lineWidth = .5 + Math.random() * .5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + 1, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+      g.strokeStyle = Math.random() < .6 ? 'rgba(90,70,40,.07)' : 'rgba(255,255,255,.07)'; g.lineWidth = .5 + Math.random() * .5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + 1, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
     const d = g.getImageData(0, 0, w, w); for (let i = 0; i < d.data.length; i += 4) { if (Math.random() < .08) { d.data[i + 3] = Math.max(d.data[i + 3], 10); } } g.putImageData(d, 0, 0); });
   document.documentElement.style.setProperty('--grain', `url(${grain})`);
   document.documentElement.style.setProperty('--fiber', `url(${fiber})`);

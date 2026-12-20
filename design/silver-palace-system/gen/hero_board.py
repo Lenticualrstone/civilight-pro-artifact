@@ -62,7 +62,7 @@ CSS = r"""
   background:repeating-linear-gradient(0deg,rgba(255,248,226,.95) 0 15px,transparent 15px 29px);
   mask:linear-gradient(100deg,transparent 18%,#000 40%,#000 62%,transparent 86%)}
 /* 고른 상태: 사고 공간식 탈색 */
-.hb-sel .dim{filter:grayscale(1) brightness(light-dark(1.06,.55)) contrast(.85);opacity:.55;transition:filter .3s,opacity .3s}
+.hb-sel .dim{filter:grayscale(1) brightness(.55) contrast(.85);opacity:.55;transition:filter .3s,opacity .3s}
 .hb-brk{position:absolute;inset:-7px;pointer-events:none}
 .hb-brk i{position:absolute;width:9px;height:9px;border:1.5px solid var(--mk)}
 .hb-brk i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hb-brk i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
