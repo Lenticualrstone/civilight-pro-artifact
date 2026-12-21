@@ -20,6 +20,8 @@
   - F 「깊이 있는 판」 https://claude.ai/artifact/4s3F2nhB7HMQcAEfo1GQSr
   - G 「가장 가벼운 손길」 https://claude.ai/artifact/GC3Xx7RQEAXJhgvAbjNomB
   - H 「움직이는 은빛」 https://claude.ai/artifact/YVCT7HxGKNZjsJTF7hb5gj
+  - I 「활자와 괘선」 https://claude.ai/artifact/AxXTYdt7kwYrZiDwQXiJFd
+  - J 「또렷한 판」 https://claude.ai/artifact/HNPs7v5jGf8K47EZK5usMj
 - 로컬 미리보기는 `variants/<v>/fonts` → `../../fonts` 연결(생성기가 만듦, 저장소 제외).
 
 ## 3판 — 기각 (2026-12-21)
