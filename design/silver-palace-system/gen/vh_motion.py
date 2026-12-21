@@ -180,7 +180,7 @@ table.vh-m-tb td.ms{font:11px ui-monospace,Menlo,monospace;white-space:nowrap}
 .vh-m-bl.nr p{margin:0;font-size:11px;line-height:1.6;color:var(--v4-t2);font-style:italic}
 .vh-m-cmp{position:absolute;left:0;right:0;bottom:0;padding:6px 10px 12px;border-top:1px solid var(--v4-ln);background:var(--v4-solid);z-index:3}
 .vh-m-cmp .md{display:flex;gap:4px;margin-bottom:6px}
-.vh-m-cmp .md span{height:26px;padding:0 10px;display:grid;place-items:center;font-size:10.5px;color:var(--v4-t2);border:1px solid var(--v4-ln)}
+.vh-m-cmp .md span{height:28px;padding:0 10px;display:grid;place-items:center;font-size:10.5px;color:var(--v4-t2);border:1px solid var(--v4-ln)}
 .vh-m-cmp .md span.on{color:var(--v4-t1);border-color:#8c8c8c;background:rgba(238,238,238,.06)}
 .ph.lt .vh-m-cmp .md span.on{border-color:#7a7a7a;background:rgba(32,32,32,.05)}
 .vh-m-cmp .rw{display:flex;align-items:center;gap:8px}

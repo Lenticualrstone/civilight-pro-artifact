@@ -397,7 +397,7 @@ table.vg-p-spec td.g{font-weight:600}
   font:600 11px/1 var(--fs);white-space:nowrap;box-sizing:border-box;overflow:hidden}
 .vg-p-btn.fill{background:var(--pr);color:var(--onpr)}
 .vg-p-btn.line{border:1px solid var(--olp);color:var(--t1)}
-.vg-p-btn.text{height:38px;padding:0 9.5px;color:var(--t1)}
+.vg-p-btn.text{height:31.6px;padding:0 9.5px;color:var(--t1)}
 .vg-p-btn.text.er{color:var(--err)}.vg-p-btn.text.acc{color:var(--acc)}
 .vg-p-btn.fill.dis{background:color-mix(in srgb,var(--t1) 12%,transparent);color:color-mix(in srgb,var(--t1) 38%,transparent)}
 .vg-p-btn.line.dis{border-color:color-mix(in srgb,var(--t1) 12%,transparent);color:color-mix(in srgb,var(--t1) 38%,transparent)}

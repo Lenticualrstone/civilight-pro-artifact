@@ -106,7 +106,7 @@ CSS = r"""
 .vg-2-v .vg-2-tb{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 9.5px;font:600 11px/1 var(--fs);color:var(--g-t1);border-radius:999px;cursor:pointer;white-space:nowrap}
 .vg-2-tb.ac{color:var(--g-ac)}.vg-2-tb.dg{color:var(--g-err)}
 .vg-2-tb:active{background:var(--g-press)}
-.vg-2-v .vg-2-ob,.vg-2-v .vg-2-bt{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 19px;border-radius:999px;font:600 11px/1 var(--fs);white-space:nowrap;cursor:pointer;box-sizing:border-box}
+.vg-2-v .vg-2-ob,.vg-2-v .vg-2-bt{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 19px;border-radius:999px;font:600 11px/1 var(--fs);white-space:nowrap;cursor:pointer;box-sizing:border-box}
 .vg-2-v .vg-2-ob{border:1px solid var(--g-tap);color:var(--g-t1);background:transparent}
 .vg-2-ob.sf{background:var(--g-sf)}
 .vg-2-v .vg-2-bt{background:var(--g-pr);color:var(--g-onpr)}

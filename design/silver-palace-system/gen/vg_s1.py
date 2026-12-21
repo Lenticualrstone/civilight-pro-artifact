@@ -141,7 +141,7 @@ CSS = r"""
 .vg-1-hx.paper{--b:var(--g-hl);--f:var(--g-sf);--t:var(--g-t1);--h:44px}
 .vg-1-hx.line{--b:var(--g-fb);--f:var(--g-sc);--t:var(--g-pr);--d:var(--g-fb)}
 .vg-1-hx.line.er{--t:var(--g-er)}
-.vg-1-hx.sm{--h:38px}
+.vg-1-hx.sm{--h:32px}
 .vg-1-hx.wd{display:block;width:100%}
 .vg-1-hx.off{opacity:.38;pointer-events:none}
 body.rm .vg-1-hx>span>i.sl,body.rm .vg-1-b::after{transition:none}
