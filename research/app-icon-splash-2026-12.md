@@ -39,7 +39,7 @@
 
 | 방향 | 가까운 것 | 소재가 겹칠 위험 | 벗어난 길 |
 | --- | --- | --- | --- |
-| 전구 · 글씨 전구 | [Google Keep](https://play.google.com/store/apps/details?id=com.google.android.keep) · [iDeas for Writing](https://apps.apple.com/us/app/ideas-for-writing/id529876147) · [Idea Note](https://play.google.com/store/apps/details?id=com.goyourfly.bigidea) · [Solo Brainstorming](https://play.google.com/store/apps/details?id=com.solobrainstorming) | 높음 | 빛살 · 노란 채움 없음 · 말굽 필라멘트 한 줄만 빛 |
+| 전구 · 글씨 전구 | [Google Keep](https://play.google.com/store/apps/details?id=com.google.android.keep) · [iDeas for Writing](https://apps.apple.com/us/app/ideas-for-writing/id529876147) · [Idea Note](https://play.google.com/store/apps/details?id=com.goyourfly.bigidea) · [Solo Brainstorming](https://play.google.com/store/apps/details?id=com.solobrainstorming) | 높음 | 빛살 · 노란 채움 없음 · 말굽 필라멘트 한 줄만 빛. 글씨 전구는 기운 외곽선 속 글자(iDeas for Writing)와 달리 속이 찬 유리 안의 이어 쓴 ℓ |
 | 펜촉 전구 | [Writing Prompts - A community](https://play.google.com/store/apps/details?id=com.bewtechnologies.writingprompts) · [Orange Idea Pen(로고 판매 견본)](https://www.design.com/maker/logo/light-bulb-pen-192533/details) · [Creative Pen Lightbulb(아이콘 판매 견본)](https://getillustrations.com/single-icon/creative-pen-lightbulb-tool-icon) · [Daily Prompt](https://play.google.com/store/apps/details?id=com.dailyprompt.android) | 높음 | 온전한 전구 · 펜촉은 유리 속의 빛으로만 |
 | 성냥 | [Matchese](https://apps.apple.com/us/app/matchese-matchstick-puzzle/id6791406570) · [Matchstick: puzzle game](https://apps.apple.com/us/app/matchstick-puzzle-game/id1630149315) · [Matchstick Puzzle: One Move](https://play.google.com/store/apps/details?id=com.manextapps.matchstick) · [Novel Writing: Candlelight](https://apps.apple.com/us/app/novel-writing-candlelight/id6584513293) | 낮음 | 둥근 머리와 기운 대가 또렷한 성냥 · 불은 머리를 감쌈 |
 | 만년필 | [Writerly](https://apps.apple.com/us/app/writerly/id1143101981) · [Inkventory](https://play.google.com/store/apps/details?id=com.inkventory.app) · [Calligraphy Master: Cursive](https://apps.apple.com/us/app/calligraphy-master-cursive/id1598691036) · [Daily AI Writer](https://play.google.com/store/apps/details?id=com.daily.aiwriter) | 높음 | 촉까지 모두 먹 · 빛은 몸통 속의 창에만 · 더 곧추선 자세 |
@@ -56,7 +56,7 @@
 | 불 켜진 창 | [Lantern Tales](https://play.google.com/store/apps/details?id=app.lanterntales.lantern_tales)(창살 있는 금빛 아치 창). 따로 찾아보지는 않음 | 모름 | 네 칸 가운데 한 칸만 빛 |
 | 지구본 | GLOBE Observer(NASA, 남색 바탕의 흰 지구와 돋보기). Google Play에서 「지구본」 · 「desk globe」 · 「worldbuilding」을 찾은 첫 화면만 봄 | 중간 | 지도 없는 빛의 공, 받침과 팔이 있는 책상 위의 물건 |
 
-버린 것: 연필, 별자리, 고리 행성(삼성 인터넷의 고리 하나를 두른 흰 공과 같은 짜임), 글줄 든 잉크 방울(Inkpot과 같은 짜임), 타자기(모자로 읽힘), 촉이 빛나는 만년필(Writerly와 색 짜임까지 같음), 꼭지쇠 자리가 촉인 전구(지도 핀 · 열쇠 구멍으로 읽힘). 새로 바꾼 짜임(말굽 필라멘트, 유리 속 펜촉, 잉크 창, 반쪽 빛 촉)은 닮은 앱을 다시 찾아보지 않았다. 갤럭시 스토어와 상표도 확인하지 않았다.
+버린 것: 연필, 별자리, 고리 행성(삼성 인터넷의 고리 하나를 두른 흰 공과 같은 짜임), 글줄 든 잉크 방울(Inkpot과 같은 짜임), 타자기(모자로 읽힘), 촉이 빛나는 만년필(Writerly와 색 짜임까지 같음), 꼭지쇠 자리가 촉인 전구(지도 핀 · 열쇠 구멍으로 읽힘). 새로 바꾼 짜임(말굽 필라멘트, 이어 쓴 ℓ, 유리 속 펜촉, 잉크 창, 반쪽 빛 촉, 얼룩)은 닮은 앱을 다시 찾아보지 않았다. 갤럭시 스토어와 상표도 확인하지 않았다.
 
 생김새에서 배운 것: 깃펜은 깃을 벗겨 낸 깃대로 쓴다([위키](https://en.wikipedia.org/wiki/Quill)) → 맨 깃대를 드러냄. 만년필 잉크병은 두꺼운 유리 속에 작은 우물이 있다([애호가 글](https://pilot-iroshizuku-fountain-pen-ink.pages.dev/)) → 우물에 고인 잉크만 빛. 전구의 필라멘트는 유리 속에 매달린 선([설명](https://antiquelampsupply.com/pages/edison-bulb-anatomy)) → 이어 쓴 글씨 한 획으로. 펜은 세워 그린 뒤 마지막에 기울인다([Bjango](https://bjango.com/articles/speedrunpen/)). 틈이 깃대가 되는 원리는 [Phosphor](https://github.com/phosphor-icons/core)(MIT)의 깃털에서 보았고 그림은 새로 그렸다.
 
