@@ -9,7 +9,7 @@ ADD = lambda: btn(I("plus", 24), "position: absolute; right: 28px; bottom: 28px;
 def g_edge():
     m = panel(mrow(I("pen", 20, "sub"), "이름 변경") + mrow(I("swap", 20, "sub"), "방향 전환") + mrow(I("x", 20, "danger"), "연결 끊기").replace("font-size: 15px", "font-size: 15px; color: var(--danger)", 1))
     return main(gbar() + PLATE + nodes(475, 751, PTS, EDGES, None, ("무진", "하늬")) + ADD()) + m.replace("position: absolute;", "position: absolute; left: 53px; top: 336px;", 1)
-def g_menu(): return main(gbar(True) + PLATE + nodes(475, 751, PTS, EDGES, None) + ADD()) + x.menu([("board", "자동 정렬", "sub", 0), ("search", "페이지 찾기", "sub", 0), ("plus", "페이지 추가", "sub", 0)], "right: 12px; top: 64px;")
+def g_menu(): return main(gbar(True) + PLATE + nodes(475, 751, PTS, EDGES, None) + ADD()) + x.menu([("board", "자동 정렬", "sub", 0), ("search", "페이지 검색", "sub", 0), ("plus", "페이지 추가", "sub", 0)], "right: 12px; top: 64px;")
 def g_sorted():
     p = {"무진": (112, 210, "선장", ""), "라온": (363, 210, "밀수선 선장", ""), "하늬": (238, 350, "견습 항해사", ""), "북항": (112, 490, "장소", "pin"), "미르": (363, 490, "안개 목소리", "")}
     return main(gbar() + PLATE + nodes(475, 751, p, EDGES, None)) + toast("자동 정렬됨", "되돌리기", "position: absolute; left: 24px; right: 24px; bottom: 24px; ")
