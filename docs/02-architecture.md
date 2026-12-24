@@ -42,6 +42,22 @@ feature/
 - **조사 노트 저장소**(2026-12-09, 시안 17): `ProjectRepository.open("notes")`가 앱 안 `files/notes/` 폴더를 프로젝트와 같은 `ProjectStore`로 연다(서재 목록에서는 뺌). 메모 화면 = wiki의 문서 편집기 메모 모드(`PageEditor(note = true)`), 노드 노트 = mindmap의 노드 화면 노트 모드(`NodesContent(mapId = …)`), 목록 = home `NotesContent`. 보내기 시트 · 공유 받기는 core:ui(`SendNoteSheet`, `ShareToNote`).
 - **페이지 템플릿**(2026-12-09, 시안 16): `core:data` assets `templates/*.template.json`을 `core:plugin` `TemplateParser`로 읽어 `ProjectStore.createPage`가 채운다(데이터 확장 — 재빌드 없이 바꿀 템플릿은 다음 단계에서 플러그인 폴더로).
 
+### 1-2. 0.6.0.0의 짜임 (2026-12-25)
+0.5.0.0까지의 화면을 새 디자인 시스템으로 모두 새로 썼다. 위 1-1의 「사이드 패널 `ProjectPanel`」 · 「연표(home) → 사건 문서(wiki)」 같은 옛 이름은 아래로 바뀌었다.
+
+| 모듈 | 하는 일 |
+| --- | --- |
+| `core:designsystem` | 색 · 글자 · 폭의 역할(`Cv`), 움직임 값(`CvMotion`), 부품(버튼 · 줄 · 입력 · 막대 · 메뉴 · 시트 · 확인 창 · 알림 · 끌어서 순서 바꾸기). Material 부품은 쓰지 않는다 |
+| `core:ui` | 여러 화면이 함께 쓰는 것: 얼굴과 페이지 표식, 저장 표시, 새 페이지, 휴지통의 확인 창(`Trasher`), 용어(`AppCopy`), 껍데기의 문(`Shell`) |
+| `core:effects` | 종이 둘레의 빛(`light` 패키지). 셰이더 하나로 그리고 API 33 미만은 같은 식의 멈춘 그림 |
+| `core:data` | 프로젝트 저장소, 휴지통, 이어 쓰기 자리(`SessionStore`), 검색 · 셈 · 백링크, 설정 |
+| `core:link` | 웹과의 무선 연결. 단계는 순수한 셈(`LinkMachine`)이고 바깥(WebRTC · 소켓)은 `LinkPorts` 뒤에 있어 가짜로 시험한다 |
+| `app` | 껍데기: 사이드바 · 서랍 · 사이드 보기 · 화면 전환 · 웹 연결의 판과 막대 |
+
+- **글자 그대로 웹에도 간다**: 공통 소스는 `android.*` · `java.*`를 쓰지 않고, 안드로이드에만 있는 것은 이름이 `…Android.kt`인 파일로 뺀다. 웹 브랜치(`claude/qr-wireless-web`)는 `tools/sync-app.py`로 앱의 소스를 베껴 오고 `…Android.kt` 자리만 제 것으로 채운다.
+- **지우는 길은 하나**: 화면은 직접 지우지 않고 `rememberTrasher`를 부른다. 확인 창 · 휴지통 · 되돌리기 알림이 거기 모여 있다.
+- 화면이 다시 만들어지지 않으므로(접기 · 회전 · 어둡게) 폭이 바뀌어도 같은 자리의 같은 화면이 남게 짠다.
+
 ### 의존 규칙
 | 모듈 | 의존해도 되는 것 | 금지 |
 | --- | --- | --- |
@@ -58,7 +74,7 @@ feature/
 | 기능 | 채용 (라이선스) | 직접 만들 것 |
 | --- | --- | --- |
 | 적응형 내비게이션 | `ModalNavigationDrawer`, `PermanentNavigationDrawer` (Apache-2.0) | 사이드 패널 하나: 커버는 덮개(≡), 넓은 화면은 고정. 독바 없음 |
-| 목록-상세 | `ListDetailPaneScaffold`, `SupportingPaneScaffold` (Apache-2.0) | — |
+| 목록-상세 | 구조만 참고(`ListDetailPaneScaffold`, Apache-2.0) | 목록 300 + 상세 두 칸 |
 | 폴더블 자세 | `currentWindowAdaptiveInfoV2()`, `collectFoldingFeaturesAsState()` | 테이블탑 분할 레이아웃 |
 | 채팅형 에디터 | Jetchat `Conversation.kt` / `UserInput.kt` (Apache-2.0) 복사·각색 | 3모드 입력, 화자 선택, 스와이프 → 입력란 수정 |
 | 블록 모델 | Fountain 요소 모델 (MIT 도구 참고) | Kotlin 모델 |
@@ -66,7 +82,7 @@ feature/
 | 맵 저장 | JSON Canvas 1.0 (MIT) + 사이드카 | — |
 | 위키 페이지 | OC Wiki·나무위키 **구조만** 참고 | 카드·인포박스·섹션·각주 컴포넌트 |
 | 테마 | DTCG 2025.10 형식, MaterialKolor (MIT) | 토큰 로더 |
-| 모양·모션 | `MaterialShapes`, `graphics-shapes`, `MotionScheme.expressive()` | 글로우 브러시 |
+| 모양·모션 | 스프링 값은 M3 · Apple 공개 자료 참고, 빛의 식은 [voice-glow](https://libraries.dev/voice)(MIT) 각색 | 종이 둘레의 빛, 테두리 빛 |
 
 ## 3. 데이터 흐름
 - 단방향: `Repository(Flow) → ViewModel(UiState) → Composable`, 이벤트는 반대로.
