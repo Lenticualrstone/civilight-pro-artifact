@@ -33,7 +33,7 @@ for pid, pname, rows in L:
     y = 0
     for ri, (label, bs) in enumerate(rows):
         X = 0; big = 0
-        if label: y += 150; notes[f"{pid}-{ri}"] = {"x": 0, "y": y - 150, "text": label, "kind": "title1", "maxW": 1800, "maxH": 60, "size": 44, "page": pid}
+        if label: y += 300; notes[f"{pid}-{ri}"] = {"x": 0, "y": y - 300, "text": label, "kind": "title1", "maxW": 1800, "maxH": 60, "size": 44, "page": pid}
         for b in bs:
             path, title, fn = b[:3]; live = len(b) > 4; dark = len(b) > 3 and not live; isp = path.split("/")[0] in ("base", "part") or path.endswith(("/Spec", "/Compare", "/Rule"))
             w, h = (d.W, H.get(path, 1200)) if isp else (O if path.startswith("open/") or path in ("Main", "dark/Home", "dark/Write", "dark/Wiki", "dark/Nodes", "dark/Timeline", "dark/Notes", "dark/Search", "dark/Settings") else C)
