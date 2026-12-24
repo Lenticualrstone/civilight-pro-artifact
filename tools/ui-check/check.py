@@ -54,17 +54,22 @@ BAD = {
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩
 SWAY = "".join(f'<div data-sway style="position:relative;width:475px;display:flex;gap:8px"><button style="border:0;height:48px;padding:0 {p}px">전체</button><button style="border:0;height:48px;padding:0 20px">원고</button></div>' for p in (20, 32))
 BADHTML = '<div id="bad" style="position:absolute;left:-3000px;top:0;font:400 15px sans-serif">' + "".join(f'<div data-bad="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in BAD.items()) + SWAY + "</div>"
+def scoped(css, names):
+    """화면마다 스타일을 가둔다. 한 장에 모아 재면 다른 화면의 같은 이름(.t 따위)이 섞여 없는 어긋남이 나온다. body에 건 것만 모두에 둔다."""
+    top = re.findall(r"(?:^|(?<=\}))\s*body\s*\{[^}]*\}", css); rest = css
+    for x in top: rest = rest.replace(x, "", 1)
+    return "".join(top) + "@scope (" + ",".join(f'[data-name="{n}"],[data-name^="{n}#"]' for n in names) + "){" + rest + "}\n"
 def run(P, page=None, only=None, png=None, cols=8, scale=None):
     """scale(1.15 · 1.3 · 1.5 · 1.8 · 2)을 주면 큰 글자로 그려, 읽지 못하게 되는 어긋남만 고른다."""
-    P = pathlib.Path(P).resolve(); c = json.loads((P / "canvas.json").read_text()); x = y = rh = n = W = 0; fr = []; css = ""
+    P = pathlib.Path(P).resolve(); c = json.loads((P / "canvas.json").read_text()); x = y = rh = n = W = 0; fr = []; css = {}
     for f in c["order"]:
         b = c["boards"][f]
         if (scale and (not b.get("is_interactive") or f.startswith(("big/", "motion/")))) or (page and b["page"] != page) or (only and f[:-8].split("/")[-1] not in only): continue
-        c1, ms = bodies(P, f); css += c1 if c1 not in css else ""
+        c1, ms = bodies(P, f); css.setdefault(c1, []).append(f[:-8])
         for i, m in enumerate(ms):
             if n and n % cols == 0: x = 0; y += rh + 24; rh = 0
             fr.append(f'<div data-name="{f[:-8]}{"#" + str(i) if len(ms) > 1 else ""}" data-board style="position:absolute;left:{x}px;top:{y}px">{m}</div>'); x += b["w"] + 24; rh = max(rh, b["h"]); n += 1; W = max(W, x)
-    T = pathlib.Path(tempfile.mkdtemp()); h = T / "v.html"
+    css = "".join(scoped(k, v) for k, v in css.items()); T = pathlib.Path(tempfile.mkdtemp()); h = T / "v.html"
     h.write_text(f'<!doctype html><meta charset=utf-8><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap"><style>{css}*{{transition:none!important;animation:none!important}}</style><body style="margin:0;background:#aaa">' + "".join(fr) + BADHTML
       + "<script>window.uiErrors=[];addEventListener('error',e=>uiErrors.push(e.message))</script><script>" + (HERE / "check.js").read_text() + f"\nwindow.report=()=>uiReport({scale or 0})</script>")
     r = subprocess.run([str(tool()), str(h), str(T / "v.png"), str(W), str(y + rh)], capture_output=True, text=True)

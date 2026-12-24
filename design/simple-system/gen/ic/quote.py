@@ -1,4 +1,6 @@
 KEY, NAME, IDEA = "quote", "낫표", "「 」 사이에 놓인 한마디 · 대사가 시작되는 자리"
+MOVE = "두 낫표가 그어지며 벌어지고, 그 사이에 한마디가 써짐"
+NEAR = ["Google 렌즈 — 둥근 모서리 틀과 가운데 점", "모서리 둘 · 세로로 긴 낫표"]   # 닮은 것, 다른 점. 출처는 research/app-icon-splash-2026-12.md
 A, B = "M47 31.5H42A10.5 10.5 0 0 0 31.5 42V63", "M61 76.5H66A10.5 10.5 0 0 0 76.5 66V45"
 def _g(i, l): return f'<g data-p="open"><path d="{A}" stroke="{i}" stroke-width="10" stroke-linecap="round" fill="none"/></g><g data-p="close"><path d="{B}" stroke="{i}" stroke-width="10" stroke-linecap="round" fill="none"/></g><g data-p="word"><path d="M48 54.001L60 54" stroke="{l}" stroke-width="10" stroke-linecap="round" fill="none"/></g>'
 LIGHT_AXIS = (43, 0, 65, 0)

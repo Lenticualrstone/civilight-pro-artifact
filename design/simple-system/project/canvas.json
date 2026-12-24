@@ -71,6 +71,10 @@
    "name": "15 배경 빛"
   },
   {
+   "id": "anim",
+   "name": "16 애니메이션"
+  },
+  {
    "id": "icon",
    "name": "17 아이콘과 스플래시"
   }
@@ -2125,18 +2129,477 @@
    "radius": 28,
    "is_interactive": true
   },
+  "anim/Rule.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 2432,
+   "title": "애니메이션의 규칙",
+   "page": "anim",
+   "radius": 24
+  },
+  "anim/Block.dc.html": {
+   "x": 0,
+   "y": 2852,
+   "w": 507,
+   "h": 879,
+   "title": "블록 끌어 옮기기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Hold.dc.html": {
+   "x": 587,
+   "y": 2852,
+   "w": 507,
+   "h": 879,
+   "title": "꾹 누르면 메뉴, 그대로 끌면 옮기기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/MoveBar.dc.html": {
+   "x": 1174,
+   "y": 2852,
+   "w": 507,
+   "h": 879,
+   "title": "눌러서 옮기기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Order.dc.html": {
+   "x": 1761,
+   "y": 2852,
+   "w": 507,
+   "h": 879,
+   "title": "장 순서 변경",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/OBlock.dc.html": {
+   "x": 0,
+   "y": 4151,
+   "w": 964,
+   "h": 832,
+   "title": "제안 · 블록을 다른 장으로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Send.dc.html": {
+   "x": 0,
+   "y": 5403,
+   "w": 507,
+   "h": 879,
+   "title": "보내기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Insert.dc.html": {
+   "x": 587,
+   "y": 5403,
+   "w": 507,
+   "h": 879,
+   "title": "아래에 추가",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Undo.dc.html": {
+   "x": 1174,
+   "y": 5403,
+   "w": 507,
+   "h": 879,
+   "title": "삭제와 되돌리기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Mode.dc.html": {
+   "x": 1761,
+   "y": 5403,
+   "w": 507,
+   "h": 879,
+   "title": "대사 · 지침 · 장면",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Revoice.dc.html": {
+   "x": 0,
+   "y": 6702,
+   "w": 507,
+   "h": 879,
+   "title": "쓴 대사의 화자 바꾸기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Voices.dc.html": {
+   "x": 587,
+   "y": 6702,
+   "w": 507,
+   "h": 879,
+   "title": "화자가 많을 때",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/WBlock.dc.html": {
+   "x": 0,
+   "y": 8001,
+   "w": 507,
+   "h": 879,
+   "title": "위키 블록 끌기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Turn.dc.html": {
+   "x": 587,
+   "y": 8001,
+   "w": 507,
+   "h": 879,
+   "title": "블록 전환",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Add.dc.html": {
+   "x": 1174,
+   "y": 8001,
+   "w": 507,
+   "h": 879,
+   "title": "블록 추가",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Format.dc.html": {
+   "x": 0,
+   "y": 9300,
+   "w": 507,
+   "h": 879,
+   "title": "글자 서식",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Foot.dc.html": {
+   "x": 587,
+   "y": 9300,
+   "w": 507,
+   "h": 879,
+   "title": "각주",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Prop.dc.html": {
+   "x": 1174,
+   "y": 9300,
+   "w": 507,
+   "h": 879,
+   "title": "속성 추가 · 편집",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Crop.dc.html": {
+   "x": 1761,
+   "y": 9300,
+   "w": 507,
+   "h": 879,
+   "title": "프로필 자르기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Node.dc.html": {
+   "x": 0,
+   "y": 10599,
+   "w": 507,
+   "h": 879,
+   "title": "카드 끌기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Link.dc.html": {
+   "x": 587,
+   "y": 10599,
+   "w": 507,
+   "h": 879,
+   "title": "점에서 끌어 연결",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Edge.dc.html": {
+   "x": 1174,
+   "y": 10599,
+   "w": 507,
+   "h": 879,
+   "title": "선 고치기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Pan.dc.html": {
+   "x": 1761,
+   "y": 10599,
+   "w": 964,
+   "h": 832,
+   "title": "판 옮기기와 확대, 펼친 화면",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Tidy.dc.html": {
+   "x": 0,
+   "y": 11898,
+   "w": 507,
+   "h": 879,
+   "title": "자동 정렬",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Focus.dc.html": {
+   "x": 587,
+   "y": 11898,
+   "w": 507,
+   "h": 879,
+   "title": "이어진 카드만",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/GPeek.dc.html": {
+   "x": 1174,
+   "y": 11898,
+   "w": 964,
+   "h": 832,
+   "title": "카드에서 사이드 보기로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/GList.dc.html": {
+   "x": 2218,
+   "y": 11898,
+   "w": 507,
+   "h": 879,
+   "title": "관계도와 리스트",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Page.dc.html": {
+   "x": 0,
+   "y": 13197,
+   "w": 507,
+   "h": 879,
+   "title": "목록에서 페이지로, 손가락으로 뒤로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Sheet.dc.html": {
+   "x": 587,
+   "y": 13197,
+   "w": 507,
+   "h": 879,
+   "title": "사이드 보기 시트",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Drawer.dc.html": {
+   "x": 1174,
+   "y": 13197,
+   "w": 507,
+   "h": 879,
+   "title": "사이드바 끌어 열기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Chapter.dc.html": {
+   "x": 1761,
+   "y": 13197,
+   "w": 507,
+   "h": 879,
+   "title": "장 넘기기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Theme.dc.html": {
+   "x": 0,
+   "y": 14496,
+   "w": 507,
+   "h": 879,
+   "title": "밝기 바꾸기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Fold.dc.html": {
+   "x": 587,
+   "y": 14496,
+   "w": 964,
+   "h": 832,
+   "title": "접은 화면과 펼친 화면",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Memo.dc.html": {
+   "x": 0,
+   "y": 15795,
+   "w": 507,
+   "h": 879,
+   "title": "메모 추가와 고정",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Event.dc.html": {
+   "x": 587,
+   "y": 15795,
+   "w": 507,
+   "h": 879,
+   "title": "새 사건이 제자리로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Time.dc.html": {
+   "x": 1174,
+   "y": 15795,
+   "w": 507,
+   "h": 879,
+   "title": "제안 · 사건 끌어 옮기기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Trash.dc.html": {
+   "x": 1761,
+   "y": 15795,
+   "w": 507,
+   "h": 879,
+   "title": "복원과 영구 삭제",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Find.dc.html": {
+   "x": 0,
+   "y": 17094,
+   "w": 507,
+   "h": 879,
+   "title": "글자마다 바뀌는 검색",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Give.dc.html": {
+   "x": 587,
+   "y": 17094,
+   "w": 964,
+   "h": 832,
+   "title": "제안 · 메모를 프로젝트로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Save.dc.html": {
+   "x": 0,
+   "y": 18393,
+   "w": 507,
+   "h": 879,
+   "title": "저장 상태",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Notice.dc.html": {
+   "x": 587,
+   "y": 18393,
+   "w": 507,
+   "h": 879,
+   "title": "아래 알림",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Switch.dc.html": {
+   "x": 1174,
+   "y": 18393,
+   "w": 507,
+   "h": 879,
+   "title": "스위치 · 별 · 자물쇠 · 칩 · 체크",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Font.dc.html": {
+   "x": 1761,
+   "y": 18393,
+   "w": 507,
+   "h": 879,
+   "title": "글자 크기와 글꼴",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Web.dc.html": {
+   "x": 0,
+   "y": 19692,
+   "w": 507,
+   "h": 879,
+   "title": "웹 연결",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/Import.dc.html": {
+   "x": 587,
+   "y": 19692,
+   "w": 507,
+   "h": 879,
+   "title": "파일 가져오기",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "anim/First.dc.html": {
+   "x": 1174,
+   "y": 19692,
+   "w": 507,
+   "h": 879,
+   "title": "빈 화면에서 첫 항목으로",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
   "icon/Rule.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1200,
-   "h": 2851,
+   "h": 2835,
    "title": "아이콘과 스플래시",
    "page": "icon",
    "radius": 24
   },
   "icon/Mark.dc.html": {
    "x": 0,
-   "y": 3271,
+   "y": 3255,
    "w": 640,
    "h": 879,
    "title": "따옴표 불꽃",
@@ -2146,7 +2609,7 @@
   },
   "splash/Mark.dc.html": {
    "x": 720,
-   "y": 3271,
+   "y": 3255,
    "w": 507,
    "h": 879,
    "title": "따옴표 불꽃 · 스플래시",
@@ -2156,7 +2619,7 @@
   },
   "splash/MarkOpen.dc.html": {
    "x": 1307,
-   "y": 3271,
+   "y": 3255,
    "w": 964,
    "h": 832,
    "title": "따옴표 불꽃 · 스플래시, 펼친 화면",
@@ -2166,7 +2629,7 @@
   },
   "icon/Stroke.dc.html": {
    "x": 0,
-   "y": 4570,
+   "y": 4554,
    "w": 640,
    "h": 879,
    "title": "한 붓 불꽃",
@@ -2176,7 +2639,7 @@
   },
   "splash/Stroke.dc.html": {
    "x": 720,
-   "y": 4570,
+   "y": 4554,
    "w": 507,
    "h": 879,
    "title": "한 붓 불꽃 · 스플래시",
@@ -2186,7 +2649,7 @@
   },
   "splash/StrokeOpen.dc.html": {
    "x": 1307,
-   "y": 4570,
+   "y": 4554,
    "w": 964,
    "h": 832,
    "title": "한 붓 불꽃 · 스플래시, 펼친 화면",
@@ -2196,7 +2659,7 @@
   },
   "icon/Dawn.dc.html": {
    "x": 0,
-   "y": 5869,
+   "y": 5853,
    "w": 640,
    "h": 879,
    "title": "새벽",
@@ -2206,7 +2669,7 @@
   },
   "splash/Dawn.dc.html": {
    "x": 720,
-   "y": 5869,
+   "y": 5853,
    "w": 507,
    "h": 879,
    "title": "새벽 · 스플래시",
@@ -2216,7 +2679,7 @@
   },
   "splash/DawnOpen.dc.html": {
    "x": 1307,
-   "y": 5869,
+   "y": 5853,
    "w": 964,
    "h": 832,
    "title": "새벽 · 스플래시, 펼친 화면",
@@ -2226,7 +2689,7 @@
   },
   "icon/Caret.dc.html": {
    "x": 0,
-   "y": 7168,
+   "y": 7152,
    "w": 640,
    "h": 879,
    "title": "C와 커서",
@@ -2236,7 +2699,7 @@
   },
   "splash/Caret.dc.html": {
    "x": 720,
-   "y": 7168,
+   "y": 7152,
    "w": 507,
    "h": 879,
    "title": "C와 커서 · 스플래시",
@@ -2246,7 +2709,7 @@
   },
   "splash/CaretOpen.dc.html": {
    "x": 1307,
-   "y": 7168,
+   "y": 7152,
    "w": 964,
    "h": 832,
    "title": "C와 커서 · 스플래시, 펼친 화면",
@@ -2256,7 +2719,7 @@
   },
   "icon/Quote.dc.html": {
    "x": 0,
-   "y": 8467,
+   "y": 8451,
    "w": 640,
    "h": 879,
    "title": "낫표",
@@ -2266,7 +2729,7 @@
   },
   "splash/Quote.dc.html": {
    "x": 720,
-   "y": 8467,
+   "y": 8451,
    "w": 507,
    "h": 879,
    "title": "낫표 · 스플래시",
@@ -2276,7 +2739,7 @@
   },
   "splash/QuoteOpen.dc.html": {
    "x": 1307,
-   "y": 8467,
+   "y": 8451,
    "w": 964,
    "h": 832,
    "title": "낫표 · 스플래시, 펼친 화면",
@@ -2286,7 +2749,7 @@
   },
   "icon/Globe.dc.html": {
    "x": 0,
-   "y": 9766,
+   "y": 9750,
    "w": 640,
    "h": 879,
    "title": "글줄 세계",
@@ -2296,7 +2759,7 @@
   },
   "splash/Globe.dc.html": {
    "x": 720,
-   "y": 9766,
+   "y": 9750,
    "w": 507,
    "h": 879,
    "title": "글줄 세계 · 스플래시",
@@ -2306,7 +2769,7 @@
   },
   "splash/GlobeOpen.dc.html": {
    "x": 1307,
-   "y": 9766,
+   "y": 9750,
    "w": 964,
    "h": 832,
    "title": "글줄 세계 · 스플래시, 펼친 화면",
@@ -2523,6 +2986,52 @@
   "glow/OScroll.dc.html",
   "glow/Edge.dc.html",
   "glow/EdgeDark.dc.html",
+  "anim/Rule.dc.html",
+  "anim/Block.dc.html",
+  "anim/Hold.dc.html",
+  "anim/MoveBar.dc.html",
+  "anim/Order.dc.html",
+  "anim/OBlock.dc.html",
+  "anim/Send.dc.html",
+  "anim/Insert.dc.html",
+  "anim/Undo.dc.html",
+  "anim/Mode.dc.html",
+  "anim/Revoice.dc.html",
+  "anim/Voices.dc.html",
+  "anim/WBlock.dc.html",
+  "anim/Turn.dc.html",
+  "anim/Add.dc.html",
+  "anim/Format.dc.html",
+  "anim/Foot.dc.html",
+  "anim/Prop.dc.html",
+  "anim/Crop.dc.html",
+  "anim/Node.dc.html",
+  "anim/Link.dc.html",
+  "anim/Edge.dc.html",
+  "anim/Pan.dc.html",
+  "anim/Tidy.dc.html",
+  "anim/Focus.dc.html",
+  "anim/GPeek.dc.html",
+  "anim/GList.dc.html",
+  "anim/Page.dc.html",
+  "anim/Sheet.dc.html",
+  "anim/Drawer.dc.html",
+  "anim/Chapter.dc.html",
+  "anim/Theme.dc.html",
+  "anim/Fold.dc.html",
+  "anim/Memo.dc.html",
+  "anim/Event.dc.html",
+  "anim/Time.dc.html",
+  "anim/Trash.dc.html",
+  "anim/Find.dc.html",
+  "anim/Give.dc.html",
+  "anim/Save.dc.html",
+  "anim/Notice.dc.html",
+  "anim/Switch.dc.html",
+  "anim/Font.dc.html",
+  "anim/Web.dc.html",
+  "anim/Import.dc.html",
+  "anim/First.dc.html",
   "icon/Rule.dc.html",
   "icon/Mark.dc.html",
   "splash/Mark.dc.html",
@@ -3054,9 +3563,149 @@
    "size": 44,
    "page": "glow"
   },
+  "anim-1": {
+   "x": 0,
+   "y": 2552,
+   "text": "원고의 순서 바꾸기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-2": {
+   "x": 0,
+   "y": 3851,
+   "text": "원고의 순서 바꾸기 · 펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-3": {
+   "x": 0,
+   "y": 5103,
+   "text": "원고 쓰기 · 보내기와 블록",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-4": {
+   "x": 0,
+   "y": 6402,
+   "text": "원고 쓰기 · 화자",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-5": {
+   "x": 0,
+   "y": 7701,
+   "text": "위키 페이지 편집 · 블록",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-6": {
+   "x": 0,
+   "y": 9000,
+   "text": "위키 페이지 편집 · 글 · 속성 · 프로필",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-7": {
+   "x": 0,
+   "y": 10299,
+   "text": "관계도 만지기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-8": {
+   "x": 0,
+   "y": 11598,
+   "text": "관계도 보기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-9": {
+   "x": 0,
+   "y": 12897,
+   "text": "화면 사이의 전환 · 목록, 시트, 사이드바, 장",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-10": {
+   "x": 0,
+   "y": 14196,
+   "text": "화면 사이의 전환 · 밝기, 접고 펴기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-11": {
+   "x": 0,
+   "y": 15495,
+   "text": "목록 · 메모 · 검색 · 타임라인 · 줄이 생기고 옮겨 앉기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-12": {
+   "x": 0,
+   "y": 16794,
+   "text": "목록 · 메모 · 검색 · 타임라인 · 찾기와 보내기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-13": {
+   "x": 0,
+   "y": 18093,
+   "text": "작은 상태들",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
+  "anim-14": {
+   "x": 0,
+   "y": 19392,
+   "text": "작은 상태들 · 연결과 가져오기, 첫 항목",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "anim"
+  },
   "icon-1": {
    "x": 0,
-   "y": 2971,
+   "y": 2955,
    "text": "따옴표 불꽃",
    "kind": "title1",
    "maxW": 1800,
@@ -3066,7 +3715,7 @@
   },
   "icon-2": {
    "x": 0,
-   "y": 4270,
+   "y": 4254,
    "text": "한 붓 불꽃",
    "kind": "title1",
    "maxW": 1800,
@@ -3076,7 +3725,7 @@
   },
   "icon-3": {
    "x": 0,
-   "y": 5569,
+   "y": 5553,
    "text": "새벽",
    "kind": "title1",
    "maxW": 1800,
@@ -3086,7 +3735,7 @@
   },
   "icon-4": {
    "x": 0,
-   "y": 6868,
+   "y": 6852,
    "text": "C와 커서",
    "kind": "title1",
    "maxW": 1800,
@@ -3096,7 +3745,7 @@
   },
   "icon-5": {
    "x": 0,
-   "y": 8167,
+   "y": 8151,
    "text": "낫표",
    "kind": "title1",
    "maxW": 1800,
@@ -3106,7 +3755,7 @@
   },
   "icon-6": {
    "x": 0,
-   "y": 9466,
+   "y": 9450,
    "text": "글줄 세계",
    "kind": "title1",
    "maxW": 1800,

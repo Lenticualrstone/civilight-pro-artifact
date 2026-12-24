@@ -1,4 +1,6 @@
 KEY, NAME, IDEA = "caret", "C와 커서", "Civi 다음에 켜진 커서 · 지금 쓰고 있는 자리가 곧 light의 l"
+MOVE = "C가 한 획으로 써지고, 커서가 켜짐"
+NEAR = ["Essay Writer — 낱말 끝의 보라 커서", "C 한 글자 · 굵은 막대"]   # 닮은 것, 다른 점. 출처는 research/app-icon-splash-2026-12.md
 C_ = "M59.66 42.02A17.25 17.25 0 1 0 59.66 65.98"
 def _g(i, l): return f'<g data-p="c"><path d="{C_}" stroke="{i}" stroke-width="10" stroke-linecap="round" fill="none"/></g><g data-p="l"><path d="M77 38.500V69.500" stroke="{l}" stroke-width="10" stroke-linecap="round" fill="none"/></g>'
 LIGHT_AXIS = (77, 74, 77.5, 34)

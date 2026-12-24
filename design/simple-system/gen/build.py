@@ -2,6 +2,9 @@
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
 from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm, icon as ic_
+from anim import rule as ar, script, talk, wiki, graph, graph2, move, list as rows_, small
+# 16쪽의 순서: 손으로 옮기는 것 → 쓰는 것 → 관계도 → 화면 사이 → 목록 → 작은 상태
+AN = (script, talk, wiki, graph, graph2, move, rows_, small)
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -37,6 +40,7 @@ L = [
    ("읽지 못했을 때", [("cover/Unread", "일부를 못 읽음", w_.c_unread), ("cover/UnreadList", "읽지 못한 부분", w_.c_unreadlist), ("cover/Damaged", "열 수 없는 프로젝트", w_.c_damaged), ("cover/DamagedOpen", "열 수 없을 때", w_.c_damagedopen)])]),
  ("sep", "14 구분", sp.boards(SP, C, O)),
  ("glow", "15 배경 빛", gw.boards(SP, C, O)),
+ ("anim", "16 애니메이션", [("", [SP("anim/Rule", "애니메이션의 규칙", ar.spec)])] + [(n.replace(" | ", " · "), b) for m in AN for n, b in m.BOARDS]),
  ("icon", "17 아이콘과 스플래시", ic_.boards(SP)),
 ]
 boards, order, notes, stems = {}, [], {}, set()
