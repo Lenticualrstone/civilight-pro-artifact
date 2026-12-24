@@ -64,6 +64,7 @@ P = dict(
  web='<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/>', theme='<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
  text='<path d="M6 6h12M12 6v13"/>', file='<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>', drag='<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',
 )
+P['up']='<path d="M6 14.500l6-6 6 6"/>'; P['alert']='<circle cx="12" cy="12" r="8"/><path d="M12 8v4.500M12 15.800v.200"/>'
 P['swap']='<path d="M7 8h11l-3-3M17 16H6l3 3"/>'; P['eye']='<path d="M3.500 12c4-7 13-7 17 0-4 7-13 7-17 0z"/><circle cx="12" cy="12" r="2.500"/>'; P['copy']='<rect x="8.500" y="8.500" width="11" height="11" rx="3"/><path d="M15.500 5.500a2 2 0 0 0-2-1.500h-7a3 3 0 0 0-3 3v7a2 2 0 0 0 1.500 2"/>'; P['quote']='<path d="M6 6v12M10 9h9M10 14h6"/>'; P['image']='<rect x="4" y="5" width="16" height="14" rx="3.500"/><circle cx="9" cy="10" r="1.500"/><path d="M5 17l5-4 3 2 3-3 4 4"/>'; P['call']='<rect x="4" y="6" width="16" height="12" rx="3.500"/><path d="M8 10v4M12 11h5M12 14h3"/>'; P['drop']='<path d="M12 4c4 5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z"/>'
 P["tack"] = '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>'
 P["staron"] = P["star"].replace('/>', ' fill="currentColor"/>')

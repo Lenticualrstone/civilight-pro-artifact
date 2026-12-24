@@ -57,6 +57,10 @@
   {
    "id": "dev",
    "name": "12 기기와 글자"
+  },
+  {
+   "id": "file",
+   "name": "13 파일"
   }
  ],
  "boards": {
@@ -302,14 +306,14 @@
    "x": 0,
    "y": 300,
    "w": 1200,
-   "h": 1749,
+   "h": 1957,
    "title": "원고 블록과 입력 막대",
    "page": "write",
    "radius": 24
   },
   "Main.dc.html": {
    "x": 0,
-   "y": 2469,
+   "y": 2677,
    "w": 932,
    "h": 704,
    "title": "원고",
@@ -319,7 +323,7 @@
   },
   "open/WritePeek.dc.html": {
    "x": 1012,
-   "y": 2469,
+   "y": 2677,
    "w": 932,
    "h": 704,
    "title": "사이드 보기를 열었을 때",
@@ -329,7 +333,7 @@
   },
   "dark/Write.dc.html": {
    "x": 2024,
-   "y": 2469,
+   "y": 2677,
    "w": 932,
    "h": 704,
    "title": "사이드 보기 · 어둡게",
@@ -339,7 +343,7 @@
   },
   "cover/Chapters.dc.html": {
    "x": 0,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "장 목록",
@@ -349,7 +353,7 @@
   },
   "cover/Write.dc.html": {
    "x": 555,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "대사 쓰기",
@@ -359,7 +363,7 @@
   },
   "cover/Direct.dc.html": {
    "x": 1110,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "지침 쓰기",
@@ -369,7 +373,7 @@
   },
   "cover/Speaker.dc.html": {
    "x": 1665,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "화자 전환",
@@ -379,7 +383,7 @@
   },
   "cover/Peek.dc.html": {
    "x": 2220,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "사이드 보기",
@@ -389,7 +393,7 @@
   },
   "dark/CoverWrite.dc.html": {
    "x": 2775,
-   "y": 3593,
+   "y": 3801,
    "w": 475,
    "h": 751,
    "title": "대사 쓰기 · 어둡게",
@@ -399,7 +403,7 @@
   },
   "cover/BlockMenu.dc.html": {
    "x": 0,
-   "y": 4764,
+   "y": 4972,
    "w": 475,
    "h": 751,
    "title": "꾹 눌렀을 때",
@@ -409,7 +413,7 @@
   },
   "cover/Edit.dc.html": {
    "x": 555,
-   "y": 4764,
+   "y": 4972,
    "w": 475,
    "h": 751,
    "title": "편집 중",
@@ -419,7 +423,7 @@
   },
   "cover/Insert.dc.html": {
    "x": 1110,
-   "y": 4764,
+   "y": 4972,
    "w": 475,
    "h": 751,
    "title": "아래에 추가",
@@ -429,7 +433,7 @@
   },
   "cover/Delete.dc.html": {
    "x": 1665,
-   "y": 4764,
+   "y": 4972,
    "w": 475,
    "h": 751,
    "title": "삭제 직후",
@@ -439,7 +443,7 @@
   },
   "dark/CoverMenu.dc.html": {
    "x": 2220,
-   "y": 4764,
+   "y": 4972,
    "w": 475,
    "h": 751,
    "title": "블록 메뉴 · 어둡게",
@@ -449,7 +453,7 @@
   },
   "cover/EmptyChapter.dc.html": {
    "x": 0,
-   "y": 5935,
+   "y": 6143,
    "w": 475,
    "h": 751,
    "title": "빈 장",
@@ -459,7 +463,7 @@
   },
   "cover/SaveFail.dc.html": {
    "x": 555,
-   "y": 5935,
+   "y": 6143,
    "w": 475,
    "h": 751,
    "title": "저장 실패",
@@ -469,7 +473,7 @@
   },
   "cover/ReadOnly.dc.html": {
    "x": 1110,
-   "y": 5935,
+   "y": 6143,
    "w": 475,
    "h": 751,
    "title": "읽기 전용",
@@ -479,7 +483,7 @@
   },
   "cover/Web.dc.html": {
    "x": 1665,
-   "y": 5935,
+   "y": 6143,
    "w": 475,
    "h": 751,
    "title": "웹에서 편집 중",
@@ -487,9 +491,79 @@
    "radius": 28,
    "is_interactive": true
   },
+  "cover/ChapterMenu.dc.html": {
+   "x": 0,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "장 넘기기",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Revoice.dc.html": {
+   "x": 555,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "쓴 대사의 화자 바꾸기",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/ManyVoices.dc.html": {
+   "x": 1110,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "화자가 많을 때",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LongLine.dc.html": {
+   "x": 1665,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "긴 대사",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Drag.dc.html": {
+   "x": 2220,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "블록을 끌어 옮기기",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/MoveBar.dc.html": {
+   "x": 2775,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "눌러서 옮기기",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Order.dc.html": {
+   "x": 3330,
+   "y": 7314,
+   "w": 475,
+   "h": 751,
+   "title": "장 순서 변경",
+   "page": "write",
+   "radius": 28,
+   "is_interactive": true
+  },
   "write/Compare.dc.html": {
    "x": 0,
-   "y": 7106,
+   "y": 8485,
    "w": 1200,
    "h": 794,
    "title": "쓰는 방식 비교",
@@ -498,7 +572,7 @@
   },
   "open/WriteA.dc.html": {
    "x": 1280,
-   "y": 7106,
+   "y": 8485,
    "w": 932,
    "h": 704,
    "title": "가 · 입력 막대 (추천)",
@@ -508,7 +582,7 @@
   },
   "open/WriteB.dc.html": {
    "x": 2292,
-   "y": 7106,
+   "y": 8485,
    "w": 932,
    "h": 704,
    "title": "나 · 대본",
@@ -518,7 +592,7 @@
   },
   "open/WriteC.dc.html": {
    "x": 3304,
-   "y": 7106,
+   "y": 8485,
    "w": 932,
    "h": 704,
    "title": "다 · 대화",
@@ -528,7 +602,7 @@
   },
   "cover/WriteA.dc.html": {
    "x": 0,
-   "y": 8320,
+   "y": 9699,
    "w": 475,
    "h": 751,
    "title": "가 · 입력 막대 (추천)",
@@ -538,7 +612,7 @@
   },
   "cover/WriteB.dc.html": {
    "x": 555,
-   "y": 8320,
+   "y": 9699,
    "w": 475,
    "h": 751,
    "title": "나 · 대본",
@@ -548,7 +622,7 @@
   },
   "cover/WriteC.dc.html": {
    "x": 1110,
-   "y": 8320,
+   "y": 9699,
    "w": 475,
    "h": 751,
    "title": "다 · 대화",
@@ -1252,6 +1326,105 @@
    "page": "dev",
    "radius": 28,
    "is_interactive": true
+  },
+  "file/Spec.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 1270,
+   "title": "파일과 저장",
+   "page": "file",
+   "radius": 24
+  },
+  "open/Import.dc.html": {
+   "x": 0,
+   "y": 1990,
+   "w": 932,
+   "h": 704,
+   "title": "파일 가져오기",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Import.dc.html": {
+   "x": 0,
+   "y": 3114,
+   "w": 475,
+   "h": 751,
+   "title": "파일 가져오기",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/ImportSame.dc.html": {
+   "x": 555,
+   "y": 3114,
+   "w": 475,
+   "h": 751,
+   "title": "이미 있는 프로젝트",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/ImportFail.dc.html": {
+   "x": 1110,
+   "y": 3114,
+   "w": 475,
+   "h": 751,
+   "title": "끊긴 파일",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/ExportFail.dc.html": {
+   "x": 1665,
+   "y": 3114,
+   "w": 475,
+   "h": 751,
+   "title": "내보내기 실패",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Unread.dc.html": {
+   "x": 0,
+   "y": 4285,
+   "w": 475,
+   "h": 751,
+   "title": "일부를 못 읽음",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/UnreadList.dc.html": {
+   "x": 555,
+   "y": 4285,
+   "w": 475,
+   "h": 751,
+   "title": "읽지 못한 부분",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Damaged.dc.html": {
+   "x": 1110,
+   "y": 4285,
+   "w": 475,
+   "h": 751,
+   "title": "열 수 없는 프로젝트",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/DamagedOpen.dc.html": {
+   "x": 1665,
+   "y": 4285,
+   "w": 475,
+   "h": 751,
+   "title": "열 수 없을 때",
+   "page": "file",
+   "radius": 28,
+   "is_interactive": true
   }
  },
  "order": [
@@ -1299,6 +1472,13 @@
   "cover/SaveFail.dc.html",
   "cover/ReadOnly.dc.html",
   "cover/Web.dc.html",
+  "cover/ChapterMenu.dc.html",
+  "cover/Revoice.dc.html",
+  "cover/ManyVoices.dc.html",
+  "cover/LongLine.dc.html",
+  "cover/Drag.dc.html",
+  "cover/MoveBar.dc.html",
+  "cover/Order.dc.html",
   "write/Compare.dc.html",
   "open/WriteA.dc.html",
   "open/WriteB.dc.html",
@@ -1375,7 +1555,17 @@
   "big/Settings.dc.html",
   "long/Overview.dc.html",
   "long/Write.dc.html",
-  "long/Wiki.dc.html"
+  "long/Wiki.dc.html",
+  "file/Spec.dc.html",
+  "open/Import.dc.html",
+  "cover/Import.dc.html",
+  "cover/ImportSame.dc.html",
+  "cover/ImportFail.dc.html",
+  "cover/ExportFail.dc.html",
+  "cover/Unread.dc.html",
+  "cover/UnreadList.dc.html",
+  "cover/Damaged.dc.html",
+  "cover/DamagedOpen.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -1430,7 +1620,7 @@
   },
   "write-1": {
    "x": 0,
-   "y": 2169,
+   "y": 2377,
    "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1440,7 +1630,7 @@
   },
   "write-2": {
    "x": 0,
-   "y": 3293,
+   "y": 3501,
    "text": "접은 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1450,7 +1640,7 @@
   },
   "write-3": {
    "x": 0,
-   "y": 4464,
+   "y": 4672,
    "text": "블록 다루기",
    "kind": "title1",
    "maxW": 1800,
@@ -1460,7 +1650,7 @@
   },
   "write-4": {
    "x": 0,
-   "y": 5635,
+   "y": 5843,
    "text": "상태",
    "kind": "title1",
    "maxW": 1800,
@@ -1470,8 +1660,8 @@
   },
   "write-5": {
    "x": 0,
-   "y": 6806,
-   "text": "쓰는 방식 비교 · 펼친 화면",
+   "y": 7014,
+   "text": "이어지는 동작",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -1480,7 +1670,17 @@
   },
   "write-6": {
    "x": 0,
-   "y": 8020,
+   "y": 8185,
+   "text": "쓰는 방식 비교 · 펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "write"
+  },
+  "write-7": {
+   "x": 0,
+   "y": 9399,
    "text": "쓰는 방식 비교 · 접은 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1717,6 +1917,46 @@
    "maxH": 60,
    "size": 44,
    "page": "dev"
+  },
+  "file-0": {
+   "x": 0,
+   "y": 0,
+   "text": "규격",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "file"
+  },
+  "file-1": {
+   "x": 0,
+   "y": 1690,
+   "text": "펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "file"
+  },
+  "file-2": {
+   "x": 0,
+   "y": 2814,
+   "text": "가져오기 · 내보내기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "file"
+  },
+  "file-3": {
+   "x": 0,
+   "y": 3985,
+   "text": "읽지 못했을 때",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "file"
   }
  },
  "designSystems": []

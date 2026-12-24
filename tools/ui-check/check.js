@@ -70,19 +70,27 @@ window.uiCheck = function (root, name) {
   });
   // 화면 밖 · 잘림. 넘겨 보는 칸은 data-scroll="up"(위로 이어짐) · "down"(아래로 이어짐)으로 밝힌다: 그 방향의 세로 넘침만 눈감고 나머지는 그대로 잰다
   const goes = (e, d) => { const c = e.closest('[data-scroll]'); return !!c && root.contains(c) && c.dataset.scroll === d; };
+  const flip = e => window.uiBig && e.closest('[role=menu]');   // 붙은 메뉴는 앱에서 위아래로 뒤집힌다. 멈춘 그림은 못 뒤집으므로 큰 글자에서만 넘어간다
+  // 큰 글자 시험에서는 본문 칸이 길어져 넘겨 보게 되는 것은 어긋남이 아니다. 시트 · 메뉴 · 대화상자 · 막대가 화면을 벗어나면 누를 수 없으므로 그대로 잡는다
+  const flow = e => { if (!window.uiBig) return false; let n = e; for (; n && n !== root && !(n.parentElement.tagName === 'MAIN' && n.tagName === 'DIV'); n = n.parentElement) if (S(n).position === 'absolute' && n.tagName !== 'LABEL') return false; return !!n && n !== root && S(n).position !== 'absolute'; };
   root.querySelectorAll('*').forEach(e => {
     if (e.closest('svg') && e.tagName !== 'svg') return; const b = e.getBoundingClientRect(); if (b.width < 3 || hid(e) || e.closest('[data-free]')) return;
-    if (b.right > R.right + 1 || (b.bottom > R.bottom + 1 && !goes(e, 'down')) || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
-    if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
+    if (b.right > R.right + 1 || (b.bottom > R.bottom + 1 && !goes(e, 'down') && !flow(e) && !flip(e)) || (b.top < R.top - 1 && !goes(e, 'up') && !flow(e)) || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 위 ${Math.round(b.top - R.top)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
+    if (!e.children.length && !(window.uiBig && e.tagName === 'INPUT') && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
   });
-  root.querySelectorAll('main > div').forEach(e => { if (!e.dataset.scroll && e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
+  root.querySelectorAll('main > div').forEach(e => { if (!e.dataset.scroll && !flow(e) && e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
   // 여백 먹힘: 내용이 상자보다 길어 아래(위) 여백을 파고든 곳. 상자 밖으로 나가지 않아 위의 규칙이 못 잡는다
   root.querySelectorAll('div, section, main, nav, aside, footer').forEach(e => {
-    const s = S(e), pb = px(s.paddingBottom), pt = px(s.paddingTop); if (!seen(e) || hid(e) || e.closest('[data-free]') || Math.max(pb, pt) < 8) return; const b = e.getBoundingClientRect();
+    const s = S(e), pb = px(s.paddingBottom), pt = px(s.paddingTop); if (!seen(e) || hid(e) || e.closest('[data-free]') || Math.max(pb, pt) < 8 || flow(e)) return; const b = e.getBoundingClientRect();
     [...e.children].forEach(c => { const k = S(c); if (!seen(c) || hid(c) || k.position === 'absolute') return; const r = c.getBoundingClientRect(), d = r.bottom + Math.min(0, px(k.marginBottom)) - (b.bottom - pb), u = b.top + pt - r.top + Math.min(0, px(k.marginTop));
       if (pb >= 8 && d > 2 && e.dataset.scroll !== 'down') say('여백 먹힘', c, `아래 ${d.toFixed(0)}`); if (pt >= 8 && u > 2 && e.dataset.scroll !== 'up') say('여백 먹힘', c, `위 ${u.toFixed(0)}`); });
   });
   const vis = e => seen(e) && !hid(e) && S(e).opacity !== '0' && !(function up(n) { return n && n !== root && (S(n).opacity === '0' || up(n.parentElement)); })(e.parentElement);
+  // 메뉴는 누른 것을 덮지 않는다. 누른 것에는 data-anchor를 단다
+  root.querySelectorAll('[role=menu], [data-menu]').forEach(m => { if (!vis(m) || m.closest('[data-free]')) return; const a = [...root.querySelectorAll('[data-anchor]')].filter(vis), x = m.getBoundingClientRect(); if (!a.length) return say('메뉴 자리 없음', m, 'data-anchor가 없음');
+    a.forEach(e => { const y = e.getBoundingClientRect(), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (h > 1 && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1) say('메뉴가 덮음', e, `${Math.round(h)}`); }); });
+  // 고른 얼굴과 입력란의 화자는 같아야 한다
+  root.querySelectorAll('[aria-label^="지금 화자 "]').forEach(e => { const n = e.getAttribute('aria-label').slice(6), i = [...root.querySelectorAll('input[placeholder$="의 대사"]')].filter(vis)[0]; if (vis(e) && i && i.placeholder !== n + '의 대사') say('화자 다름', e, i.placeholder); });
   const layer = e => { for (let n = e; n && n !== root; n = n.parentElement) if (S(n).position === 'absolute' || S(n).position === 'fixed') return n; return root; };
   // 한 줄 안의 가운데: 가운데 맞춤인 가로 줄에서 글 · 아이콘 · 얼굴의 중심이 줄의 중심과 같은가
   root.querySelectorAll('*').forEach(e => {
@@ -139,7 +147,7 @@ window.uiReport = function (scale) {
   const all = q => [...document.querySelectorAll(q)];
   const out = all('[data-bad]').filter(e => !uiCheck(e.firstElementChild, '견본').some(x => x.split(' | ')[1] === e.dataset.bad)).map(e => '견본 놓침 | ' + e.dataset.bad);
   if (!uiStable(all('[data-sway]'), '견본').length) out.push('견본 놓침 | 자리 흔들림');
-  const boards = all('[data-name]'); if (scale) boards.forEach(e => uiScale(e.firstElementChild, scale));
+  const boards = all('[data-name]'); window.uiBig = !!scale; if (scale) boards.forEach(e => uiScale(e.firstElementChild, scale));
   boards.forEach(e => out.push(...uiCheck(e.firstElementChild, e.dataset.name)));
   const groups = new Set(boards.filter(e => e.dataset.name.includes('#')).map(e => e.dataset.name.split('#')[0]));
   groups.forEach(n => out.push(...uiStable(boards.filter(e => e.dataset.name.startsWith(n + '#')).map(e => e.firstElementChild), n)));

@@ -43,6 +43,9 @@ BAD = {
  "화면 밖": '<button style="border:0;height:48px;padding:0 20px;background:#eee;margin-left:420px;white-space:nowrap">새 장</button>',
  "세로 넘침": '<main><div style="height:20px;overflow:hidden"><p style="margin:0;line-height:28px">가</p><p style="margin:0;line-height:28px">나</p></div></main>',
  "여백 먹힘": '<div style="display:flex;height:120px"><div style="padding:40px 0;box-sizing:border-box"><p style="margin:0;height:72px">위키</p></div></div>',
+ "메뉴가 덮음": '<div style="position:relative;height:120px"><p data-anchor style="margin:0">이건 제 발자국이</p><div role="menu" style="position:absolute;left:0;top:8px;width:200px;height:96px;background:#eee"></div></div>',
+ "메뉴 자리 없음": '<div role="menu" style="width:200px;height:96px;background:#eee"></div>',
+ "화자 다름": '<div><button aria-label="지금 화자 하늬" style="border:0;width:48px;height:48px">하</button><input placeholder="무진의 대사"></div>',
  "외톨이 줄": '<p style="margin:0;width:100px;font-size:16px;line-height:24px;word-break:keep-all">이름을 부르는 목 소</p>',
 }
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩
@@ -53,7 +56,7 @@ def run(P, page=None, only=None, png=None, cols=8, scale=None):
     P = pathlib.Path(P).resolve(); c = json.loads((P / "canvas.json").read_text()); x = y = rh = n = W = 0; fr = []; css = ""
     for f in c["order"]:
         b = c["boards"][f]
-        if (page and b["page"] != page) or (only and f[:-8].split("/")[-1] not in only): continue
+        if (scale and (not b.get("is_interactive") or f.startswith(("big/", "motion/")))) or (page and b["page"] != page) or (only and f[:-8].split("/")[-1] not in only): continue
         c1, ms = bodies(P, f); css += c1 if c1 not in css else ""
         for i, m in enumerate(ms):
             if n and n % cols == 0: x = 0; y += rh + 24; rh = 0
@@ -68,7 +71,7 @@ def run(P, page=None, only=None, png=None, cols=8, scale=None):
     miss = [l for l in r.stdout.split("\n") if l.startswith("견본 놓침")]
     if miss: sys.exit("검사가 고장 남\n" + "\n".join(miss))
     out = [l for l in r.stdout.split("\n") if l.strip()]
-    if scale: out = [l for l in out if l.split(" | ")[1] in ("넘침", "글 넘침", "글 잘림", "글 겹침", "화면 밖", "둥근 면 잘림", "자리 흔들림") and not re.search(r"\| -?\d+ ~ (\d+), 아래 \d", l)]
+    if scale: out = [l for l in out if l.split(" | ")[1] in ("넘침", "글 넘침", "글 잘림", "글 겹침", "화면 밖", "둥근 면 잘림", "자리 흔들림", "세로 넘침", "여백 먹힘", "메뉴가 덮음")]
     return n, out
 def page(f, w, h, png=None):
     """캔버스가 아닌 보통 HTML 화면 하나. 같은 폴더에 잠깐 사본을 두고(그림 · 글꼴 경로 때문에) 재고 지운다."""

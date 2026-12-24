@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -17,6 +17,7 @@ L = [
    ("접은 화면", [("cover/Chapters", "장 목록", x.c_chapters), ("cover/Write", "대사 쓰기", s.c_write), ("cover/Direct", "지침 쓰기", x.c_direct), ("cover/Speaker", "화자 전환", x.c_speaker), ("cover/Peek", "사이드 보기", s.c_peek), ("dark/CoverWrite", "대사 쓰기 · 어둡게", s.c_write, 1)]),
    ("블록 다루기", [("cover/BlockMenu", "꾹 눌렀을 때", s.c_block), ("cover/Edit", "편집 중", s.c_edit), ("cover/Insert", "아래에 추가", x.c_insert), ("cover/Delete", "삭제 직후", s.c_delete), ("dark/CoverMenu", "블록 메뉴 · 어둡게", s.c_block, 1)]),
    ("상태", [("cover/EmptyChapter", "빈 장", s.c_empty), ("cover/SaveFail", "저장 실패", s.c_fail), ("cover/ReadOnly", "읽기 전용", x.c_readonly), ("cover/Web", "웹에서 편집 중", s.c_web)]),
+   ("이어지는 동작", [("cover/ChapterMenu", "장 넘기기", w_.c_chapmenu), ("cover/Revoice", "쓴 대사의 화자 바꾸기", w_.c_revoice), ("cover/ManyVoices", "화자가 많을 때", w_.c_many), ("cover/LongLine", "긴 대사", w_.c_long), ("cover/Drag", "블록을 끌어 옮기기", w_.c_drag), ("cover/MoveBar", "눌러서 옮기기", w_.c_movebar), ("cover/Order", "장 순서 변경", w_.c_order)]),
    ("쓰는 방식 비교 · 펼친 화면", [SP("write/Compare", "쓰는 방식 비교", z.compare), ("open/WriteA", "가 · 입력 막대 (추천)", s.o_write), ("open/WriteB", "나 · 대본", z.o_script), ("open/WriteC", "다 · 대화", z.o_talk)]),
    ("쓰는 방식 비교 · 접은 화면", [("cover/WriteA", "가 · 입력 막대 (추천)", s.c_write), ("cover/WriteB", "나 · 대본", z.c_script), ("cover/WriteC", "다 · 대화", z.c_talk)])]),
  ("wiki", "6 위키", [("규격", [SP("wiki/Spec", "위키 페이지", d.wikiblocks)]), ("펼친 화면", [("open/WikiList", "인물", s.o_wikilist), ("open/Wiki", "인물 페이지", s.o_wiki), ("dark/Wiki", "인물 페이지 · 어둡게", s.o_wiki, 1)]),
@@ -30,8 +31,10 @@ L = [
  ("dev", "12 기기와 글자", [("규격", [SP("device/Spec", "기기와 글자", v.spec)]), ("키보드가 올라왔을 때", [("open/Keys", "펼친 화면", v.k_open), ("cover/Keys", "접은 화면", v.k_cover)]),
    ("펼친 화면을 세로로 · 704 × 932", [(f"mid/{p}", t, f, 0, M) for p, t, f in (("Overview", "홈", v.m_over), ("Drawer", "사이드바", v.m_drawer), ("Write", "원고", v.m_write), ("Peek", "사이드 보기", v.m_peek), ("Wiki", "인물 페이지", v.m_wiki), ("Nodes", "관계도", v.m_nodes))]),
    ("접은 화면을 가로로 · 751 × 475", [("low/Write", "원고", v.w_write, 0, W), ("low/Keys", "키보드가 올라왔을 때", v.w_keys, 0, W)]),
-   ("글자 200%", [(f"big/{p}", t, (lambda f=f, g=g: v.big(f(), g).replace("bottom: 262px", "bottom: 330px"))) for p, t, f, g in (("Write", "원고", s.c_write, "up"), ("Overview", "홈", s.c_over, "down"), ("Wiki", "인물 페이지", s.c_wiki, "down"), ("Timeline", "타임라인", s.c_time, ""), ("Block", "블록 메뉴", s.c_block, "up"), ("Settings", "설정", s.c_settings, ""))]),
+   ("글자 200%", [(f"big/{p}", t, (lambda f=f, g=g: v.big(f(), g))) for p, t, f, g in (("Write", "원고", s.c_write, "up"), ("Overview", "홈", s.c_over, "down"), ("Wiki", "인물 페이지", s.c_wiki, "down"), ("Timeline", "타임라인", s.c_time, ""), ("Block", "블록 메뉴", s.c_block, "up"), ("Settings", "설정", s.c_settings, ""))]),
    ("긴 이름", [("long/Overview", "홈", v.l_over), ("long/Write", "원고", v.l_write), ("long/Wiki", "인물 페이지", v.l_wiki)])]),
+ ("file", "13 파일", [("규격", [SP("file/Spec", "파일과 저장", w_.spec)]), ("펼친 화면", [("open/Import", "파일 가져오기", w_.o_import)]), ("가져오기 · 내보내기", [("cover/Import", "파일 가져오기", w_.c_import), ("cover/ImportSame", "이미 있는 프로젝트", w_.c_same), ("cover/ImportFail", "끊긴 파일", w_.c_badfile), ("cover/ExportFail", "내보내기 실패", w_.c_exportfail)]),
+   ("읽지 못했을 때", [("cover/Unread", "일부를 못 읽음", w_.c_unread), ("cover/UnreadList", "읽지 못한 부분", w_.c_unreadlist), ("cover/Damaged", "열 수 없는 프로젝트", w_.c_damaged), ("cover/DamagedOpen", "열 수 없을 때", w_.c_damagedopen)])]),
 ]
 boards, order, notes, stems = {}, [], {}, set()
 for pid, pname, rows in L:

@@ -11,9 +11,10 @@
  "part/Bars": 1308,
  "part/Overlay": 1528,
  "motion/Rule": 2194,
- "write/Spec": 1749,
+ "write/Spec": 1957,
  "write/Compare": 794,
  "wiki/Spec": 1858,
  "graph/Spec": 1014,
- "device/Spec": 1848
+ "device/Spec": 1848,
+ "file/Spec": 1270
 }

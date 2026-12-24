@@ -10,7 +10,7 @@ def c_speaker():
     return sheet("화자", row(field("이름으로 검색", id="sp"), 0) + col(sub("이 장의 화자") + r("하늬", "견습 항해사", True) + r("무진", "「여름별」의 선장")) + col(sub("다른 인물") + r("라온", "밀수선 선장") + r("미르", "안개 속의 목소리")) + quiet("새 인물", "plus", edge="left"), c_write())
 def c_direct(): return main(cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24, mode="지침"))
 def c_insert():
-    here = row(f'<span style="flex: 1 1 0; height: 2px; border-radius: 1px; background: var(--accent)"></span><span style="font-size: 13px; color: var(--accent); font-weight: 600">여기에 추가</span><span style="flex: 1 1 0; height: 2px; border-radius: 1px; background: var(--accent)"></span>', 8)
+    here = line("여기에 추가")
     return main(cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2, 6) + here + lines(6), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24, mode="지침"))
 def c_readonly(): return c_read("lock", "새 버전에서 만든 파일 · 읽기 전용", "자세히")
 # 위키
@@ -21,8 +21,8 @@ def c_blockadd():
 def menu(xs, st):
     m = "".join(btn(I(i, 20, c) + f'<span style="flex: 1 1 0">{t}</span>' + (I("check", 20) if k else ""), f"display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}") for i, t, c, k in xs)
     return f'<div role="menu" style="position: absolute; {st} width: 240px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">{m}</div>'
-def c_turn(): return c_wiki() + menu([("text", "텍스트", "sub", 1), ("text", "제목 1", "sub", 0), ("text", "제목 2", "sub", 0), ("quote", "인용", "sub", 0), ("call", "콜아웃", "sub", 0)], "left: 24px; top: 406px;")
-def c_pagemenu(): return c_wiki() + menu([("board", "관계도에서 보기", "sub", 0), ("image", "프로필 변경", "sub", 0), ("swap", "페이지 종류 변경", "sub", 0), ("book", "보관함으로 이동", "sub", 0), ("trash", "삭제", "danger", 0)], "right: 12px; top: 64px;")
+def c_turn(): return c_wiki(over(box(para(INTRO), "background: var(--fill); border-radius: 16px; padding: 8px 12px; margin: -8px -12px"), menu([("text", "텍스트", "sub", 1), ("text", "제목 1", "sub", 0), ("text", "제목 2", "sub", 0), ("quote", "인용", "sub", 0), ("call", "콜아웃", "sub", 0)], ""), 0, True))
+def c_pagemenu(): return c_wiki().replace('aria-label="더 보기"', 'aria-label="더 보기" data-anchor') + menu([("board", "관계도에서 보기", "sub", 0), ("image", "프로필 변경", "sub", 0), ("swap", "페이지 종류 변경", "sub", 0), ("book", "보관함으로 이동", "sub", 0), ("trash", "삭제", "danger", 0)], "right: 12px; top: 64px;")
 def c_locked(): return main(cbar("", icon("lock", "페이지 잠금 해제") + icon("more", "더 보기"), "cover/WikiList") + body(person() + props() + col(h2("소개") + para(INTRO)) + col(h2("관계", st="min-height: 48px") + rels()) + col(h2("백링크") + seen()), 24, 12))
 def c_wikiempty(): return main(cbar("", icon("more", "더 보기"), "cover/Overview") + body(h1("인물") + '<div style="flex: 1 1 0"></div>' + col(h1("인물 없음", 22) + para("이름만 적어도 원고의 화자로 사용 가능", "color: var(--sub)"), 8) + primary("새 인물", "plus", href="cover/NewDoc"), 24, 24, "padding-bottom: 32px"))
 def c_newwiki():
@@ -58,7 +58,7 @@ def c_font():
 def c_theme():
     d = lambda *c: row("".join(f'<span style="width: 20px; height: 20px; border-radius: 50%; background: {x}; box-shadow: inset 0 0 0 1px var(--edge)"></span>' for x in c), 4)
     return main(cbar("테마", "", "cover/Settings") + body(col(h2("밝기") + row("".join(chip(t, i == 0, "flex: 1 1 0; text-align: center") for i, t in enumerate(("기기 설정", "밝게", "어둡게"))), 8), 8) + col(h2("테마") + item(d("#202020", "#4B3AA6", "#76685A"), "탐정", "기본", I("check", 20), h=64) + item(d("#202020", "#646464", "#BBBBBB"), "먹", "흑백만", h=64) + item(d("#031C35", "#3A4A8C", "#BBBBBB"), "시빌라이트 네이비", "", h=64)) + quiet("테마 가져오기", "file", edge="left"), 24, 20))
-def c_weblink(): return main(cbar("웹 연결", "", "cover/Settings") + body(col(h1("컴퓨터에서 이어서 쓰기", 22) + para("컴퓨터 브라우저의 QR로 연결 · 서버에 글 저장 안 함", "color: var(--sub)"), 8) + col("".join(row(f'<span style="width: 32px; height: 32px; border-radius: 50%; background: var(--fill); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; flex: none">{i+1}</span><span>{t}</span>', 12, "min-height: 48px") for i, t in enumerate(("컴퓨터에서 웹 버전 열기", "아래 버튼으로 QR 스캔", "브라우저 이름 확인 후 연결")))) + primary("QR 스캔"), 24, 24))
+def c_weblink(): return main(cbar("웹 연결", "", "cover/Settings") + body(col(h1("컴퓨터에서 이어서 쓰기", 22) + para("컴퓨터 브라우저의 QR로 연결 · 서버에 글 저장 안 함", "color: var(--sub)"), 8) + col("".join(row(f'<span style="width: 32px; height: 32px; border-radius: 50%; background: var(--fill); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; flex: none">{i+1}</span><span>{t}</span>', 16, "min-height: 48px") for i, t in enumerate(("컴퓨터에서 웹 버전 열기", "아래 버튼으로 QR 스캔", "브라우저 이름 확인 후 연결")))) + primary("QR 스캔"), 24, 24))
 def c_webon(): return main(cbar("웹 연결", "", "cover/Settings") + body(col(I("web", 28, "sub") + h1("연결됨", 22) + para("크롬 · 맥에서 「유리등 항로」 편집 중", "color: var(--sub)"), 8) + col(primary("읽기 전용으로 보기") + second("연결 끊기"), 8), 24, 24))
 def c_trash():
     r = lambda i, a, b: row(I(i, 20, "sub") + col(f'<span style="font-size: 15px; line-height: 22px; font-weight: 500">{a}</span>' + sub(b), 0, "flex: 1 1 0; min-width: 0") + quiet("복원", st="font-weight: 600; color: var(--on)", edge="right", label=f"{a} 복원"), 12, "min-height: 64px")
