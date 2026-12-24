@@ -1,5 +1,5 @@
 """단순한 디자인 시스템 시안 — 색 · 글자 · 부품. 색은 tokens/의 흑백 층 + 탐정 강조색을 그대로 쓴다."""
-import json, pathlib, html
+import json, pathlib, html, re
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = pathlib.Path(__file__).resolve().parents[1] / "project"
 _g = json.load(open(ROOT / "tokens/themes/mono-ink/neutral.json"))["palette"]["gray"]
@@ -55,7 +55,7 @@ P = dict(
  word='<path d="M5 6h14M5 12h14M5 18h8"/>', time='<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
  gear='<circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/>',
  trash='<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>', plus='<path d="M12 5v14M5 12h14"/>', down='<path d="M7 10l5 5 5-5"/>', right='<path d="M10 7l5 5-5 5"/>',
- back='<path d="M14 5l-7 7 7 7"/>', x='<path d="M6 6l12 12M18 6L6 18"/>', full='<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+ back='<path d="M20 12H4.500M11 5.500L4.500 12l6.500 6.500"/>', x='<path d="M6 6l12 12M18 6L6 18"/>', full='<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
  more='<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.8"/>', send='<path d="M12 19V5M6 11l6-6 6 6"/>',
  undo='<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/>', star='<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
  lock='<rect x="5.5" y="10.500" width="13" height="9.500" rx="3"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>', open='<rect x="5.5" y="10.500" width="13" height="9.500" rx="3"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 6.700-1.400"/>',
@@ -79,6 +79,7 @@ def face(n, s=36, ring=False):
             f'{r}display: flex; align-items: center; justify-content: center; font-size: {round(s*.4)}px; font-weight: 600; flex: none">{n[0]}</span>')
 
 B = "border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; "
+B0 = "border: 0; font: inherit; margin: 0; text-align: left; cursor: pointer; "   # 면 · 여백을 클래스가 움직이는 버튼
 def box(inner, st="", tag="div", extra=""): return f'<{tag}{extra} style="{st}">{inner}</{tag}>'
 def col(inner, gap=0, st=""): return box(inner, f"display: flex; flex-direction: column; gap: {gap}px; {st}")
 def row(inner, gap=12, st=""): return box(inner, f"display: flex; align-items: center; gap: {gap}px; {st}")
@@ -88,19 +89,25 @@ def btn(inner, st="", label="", href=None, extra=""):
     return f'<button type="button"{al}{extra} style="{B}{st}">{inner}</button>'
 def icon(n, label, s=22, c="", href=None, st=""):
     return btn(I(n, s, c), f"width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 24px; flex: none; {st}", label, href)
+# 버튼의 안쪽 여백은 여기서만 정한다. 쓰는 곳에서 padding · gap을 덮어쓰면 멈춘다.
+# 아이콘 상자(20)에는 속 빈 칸이 4쯤 있어, 아이콘이 있는 쪽을 4 적게 주어야 눈에 보이는 좌우가 같다.
+def pad(n, ic): return f"padding: 0 {n}px 0 {n-4}px; " if ic else f"padding: 0 {n}px; "
+def own(st): assert not re.search(r"padding|gap:", st), f"버튼 여백은 lib.py에서만: {st}"; return st
 def primary(t, ic=None, st="", href=None):
-    return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", "height: 48px; padding: 0 24px; border-radius: 24px; background: var(--on); color: var(--inv); font-size: 15px; font-weight: 600; "
+    own(st); return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(24, ic)} border-radius: 24px; background: var(--on); color: var(--inv); font-size: 15px; font-weight: 600; "
                "display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; " + st, href=href)
 def second(t, ic=None, st="", href=None, c="on"):
-    return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; padding: 0 20px; border-radius: 24px; background: var(--fill); color: var(--{c}); font-size: 15px; font-weight: 500; "
+    own(st); return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(20, ic)} border-radius: 24px; background: var(--fill); color: var(--{c}); font-size: 15px; font-weight: 500; "
                "box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; " + st, href=href)
-def quiet(t, ic=None, st="", href=None):
-    return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", "height: 48px; border-radius: 24px; color: var(--sub); font-size: 15px; display: flex; align-items: center; gap: 12px; flex: none; " + st, href=href)
+def quiet(t, ic=None, st="", href=None, edge=None, label=""):
+    """면이 없는 버튼. 여백은 보조 버튼과 같고, edge="left"/"right"면 그만큼 밖으로 빼서 글자 · 아이콘을 칸의 끝에 맞춘다."""
+    own(st); e = {"left": f"align-self: flex-start; margin-left: -{16 if ic else 20}px; ", "right": "margin-right: -20px; ", None: ""}[edge]
+    return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(20, ic)}border-radius: 24px; color: var(--sub); font-size: 15px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; flex: none; {e}" + st, label, href)
 
 def sub(t, st=""): return f'<span style="font-size: 13px; line-height: 18px; color: var(--sub); {st}">{t}</span>'
 def h1(t, s=28, st=""): return f'<h1 style="margin: 0; font-size: {s}px; line-height: {round(s*1.3)}px; font-weight: 700; letter-spacing: -0.02em; {st}">{t}</h1>'
-def h2(t, right="", st=""):
-    return row(f'<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700">{t}</h2>' + (box(right, "margin: 0 -14px 0 auto") if right else ""), 8, "min-height: 32px; " + st)
+def h2(t, right="", st="", m=14):
+    return row(f'<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700">{t}</h2>' + (box(right, f"margin: 0 -{m}px 0 auto") if right else ""), 8, "min-height: 32px; " + st)
 def para(t, st=""): return f'<p style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; {st}">{t}</p>'
 def lk(t, href="open/Wiki"): return f'<a href="/{href}.dc.html">{t}</a>'
 
@@ -109,14 +116,15 @@ def item(lead, title, desc="", right="", href=None, h=56, on=False, last=False, 
     mid = col(f'<span style="font-size: 15px; line-height: 22px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{title}</span>' +
               (sub(desc, "overflow: hidden; text-overflow: ellipsis; white-space: nowrap") if desc else ""), 0, "flex: 1 1 0; min-width: 0")
     r = (sub(right, "flex: none") if isinstance(right, str) and right and "<" not in right else (right or ""))
-    bg = "background: var(--sel); border-radius: 16px; padding: 0 12px; margin: 0 -12px; " if on else ""
-    ln = ""
-    return btn(lead + mid + r, f"display: flex; align-items: center; gap: 12px; min-height: {h}px; box-sizing: border-box; {'' if on else 'width: 100%; '} {'padding: 8px 0; ' if desc and not on else ''}{ln}{bg}{st}", href=href)
+    bg = "background: var(--sel); " if on else ""   # 고른 줄도 틀은 같다: 면만 더해진다
+    return btn(lead + mid + r, f"display: flex; align-items: center; gap: 12px; min-height: {h}px; box-sizing: border-box; width: calc(100% + 24px); margin: 0 -12px; padding: {8 if desc else 0}px 12px; border-radius: 16px; flex: none; {bg}{st}", href=href)
 
-def page(path, title, w, h, inner, dark=False, bg="bg"):
+def page(path, title, w, h, inner, dark=False, bg="bg", css="", js="", stills=None):
     dots = "./"
     light = ";".join(f"--{k}:{v[0]}" for k, v in V.items()); dk = ";".join(f"--{k}:{v[1]}" for k, v in V.items())
     props = json.dumps({"dark": {"editor": "boolean", "default": dark}, "$preview": {"width": w, "height": h}}, ensure_ascii=False)
+    theme = f"(this.props.dark ?? {str(dark).lower()}) ? 'cv-dark' : 'cv-light'"
+    logic = js.replace('THEME', theme) + '\n/*stills ' + json.dumps(stills, ensure_ascii=False) + '*/' if js else 'class Component extends DCLogic {\nrenderVals() { return { theme: ' + theme + ' }; }\n}'
     s = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -135,16 +143,14 @@ body{{margin:0}}
 a{{color:var(--link);text-underline-offset:3px}}a:hover{{color:var(--accent)}}
 input::placeholder{{color:var(--sub);opacity:1}}
 button:focus-visible,a:focus-visible,input:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
-</style>
+{css}</style>
 </helmet>
 <div class="{{{{theme}}}}" style="width: {w}px; height: {h}px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; background: var(--{bg}); color: var(--on); font-family: {FONT}; font-size: 15px; line-height: 22px; word-break: keep-all">
 {inner}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{props}'>
-class Component extends DCLogic {{
-renderVals() {{ return {{ theme: (this.props.dark ?? {str(dark).lower()}) ? 'cv-dark' : 'cv-light' }}; }}
-}}
+{logic}
 </script>
 </body>
 </html>

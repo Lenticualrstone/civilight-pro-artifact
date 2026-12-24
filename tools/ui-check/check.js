@@ -1,0 +1,111 @@
+// 그려진 화면에서 여백을 잰다. CSS 값이 아니라 실제로 보이는 글자 · 아이콘의 끝을 기준으로 한다.
+// 면이 없는 버튼도 잰다: 누름 · 포커스 때 면이 나타나면 어긋남이 그대로 보이기 때문이다.
+window.uiCheck = function (root, name) {
+  const out = [], S = getComputedStyle, px = v => parseFloat(v) || 0;
+  const say = (kind, e, msg) => out.push([name, kind, (e.getAttribute('aria-label') || e.textContent || e.placeholder || e.tagName).trim().slice(0, 18), msg].join(' | '));
+  const hid = e => S(e).visibility === 'hidden';
+  const seen = e => { const b = e.getBoundingClientRect(); return b.width > 2 && b.height > 2; };
+  const surf = s => (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || px(s.borderLeftWidth) > 0 || /inset/.test(s.boxShadow);
+  // 안에 보이는 것들의 네모: 글자는 줄 상자, 아이콘은 실제 획, 면이 있는 자식은 면
+  function ink(e) {
+    const r = [];
+    (function walk(n) {
+      if (n.nodeType === 3) { if (n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); for (const b of g.getClientRects()) r.push({ l: b.left, r: b.right, t: b.top, b: b.bottom, k: 'text', n }); } return; }
+      if (n.nodeType !== 1) return;
+      if (n !== e && (hid(n) || S(n).opacity === '0')) return;
+      const b = n.getBoundingClientRect(); if (b.width < 2) return;
+      if (n.tagName.toLowerCase() === 'svg') {
+        let L = 1e9, R = -1e9, T = 1e9, B = -1e9; const k = b.width / n.viewBox.baseVal.width, h = px(S(n).strokeWidth) / 2;
+        n.querySelectorAll('path,circle,rect,line,polyline').forEach(p => { const q = p.getBBox(); L = Math.min(L, q.x - h); R = Math.max(R, q.x + q.width + h); T = Math.min(T, q.y - h); B = Math.max(B, q.y + q.height + h); });
+        r.push({ l: b.left + L * k, r: b.left + R * k, t: b.top + T * k, b: b.top + B * k, k: 'icon', n, box: b }); return;
+      }
+      if (n !== e && surf(S(n))) { r.push({ l: b.left, r: b.right, t: b.top, b: b.bottom, k: 'box', n }); return; }
+      n.childNodes.forEach(walk);
+    })(e);
+    return r;
+  }
+  const R = root.getBoundingClientRect();
+  root.querySelectorAll('button, a, [data-control]').forEach(e => {
+    const s = S(e); if (!seen(e) || hid(e) || s.display === 'inline') return;
+    const b = e.getBoundingClientRect(), q = ink(e); if (!q.length) return;
+    // 아이콘 상자(20)의 속 빈 칸은 4까지 봐준다: 상자 기준으로도 재서 둘 중 고른 쪽을 쓴다
+    const L = q.reduce((m, x) => x.l < m.l ? x : m), Z = q.reduce((m, x) => x.r > m.r ? x : m);
+    const l = L.l - b.left, r = b.right - Z.r, lb = L.box ? L.box.left - b.left : l, rb = Z.box ? b.right - Z.box.right : r;
+    const T = Math.min(...q.map(x => x.t)) - b.top, B = b.bottom - Math.max(...q.map(x => x.b));
+    const iconOnly = q.every(x => x.k !== 'text');          // 아이콘 · 얼굴만 있는 버튼
+    // 줄(목록 · 메뉴)은 칸의 폭을 다 채우고 왼쪽부터 놓인다: 오른쪽이 비는 것은 맞고, 대신 양쪽 여백의 바닥만 본다
+    const ps = S(e.parentElement), pb = e.parentElement.getBoundingClientRect(), inW = pb.width - px(ps.paddingLeft) - px(ps.paddingRight) - px(ps.borderLeftWidth) * 2;
+    const centered = s.justifyContent === 'center' || (s.textAlign === 'center' && s.display !== 'flex') || (s.display === 'flex' && s.flexDirection === 'column' && s.alignItems === 'center');
+    const grow = !centered && (ps.flexDirection === 'column' || ps.display === 'block') && b.width >= inW - 1;
+    const pill = px(s.borderTopLeftRadius) >= b.height / 2 - 1, tol = 4.5;   // 부품은 3 안쪽을 겨누고, 글꼴 차이로 1.5를 더 봐준다
+    if (Math.min(l, r, lb, rb) < -1) say('넘침', e, `왼 ${l.toFixed(1)} 오 ${r.toFixed(1)}`);
+    else if (!grow && Math.abs(l - r) > tol) say('좌우 다름', e, `왼 ${l.toFixed(1)} 오 ${r.toFixed(1)}`);
+    if (!iconOnly) {
+      const min = pill ? 12 : 8;                              // 끝이 둥글면 글자가 곡선에 닿지 않게 더 띄운다
+      const rr = grow ? px(s.paddingRight) : rb; if (Math.min(lb, rr) < min - .5) say('안쪽 좁음', e, `왼 ${lb.toFixed(1)} 오 ${rr.toFixed(1)} (${min} 이상)`);
+    }
+    if (iconOnly || pill) { if (Math.abs(T - B) > 5) say('위아래 다름', e, `위 ${T.toFixed(1)} 아래 ${B.toFixed(1)}`); }
+    if (b.height < 47.5 || b.width < 43.5) say('작은 자리', e, `${b.width.toFixed(0)}×${b.height.toFixed(0)}`);
+    if (e.scrollWidth > e.clientWidth + 1 && s.overflow === 'visible' && !grow) say('글 넘침', e, `${e.scrollWidth}>${e.clientWidth}`);
+  });
+  // 입력란
+  root.querySelectorAll('input').forEach(e => { const s = S(e), p = S(e.parentElement); const l = px(s.paddingLeft) + (surf(s) ? 0 : px(p.paddingLeft)); if (seen(e) && !hid(e) && !e.previousElementSibling?.matches('button') && l < 12) say('안쪽 좁음', e, `왼 ${l}`); });
+  // 위아래 균형: 막대(header · footer)는 안에 보이는 것으로, 사이드바와 면이 있는 상자는 안쪽 여백으로 견준다
+  root.querySelectorAll('header, footer').forEach(e => {
+    if (!seen(e) || hid(e)) return; const q = ink(e); if (!q.length) return; const b = e.getBoundingClientRect();
+    const t = Math.min(...q.map(x => x.t)) - b.top, u = b.bottom - Math.max(...q.map(x => x.b)); if (Math.abs(t - u) > 6) say('막대 위아래 다름', e, `위 ${t.toFixed(1)} 아래 ${u.toFixed(1)}`);
+  });
+  root.querySelectorAll('nav, aside, section, div').forEach(e => {
+    const s = S(e), first = e.firstElementChild; if (!seen(e) || hid(e) || !first || !(e.tagName === 'NAV' || (surf(s) && px(s.borderTopLeftRadius) >= 8))) return;
+    if (first.getBoundingClientRect().height <= 4) return;          // 시트의 손잡이
+    if (Math.abs(px(s.paddingTop) - px(s.paddingBottom)) > 4) say('상자 위아래 다름', e, `위 ${s.paddingTop} 아래 ${s.paddingBottom}`);
+  });
+  // 면이 있는 상자: 안에 보이는 것의 왼쪽 끝과 오른쪽 끝을 견준다(양 끝이 다 찬 가로 상자만)
+  root.querySelectorAll('div, section, nav, aside, span').forEach(e => {
+    const s = S(e); if (!seen(e) || hid(e) || !surf(s) || px(s.borderTopLeftRadius) < 8 || e.closest('button, a') || s.display !== 'flex' || s.flexDirection !== 'row' || e.children.length < 2) return;
+    const q = ink(e); if (!q.length) return; const b = e.getBoundingClientRect(), l = Math.min(...q.map(x => x.l)) - b.left, r = b.right - Math.max(...q.map(x => x.r));
+    const last = e.lastElementChild.getBoundingClientRect(); if (b.right - px(s.paddingRight) - last.right > 1) return;
+    if (px(S(e.lastElementChild).flexGrow) > 0 && r > l) return;   // 글이 짧아 오른쪽이 빈 것
+    if (Math.abs(l - r) > 4.5) say('상자 좌우 다름', e, `왼 ${l.toFixed(1)} 오 ${r.toFixed(1)}`);
+  });
+  // 화면 밖 · 잘림
+  root.querySelectorAll('*').forEach(e => {
+    if (e.closest('svg') && e.tagName !== 'svg') return; const b = e.getBoundingClientRect(); if (b.width < 3 || hid(e) || e.closest('[data-free]')) return;
+    if (b.right > R.right + 1 || b.bottom > R.bottom + 1 || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
+    if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
+  });
+  root.querySelectorAll('main > div').forEach(e => { if (e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
+  const vis = e => seen(e) && !hid(e) && S(e).opacity !== '0' && !(function up(n) { return n && n !== root && (S(n).opacity === '0' || up(n.parentElement)); })(e.parentElement);
+  const layer = e => { for (let n = e; n && n !== root; n = n.parentElement) if (S(n).position === 'absolute' || S(n).position === 'fixed') return n; return root; };
+  // 한 줄 안의 가운데: 가운데 맞춤인 가로 줄에서 글 · 아이콘 · 얼굴의 중심이 줄의 중심과 같은가
+  root.querySelectorAll('*').forEach(e => {
+    const s = S(e); if (s.display !== 'flex' || s.flexDirection !== 'row' || s.alignItems !== 'center' || !vis(e) || e.children.length < 2) return;
+    const b = e.getBoundingClientRect(), mid = (b.top + px(s.paddingTop) + b.bottom - px(s.paddingBottom)) / 2;
+    [...e.children].forEach(c => { if (!vis(c) || S(c).position === 'absolute') return; const q = ink(c); if (!q.length) return; const m = (Math.min(...q.map(x => x.t)) + Math.max(...q.map(x => x.b))) / 2; if (Math.abs(m - mid) > 3) say('가운데 어긋남', c, `${(m - mid).toFixed(1)}`); });
+  });
+  // 끝선: 같은 층에 있는 묶음들의 왼쪽 · 오른쪽 끝이 1–7만큼만 어긋난 곳(맞추려다 만 자리)
+  const edges = new Map();
+  root.querySelectorAll('p, h1, h2, button, a, input, svg, span').forEach(e => {
+    if (!vis(e) || e.closest('[data-free]')) return; const s = S(e), up = e.parentElement.closest('button, a, p, h1, h2'); if (up || s.display === 'inline' && e.tagName !== 'A') return;
+    if (e.tagName === 'SPAN' && !surf(s) && ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) return;
+    const b = e.getBoundingClientRect(), L = layer(e), k = edges.get(L) || edges.set(L, []).get(L); let l = b.left, r = b.right;
+    if ((e.tagName === 'BUTTON' || e.tagName === 'A') && !surf(s)) { const q = ink(e); if (!q.length) return; const own = q.length === 1; l = Math.min(...q.map(x => x.box && !own ? x.box.left : x.l)); r = Math.max(...q.map(x => x.box && !own ? x.box.right : x.r)); /* 아이콘 하나뿐이면 보이는 획으로 */ }
+    k.push({ e, l, r, full: b.width });
+  });
+  if (R.width < 1200) edges.forEach(k => {   // 규격 보드의 표는 빼고 화면만
+    const count = new Map(); k.forEach(x => count.set(Math.round(x.l), (count.get(Math.round(x.l)) || 0) + 1));
+    k.forEach(x => { const l = Math.round(x.l); if (count.get(l) > 1) return; const near = [...count].find(([v, n]) => n >= 3 && Math.abs(v - l) >= 1.5 && Math.abs(v - l) <= 7); if (near) say('왼쪽 끝선', x.e, `${l - Math.round(R.left)} · 다른 것들은 ${near[0] - Math.round(R.left)}`); }); });
+  // 같은 부품은 같은 높이
+  root.querySelectorAll('button').forEach(e => { const h = Math.round(e.getBoundingClientRect().height); if (vis(e) && h % 8 && !e.querySelector('p')) say('높이 단계 밖', e, h); });
+  // 둥근 면 잘림: 둥글기가 있는 면이 넘침을 숨기는 부모에게 좌우로 잘려 각져 보이는 곳
+  root.querySelectorAll('*').forEach(e => { const s = S(e); if (!vis(e) || !surf(s) || px(s.borderTopLeftRadius) < 8 || e.closest('[data-free]')) return; const b = e.getBoundingClientRect(); if (b.width < 40) return;
+    for (let n = e.parentElement; n && n !== root; n = n.parentElement) { if (S(n).overflowX === 'visible' || S(n).overflowX === 'auto' || S(n).overflowX === 'scroll') continue; const c = n.getBoundingClientRect(); if (c.width < 2 || c.height < 2) return; if (b.left < c.left - 1 || b.right > c.right + 1) { say('둥근 면 잘림', e, `왼 ${(c.left - b.left).toFixed(0)} 오 ${(b.right - c.right).toFixed(0)}`); return; } } });
+  // 나란한 버튼의 높이
+  root.querySelectorAll('*').forEach(e => { const s = S(e); if (s.display !== 'flex' || s.flexDirection !== 'row') return; const h = [...e.children].filter(c => c.tagName === 'BUTTON' && vis(c)).map(c => Math.round(c.getBoundingClientRect().height)); if (new Set(h).size > 1) say('나란한 높이 다름', e, h.join(' ')); });
+  // 글자끼리 겹침 · 한두 글자만 남은 마지막 줄
+  const texts = []; const w = document.createTreeWalker(root, 4);
+  while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !vis(e) || e.closest('svg')) continue; const g = document.createRange(); g.selectNodeContents(n); const L = layer(e); const rs = [...g.getClientRects()].filter(b => b.width > 2); rs.forEach(b => texts.push({ e, b, L }));
+    if (e.tagName === 'P' && e.childNodes.length === 1 && rs.length > 1 && rs[rs.length - 1].width < 34) say('외톨이 줄', e, `${rs[rs.length - 1].width.toFixed(0)}px`); }
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const a = texts[i], c = texts[j]; if (a.e === c.e || a.L !== c.L && a.L !== root) continue; if (a.L !== c.L) continue; const x = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), y = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (x > 2 && y > 6) say('글 겹침', a.e, c.e.textContent.trim().slice(0, 12)); }
+  return [...new Set(out)];
+};
