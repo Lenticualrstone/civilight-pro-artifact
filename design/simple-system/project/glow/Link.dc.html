@@ -74,7 +74,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .wd{position:relative}.wd::after{content:"";position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
 
 .lp{will-change:transform}.lp .ly{position:absolute}.lp button{white-space:nowrap}
-.b2{transition:background-color .16s,color .16s}
 .mn{transform-origin:calc(100% - 24px) 0}
 .sn{background:#17171A!important;color:#F4F4F6}
 </style>
@@ -193,13 +192,14 @@ const shape = (n, now) => KEY.forEach((k, i) => { S[k].to = SHP[n][i]; if (now) 
 const see = (e, on, c = 'fast') => { e.inert = !on; if (on) { if (e.style.visibility) K.set(e, { o: 0 }); e.style.visibility = ''; } return K.to(e, { o: on ? 1 : 0 }, c).then(() => { if (e.inert) e.style.visibility = 'hidden'; }); };
 const word = (b, t) => { const e = K.$('span', b); if (!t || (e.next ?? e.textContent) === t) return; e.next = t; K.to(e, { o: 0 }, 'fast').then(() => { if (e.next === t) { e.textContent = t; K.to(e, { o: 1 }, 'fast'); } }); };
 const mk = h => { const t = document.createElement('div'); t.innerHTML = h; return t.firstElementChild; };
+const ink = [1, 1, 'sub'];   /* 오른쪽 버튼의 짙기: 지금 · 갈 곳 · 흐릴 때의 글자색 */
 let at = 'off', tm = null, born = 0, ring = 2, wrote = false, tt = null, home = 1, sweep = 0;
 const LINES_ = { addr: '주소 안내', find: '빛이 판의 바닥을 좌우로 훑음 · 최대 30초', ask: '브라우저를 찾음 · 빛은 잔잔히, 연결 버튼이 또렷해짐', join: '빛이 양옆으로 오르며 이어지는 중', live: '빛이 한 바퀴 돌고, 판이 막대로 줄어 아래에 앉음', more: '막대가 다시 판으로 펼쳐짐' }, CALM_ = { find: '브라우저를 찾는 중', ask: '브라우저를 찾음 · 연결 버튼이 또렷해짐', join: '이어지는 중', live: '판이 막대로 바뀜' };
 /* 단계를 옮긴다. 판은 하나뿐이고, 글만 자리를 넘긴다 */
 const go = n => { const was = at; if (n === was) return; at = n; tm && tm(); tm = null; born = K.t; const bar = n === 'live', up = n !== 'off', held = bar || n === 'more', form = bar ? 'bar' : n === 'more' ? 'more' : 'pan';
  if (up) { shape(form, was === 'off'); if (was === 'off') { S.y.v = K.calm ? 0 : H1 + 32; S.y.d = 0; S.o.v = K.calm ? 0 : 1; } S.y.to = 0; S.o.to = 1; lp.style.visibility = ''; } else { S.y.to = was === 'live' ? 0 : S.h.v + 32; S.o.to = was === 'live' || K.calm ? 0 : 1; }
  lp.inert = !up; see(dm, up && !bar); lys.forEach(e => { const on = e.dataset.k === n; e.late && e.late(); e.late = null; if (on) e.late = K.after(K.calm || was === 'off' ? 0 : 90, () => see(e, true)); else if (!e.style.visibility && up) see(e, false); });
- if (up) { const [a, b, ok] = TXT[n]; see(b1, !bar); word(b1, a); word(b2, b); b2.style.background = `var(--${ok && !bar ? 'on' : 'fill'})`; b2.style.color = `var(--${bar ? 'on' : ok ? 'inv' : 'sub'})`; b2.setAttribute('aria-disabled', String(!ok)); K.say(LINES_[n], CALM_[n]); }
+ if (up) { const [a, b, ok] = TXT[n]; see(b1, !bar); word(b1, a); word(b2, b); ink[1] = ok && !bar ? 1 : 0; ink[2] = bar ? 'on' : 'sub'; b2.setAttribute('aria-disabled', String(!ok)); K.say(LINES_[n], CALM_[n]); }
  if (cmp) see(cmp, !held); if (webI) webI.setAttribute('aria-label', held ? '웹 연결됨' : '웹 연결');
  if (n === 'find') tm = K.after(1900, () => { K.buzz(); go('ask'); }); if (n === 'join') tm = K.after(1500, () => { K.buzz(); ring = 0; go('live'); }); if (bar && was === 'join') tm = K.after(1700, write); };
 /* 웹에서 쓴 글이 휴대폰에 바로 나타난다. 위의 글은 그만큼만 올라간다 */
@@ -217,6 +217,7 @@ K.$$('.ly[data-k=more] button', lp).forEach(b => K.on(b, 'click', () => K.say('�
 const GO = { off: [0, .3, 0, 0, 0], addr: [0, .3, 0, 0, 0], find: [1, .9, 0, 1, 0], ask: [1, .62, 0, 0, 0], join: [1, 1, .14, 0, 1], live: [1, .5, 0, 0, 0], more: [1, .5, 0, 0, 0] }, V = [0, .3, 0, 0, 0], UP = [9, 7, 6, 5, 2.4], DN = [5, 3.4, 3, 4, 6]; let clock = 6;
 K.every(dt => { spring(at === 'off' ? 520 : at === 'live' ? 230 : 340, dt); if (!K.calm) clock += dt; GO[at].forEach((T, i) => { V[i] += (T - V[i]) * (1 - Math.exp(-dt * (T > V[i] ? UP[i] : DN[i]))); if (K.calm && i) V[i] = i > 1 ? 0 : T; }); sweep = V[3] > .01 ? sweep + dt * 1.5 : 0; if (ring < 1.02) ring += (K.calm ? 9 : 1.35) * dt;
  if (webI) { home += ((at === 'off' && sn.inert ? 1 : 0) - home) * (1 - Math.exp(-dt * 6)); K.wipe(); K.enter(0, { seen: 0, a: home }); K.shine(clock); }
+ ink[0] += (ink[1] - ink[0]) * (1 - Math.exp(-dt * 18)); const ik = Math.round(ink[0] * 100); b2.style.background = `color-mix(in srgb, var(--on) ${ik}%, var(--fill))`; b2.style.color = `color-mix(in srgb, var(--inv) ${ik}%, var(--${ink[2]}))`;
  if (lp.style.visibility) return; const q = Math.max(0, Math.min(1, S.m.v)), w = S.w.v, h = S.h.v, pad = 24 - 16 * q, half = (w - 56) / 2; if (at === 'off' && (S.o.v < .01 || Math.abs(S.y.v - S.y.to) < 1 && S.y.to)) { lp.style.visibility = 'hidden'; lys.forEach(e => { e.style.visibility = 'hidden'; e.inert = true; }); return; }
  Object.assign(lp.style, { transform: `translate3d(${S.x.v.toFixed(2)}px,${(S.b.v - h + S.y.v).toFixed(2)}px,0)`, width: w.toFixed(2) + 'px', height: h.toFixed(2) + 'px', opacity: Math.max(0, Math.min(1, S.o.v)).toFixed(3) }); dw.style.transform = `translate(${24 - 16 * q}px,${24 - 16 * q}px)`; b1.style.width = half + 'px'; Object.assign(b2.style, { width: half + (104 - half) * q + 'px', right: pad + 'px', bottom: pad + 'px' }); lq.style.setProperty('--z', 32 + 32 * q + 'px');
  const list = V[0] > .01 ? [{ a: V[0], k: V[1], lv: V[2], bx: .5 + .36 * Math.sin(sweep), bw: .17, ba: .8 * V[3], ...(V[4] > .02 ? { loc: 1, head: .24 + .3 * V[4] } : {}) }] : []; if (ring < 1 && !K.calm) list.push({ loc: 1, lv: 0, head: ring + .34, tail: ring * 1.45 - .52, a: 1 - sm(.82, 1, ring) });
