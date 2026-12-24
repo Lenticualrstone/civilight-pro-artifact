@@ -127,7 +127,7 @@ def page(path, title, w, h, inner, dark=False, bg="bg"):
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Nanum+Gothic:wght@400;700&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
 <style>
 body{{margin:0}}
 .cv-light{{{light}}}

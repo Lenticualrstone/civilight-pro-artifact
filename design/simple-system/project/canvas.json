@@ -74,7 +74,7 @@
    "x": 2560,
    "y": 0,
    "w": 1200,
-   "h": 1308,
+   "h": 1360,
    "title": "간격과 모양",
    "page": "base",
    "radius": 24
@@ -128,14 +128,14 @@
    "x": 2560,
    "y": 0,
    "w": 1200,
-   "h": 1236,
+   "h": 1244,
    "title": "목록과 얼굴",
    "page": "part",
    "radius": 24
   },
   "part/Bars.dc.html": {
    "x": 0,
-   "y": 1356,
+   "y": 1364,
    "w": 1200,
    "h": 1344,
    "title": "막대와 사이드바",
@@ -144,9 +144,9 @@
   },
   "part/Overlay.dc.html": {
    "x": 1280,
-   "y": 1356,
+   "y": 1364,
    "w": 1200,
-   "h": 1528,
+   "h": 1520,
    "title": "떠오르는 것",
    "page": "part",
    "radius": 24
@@ -385,7 +385,7 @@
    "y": 4144,
    "w": 475,
    "h": 751,
-   "title": "삭제 확인",
+   "title": "삭제 직후",
    "page": "write",
    "radius": 28,
    "is_interactive": true
@@ -444,7 +444,7 @@
    "x": 0,
    "y": 6186,
    "w": 1200,
-   "h": 822,
+   "h": 794,
    "title": "쓰는 방식 비교",
    "page": "write",
    "radius": 24
@@ -481,7 +481,7 @@
   },
   "cover/WriteA.dc.html": {
    "x": 0,
-   "y": 7278,
+   "y": 7250,
    "w": 475,
    "h": 751,
    "title": "가 · 입력 막대 (추천)",
@@ -491,7 +491,7 @@
   },
   "cover/WriteB.dc.html": {
    "x": 555,
-   "y": 7278,
+   "y": 7250,
    "w": 475,
    "h": 751,
    "title": "나 · 대본",
@@ -501,7 +501,7 @@
   },
   "cover/WriteC.dc.html": {
    "x": 1110,
-   "y": 7278,
+   "y": 7250,
    "w": 475,
    "h": 751,
    "title": "다 · 대화",
@@ -513,14 +513,14 @@
    "x": 0,
    "y": 150,
    "w": 1200,
-   "h": 1856,
+   "h": 1858,
    "title": "위키 페이지",
    "page": "wiki",
    "radius": 24
   },
   "open/WikiList.dc.html": {
    "x": 0,
-   "y": 2276,
+   "y": 2278,
    "w": 932,
    "h": 704,
    "title": "인물",
@@ -530,7 +530,7 @@
   },
   "open/Wiki.dc.html": {
    "x": 1012,
-   "y": 2276,
+   "y": 2278,
    "w": 932,
    "h": 704,
    "title": "인물 페이지",
@@ -540,7 +540,7 @@
   },
   "dark/Wiki.dc.html": {
    "x": 2024,
-   "y": 2276,
+   "y": 2278,
    "w": 932,
    "h": 704,
    "title": "인물 페이지 · 어둡게",
@@ -550,7 +550,7 @@
   },
   "cover/WikiList.dc.html": {
    "x": 0,
-   "y": 3250,
+   "y": 3252,
    "w": 475,
    "h": 751,
    "title": "인물",
@@ -560,7 +560,7 @@
   },
   "cover/Wiki.dc.html": {
    "x": 555,
-   "y": 3250,
+   "y": 3252,
    "w": 475,
    "h": 751,
    "title": "인물 페이지",
@@ -570,7 +570,7 @@
   },
   "cover/PageMenu.dc.html": {
    "x": 1110,
-   "y": 3250,
+   "y": 3252,
    "w": 475,
    "h": 751,
    "title": "더 보기",
@@ -580,7 +580,7 @@
   },
   "cover/NewWiki.dc.html": {
    "x": 1665,
-   "y": 3250,
+   "y": 3252,
    "w": 475,
    "h": 751,
    "title": "막 만든 페이지",
@@ -590,7 +590,7 @@
   },
   "dark/CoverWiki.dc.html": {
    "x": 2220,
-   "y": 3250,
+   "y": 3252,
    "w": 475,
    "h": 751,
    "title": "인물 페이지 · 어둡게",
@@ -600,7 +600,7 @@
   },
   "cover/WikiEdit.dc.html": {
    "x": 0,
-   "y": 4271,
+   "y": 4273,
    "w": 475,
    "h": 751,
    "title": "쓰는 중 · 페이지 링크",
@@ -610,7 +610,7 @@
   },
   "cover/BlockAdd.dc.html": {
    "x": 555,
-   "y": 4271,
+   "y": 4273,
    "w": 475,
    "h": 751,
    "title": "블록 추가",
@@ -620,7 +620,7 @@
   },
   "cover/TurnInto.dc.html": {
    "x": 1110,
-   "y": 4271,
+   "y": 4273,
    "w": 475,
    "h": 751,
    "title": "전환",
@@ -630,7 +630,7 @@
   },
   "cover/WikiLocked.dc.html": {
    "x": 0,
-   "y": 5292,
+   "y": 5294,
    "w": 475,
    "h": 751,
    "title": "페이지 잠금",
@@ -640,7 +640,7 @@
   },
   "cover/WikiEmpty.dc.html": {
    "x": 555,
-   "y": 5292,
+   "y": 5294,
    "w": 475,
    "h": 751,
    "title": "빈 목록",
@@ -942,7 +942,7 @@
    "y": 1124,
    "w": 475,
    "h": 751,
-   "title": "글꼴과 크기",
+   "title": "글꼴",
    "page": "set",
    "radius": 28,
    "is_interactive": true
@@ -967,8 +967,18 @@
    "radius": 28,
    "is_interactive": true
   },
-  "dark/CoverSettings.dc.html": {
+  "cover/Forever.dc.html": {
    "x": 2220,
+   "y": 1124,
+   "w": 475,
+   "h": 751,
+   "title": "영구 삭제 확인",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/CoverSettings.dc.html": {
+   "x": 2775,
    "y": 1124,
    "w": 475,
    "h": 751,
@@ -1092,6 +1102,7 @@
   "cover/Font.dc.html",
   "cover/Theme.dc.html",
   "cover/Trash.dc.html",
+  "cover/Forever.dc.html",
   "dark/CoverSettings.dc.html",
   "cover/WebLink.dc.html",
   "cover/WebOn.dc.html"
@@ -1189,7 +1200,7 @@
   },
   "write-6": {
    "x": 0,
-   "y": 7128,
+   "y": 7100,
    "text": "쓰는 방식 비교 · 접은 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1209,7 +1220,7 @@
   },
   "wiki-1": {
    "x": 0,
-   "y": 2126,
+   "y": 2128,
    "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1219,7 +1230,7 @@
   },
   "wiki-2": {
    "x": 0,
-   "y": 3100,
+   "y": 3102,
    "text": "접은 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1229,7 +1240,7 @@
   },
   "wiki-3": {
    "x": 0,
-   "y": 4121,
+   "y": 4123,
    "text": "편집",
    "kind": "title1",
    "maxW": 1800,
@@ -1239,7 +1250,7 @@
   },
   "wiki-4": {
    "x": 0,
-   "y": 5142,
+   "y": 5144,
    "text": "상태",
    "kind": "title1",
    "maxW": 1800,

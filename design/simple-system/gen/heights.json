@@ -1,17 +1,17 @@
 {
  "base/Color": 1975,
  "base/Type": 1337,
- "base/Space": 1308,
+ "base/Space": 1360,
  "base/Layout": 1279,
  "base/Icon": 960,
  "base/Terms": 1998,
  "part/Button": 1170,
  "part/Field": 1062,
- "part/List": 1236,
+ "part/List": 1244,
  "part/Bars": 1344,
- "part/Overlay": 1528,
+ "part/Overlay": 1520,
  "write/Spec": 1729,
- "write/Compare": 822,
- "wiki/Spec": 1856,
+ "write/Compare": 794,
+ "wiki/Spec": 1858,
  "graph/Spec": 1012
 }
