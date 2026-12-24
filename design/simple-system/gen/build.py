@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -22,8 +22,8 @@ L = [
    ("쓰는 방식 비교 · 접은 화면", [("cover/WriteA", "가 · 입력 막대 (추천)", s.c_write), ("cover/WriteB", "나 · 대본", z.c_script), ("cover/WriteC", "다 · 대화", z.c_talk)])]),
  ("wiki", "6 위키", [("규격", [SP("wiki/Spec", "위키 페이지", d.wikiblocks)]), ("펼친 화면", [("open/WikiList", "인물", s.o_wikilist), ("open/Wiki", "인물 페이지", s.o_wiki), ("dark/Wiki", "인물 페이지 · 어둡게", s.o_wiki, 1)]),
    ("접은 화면", [("cover/WikiList", "인물", s.c_wikilist), ("cover/Wiki", "인물 페이지", s.c_wiki), ("cover/PageMenu", "더 보기", x.c_pagemenu), ("cover/NewWiki", "막 만든 페이지", x.c_newwiki), ("dark/CoverWiki", "인물 페이지 · 어둡게", s.c_wiki, 1)]),
-   ("편집", [("cover/WikiEdit", "쓰는 중 · 페이지 링크", s.c_wikiedit), ("cover/BlockAdd", "블록 추가", x.c_blockadd), ("cover/TurnInto", "전환", x.c_turn)]), ("상태", [("cover/WikiLocked", "페이지 잠금", x.c_locked), ("cover/WikiEmpty", "빈 목록", x.c_wikiempty)])]),
- ("graph", "7 관계도", [("규격", [SP("graph/Spec", "카드와 선", d.graphspec)]), ("펼친 화면", [("open/Nodes", "관계도", s.o_nodes), ("dark/Nodes", "관계도 · 어둡게", s.o_nodes, 1)]), ("접은 화면", [("cover/Nodes", "관계도", s.c_nodes), ("cover/Connect", "연결", x.c_connect), ("cover/GraphList", "리스트로 보기", x.c_graphlist), ("cover/GraphEmpty", "비어 있을 때", x.c_graphempty), ("dark/CoverNodes", "관계도 · 어둡게", s.c_nodes, 1)])]),
+   ("편집", [("cover/WikiEdit", "쓰는 중 · 페이지 링크", s.c_wikiedit), ("cover/BlockAdd", "블록 추가", x.c_blockadd), ("cover/TurnInto", "전환", x.c_turn), ("cover/SelectText", "글자 서식", m_.w_select)]), ("속성 · 각주 · 프로필", [("cover/PropAdd", "속성 추가", m_.w_propadd), ("cover/PropEdit", "속성 편집", m_.w_prop), ("cover/Footnote", "각주를 눌렀을 때", m_.w_note), ("cover/Footnotes", "각주 목록", m_.w_notes), ("cover/Profile", "프로필", m_.w_profile), ("cover/Crop", "프로필 자르기", m_.w_crop), ("cover/PageType", "페이지 종류 변경", m_.w_type)]), ("상태", [("cover/WikiLocked", "페이지 잠금", x.c_locked), ("cover/WikiEmpty", "빈 목록", x.c_wikiempty)])]),
+ ("graph", "7 관계도", [("규격", [SP("graph/Spec", "카드와 선", d.graphspec)]), ("펼친 화면", [("open/Nodes", "관계도", s.o_nodes), ("open/NodesPeek", "사이드 보기로 열었을 때", m_.g_peek), ("open/Connect", "연결", m_.g_connect), ("dark/Nodes", "관계도 · 어둡게", s.o_nodes, 1)]), ("접은 화면", [("cover/Nodes", "관계도", s.c_nodes), ("cover/Connect", "연결", x.c_connect), ("cover/GraphList", "리스트로 보기", x.c_graphlist), ("cover/EdgePick", "선을 눌렀을 때", m_.g_edge), ("cover/GraphMenu", "더 보기", m_.g_menu), ("cover/GraphSorted", "자동 정렬", m_.g_sorted), ("cover/GraphEmpty", "비어 있을 때", x.c_graphempty), ("dark/CoverNodes", "관계도 · 어둡게", s.c_nodes, 1)])]),
  ("time", "8 타임라인", [("펼친 화면", [("open/Timeline", "타임라인", s.o_time), ("dark/Timeline", "타임라인 · 어둡게", s.o_time, 1)]), ("접은 화면", [("cover/Timeline", "타임라인", s.c_time), ("cover/Event", "사건 페이지", x.c_event), ("cover/NewEvent", "새 사건", x.c_newevent)])]),
  ("memo", "9 메모", [("펼친 화면", [("open/Notes", "메모", s.o_notes), ("dark/Notes", "메모 · 어둡게", s.o_notes, 1)]), ("접은 화면", [("cover/Notes", "메모 목록", s.c_notes), ("cover/Memo", "메모", x.c_memo), ("cover/MemoSend", "프로젝트로 옮기기", x.c_memosend), ("cover/MemoEmpty", "비어 있을 때", x.c_memoempty)])]),
  ("find", "10 검색 · 새 페이지", [("펼친 화면", [("open/Search", "검색", s.o_search), ("open/NewPage", "새 페이지", x.o_new), ("dark/Search", "검색 · 어둡게", s.o_search, 1)]), ("접은 화면", [("cover/SearchStart", "검색을 열었을 때", x.c_searchstart), ("cover/Search", "검색 결과", s.c_search), ("cover/SearchNone", "결과 없음", x.c_searchnone), ("cover/NewDoc", "새 페이지", s.c_new)])]),

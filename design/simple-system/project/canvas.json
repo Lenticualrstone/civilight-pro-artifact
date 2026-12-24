@@ -104,7 +104,7 @@
    "x": 1280,
    "y": 2095,
    "w": 1200,
-   "h": 510,
+   "h": 584,
    "title": "아이콘",
    "page": "base",
    "radius": 24
@@ -634,14 +634,14 @@
    "x": 0,
    "y": 300,
    "w": 1200,
-   "h": 1858,
+   "h": 2156,
    "title": "위키 페이지",
    "page": "wiki",
    "radius": 24
   },
   "open/WikiList.dc.html": {
    "x": 0,
-   "y": 2578,
+   "y": 2876,
    "w": 932,
    "h": 704,
    "title": "인물",
@@ -651,7 +651,7 @@
   },
   "open/Wiki.dc.html": {
    "x": 1012,
-   "y": 2578,
+   "y": 2876,
    "w": 932,
    "h": 704,
    "title": "인물 페이지",
@@ -661,7 +661,7 @@
   },
   "dark/Wiki.dc.html": {
    "x": 2024,
-   "y": 2578,
+   "y": 2876,
    "w": 932,
    "h": 704,
    "title": "인물 페이지 · 어둡게",
@@ -671,7 +671,7 @@
   },
   "cover/WikiList.dc.html": {
    "x": 0,
-   "y": 3702,
+   "y": 4000,
    "w": 475,
    "h": 751,
    "title": "인물",
@@ -681,7 +681,7 @@
   },
   "cover/Wiki.dc.html": {
    "x": 555,
-   "y": 3702,
+   "y": 4000,
    "w": 475,
    "h": 751,
    "title": "인물 페이지",
@@ -691,7 +691,7 @@
   },
   "cover/PageMenu.dc.html": {
    "x": 1110,
-   "y": 3702,
+   "y": 4000,
    "w": 475,
    "h": 751,
    "title": "더 보기",
@@ -701,7 +701,7 @@
   },
   "cover/NewWiki.dc.html": {
    "x": 1665,
-   "y": 3702,
+   "y": 4000,
    "w": 475,
    "h": 751,
    "title": "막 만든 페이지",
@@ -711,7 +711,7 @@
   },
   "dark/CoverWiki.dc.html": {
    "x": 2220,
-   "y": 3702,
+   "y": 4000,
    "w": 475,
    "h": 751,
    "title": "인물 페이지 · 어둡게",
@@ -721,7 +721,7 @@
   },
   "cover/WikiEdit.dc.html": {
    "x": 0,
-   "y": 4873,
+   "y": 5171,
    "w": 475,
    "h": 751,
    "title": "쓰는 중 · 페이지 링크",
@@ -731,7 +731,7 @@
   },
   "cover/BlockAdd.dc.html": {
    "x": 555,
-   "y": 4873,
+   "y": 5171,
    "w": 475,
    "h": 751,
    "title": "블록 추가",
@@ -741,7 +741,7 @@
   },
   "cover/TurnInto.dc.html": {
    "x": 1110,
-   "y": 4873,
+   "y": 5171,
    "w": 475,
    "h": 751,
    "title": "전환",
@@ -749,9 +749,89 @@
    "radius": 28,
    "is_interactive": true
   },
+  "cover/SelectText.dc.html": {
+   "x": 1665,
+   "y": 5171,
+   "w": 475,
+   "h": 751,
+   "title": "글자 서식",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/PropAdd.dc.html": {
+   "x": 0,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "속성 추가",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/PropEdit.dc.html": {
+   "x": 555,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "속성 편집",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Footnote.dc.html": {
+   "x": 1110,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "각주를 눌렀을 때",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Footnotes.dc.html": {
+   "x": 1665,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "각주 목록",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Profile.dc.html": {
+   "x": 2220,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "프로필",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Crop.dc.html": {
+   "x": 2775,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "프로필 자르기",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/PageType.dc.html": {
+   "x": 3330,
+   "y": 6342,
+   "w": 475,
+   "h": 751,
+   "title": "페이지 종류 변경",
+   "page": "wiki",
+   "radius": 28,
+   "is_interactive": true
+  },
   "cover/WikiLocked.dc.html": {
    "x": 0,
-   "y": 6044,
+   "y": 7513,
    "w": 475,
    "h": 751,
    "title": "페이지 잠금",
@@ -761,7 +841,7 @@
   },
   "cover/WikiEmpty.dc.html": {
    "x": 555,
-   "y": 6044,
+   "y": 7513,
    "w": 475,
    "h": 751,
    "title": "빈 목록",
@@ -773,14 +853,14 @@
    "x": 0,
    "y": 300,
    "w": 1200,
-   "h": 1014,
+   "h": 1170,
    "title": "카드와 선",
    "page": "graph",
    "radius": 24
   },
   "open/Nodes.dc.html": {
    "x": 0,
-   "y": 1734,
+   "y": 1890,
    "w": 932,
    "h": 704,
    "title": "관계도",
@@ -788,9 +868,29 @@
    "radius": 28,
    "is_interactive": true
   },
-  "dark/Nodes.dc.html": {
+  "open/NodesPeek.dc.html": {
    "x": 1012,
-   "y": 1734,
+   "y": 1890,
+   "w": 932,
+   "h": 704,
+   "title": "사이드 보기로 열었을 때",
+   "page": "graph",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/Connect.dc.html": {
+   "x": 2024,
+   "y": 1890,
+   "w": 932,
+   "h": 704,
+   "title": "연결",
+   "page": "graph",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/Nodes.dc.html": {
+   "x": 3036,
+   "y": 1890,
    "w": 932,
    "h": 704,
    "title": "관계도 · 어둡게",
@@ -800,7 +900,7 @@
   },
   "cover/Nodes.dc.html": {
    "x": 0,
-   "y": 2858,
+   "y": 3014,
    "w": 475,
    "h": 751,
    "title": "관계도",
@@ -810,7 +910,7 @@
   },
   "cover/Connect.dc.html": {
    "x": 555,
-   "y": 2858,
+   "y": 3014,
    "w": 475,
    "h": 751,
    "title": "연결",
@@ -820,7 +920,7 @@
   },
   "cover/GraphList.dc.html": {
    "x": 1110,
-   "y": 2858,
+   "y": 3014,
    "w": 475,
    "h": 751,
    "title": "리스트로 보기",
@@ -828,9 +928,39 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/GraphEmpty.dc.html": {
+  "cover/EdgePick.dc.html": {
    "x": 1665,
-   "y": 2858,
+   "y": 3014,
+   "w": 475,
+   "h": 751,
+   "title": "선을 눌렀을 때",
+   "page": "graph",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/GraphMenu.dc.html": {
+   "x": 2220,
+   "y": 3014,
+   "w": 475,
+   "h": 751,
+   "title": "더 보기",
+   "page": "graph",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/GraphSorted.dc.html": {
+   "x": 2775,
+   "y": 3014,
+   "w": 475,
+   "h": 751,
+   "title": "자동 정렬",
+   "page": "graph",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/GraphEmpty.dc.html": {
+   "x": 3330,
+   "y": 3014,
    "w": 475,
    "h": 751,
    "title": "비어 있을 때",
@@ -839,8 +969,8 @@
    "is_interactive": true
   },
   "dark/CoverNodes.dc.html": {
-   "x": 2220,
-   "y": 2858,
+   "x": 3885,
+   "y": 3014,
    "w": 475,
    "h": 751,
    "title": "관계도 · 어둡게",
@@ -1498,14 +1628,27 @@
   "cover/WikiEdit.dc.html",
   "cover/BlockAdd.dc.html",
   "cover/TurnInto.dc.html",
+  "cover/SelectText.dc.html",
+  "cover/PropAdd.dc.html",
+  "cover/PropEdit.dc.html",
+  "cover/Footnote.dc.html",
+  "cover/Footnotes.dc.html",
+  "cover/Profile.dc.html",
+  "cover/Crop.dc.html",
+  "cover/PageType.dc.html",
   "cover/WikiLocked.dc.html",
   "cover/WikiEmpty.dc.html",
   "graph/Spec.dc.html",
   "open/Nodes.dc.html",
+  "open/NodesPeek.dc.html",
+  "open/Connect.dc.html",
   "dark/Nodes.dc.html",
   "cover/Nodes.dc.html",
   "cover/Connect.dc.html",
   "cover/GraphList.dc.html",
+  "cover/EdgePick.dc.html",
+  "cover/GraphMenu.dc.html",
+  "cover/GraphSorted.dc.html",
   "cover/GraphEmpty.dc.html",
   "dark/CoverNodes.dc.html",
   "open/Timeline.dc.html",
@@ -1700,7 +1843,7 @@
   },
   "wiki-1": {
    "x": 0,
-   "y": 2278,
+   "y": 2576,
    "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1710,7 +1853,7 @@
   },
   "wiki-2": {
    "x": 0,
-   "y": 3402,
+   "y": 3700,
    "text": "접은 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1720,7 +1863,7 @@
   },
   "wiki-3": {
    "x": 0,
-   "y": 4573,
+   "y": 4871,
    "text": "편집",
    "kind": "title1",
    "maxW": 1800,
@@ -1730,7 +1873,17 @@
   },
   "wiki-4": {
    "x": 0,
-   "y": 5744,
+   "y": 6042,
+   "text": "속성 · 각주 · 프로필",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "wiki"
+  },
+  "wiki-5": {
+   "x": 0,
+   "y": 7213,
    "text": "상태",
    "kind": "title1",
    "maxW": 1800,
@@ -1750,7 +1903,7 @@
   },
   "graph-1": {
    "x": 0,
-   "y": 1434,
+   "y": 1590,
    "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -1760,7 +1913,7 @@
   },
   "graph-2": {
    "x": 0,
-   "y": 2558,
+   "y": 2714,
    "text": "접은 화면",
    "kind": "title1",
    "maxW": 1800,

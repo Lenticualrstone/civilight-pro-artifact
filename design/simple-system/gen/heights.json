@@ -3,7 +3,7 @@
  "base/Type": 1337,
  "base/Space": 1368,
  "base/Layout": 1281,
- "base/Icon": 510,
+ "base/Icon": 584,
  "base/Terms": 1998,
  "part/Button": 1274,
  "part/Field": 1072,
@@ -13,8 +13,8 @@
  "motion/Rule": 2194,
  "write/Spec": 1957,
  "write/Compare": 794,
- "wiki/Spec": 1858,
- "graph/Spec": 1014,
+ "wiki/Spec": 2156,
+ "graph/Spec": 1170,
  "device/Spec": 1848,
  "file/Spec": 1270
 }

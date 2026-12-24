@@ -66,6 +66,9 @@ def field(ph, val="", focus=False, id="line", h=48, bare=False):
     b = "0" if bare else "2px solid var(--accent)" if focus else "1px solid var(--edge)"
     return (f'<label for="{id}" style="position: absolute; width: 1px; height: 1px; overflow: hidden">{ph}</label><input id="{id}" placeholder="{ph}" value="{val}" style="flex: 1 1 0; min-width: 0; width: 100%; height: {h}px; box-sizing: border-box; border: {b}; '
             f'border-radius: 24px; background: {"transparent" if bare else "var(--bg)"}; color: var(--on); font: inherit; font-size: 17px; padding: 0 20px">')
+def sendb(val, label="보내기", ic="send"):
+    """보낼 글이 없으면 꺼진다. 자리와 크기는 같다."""
+    on = bool(val); return btn(I(ic, 22), f"width: 48px; height: 48px; border-radius: 24px; background: var(--{'on' if on else 'fill'}); color: var(--{'inv' if on else 'sub'}); display: flex; align-items: center; justify-content: center; flex: none", label, extra="" if on else " disabled")
 def composer(pad=48, edit=False, mode="대사", val="", focus=False, people=("하늬", "무진"), more=0, area=0):
     B48 = "width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none"
     who = row(btn(face(people[0], 36, True), B48, f"지금 화자 {people[0]}") + "".join(btn(face(n, 36), B48, f"화자를 {n}{'로' if n in ('하늬', '소라') else '으로'} 전환") for n in people[1:])
@@ -73,7 +76,7 @@ def composer(pad=48, edit=False, mode="대사", val="", focus=False, people=("�
     lead = who if mode == "대사" else (icon("clip", "페이지 링크", c="sub", st="margin: 0 -14px 0 auto") if mode == "지침" else "")
     ph = {"대사": "하늬의 대사", "지침": "지침", "장면": "장면"}[mode]
     head = modes(mode) if not edit else row(I("pen", 18, "sub") + '<span style="font-size: 15px; font-weight: 600">편집 중</span>' + quiet("취소"), 8, "flex: none")
-    send = btn(I("check" if edit else "send", 22), "width: 48px; height: 48px; border-radius: 24px; background: var(--on); color: var(--inv); display: flex; align-items: center; justify-content: center; flex: none", "편집 완료" if edit else "보내기")
+    send = sendb(val, "편집 완료" if edit else "보내기", "check" if edit else "send")
     head = head.replace("box-shadow: inset 0 -2px 0 var(--on)", "text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px")
     return f'<footer style="flex: none; padding: 4px {pad}px 16px">{row(head + lead, 0)}{row((f'<textarea aria-label="{ph}" style="flex: 1 1 0; min-width: 0; height: {area * 28 + 20}px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 24px; background: var(--bg); color: var(--on); font: inherit; font-size: 17px; line-height: 28px; padding: 8px 20px; resize: none; display: block; word-break: keep-all">{val}</textarea>' if area else field(ph, val, edit or focus)) + send, 8, "align-items: flex-end" if area else "")}</footer>'
 def write_body(pad=48, a=0, b=None, cur=None, size=28, st="", title=True):
@@ -116,12 +119,25 @@ def o_wiki():
     r = col(props() + quiet("속성 추가", "plus", edge="left"), 0, "width: 232px; flex: none; padding-left: 24px")
     l = col(col(h2("소개") + para(INTRO)) + col(h2("관계", icon("plus", "관계 추가", 20, "sub")) + rels()) + col(h2("백링크") + seen()) + quiet("블록 추가", "plus", edge="left"), 20, "flex: 1 1 0; min-width: 0")
     return side("wiki") + omain(bar(crumb("위키", "인물", "하늬"), saved() + icon("undo", "되돌리기") + icon("open", "페이지 잠금") + icon("more", "더 보기")) + body(person() + row(l + r, 32, "align-items: flex-start"), 48, 24))
-def nodes(w, h, pts, edges, on="하늬"):
-    s = "".join(f'<path d="M{pts[a][0]} {pts[a][1]}L{pts[b][0]} {pts[b][1]}"/>' for a, b, _ in edges)
+TWOWAY = ("옛 친구", "")   # 서로의 관계에는 화살촉이 없다
+def nodes(w, h, pts, edges, on="하늬", hot=None):
+    def half(n):   # 카드의 반 폭 어림: 얼굴 32(아이콘 20) + 틈 12 + 글 + 안쪽 28
+        return (len(n) and (32 if n in WHO else 20) + 40 + max(13.5 * len(n), 11.6 * len(pts[n][2].replace(" ", "")) + 4 * pts[n][2].count(" "))) / 2
+    def edge(a, b, t):
+        (x1, y1), (x2, y2) = pts[a][:2], pts[b][:2]; L = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5; u, v = (x2 - x1) / L, (y2 - y1) / L
+        c = ' style="color: var(--accent)" stroke-width="2"' if hot == (a, b) else ""; p = f'<path d="M{x1} {y1}L{x2} {y2}"/>'
+        if t not in TWOWAY:   # 카드의 끝에서 4 떨어져 화살촉
+            k = min(half(b) / abs(u) if abs(u) > .01 else 1e9, 28 / abs(v) if abs(v) > .01 else 1e9) + 4; tx, ty = x2 - u * k, y2 - v * k
+            p += f'<path d="M{tx - 9*u + 5*v:.1f} {ty - 9*v - 5*u:.1f}L{tx:.1f} {ty:.1f}L{tx - 9*u - 5*v:.1f} {ty - 9*v + 5*u:.1f}"/>'
+        return f"<g{c}>{p}</g>"
+    for a, b, _ in edges:   # 선은 다른 카드 뒤로 지나가지 않는다
+        for n in pts:
+            if n not in (a, b): assert not any(abs(pts[a][0] + (pts[b][0] - pts[a][0]) * i / 40 - pts[n][0]) < half(n) and abs(pts[a][1] + (pts[b][1] - pts[a][1]) * i / 40 - pts[n][1]) < 28 for i in range(41)), f"{a}–{b} 선이 {n} 카드를 지나감"
+    s = "".join(edge(*e) for e in edges)
     out = f'<svg aria-hidden="true" width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="position: absolute; left: 0; top: 0; color: var(--edge)" fill="none" stroke="currentColor" stroke-width="1.5">{s}</svg>'
     for a, b, t in edges:
         x, y = (pts[a][0] + pts[b][0]) / 2, (pts[a][1] + pts[b][1]) / 2
-        out += f'<span style="position: absolute; left: {x-52:.0f}px; top: {y-12:.0f}px; width: 104px; display: flex; justify-content: center"><span style="background: var(--side); padding: 2px 8px; font-size: 13px; line-height: 20px; white-space: nowrap">{t}</span></span>'
+        out += f'<span style="position: absolute; left: {x-52:.0f}px; top: {y-12:.0f}px; width: 104px; display: flex; justify-content: center"><span{" data-anchor" if hot == (a, b) else ""} style="background: var(--side); padding: 2px 8px; font-size: 13px; line-height: 20px; white-space: nowrap{"; color: var(--accent); font-weight: 600" if hot == (a, b) else ""}">{t}</span></span>'
     for n, (x, y, d, ic) in pts.items():
         bd = "2px solid var(--accent)" if n == on else "1px solid var(--edge)"
         lead = face(n, 32) if n in WHO else I(ic, 20, "sub")
@@ -179,7 +195,7 @@ def c_nodes():
     pts = {"무진": (108, 230, "선장", ""), "하늬": (238, 370, "견습 항해사", ""), "라온": (367, 230, "밀수선 선장", ""), "북항": (108, 530, "장소", "pin"), "미르": (367, 530, "안개 목소리", "")}
     return main(cbar("관계도", icon("fit", "화면에 맞추기") + icon("word", "리스트로 보기") + icon("more", "더 보기"), menu=True) + '<div style="position: absolute; left: 12px; right: 12px; top: 64px; bottom: 12px; border-radius: 28px; background: var(--side)"></div>' + nodes(475, 751, pts, EDGES) + pick("left: 28px; bottom: 28px") + btn(I("plus", 24), "position: absolute; right: 28px; bottom: 28px; width: 56px; height: 56px; border-radius: 28px; background: var(--on); color: var(--inv); display: flex; align-items: center; justify-content: center", "페이지 추가"))
 def c_time(): return main(cbar("", icon("search", "검색", href="cover/Search") + icon("plus", "새 사건") + icon("more", "더 보기"), "cover/Overview") + body(h1("타임라인") + col(ev()) + quiet("새 사건", "plus", edge="left"), 24, 12))
-def c_notes(): return main(cbar("", icon("search", "검색", href="cover/Search") + icon("more", "더 보기"), menu=True) + body(h1("메모") + col("".join(item("", a, b, c, h=64) for a, b, c in NOTES)), 24, 12) + f'<footer style="flex: none; padding: 16px">{row(field("메모 추가", id="memo") + btn(I("send", 22), "width: 48px; height: 48px; border-radius: 24px; background: var(--on); color: var(--inv); display: flex; align-items: center; justify-content: center; flex: none", "메모 저장"), 8)}</footer>')
+def c_notes(): return main(cbar("", icon("search", "검색", href="cover/Search") + icon("more", "더 보기"), menu=True) + body(h1("메모") + col("".join(item("", a, b, c, h=64) for a, b, c in NOTES)), 24, 12) + f'<footer style="flex: none; padding: 16px">{row(field("메모 추가", id="memo") + sendb("", "메모 저장"), 8)}</footer>')
 def c_search(): return main(cbar("검색", "", "cover/Overview") + body(srch() + row("".join(chip(t, i == 0) for i, t in enumerate(("전체 3", "페이지 2", "원고 1"))), 8) + hits(), 24, 20))
 def group(xs): return col(xs, 0, "background: var(--fill); border-radius: 24px; padding: 4px 20px")
 def srw(i, a, b="", x="", c="sub", href=None): return item(I(i, 20, c), f'<span style="color: var(--{"danger" if c == "danger" else "on"})">{a}</span>', b, x, h=56, href=href)

@@ -46,6 +46,7 @@ BAD = {
  "메뉴가 덮음": '<div style="position:relative;height:120px"><p data-anchor style="margin:0">이건 제 발자국이</p><div role="menu" style="position:absolute;left:0;top:8px;width:200px;height:96px;background:#eee"></div></div>',
  "메뉴 자리 없음": '<div role="menu" style="width:200px;height:96px;background:#eee"></div>',
  "화자 다름": '<div><button aria-label="지금 화자 하늬" style="border:0;width:48px;height:48px">하</button><input placeholder="무진의 대사"></div>',
+ "보내기 상태": '<div><input placeholder="메모 추가"><button aria-label="메모 저장" style="border:0;width:48px;height:48px;background:#111;color:#fff">↑</button></div>',
  "외톨이 줄": '<p style="margin:0;width:100px;font-size:16px;line-height:24px;word-break:keep-all">이름을 부르는 목 소</p>',
 }
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩

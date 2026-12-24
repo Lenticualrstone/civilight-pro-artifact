@@ -89,6 +89,8 @@ window.uiCheck = function (root, name) {
   // 메뉴는 누른 것을 덮지 않는다. 누른 것에는 data-anchor를 단다
   root.querySelectorAll('[role=menu], [data-menu]').forEach(m => { if (!vis(m) || m.closest('[data-free]')) return; const a = [...root.querySelectorAll('[data-anchor]')].filter(vis), x = m.getBoundingClientRect(); if (!a.length) return say('메뉴 자리 없음', m, 'data-anchor가 없음');
     a.forEach(e => { const y = e.getBoundingClientRect(), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (h > 1 && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1) say('메뉴가 덮음', e, `${Math.round(h)}`); }); });
+  // 보낼 글이 없으면 보내기는 꺼져 있어야 한다
+  root.querySelectorAll('[aria-label="보내기"], [aria-label="메모 저장"]').forEach(e => { const i = [...root.querySelectorAll('input, textarea')].filter(vis).pop(); if (!vis(e) || !i || i.value) return; const L = c => (c.match(/[\d.]+/g) || []).slice(0, 3).reduce((a, v) => a + +v, 0) / 3, k = Math.abs(L(S(e).backgroundColor) - L(S(root).color)); if (k < 60) say('보내기 상태', e, '빈 입력인데 켜짐'); });
   // 고른 얼굴과 입력란의 화자는 같아야 한다
   root.querySelectorAll('[aria-label^="지금 화자 "]').forEach(e => { const n = e.getAttribute('aria-label').slice(6), i = [...root.querySelectorAll('input[placeholder$="의 대사"]')].filter(vis)[0]; if (vis(e) && i && i.placeholder !== n + '의 대사') say('화자 다름', e, i.placeholder); });
   const layer = e => { for (let n = e; n && n !== root; n = n.parentElement) if (S(n).position === 'absolute' || S(n).position === 'fixed') return n; return root; };
