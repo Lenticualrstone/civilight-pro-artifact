@@ -10,17 +10,25 @@ m = importlib.import_module("anim." + a.mod); bs = [b for _, r in m.BOARDS for b
 sup = pathlib.Path(a.support) if a.support else pathlib.Path(tempfile.gettempdir()) / "civilight-anim" / "support.js"
 if not sup.exists(): sys.exit(f"실행기 사본이 없음: {sup}")
 for p, t, f, q, (w, h) in bs: lib.page(p, t, w, h, f(), **q)
-(P / "anim").mkdir(exist_ok=True); shutil.copy(sup, P / "anim/support.js"); build_checks.html(P); build_checks.space(P)
+[((P / x).mkdir(exist_ok=True), shutil.copy(sup, P / x / "support.js")) for x in {b[0].split("/")[0] for b in bs}]; build_checks.html(P); build_checks.space(P)
 json.dump({"boards": {f"{b[0]}.dc.html": {"x": 0, "y": 0, "w": b[4][0], "h": b[4][1], "page": "anim", "is_interactive": True} for b in bs}, "order": [f"{b[0]}.dc.html" for b in bs]}, open(P / "canvas.json", "w"))
 import check as ui
+if shutil.which("node"):   # 찍기 전에 자바스크립트 문법부터
+    for b in bs:
+        r = subprocess.run(["node", "--check", "-"], input=b[3]["js"].replace("extends DCLogic", ""), capture_output=True, text=True)
+        if r.returncode: sys.exit(f"문법 오류 {b[0]}\n{r.stderr[:900]}")
 n, bad = ui.run(P); print("여백 검사:", "\n".join(bad) if bad else f"{n}장 0곳")
 exe = pathlib.Path(tempfile.gettempdir()) / "civilight-ui-check" / "film"; src = R / "tools/ui-check/film.swift"
 if not exe.exists() or exe.stat().st_mtime < src.stat().st_mtime: exe.parent.mkdir(exist_ok=True); subprocess.run(["swiftc", "-O", str(src), "-o", str(exe)], check=True)
 from PIL import Image, ImageDraw
 bad_ = bool(bad)
-for p, t, f, q, (w, h) in bs:
-    d = out / p.split("/")[1]; d.mkdir()
-    r = subprocess.run([str(exe), str(P / f"{p}.dc.html"), str(w), str(h), str(d), str(a.every), str(a.max), ("calm " if a.calm else "") + ("dark" if a.dark else ""), a.js or "", str(R / "tools/ui-check/check.js")], capture_output=True, text=True, timeout=600)
+def film(b):
+    p, t, f, q, (w, h) = b; d = out / p.split("/")[1]; d.mkdir()
+    return subprocess.run([str(exe), str(P / f"{p}.dc.html"), str(w), str(h), str(d), str(a.every), str(a.max), ("calm " if a.calm else "") + ("dark" if a.dark else ""), a.js or "", str(R / "tools/ui-check/check.js")], capture_output=True, text=True, timeout=600)
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(3) as ex: res = list(ex.map(film, bs))   # 화면마다 따로 도는 프로그램이라 셋씩 함께 찍는다
+for (p, t, f, q, (w, h)), r in zip(bs, res):
+    d = out / p.split("/")[1]
     print(f"── {p} · {t}\n{r.stdout.strip()}{r.stderr.strip()[-600:]}"); bad_ |= r.returncode != 0
     fs = sorted(d.glob("f*.png"))
     if fs:

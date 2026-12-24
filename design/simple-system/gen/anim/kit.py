@@ -1,7 +1,8 @@
 """애니메이션 시안의 틀. 화면 하나 = HTML(부품으로 그림) + init(움직임) + demo(시연 손가락이 따라 할 순서).
 틀이 주는 것: 위의 시험 버튼(시연 · 느리게 · 동작 줄이기 · 어둡게 · 처음으로), 가운데 화면, 아래의 설명 한 줄과 진동 표시 점."""
 import json, pathlib
-from lib import *; import lib, screens as s, motion as mo, sep
+from lib import *; import lib, screens as s, motion as mo, sep, glow as gw
+WAVE = (gw.cap(0, 3), gw.cap(1, 3))   # 1초 안에 지나가는 빛의 한도: 가장 짙은 순간에도 모든 글자 3:1 이상
 KIT = (pathlib.Path(__file__).with_name("kit.js")).read_text()
 SIZE = {"cover": (475, 751), "open": (932, 704)}
 CSS = mo.CSS + sep.LINE + """
@@ -10,6 +11,7 @@ CSS = mo.CSS + sep.LINE + """
 .ctl button{background:var(--press);color:var(--on);transition:background-color .15s,color .15s}.ctl button.on{background:var(--on);color:var(--inv)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;opacity:.25}.dot.bz{animation:bz .32s linear}@keyframes bz{0%{opacity:1;transform:scale(1.9)}100%{opacity:.25;transform:none}}
 .fg{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#7F7F7F4D;box-shadow:0 0 0 1.5px #FFFFFFCC,0 0 0 3px #0000004D;opacity:0;pointer-events:none;z-index:9}
+""" + f".an.cv-light .fx{{opacity:{WAVE[0]}}}.an.cv-dark .fx{{opacity:{WAVE[1]}}}" + """
 .over{position:absolute;inset:0;pointer-events:none;z-index:6}
 .scroll{overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.scroll::-webkit-scrollbar{display:none}
 /* 든 것: 종이가 떠오른다. 크기는 K가, 그림자와 바탕은 여기서 */
@@ -29,7 +31,7 @@ def board(id, title, html, init, demo, css="", size="cover", note="시연을 누
     w, h = SIZE[size]; W, H = w + 32, h + 128
     js = "class Component extends DCLogic {\nrenderVals() { return { theme: (THEME) + ' mv', an: this.an || (this.an = el => { if (el && !this.k) this.k = this.boot(el); else if (!el && this.k) { this.k.end(); this.k = null; } }) }; }\nboot(root) {\nconst init = (K, root) => {\n" + init + "\n};\nconst demo = async (K, D, root) => {\n" + demo + "\n};\n" + KIT + "}\n}"
     return (f"anim/{id}", title, sep.on(lambda: shell(html(), note, w, h)), dict(css=CSS + css, js=js, stills=[dict(theme="cv-light mv")]), (W, H))
-HUE = {"하늬": "vi pk vi", "무진": "sk gr sk", "라온": "am pk am", "미르": "gr sk gr"}   # 물결의 색 = 그 인물의 색조
+HUE = {"하늬": "vi pk vi", "무진": "sk gr sk", "라온": "am pk am", "미르": "gr sk gr"}   # 테두리 빛의 색 = 그 인물의 색조
 def scroll(inner, pad=24, gap=16, st="", cls=""):
     """스크롤되는 본문."""
     return f'<div class="bd scroll {cls}" data-scroll="down" style="flex: 1 1 0; min-height: 0; padding: 16px {pad}px; box-sizing: border-box; display: flex; flex-direction: column; gap: {gap}px; {st}">{inner}</div>'

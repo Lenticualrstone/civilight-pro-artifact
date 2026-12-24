@@ -13,10 +13,10 @@ def mixes(m, base):
     for a, b, c in itertools.combinations(P, 3):
         for i in range(5):
             for j in range(5 - i): yield [(a[k]*i + b[k]*j + c[k]*(4-i-j)) / 4 for k in range(3)]
-def cap(m):
+def cap(m, k=4.5):
     """본문의 모든 글자색(지침 · 링크 · 인물 이름)이 4.5:1을 지키는 가장 짙은 빛."""
-    g = rgb(V["bg"][m]); fg = [V[f][m] for f in ("on", "sub", "link", "accent")] + [q[m] for q in sep.NAME.values()]; ms = list(mixes(m, V["bg"][m])); a = .6
-    while min(ratio(f, hx([x*a + y*(1-a) for x, y in zip(c, g)])) for c in ms for f in fg) < 4.5: a -= .01
+    g = rgb(V["bg"][m]); fg = [V[f][m] for f in ("on", "sub", "link", "accent")] + [q[m] for q in sep.NAME.values()]; ms = list(mixes(m, V["bg"][m])); a = .9 if k < 4.5 else .6
+    while min(ratio(f, hx([x*a + y*(1-a) for x, y in zip(c, g)])) for c in ms for f in fg) < k: a -= .01
     return round(a, 2)
 CAP = (cap(0), cap(1)); FULL = [min(ratio(V["on"][m], hx(c)) for c in mixes(m, V["bg"][m])) for m in (0, 1)]
 assert min(FULL) >= 4.5 and min(CAP) >= .15, (FULL, CAP)

@@ -11,7 +11,7 @@ const sc = K.$('.list');
 K.sort(sc, { items: '.bk', scroller: sc, skip: 'a', hue: e => e.dataset.hue.split(' '),
  onPick: () => K.say('들어 올림 · 1.02배와 그림자, 진동 한 번'),
  onMove: () => K.say('가운데를 넘으면 이웃이 비켜 줌'),
- onDrop: (el, a, b) => K.say(a === b ? '제자리로 돌아감' : '놓은 자리에서 물결이 퍼지고 이웃이 한 번 흔들림'),
+ onDrop: (el, a, b) => K.say(a === b ? '제자리로 돌아감' : '떨어진 자리의 테두리가 한 바퀴 빛남', '새 자리에 놓임'),
  onCancel: () => K.say('취소 · 모두 원래 자리로') });
 """
 DRAG_DEMO = r"""
