@@ -1,4 +1,4 @@
-"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 맨 아래에서만 빛이 일렁인다. 소리 대신 손길 · 스크롤 · 보내기 · 진행이 높이를 바꾼다.
+"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 빛은 화면의 둘레만 탄다. 메인 홈 진입과 스크롤은 anim/light.py, 보낼 때와 웹 연결은 여기.
 모양의 생각은 Voice Glow(MIT, Jakub Antalik)에서 얻고 코드는 새로 썼다. 글이 놓이는 높이에서는 빛의 짙기에 한도(CAP)를 둔다."""
 import itertools, math
 from lib import *; import lib, screens as s, motion as mo, sep, spec as d
@@ -62,21 +62,9 @@ def put(x, li): return re.sub(r'(<main class="mn0"[^>]*>)', lambda m: m[1] + li,
 def S(f): return sep.on(f)
 def th(dk): return "cv-dark mv" if dk else "cv-light mv"
 BST = lambda dk, **k: dict(dict(theme=th(dk), tS="", tSP="false", tR="", tRP="false"), **k)
-# ── 가 홈 ────────────────────────────────────────────────
-def touch(x):
-    """본문을 실제로 스크롤되게 하고, 손길과 스크롤을 빛에 잇는다."""
-    x = re.sub(r'<div class="bd"([^>]*?)overflow: hidden', lambda m: f'<div class="bd fade" data-scroll="down"{on("onScroll", "roll")}{m[1]}overflow: hidden auto', x, count=1)
-    return f'<div{on("onPointerDown", "press")} style="display: flex; width: 100%; height: 100%; position: relative">{x}</div>'
 def low(x, pad):   # 마지막 줄이 빛 위로 올라올 수 있게 아래 여백을 둔다
     i = x.index('class="bd'); j = x.index("</main>", i); k = x.rindex("</div>", i, j); return x[:k] + f'<div style="flex: none; height: {pad}px"></div>' + x[k:]
-def c_home(): return touch(low(put(s.c_over(), light(ref="lamp")), 72))
-def o_home(): return touch(low(put(s.o_overview(), light(ref="lamp")), 72))
-HJS = js("{ hot: 0 }", """
-v.lamp = this.lamp('a');
-v.press = e => { const r = e.currentTarget.getBoundingClientRect(); this.at = (e.clientX - r.left) / r.width; clearTimeout(this.ht); this.hot = 1; this.ht = setTimeout(() => { this.hot = 0; }, 420); };
-v.roll = e => { const y = e.currentTarget.scrollTop; this.push = Math.min(1, (this.push || 0) + Math.abs(y - (this.y || 0)) / 160); this.y = y; };""", ".5",
- "goal() { this.push = (this.push || 0) * .93; return { v: this.hot ? 1.05 : Math.min(1, .5 + this.push * .5), x: this.hot ? this.at : null }; }")
-# ── 나 보낼 때 ───────────────────────────────────────────
+# ── 다 보낼 때 ───────────────────────────────────────────
 DR = [(1, "그럼 누구 거지?"), (2, "이 배에 우리 말고 누가 또 있지?"), (1, "등을 꺼 볼게요."), (2, "안 돼. 끄면 돌아올 길이 없어.")]
 def c_send(hold=0):
     g = lambda x: f'<div style="padding-bottom: 16px; display: flex; flex-direction: column">{x}</div>'
@@ -110,7 +98,7 @@ def sst(dk, n=0, who=1, draft=DR[0][1]):
     
     for i, (w, t) in enumerate(DR): v.update({f"c{i}": "in" if i < n else "", f"k{i}": f"w{w}", f"x{i}": t, f"n{i}": "하늬" if w == 1 else "무진", f"f{i}": "하" if w == 1 else "무"})
     return v
-# ── 다 진행 중 ───────────────────────────────────────────
+# ── 라 진행 중 ───────────────────────────────────────────
 def c_link():
     st = lambda i, a, b: f'<span class="t t{i}" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">{a}</span>{sub(b, 'color: var(--on)')}</span></span>'
     foot = f'<footer class="{{{{ec}}}}" style="flex: none; padding: 16px 24px; display: flex; align-items: center; gap: 12px"><span class="{{{{ec}}}}" style="flex: 1 1 0; display: grid">{st(0, "웹에 연결", "이 화면을 웹에서 편집")}{st(1, "연결하는 중", "휴대폰과 같은 와이파이")}{st(2, "웹에서 편집 중", "여기서는 읽기만")}</span>' + mo.morph("ec", "next", [("", "연결"), ("", "취소"), ("", "연결 끊기")], "background: var(--on); color: var(--inv)") + "</footer>"
@@ -119,39 +107,60 @@ EJS = js("{ e: 0 }", """ v.ec = 's' + s.e; v.lamp = this.lamp('a');
 v.next = () => { this.stop(); if (s.e) { this.setState({ e: 0 }); return; } this.setState({ e: 1 }); this.tick(3600, () => this.setState({ e: 2 })); };""", "0",
  "goal() { const e = this.state.e; return { v: [0, .95, .42][e], sweep: e === 1 }; }")
 # ── 규격 ─────────────────────────────────────────────────
-def strip(t, desc, dk=0, **k):
-    return col(f'<div class="sl gw {"cv-dark" if dk else "cv-light"}" style="height: 200px; border-radius: 24px; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">{light(**k)}</div>' + col(d.b(t) + sub(desc), 0), 12, "min-width: 0")
-def grid(xs, n=4): return f'<div style="display: grid; grid-template-columns: repeat({n}, minmax(0, 1fr)); gap: 24px">{"".join(xs)}</div>'
+def edge(a, b, d=10, w=208, h=300, core=1):
+    """둘레의 a–b 구간(아래 가운데 0 → 위 가운데 1)에 놓인 빛. 양쪽이 같다."""
+    if b <= a: return ""
+    m, q = w / 2, 24; P = lambda s_: f"M{m} {h}H{m + s_ * (m - q)}Q{m + s_ * m} {h} {m + s_ * m} {h - q}V{q}Q{m + s_ * m} 0 {m + s_ * (m - q)} 0H{m}"
+    g = lambda k, st: f'<linearGradient id="{k}" gradientUnits="userSpaceOnUse" x1="0" y1="{h}" x2="{w}" y2="{h*.72:.0f}">{st}</linearGradient>'
+    k = f"e{round(a*100)}-{round(b*100)}-{d}"; st = "".join(f'<stop offset="{i/5:.1f}" stop-color="var(--{c})"/>' for i, c in enumerate(SET["all"]))
+    ln = lambda sw, o, f: "".join(f'<path d="{P(x)}" pathLength="100" stroke-dasharray="{(b-a)*100:.0f} 200" stroke-dashoffset="{-a*100:.0f}" stroke="url(#{k})" stroke-width="{sw}" stroke-linecap="round" opacity="{o}" fill="none"{f}/>' for x in (1, -1))
+    return f'<svg data-free aria-hidden="true" viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="position: absolute; inset: 0">{g(k, st)}<filter id="f{k}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{d}"/></filter>{ln(d * 3.2, .8, f" filter={chr(34)}url(#f{k}){chr(34)}")}{ln(3, .9 * core, "")}</svg>'
+def strip(t, desc, dk=0, a=0, b=.2, d=10, core=1):
+    return col(f'<div class="sl gw {"cv-dark" if dk else "cv-light"}" style="width: 208px; height: 300px; border-radius: 24px; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">{edge(a, b, d, core=core)}</div>' + col(d_.b(t) + sub(desc), 0), 12, "min-width: 0")
+def block(t, desc, a, b, out=0, o=1):
+    """내려앉은 블록의 테두리 빛. a–b = 손가락에 가까운 변(아래 가운데)에서 양쪽으로 돈 만큼."""
+    w, h = 176, 64; m = w / 2; P = lambda g, s_: f"M{m} {h+g}H{m + s_ * (m - 20)}Q{m + s_ * (m + g)} {h+g} {m + s_ * (m + g)} {h - 20}V20Q{m + s_ * (m + g)} {-g} {m + s_ * (m - 20)} {-g}H{m}"
+    ln = lambda g, sw, op: "".join(f'<path d="{P(g, x)}" pathLength="100" stroke-dasharray="{(b-a)*100:.0f} 200" stroke-dashoffset="{-a*100:.0f}" stroke="var(--{c})" stroke-width="{sw}" opacity="{op}" fill="none"/>' for x, c in ((1, "vi"), (-1, "pk")))
+    return col(f'<div class="sl gw cv-light" style="width: 208px; height: 112px; position: relative"><svg data-free aria-hidden="true" viewBox="-16 -24 208 112" width="208" height="112" style="position: absolute; inset: 0; overflow: visible">{ln(0, 9, .3 * o)}{ln(0, 2.5, o)}{ln(out, 3, .5) if out else ""}<circle cx="28" cy="32" r="12" fill="var(--p1)"/><rect x="48" y="16" width="88" height="32" rx="14" fill="var(--p1)"/></svg></div>' + col(d_.b(t) + sub(desc), 0), 12, "min-width: 0")
+def grid(xs): return row("".join(xs), 24, "align-items: flex-start")
+d_ = d
 def spec():
     b = d.b
-    return d.doc("배경 빛", "화면은 흰 바탕 그대로 · 빛은 맨 아래에서만 일렁임",
-      d.sec("빛의 네 상태", grid([strip("잔잔함", "홈 · 화면 아래 60–100px에서 천천히 일렁임", lv=.5), strip("솟음", "누른 자리 · 스크롤 · 보낸 순간 · 0.4초에 솟고 1초에 가라앉음", lv=1.05, cx=.62), strip("훑음", "웹에 연결하는 중 · 좌우로 오감", lv=.95, cx=.2), strip("낮게 머묾", "웹에서 편집하는 동안", lv=.34)])),
-      d.sec("어두운 화면", grid([strip("잔잔함", "", 1, lv=.5), strip("솟음", "", 1, lv=1.05, cx=.62), strip("보낼 때 · 하늬", "보라 · 분홍", 1, lv=1.05, who=1), strip("보낼 때 · 무진", "하늘 · 초록", 1, lv=1.05, who=2)])),
+    return d.doc("배경 빛", "화면은 흰 바탕 그대로 · 빛은 언제나 둘레만 탐",
+      d.sec("메인 홈에서 프로젝트로", grid([strip("쉴 때", "맨 아래에서만 일렁임", 0, 0, .17, 14, 0), strip("0.1초", "누른 자리에서 먼저 솟음", 0, 0, .34, 12, .6), strip("0.25초", "양옆을 타고 오름", 0, .14, .66, 8), strip("0.45초", "위 모서리를 돌아 모임", 0, .5, .97, 7), strip("0.7초", "만나서 사라짐 · 프로젝트 홈에는 빛 없음", 0, .9, 1, 5, .4)])),
+      d.sec("스크롤", grid([strip("천천히 읽을 때", "빛 없음", 0, 0, 0), strip("내릴 때", "아래에서 일어남", 0, 0, .3, 9), strip("빠르게 내릴 때", "속도만큼 양옆을 기어오름", 0, 0, .52, 9), strip("올릴 때", "위에서 일어남", 0, .72, 1, 9), strip("어두운 화면", "같은 색조의 짙은 색", 1, 0, .52, 9)])),
+      d.sec("블록을 놓을 때", grid([block("닿는 순간", "손가락에 가까운 변에서 시작", 0, .22), block("0.1초", "테두리를 양쪽으로 돎", 0, .62), block("0.24초", "반대편에서 만남", 0, 1), block("0.35초", "같은 모양으로 한 번 튕김", 0, 1, 9), block("0.72초", "꺼짐", 0, 1, 0, .25)]), "「이 자리에 떨어졌음」의 표시 · 화면은 16쪽"),
       d.sec("쓰는 자리", d.table(("자리", "언제", "빛"), [
-        (b("가 · 홈"), "홈이 보이는 동안", "잔잔함 · 누르거나 스크롤하면 솟았다가 돌아옴"),
-        (b("나 · 보낼 때"), "대사 · 지침 · 장면을 보내는 순간", "말한 인물의 색으로 한 번 솟고 사라짐"),
-        (b("다 · 진행 중"), "웹 연결 · 웹에서 편집하는 동안", "연결 중에는 훑음 · 편집 중에는 낮게 머묾"),
-        (b("그 밖의 화면"), "원고 · 위키 · 관계도 · 설정", "빛 없음")], "180px 320px minmax(0, 1fr)")),
-      d.sec("음성 대신 높이를 바꾸는 것", d.table(("", ""), [(b("손길"), "누른 자리의 줄기가 가장 높이 솟음"), (b("스크롤"), "빠를수록 높음 · 멈추면 가라앉음"), (b("보내기"), "한 번 솟음"), (b("진행"), "끝날 때까지 훑음")], "180px minmax(0, 1fr)")),
+        (b("가 · 메인 홈"), "프로젝트 목록이 보이는 동안", "맨 아래에서 잔잔함 · 프로젝트를 누르면 양옆을 타고 올라 위에서 사라짐 · 뒤로 가면 거꾸로 내려옴"),
+        (b("나 · 스크롤"), "메인 홈 · 원고를 빠르게 넘길 때", "내리면 아래, 올리면 위에서 · 멈추면 온 길로 돌아감"),
+        (b("다 · 보낼 때"), "대사 · 지침 · 장면을 보내는 순간", "말한 인물의 색으로 한 번 솟고 사라짐"),
+        (b("라 · 진행 중"), "웹 연결 · 웹에서 편집하는 동안", "연결 중에는 훑음 · 편집 중에는 낮게 머묾"),
+        (b("그 밖의 화면"), "프로젝트 홈 · 위키 · 관계도 · 설정", "빛 없음")], "180px 320px minmax(0, 1fr)"), "나와 다는 같은 화면(원고)에 함께 쓰거나 하나만 고를 수 있음"),
+      d.sec("값", d.table(("", ""), [
+        (b("진입"), "화면 내용은 0.35초 안에 자리 잡음 · 빛은 0.7초에 걸쳐 뒤따라 사라짐 · 그동안에도 모든 것을 누를 수 있음"),
+        (b("뒤로"), "왼쪽 끝에서 미는 만큼 빛이 내려옴 · 화면 폭의 35%를 넘기거나 던지면 돌아감 · 놓으면 제자리"),
+        (b("스크롤의 세기"), "초당 1,900dp에서 가장 밝음 · 켜질 때 0.1초, 꺼질 때 0.6초"),
+        (b("스크롤의 손맛"), "손가락에서 먼 블록일수록 최대 7dp 늦게 따라옴 · 끝에 닿으면 글이 2%쯤 늘어났다 돌아옴"),
+        (b("놓을 때"), "0.24초에 테두리를 한 바퀴 · 16dp 바깥으로 한 번 튕기고 0.72초에 꺼짐 · 던진 속도만큼 진함")], "180px minmax(0, 1fr)")),
       d.sec("지키는 것", d.table(("", ""), [
         (b("바탕"), "흰 바탕 · 어두운 화면은 검은 바탕 · 빛이 바탕을 대신하지 않음"),
-        (b("높이"), f"쉴 때 화면의 8분의 1 안 · 솟을 때도 {HT}px 안"),
-        (b("글자 대비"), f"본문이 놓이는 높이에서는 빛의 짙기 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%까지 · 모든 글자 4.5:1 이상"),
-        (b("본문의 끝"), "홈의 목록은 아래 88px에서 바탕으로 흐려짐 · 끝까지 스크롤하면 모두 빛 위로 올라옴"),
+        (b("글자 대비"), f"본문이 놓이는 곳에서는 빛의 짙기 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%까지 · 모든 글자 4.5:1 이상"),
+        (b("놓을 때의 예외"), "1초 안에 꺼지는 테두리 빛은 가장 짙은 순간에도 3:1 이상"),
+        (b("글과 버튼"), "빛은 언제나 글과 버튼의 뒤"),
         (b("글자 입력 중"), "빛 없음"),
-        (b("동작 줄이기"), "일렁임 없음 · 멈춘 빛만"),
-        (b("도중에 바뀔 때"), "지금 높이에서 이어짐"),
+        (b("동작 줄이기"), "일렁임 · 오르기 · 튕김 없음 · 멈춘 빛이 켜지고 꺼지기만"),
+        (b("도중에 바뀔 때"), "지금 자리에서 이어짐"),
         (b("알림 역할"), "빛만으로 상태를 알리지 않음 · 글이 항상 함께")], "180px minmax(0, 1fr)")),
       d.sec("앱에서", d.table(("", ""), [
-        (b("안드로이드 13 이상"), "AGSL 셰이더 한 장 · 화면 아래 240dp에만 그림"),
-        (b("안드로이드 10 – 12"), "같은 색의 그러데이션 줄기 여섯"),
+        (b("안드로이드 13 이상"), "AGSL 셰이더 한 장"),
+        (b("안드로이드 10 – 12"), "같은 색의 그러데이션 띠"),
+        (b("스크롤"), "OverscrollEffect가 이동량과 던진 속도를 넘겨줌 · 끝의 늘어짐은 안드로이드 기본 동작"),
         (b("배터리"), "쉴 때는 초당 30장까지 · 화면이 가려지거나 절전 모드면 멈춤"),
         (b("확인할 것"), "Z 폴드8에서의 끊김과 배터리 · 아직 재지 않음")], "180px minmax(0, 1fr)")),
-      d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」이 있음. 가를 고르면 「홈 아래의 빛은 예외」를 더함. 나 · 다는 지금 규칙 안에 있음.", "font-size: 15px; line-height: 24px")))
+      d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」과 「눈에 보이는 튕김 없음」이 있음. 가를 고르면 「메인 홈 아래의 빛은 예외」를, 놓을 때의 테두리 빛을 고르면 「내려앉는 순간은 예외」를 더함.", "font-size: 15px; line-height: 24px")))
 def boards(SP, C, O):
     def pair(p, t, f, css, code, st, z=C): return [(f"glow/{p}{'Dark' if k else ''}", f"{t} · {'어둡게' if k else '밝게'}", S(f), dict(css=sep.LINE + css + GCSS, js=code, stills=st(k), dark=bool(k), root="sl gw"), z) for k in (0, 1)]
-    one = lambda k: [BST(k)]
-    return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]),
-      ("가 · 홈  (▶ 재생 후 누르거나 스크롤)", pair("Home", "홈", c_home, mo.CSS, HJS, one) + pair("OHome", "홈, 펼친 화면", o_home, mo.CSS, HJS, one, O)),
-      ("나 · 보낼 때  (▶ 재생 후 보내기를 누름)", pair("SendNow", "보낸 순간", lambda: c_send(1), SCSS, SJS.replace("up: 0", "up: 1, hold: 1", 1).replace("log: []", f"log: [[1, '{DR[0][1]}']]").replace(f"draft: '{DR[0][1]}'", "draft: ''"), lambda k: [sst(k, 1, 1, "")]) + pair("Send", "보낼 때", c_send, SCSS, SJS, lambda k: [sst(k, 1, 1, ""), sst(k, 2, 2, ""), sst(k)])),
-      ("다 · 진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]
+    from anim import light as li
+    return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]), *li.BOARDS,
+      ("다 · 보낼 때  (▶ 재생 후 보내기를 누름)", pair("SendNow", "보낸 순간", lambda: c_send(1), SCSS, SJS.replace("up: 0", "up: 1, hold: 1", 1).replace("log: []", f"log: [[1, '{DR[0][1]}']]").replace(f"draft: '{DR[0][1]}'", "draft: ''"), lambda k: [sst(k, 1, 1, "")]) + pair("Send", "보낼 때", c_send, SCSS, SJS, lambda k: [sst(k, 1, 1, ""), sst(k, 2, 2, ""), sst(k)])),
+      ("라 · 진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]
