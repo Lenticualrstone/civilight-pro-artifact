@@ -42,6 +42,7 @@ BAD = {
  "상자 좌우 다름": '<div style="display:flex;justify-content:space-between;background:#eee;border-radius:24px;padding:12px 32px 12px 12px;width:200px;box-sizing:border-box"><span>가</span><span>나</span></div>',
  "화면 밖": '<button style="border:0;height:48px;padding:0 20px;background:#eee;margin-left:420px;white-space:nowrap">새 장</button>',
  "세로 넘침": '<main><div style="height:20px;overflow:hidden"><p style="margin:0;line-height:28px">가</p><p style="margin:0;line-height:28px">나</p></div></main>',
+ "여백 먹힘": '<div style="display:flex;height:120px"><div style="padding:40px 0;box-sizing:border-box"><p style="margin:0;height:72px">위키</p></div></div>',
  "외톨이 줄": '<p style="margin:0;width:100px;font-size:16px;line-height:24px;word-break:keep-all">이름을 부르는 목 소</p>',
 }
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩

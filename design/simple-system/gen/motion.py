@@ -48,7 +48,7 @@ BCSS = CSS + """
 .sw:active .kn{transform:scaleX(1.25)}.w1 .sw:active .kn{transform:translateX(16px) scaleX(1.25)}
 .ts{transition:transform var(--base) var(--sb),opacity var(--in) linear,visibility 0s}.o0 .ts{transform:translateY(24px);opacity:0;visibility:hidden;transition:transform var(--in) var(--e),opacity var(--out) linear,visibility 0s var(--in)}
 """
-BW, BH = 1200, 1392
+BW, BH = 1200, 1448
 def cell(t, when, inner, h=136, rule="", just="center"):
     return col(col(b2(t) + sub(when), 0) + f'<div style="height: {h}px; border-radius: 24px; background: var(--side); position: relative; display: flex; align-items: center; justify-content: {just}">{inner}</div>' + sub(rule), 12, "min-width: 0")
 def b2(t): return f'<h2 style="margin: 0; font-size: 17px; line-height: 28px; font-weight: 700">{t}</h2>'

@@ -75,6 +75,12 @@ window.uiCheck = function (root, name) {
     if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
   });
   root.querySelectorAll('main > div').forEach(e => { if (e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
+  // 여백 먹힘: 내용이 상자보다 길어 아래(위) 여백을 파고든 곳. 상자 밖으로 나가지 않아 위의 규칙이 못 잡는다
+  root.querySelectorAll('div, section, main, nav, aside, footer').forEach(e => {
+    const s = S(e), pb = px(s.paddingBottom), pt = px(s.paddingTop); if (!seen(e) || hid(e) || e.closest('[data-free]') || Math.max(pb, pt) < 8) return; const b = e.getBoundingClientRect();
+    [...e.children].forEach(c => { const k = S(c); if (!seen(c) || hid(c) || k.position === 'absolute') return; const r = c.getBoundingClientRect(), d = r.bottom + Math.min(0, px(k.marginBottom)) - (b.bottom - pb), u = b.top + pt - r.top + Math.min(0, px(k.marginTop));
+      if (pb >= 8 && d > 2) say('여백 먹힘', c, `아래 ${d.toFixed(0)}`); if (pt >= 8 && u > 2) say('여백 먹힘', c, `위 ${u.toFixed(0)}`); });
+  });
   const vis = e => seen(e) && !hid(e) && S(e).opacity !== '0' && !(function up(n) { return n && n !== root && (S(n).opacity === '0' || up(n.parentElement)); })(e.parentElement);
   const layer = e => { for (let n = e; n && n !== root; n = n.parentElement) if (S(n).position === 'absolute' || S(n).position === 'fixed') return n; return root; };
   // 한 줄 안의 가운데: 가운데 맞춤인 가로 줄에서 글 · 아이콘 · 얼굴의 중심이 줄의 중심과 같은가
