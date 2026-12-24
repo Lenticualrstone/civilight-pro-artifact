@@ -86,6 +86,10 @@ window.uiCheck = function (root, name) {
       if (pb >= 8 && d > 2 && e.dataset.scroll !== 'down') say('여백 먹힘', c, `아래 ${d.toFixed(0)}`); if (pt >= 8 && u > 2 && e.dataset.scroll !== 'up') say('여백 먹힘', c, `위 ${u.toFixed(0)}`); });
   });
   const vis = e => seen(e) && !hid(e) && S(e).opacity !== '0' && !(function up(n) { return n && n !== root && (S(n).opacity === '0' || up(n.parentElement)); })(e.parentElement);
+  // 빛 같은 장식 층은 누르는 것 뒤에 놓인다. 잠깐 지나가는 물결은 data-free="pass", 가는 테두리는 "rim"으로 밝힌다
+  const depth = e => { const s = S(e); return s.position === 'static' && s.opacity === '1' && s.transform === 'none' ? -1 : (parseInt(s.zIndex) || 0); };
+  const above = (a, b) => { let p = a; while (!p.contains(b)) p = p.parentElement; const up = e => { while (e.parentElement !== p) e = e.parentElement; return e; }, x = up(a), y = up(b), d = depth(x) - depth(y); return d ? d > 0 : !!(y.compareDocumentPosition(x) & 4); };
+  root.querySelectorAll('[data-free=""]').forEach(l => { if (!(+S(l).opacity) || S(l).pointerEvents !== 'none') return; const a = l.getBoundingClientRect(); root.querySelectorAll('button, a, input, textarea').forEach(e => { const b = e.getBoundingClientRect(); if (vis(e) && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom && above(l, e)) say('장식이 덮음', e, ''); }); });
   // 메뉴는 누른 것을 덮지 않는다. 누른 것에는 data-anchor를 단다
   root.querySelectorAll('[role=menu], [data-menu]').forEach(m => { if (!vis(m) || m.closest('[data-free]')) return; const a = [...root.querySelectorAll('[data-anchor]')].filter(vis), x = m.getBoundingClientRect(); if (!a.length) return say('메뉴 자리 없음', m, 'data-anchor가 없음');
     a.forEach(e => { const y = e.getBoundingClientRect(), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (h > 1 && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1) say('메뉴가 덮음', e, `${Math.round(h)}`); }); });

@@ -6,7 +6,7 @@ rbtn, on = mo.rbtn, mo.on
 # 색 다섯: 보라 · 분홍 · 호박 · 하늘 · 초록 (밝게, 어둡게)
 HUE = {"vi": ("#A592F5", "#5A48C4"), "pk": ("#F5A3D3", "#93397F"), "am": ("#FFC98A", "#85511F"), "sk": ("#86D2F2", "#1D6A88"), "gr": ("#95E0BC", "#1E6B50")}
 SET = {"all": ("vi", "pk", "am", "sk", "gr"), 1: ("vi", "pk", "vi", "sk", "pk"), 2: ("sk", "gr", "vi", "sk", "gr")}   # 하늬 = 보라 · 분홍, 무진 = 하늘 · 초록
-OVER = .55   # 본문 위로 번지는 빛의 가장 짙은 값
+OVER = (.28, .44)   # 본문 위로 번지는 빛의 가장 짙은 값 (밝게, 어둡게)
 rgb = lambda h: [int(h[i:i+2], 16) for i in (1, 3, 5)]; hx = lambda c: "#" + "".join(f"{round(x):02x}" for x in c)
 def mixes(m, base):
     """빛 색들과 바탕이 섞일 수 있는 색을 촘촘히 뽑는다."""
@@ -19,11 +19,11 @@ def check():
     for m, n in ((0, "밝게"), (1, "어둡게")):
         g = [hx(c) for c in mixes(m, sep.GROUND[m])]; low[f"빛 위의 글자 · {n}"] = min(ratio(V["on"][m], c) for c in g)
         w = 99
-        for base in (sep.CARD[m], V["p1"][m], V["p2"][m]):
-            for c in mixes(m, sep.GROUND[m]):
-                bl = lambda x: [(y*z/255 if m == 0 else 255 - (255-y)*(255-z)/255)*OVER + y*(1-OVER) for y, z in zip(rgb(x), c)]
-                w = min(w, ratio(hx(bl(V["on"][m])), hx(bl(base))))
-        low[f"빛이 번진 본문 · {n}"] = w
+        # 빛은 종이와 글 사이에 있다. 말풍선은 불투명해 그대로고, 종이에 바로 놓이는 이름 · 지침만 빛 위에 선다
+        for c in mixes(m, sep.GROUND[m]):
+            bg = hx([(y*z/255 if m == 0 else 255 - (255-y)*(255-z)/255)*OVER[m] + y*(1-OVER[m]) for y, z in zip(rgb(sep.CARD[m]), c)])
+            w = min([w] + [ratio(fg, bg) for fg in (V["on"][m], V["sub"][m], *(q[m] for q in sep.NAME.values()))])
+        low[f"빛이 번진 종이 · {n}"] = w
     assert min(low.values()) >= 4.5, low
     return low
 LOW = check()
@@ -42,7 +42,7 @@ GCSS = """@keyframes d1{to{transform:translate(70px,40px) scale(1.18)}}@keyframe
 .rise.up{transform:none;opacity:1;transition:transform calc(520ms*var(--k)) cubic-bezier(.16,1,.3,1),opacity calc(180ms*var(--k)) linear}
 .arc{left:-18%;width:136%;height:560px;top:132px;background:radial-gradient(closest-side,transparent 88%,var(--hot) 95.5%,transparent 100%);opacity:.9}
 &.cv-light{--hot:#FFFFFF;--bl:multiply}&.cv-dark{--hot:#FFFFFFB0;--bl:screen}
-.spill{mix-blend-mode:var(--bl);-webkit-mask:linear-gradient(transparent,#000000 90%);mask:linear-gradient(transparent,#000000 90%)}.spill.up{opacity:""" + str(OVER) + """}
+.spill{mix-blend-mode:var(--bl);-webkit-mask:linear-gradient(transparent,#000000 90%);mask:linear-gradient(transparent,#000000 90%)}.spill{bottom:-116px}&.cv-light .spill.up{opacity:""" + str(OVER[0]) + """}&.cv-dark .spill.up{opacity:""" + str(OVER[1]) + """}.bd{position:relative}.bd>*:not(.gl){position:relative}
 /* 가장자리 */
 .eg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity calc(600ms*var(--k)) linear;z-index:3}.g1 .eg,.g2 .eg{opacity:1}
 .eg i{position:absolute;inset:0;border-radius:28px;border:3px solid transparent;background:conic-gradient(from var(--ang),var(--vi),var(--pk),var(--am),var(--gr),var(--sk),var(--vi)) border-box;animation:round 9s linear infinite;-webkit-mask:linear-gradient(#000,#000) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:xor;mask:linear-gradient(#000,#000) padding-box exclude,linear-gradient(#000,#000) border-box}
@@ -81,7 +81,7 @@ STILL = "class Component extends DCLogic {\nrenderVals() { return { theme: (THEM
 DR = [(1, "그럼 누구 거지?"), (2, "이 배에 우리 말고 누가 또 있지?"), (1, "등을 꺼 볼게요."), (2, "안 돼. 끄면 돌아올 길이 없어.")]
 def c_send():
     g = lambda x: f'<div style="padding-bottom: 16px; display: flex; flex-direction: column">{x}</div>'
-    sent = "".join(mo.hrow(f"{{{{c{i}}}}}", g(s.say("하늬" if w == 1 else "무진", t))) for i, (w, t) in enumerate(DR))
+    sent = "".join(mo.hrow(f"{{{{c{i}}}}}", g(s.say("하늬", "@").replace("say w1", f"say {{{{k{i}}}}}").replace(">@<", f">{{{{x{i}}}}}<").replace(">하늬<", f">{{{{n{i}}}}}<").replace(">하<", f">{{{{f{i}}}}}<").replace("background: var(--p1)", "background: var(--fc)"))) for i in range(4))
     th = "".join(g(f()) for f in s.LINES[4:]) + sent
     x = s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기"), "cover/Overview") + TG() + s.body(f"<div data-moves>{th}</div>", 24, st="justify-content: flex-end", go="up") + s.composer(24, val="{{draft}}"))
     x = x.replace('value="{{draft}}"', f'value="{{{{draft}}}}"{on("onInput", "type")}').replace('aria-label="보내기"', f'aria-label="보내기"{on("onClick", "send")}', 1)
@@ -90,34 +90,34 @@ def c_send():
     ring = lambda n, i: face(n, 36).replace('<span aria-hidden="true"', f'<span aria-hidden="true" class="{{{{r{i}}}}}"')
     x = x.replace(face("하늬", 36, True), ring("하늬", 1)).replace('aria-label="지금 화자 하늬"', f'aria-label="{{{{wa}}}}"{on("onClick", "who1")}')
     i = x.index('aria-label="화자를 무진으로 전환"'); x = x[:i] + x[i:].replace(face("무진", 36), ring("무진", 2), 1).replace('aria-label="화자를 무진으로 전환"', f'aria-label="{{{{wb}}}}"{on("onClick", "who2")}', 1)
-    x = x.replace('class="cmp"', 'class="cmp onl2"').replace("color: var(--sub)\" ", "color: var(--on)\" ") if False else x
     i = x.index('class="cmp"'); foot = x[i:].replace("font-size: 15px; color: var(--sub)", "font-size: 15px; color: var(--on)")
     x = x[:i] + foot
-    k = x.rindex("<footer", 0, i)
-    x = x[:k] + rise(1, "ga", True) + rise(2, "gb", True) + x[k:]
+    x = re.sub(r'(<div class="bd"[^>]*>)', lambda q: q[1] + rise(1, "ga", True) + rise(2, "gb", True), x, count=1)
     return put(x, rise(1, "ga") + rise(2, "gb"))
-SCSS = mo.WCSS + ".sd.off{background:var(--fill)!important;color:var(--sub)!important}.r1{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}\n"
-SJS = "class Component extends DCLogic {\nstate = { who: 1, n: 0, up: 0, draft: 'D0' };\n".replace("D0", DR[0][1]) + mo.BASEJS + """
+SCSS = mo.WCSS + ".w1{--fc:var(--p1)}.w2{--fc:var(--p2)}.sd.off{background:var(--fill)!important;color:var(--sub)!important}.r1{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}\n"
+SJS = "class Component extends DCLogic {\nstate = { who: 1, log: [], up: 0, draft: 'D0' };\n".replace("D0", DR[0][1]) + mo.BASEJS + """
 renderVals() {
 const D = DRAFTS, s = this.state, v = this.common(), n = s.who === 1 ? '하늬' : '무진';
-[0, 1, 2, 3].forEach(i => v['c' + i] = i < s.n ? 'in' : '');
+[0, 1, 2, 3].forEach(i => { const l = s.log[i], w = l && l[0] === 2 ? '무진' : '하늬'; v['c' + i] = l ? 'in' : ''; v['k' + i] = 'w' + (l ? l[0] : 1); v['x' + i] = l ? l[1] : '…'; v['n' + i] = w; v['f' + i] = w[0]; });
 v.ga = s.up === 1 ? 'up' : ''; v.gb = s.up === 2 ? 'up' : ''; v.r1 = s.who === 1 ? 'r1' : 'r0'; v.r2 = s.who === 2 ? 'r1' : 'r0';
 v.ph = n + '의 대사'; v.wa = s.who === 1 ? '지금 화자 하늬' : '화자를 하늬로 전환'; v.wb = s.who === 2 ? '지금 화자 무진' : '화자를 무진으로 전환'; v.draft = s.draft; v.sd = s.draft ? '' : 'off';
 v.type = e => this.setState({ draft: e.target.value }); v.who1 = () => this.setState({ who: 1 }); v.who2 = () => this.setState({ who: 2 });
-v.send = () => { this.stop(); const m = s.n; if (m >= 4) { this.setState({ n: 0, up: 0, who: 1, draft: D[0][1] }); return; }
- this.setState({ n: m + 1, up: D[m][0], who: D[m][0], draft: '' });
- this.tick(620, () => this.setState({ up: 0 })); this.tick(900, () => { const k = D[m + 1] || D[0]; this.setState({ who: k[0], draft: k[1] }); }); };
+v.send = () => { const t = s.draft.trim(), m = s.log.length, w = s.who; this.stop(); if (m >= 4) { this.setState({ log: [], up: 0, who: 1, draft: D[0][1] }); return; }
+ if (!t) return; this.setState({ log: s.log.concat([[w, t]]), up: w, draft: '' });
+ this.tick(620, () => this.setState({ up: 0 })); this.tick(900, () => { const k = D[(m + 1) % 4]; if (!this.state.draft) this.setState({ who: k[0], draft: k[1] }); }); };
 return v; }
 }""".replace("DRAFTS", json.dumps(DR, ensure_ascii=False))
 def th(dk): return "cv-dark mv" if dk else "cv-light mv"
 def sst(dk, n=0, up=0, who=1, draft=DR[0][1]):
     v = dict(theme=th(dk), tS="", tSP="false", tR="", tRP="false", ga="up" if up == 1 else "", gb="up" if up == 2 else "", r1="r1" if who == 1 else "r0", r2="r1" if who == 2 else "r0", ph=("하늬" if who == 1 else "무진") + "의 대사", wa="지금 화자 하늬" if who == 1 else "화자를 하늬로 전환", wb="지금 화자 무진" if who == 2 else "화자를 무진으로 전환", draft=draft, sd="" if draft else "off")
-    v.update({f"c{i}": "in" if i < n else "" for i in range(4)}); return v
+    
+    for i, (w, t) in enumerate(DR): v.update({f"c{i}": "in" if i < n else "", f"k{i}": f"w{w}", f"x{i}": t, f"n{i}": "하늬" if w == 1 else "무진", f"f{i}": "하" if w == 1 else "무"})
+    return v
 # ── 진행 · 웹 연결 ───────────────────────────────────────
 def c_edge():
     st = lambda i, a, b: f'<span class="t t{i}" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">{a}</span>{sub(b, 'color: var(--on)')}</span></span>'
     foot = f'<footer class="{{{{ec}}}}" style="flex: none; padding: 16px 24px; display: flex; align-items: center; gap: 12px"><span class="{{{{ec}}}}" style="flex: 1 1 0; display: grid">{st(0, "웹에 연결", "이 화면을 웹에서 편집")}{st(1, "연결하는 중", "휴대폰과 같은 와이파이")}{st(2, "웹에서 편집 중", "여기서는 읽기만")}</span>' + mo.morph("ec", "next", [("", "연결"), ("", "취소"), ("", "연결 끊기")], "background: var(--on); color: var(--inv)") + "</footer>"
-    return f'<div class="{{{{gc}}}}" style="display: flex; width: 100%; height: 100%; position: relative">' + put(lit(s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기"), "cover/Overview") + TG() + s.body(col("".join(f() for f in s.LINES[3:]), 16), 24, st="justify-content: flex-end") + foot)), '<div data-free class="eg bk" aria-hidden="true"><b><i></i></b></div>') + '<div data-free class="eg" aria-hidden="true"><i></i></div></div>'
+    return f'<div class="{{{{gc}}}}" style="display: flex; width: 100%; height: 100%; position: relative">' + put(lit(s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기"), "cover/Overview") + TG() + s.body(col("".join(f() for f in s.LINES[3:]), 16), 24, st="justify-content: flex-end") + foot)), '<div data-free class="eg bk" aria-hidden="true"><b><i></i></b></div>') + '<div data-free="rim" class="eg" aria-hidden="true"><i></i></div></div>'
 EJS = "class Component extends DCLogic {\nstate = { e: 0 };\n" + mo.BASEJS + """
 renderVals() { const s = this.state, v = this.common(); v.ec = 's' + s.e; v.gc = 'g' + s.e;
 v.next = () => { this.stop(); if (s.e) { this.setState({ e: 0 }); return; } this.setState({ e: 1 }); this.tick(2600, () => this.setState({ e: 2 })); };
@@ -131,7 +131,7 @@ def c_wave():
     mi = lambda i, t: rbtn(f"<span>{t}</span>", "display: flex; align-items: center; height: 48px; padding: 0 20px; width: 100%; box-sizing: border-box; font-size: 15px", fn=f"go{i}")
     menu = '<div class="mn" role="menu" style="position: absolute; z-index: 4; left: 56px; top: 64px; width: 232px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">' + mi(0, "1장 · 첫 번째 등") + mi(1, "2장 · 젖은 발자국") + "</div>"
     g = "background: inherit"
-    return f'<div class="{{{{wc}}}}" style="display: flex; width: 100%; height: 100%; position: relative; {g}">' + scr("1장 · 첫 번째 등", [s.LINES[0]] + s.LINES[2:], " data-anchor") + f'<div class="nx" style="{g}">' + scr("2장 · 젖은 발자국", TWO).replace('id="line"', 'id="line2"').replace('for="line"', 'for="line2"') + "</div>" + '<div data-free class="gl wv" aria-hidden="true"><i></i></div>' + menu + "</div>"
+    return f'<div class="{{{{wc}}}}" style="display: flex; width: 100%; height: 100%; position: relative; {g}">' + scr("1장 · 첫 번째 등", [s.LINES[0]] + s.LINES[2:], " data-anchor") + f'<div class="nx" style="{g}">' + scr("2장 · 젖은 발자국", TWO).replace('id="line"', 'id="line2"').replace('for="line"', 'for="line2"') + "</div>" + '<div data-free="pass" class="gl wv" aria-hidden="true"><i></i></div>' + menu + "</div>"
 WJS = "class Component extends DCLogic {\nstate = { c: 0, m: 0 };\n" + mo.BASEJS + """
 renderVals() { const s = this.state, v = this.common(); v.wc = 'c' + s.c + ' n' + s.m;
 v.menu = () => this.setState({ m: 1 - s.m }); v.go0 = () => this.setState({ c: 0, m: 0 }); v.go1 = () => this.setState({ c: 1, m: 0 });
@@ -151,8 +151,8 @@ def spec():
       d.sec("색 다섯", '<div style="display: flex; gap: 12px">' + "".join(col(f'<span style="display: block; height: 72px; border-radius: 20px; background: linear-gradient(90deg, {a} 50%, {z} 50%)"></span>' + sub(f"{t} · {a} · {z}"), 8, "flex: 1 1 0") for t, (a, z) in zip(("보라", "분홍", "호박", "하늘", "초록"), HUE.values())) + "</div>", "왼쪽 밝게 · 오른쪽 어둡게"),
       d.sec("지키는 것", d.table(("", ""), [
         (b("글자 입력 중"), "빛 없음 · 보낸 뒤에만"),
-        (b("글자 대비"), "빛 위의 글자는 본문 글자색만 · 가장 낮은 곳 밝게 " + f"{min(v for k, v in LOW.items() if '밝게' in k):.1f}:1, 어둡게 {min(v for k, v in LOW.items() if '어둡게' in k):.1f}:1"),
-        (b("이웃의 자리"), "빛은 뒤에 깔릴 뿐 · 어떤 요소도 밀거나 바꾸지 않음"),
+        (b("글자 대비"), "막대 위의 글자는 본문 글자색만 · 종이 위의 이름 · 지침까지 잰 가장 낮은 곳 밝게 " + f"{min(v for k, v in LOW.items() if '밝게' in k):.1f}:1, 어둡게 {min(v for k, v in LOW.items() if '어둡게' in k):.1f}:1"),
+        (b("이웃의 자리"), "빛은 버튼 · 말풍선 · 글의 뒤에만 · 어떤 요소도 밀거나 덮지 않음"),
         (b("동작 줄이기"), "흐름 · 물결 없음 · 멈춘 색만"),
         (b("연달아 보낼 때"), "처음부터 다시 솟지 않고 지금 높이에서 이어짐"),
         (b("알림 역할"), "빛만으로 상태를 알리지 않음 · 글이 항상 함께")], "220px minmax(0, 1fr)")),
