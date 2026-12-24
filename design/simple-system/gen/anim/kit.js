@@ -39,7 +39,7 @@ K.rub = (v, a, b, d = 160) => v < a ? a - (a - v) * d * .55 / (d + .55 * (a - v)
 K.toss = (v, dec = .99) => v / 1000 * dec / (1 - dec);                    // 던진 속도(px/s)로 더 갈 거리
 /* ── 내려앉은 자리의 테두리 빛. 놓은 손가락에 가까운 변에서 불이 붙어 양쪽으로 테두리를 돌고, 만나는 순간 같은 모양으로 한 번 바깥으로 튕기며 꺼진다.
    글과 버튼의 뒤(.fx)에만 그린다. p = 세기 0–1, c = 색 이름들, pad = 테두리까지의 바깥 여백 [세로, 가로], r = 모서리 ── */
-const HUES = { vi: ['165,146,245', '122,98,230'], pk: ['245,163,211', '200,88,172'], am: ['255,201,138', '196,132,58'], sk: ['134,210,242', '52,150,190'], gr: ['149,224,188', '52,156,118'] }, rings = [];
+const HUES = { vi: ['101,72,215', '122,98,230'], pk: ['206,72,151', '200,88,172'], am: ['232,132,49', '196,132,58'], sk: ['33,144,197', '52,150,190'], gr: ['52,156,112', '52,156,118'] }, rings = [];
 const rim = (b, py, px, r, g) => { const x = b.x - px - g, y = b.y - py - g, w = b.w + 2 * (px + g), h = b.h + 2 * (py + g), R = Math.min(r + g, w / 2, h / 2), a = w - 2 * R, c = h - 2 * R, q = Math.PI * R / 2, P = 2 * (a + c) + 4 * q; return { P, at: u => { u = (u % P + P) % P; if (u < a) return [x + R + u, y]; u -= a; if (u < q) { const t = u / R; return [x + w - R + Math.sin(t) * R, y + R - Math.cos(t) * R]; } u -= q; if (u < c) return [x + w, y + R + u]; u -= c; if (u < q) { const t = u / R; return [x + w - R + Math.cos(t) * R, y + h - R + Math.sin(t) * R]; } u -= q; if (u < a) return [x + w - R - u, y + h]; u -= a; if (u < q) { const t = u / R; return [x + R - Math.sin(t) * R, y + h - R + Math.cos(t) * R]; } u -= q; if (u < c) return [x, y + h - R - u]; u -= c; const t = u / R; return [x + R - Math.cos(t) * R, y + R - Math.sin(t) * R]; } }; };
 /*TINT*/
 /* 색 이름 몇 개를 고리로 잇는 띠의 마디 n개. 'r,g,b' */

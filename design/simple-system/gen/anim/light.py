@@ -89,7 +89,7 @@ await D.wait(500); D.say('천천히 읽을 때는 빛 없음'); await D.scroll(s
 await flick(900, 900); await D.wait(500); await flick(1500, 700); await D.wait(1100); await flick(-1100, 900); await D.wait(400); await flick(-2600, 500); await D.wait(1200);
 """
 BACK = "유리등 항로를 누르기 · 왼쪽 끝에서 밀면 뒤로"
-BOARDS = [("빛의 모양 고르기 · 메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", [lit("Enter", "가 · 흘러 다니는 봉우리 (추천)", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK), lit("EnterB", "나 · 자료 그대로의 언덕", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK, kind="voice"),
+BOARDS = [("빛의 모양 고르기 · 메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", [lit("Enter", "가 · 흘러 다니는 봉우리 (추천)", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK), lit("EnterB", "나 · 자료의 언덕", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK, kind="voice"),
    lit("OEnter", "가 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK), lit("OEnterB", "나 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK, kind="voice")]),
  ("메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)", [lit("Find", "메인 홈에서 검색", c_enter, ENTER, FIND_DEMO, LCSS, note="입력란을 누르고 「등불」 입력"), lit("OFind", "메인 홈에서 검색, 펼친 화면", o_enter, ENTER, FIND_DEMO, OCSS, "open", note="입력란을 누르고 「등불」 입력")]),
  ("스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)", [lit("Scroll", "원고를 스크롤할 때", c_roll, ROLL, ROLL_DEMO, SCSS, note="빠르게 내리고 올리기"), lit("OScroll", "원고를 스크롤할 때, 펼친 화면", o_roll, ROLL, ROLL_DEMO, SCSS + OCSS.replace(LCSS, ""), "open", note="빠르게 내리고 올리기")])]

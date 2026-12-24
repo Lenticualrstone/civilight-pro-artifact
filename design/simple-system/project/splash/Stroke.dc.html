@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ctl button{background:var(--press);color:var(--on);transition:background-color .15s,color .15s}.ctl button.on{background:var(--on);color:var(--inv)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;opacity:.25}.dot.bz{animation:bz .32s linear}@keyframes bz{0%{opacity:1;transform:scale(1.9)}100%{opacity:.25;transform:none}}
 .fg{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#7F7F7F4D;box-shadow:0 0 0 1.5px #FFFFFFCC,0 0 0 3px #0000004D;opacity:0;pointer-events:none;z-index:9}
-.an.cv-light .fx{opacity:0.72}.an.cv-dark .fx{opacity:0.9}
+.an.cv-light .fx{opacity:0.41}.an.cv-dark .fx{opacity:0.9}
 .over{position:absolute;inset:0;pointer-events:none;z-index:6}
 .scroll{overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.scroll::-webkit-scrollbar{display:none}
 /* 든 것: 종이가 떠오른다. 크기는 K가, 그림자와 바탕은 여기서 */
@@ -54,13 +54,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .w1 .tx{background:var(--p1)}.w2 .tx{background:var(--p2)}.w3 .tx{background:var(--p3)}.w4 .tx{background:var(--p4)}
 .cv-light{--ci:#1F1F22;--cb:#FCFCFC;--cm:#8C8C92;--ca:#5B45C9;--h0:#35ADE0;--h1:#4E97E8;--h2:#6477F0;--h3:#7A5FF0;--h4:#9B5BE2;--h5:#C45ECA;--h6:#E564B0;--h7:#F47793;--h8:#FB8F6D;--h9:#FF9F45;}.cv-dark{--ci:#F4F4F5;--cb:#17171A;--cm:#85858C;--ca:#B9A9FF;--h0:#6CCBF2;--h1:#7CB9F7;--h2:#8E9EFB;--h3:#A08BFA;--h4:#BB85EF;--h5:#DC86DE;--h6:#F48CCB;--h7:#FD9CB3;--h8:#FFB096;--h9:#FFBE7D;}
 .hm .bar{box-shadow:none}.hm .h2{border-top:0;padding-top:0}
-.an{&.cv-light{--vi:#A592F5;--pk:#F5A3D3;--am:#FFC98A;--sk:#86D2F2;--gr:#95E0BC;--cap:rgb(0 0 0/0.26)}&.cv-dark{--vi:#5A48C4;--pk:#93397F;--am:#85511F;--sk:#1D6A88;--gr:#1E6B50;--cap:rgb(0 0 0/0.26)}
+.an{&.cv-light{--vi:#6548D7;--pk:#CE4897;--am:#E88431;--sk:#2190C5;--gr:#349C70;--cap:rgb(0 0 0/0.22);--foot:rgb(0 0 0/1)}&.cv-dark{--vi:#5A48C4;--pk:#93397F;--am:#85511F;--sk:#1D6A88;--gr:#1E6B50;--cap:rgb(0 0 0/0.4);--foot:rgb(0 0 0/0.92)}
 .lx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--z:64px;-webkit-mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap));mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap))}
 .pg{position:absolute;inset:0;display:flex}.pg[inert]{pointer-events:none}
 .bk{will-change:transform}
 }
-.an{&.cv-light{--vi:#A592F5;--pk:#F5A3D3;--am:#FFC98A;--sk:#86D2F2;--gr:#95E0BC;--cap:rgb(0 0 0/0.26)}&.cv-dark{--vi:#5A48C4;--pk:#93397F;--am:#85511F;--sk:#1D6A88;--gr:#1E6B50;--cap:rgb(0 0 0/0.26)}
-.bl{position:absolute;left:0;right:0;bottom:0;height:240px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 0,#000 var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent);mask:linear-gradient(to top,#000 0,#000 var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent)}
+.an{&.cv-light{--vi:#6548D7;--pk:#CE4897;--am:#E88431;--sk:#2190C5;--gr:#349C70;--cap:rgb(0 0 0/0.22);--foot:rgb(0 0 0/1)}&.cv-dark{--vi:#5A48C4;--pk:#93397F;--am:#85511F;--sk:#1D6A88;--gr:#1E6B50;--cap:rgb(0 0 0/0.4);--foot:rgb(0 0 0/0.92)}
+.bl{position:absolute;left:0;right:0;bottom:0;height:240px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent);mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent)}
 .bl canvas{position:absolute;left:0;bottom:0;display:block}&.cv-light .lm.k,&.cv-dark .lm.l{display:none}
 .mn0>*:not(.bl){position:relative}
 .fade{-webkit-mask:linear-gradient(to top,transparent 20px,#000 88px);mask:linear-gradient(to top,transparent 20px,#000 88px);scrollbar-width:none}.fade::-webkit-scrollbar{display:none}
@@ -94,26 +94,26 @@ const init = (K, root) => {
       mv 바닥의 빛이 둘레로 옮겨 간 만큼 0–1 · loc 1이면 바닥은 그대로 두고 둘레로 이어짐(스크롤) · head tail 둘레를 탄 빛의 머리와 꼬리(아래 가운데 0 → 위 가운데 1) · a 전체 짙기 · top 위아래 뒤집기 */
 const Lux = (() => {
  const U0 = { kind: 'flow', R: 28, tm: 3, dk: 0, lv: 0, k: 1, bx: .5, bw: .2, ba: 0, open: 1, mv: 0, loc: 0, head: -1, tail: -1, a: 1, top: false };
- /* 층 · 얼룩 · 마루의 짜임과 색은 voice-glow(libraries.dev)에서 옮김. MIT License, Copyright (c) 2026 Jakub Antalik (전문은 LICENSE-voice-glow.txt)
-    넓게 겹친 일곱 얼룩이 한 몸으로 번지고(색마다 제 봉우리가 없다), 그 위를 굽은 마루 한 줄이 지난다. 마루는 폭 방향으로 색이 갈린다(바깥 분홍 · 가운데 흰빛 · 안쪽 하늘).
+ /* 봉우리와 둘레 타기는 여기서 새로 지었고, 짜임(넓게 겹친 일곱 얼룩 · 옅은 안개 위의 마루 한 줄 · 가운데의 언덕)은 voice-glow(libraries.dev)에서 옮김. MIT License, Copyright (c) 2026 Jakub Antalik (전문은 LICENSE-voice-glow.txt)
+    자료의 CSS처럼 안개는 옅고 높게, 색기는 낮게. 색은 자료가 아니라 기본 아이콘 「열리는 책」의 띠를 따른다: 하늘 → 남 → 보라 → 분홍 → 살구 → 장미 → 자주 → 다시 하늘. 이웃끼리 닮아 어디서 섞여도 탁하지 않다
     kind 'voice' = 자료처럼 가운데의 언덕 하나 · 'flow' = 넓이와 빠르기가 다른 봉우리 셋이 흘러 다니며 만나면 합쳐지고 멀어지면 갈라진다. 다른 것은 마루의 높이뿐이다 */
  const Field = (() => {
  const { sin, cos, exp, sqrt, abs, min, max, round, atan2, PI } = Math, T = PI * 2, cl = v => v < 0 ? 0 : v > 1 ? 1 : v, sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mx = (a, b, f) => a + (b - a) * f;
- const LOB = [[0, 74, 46], [-36, 54, 40], [36, 54, 40], [-72, 48, 32], [72, 48, 32], [-108, 42, 26], [108, 42, 26]];   // 얼룩의 자리 · 폭 · 높이
- const PAL = [[[255, 188, 110], [240, 104, 160], [255, 140, 150], [180, 80, 235], [214, 120, 240], [154, 160, 255], [126, 196, 255]], [[255, 70, 120], [60, 190, 255], [175, 70, 255], [60, 220, 130], [255, 150, 40], [90, 100, 255], [40, 200, 190]]];
- const BAND = [[[197, 139, 255], [255, 122, 182], [126, 196, 255], [70, 232, 205]], [[255, 255, 255], [255, 70, 80], [90, 255, 150], [80, 140, 255]]];   // 마루: 가운데 · 위 · 사이 · 아래
+ const LOB = [[-108, 42], [-72, 48], [-36, 54], [0, 74], [36, 54], [72, 48], [108, 42]];   // 얼룩의 자리 · 폭
+ const PAL = [[[33, 144, 197], [66, 82, 209], [101, 72, 215], [206, 72, 151], [232, 132, 49], [218, 72, 106], [135, 66, 202]], [[53, 173, 224], [84, 104, 238], [122, 95, 240], [229, 100, 176], [255, 159, 69], [240, 96, 130], [160, 88, 230]]];   // 밝은 화면은 한 단계 깊은 색. 옅은 색을 칠하면 흰 바탕에서 형광으로 뜬다
+ const HAZE = [0.3, .42], BODY = [.92, .48], LOW = [0.46, .5], EDGE = [0.05, .27], WHITE = [0, .45];   // 안개 · 마루 아래의 몸 · 몸의 위쪽 비율 · 마루 · 마루에 섞는 흰빛
  const turn = (deg, br, st) => { const c = cos(deg * T / 360), s = sin(deg * T / 360), l = [.213, .715, .072], H = [[l[0] + c * .787 - s * .213, l[1] - c * .715 - s * .715, l[2] - c * .072 + s * .928], [l[0] - c * .213 + s * .143, l[1] + c * .285 + s * .14, l[2] - c * .072 - s * .283], [l[0] - c * .213 - s * .787, l[1] - c * .715 + s * .715, l[2] + c * .928 + s * .072]];
   return p => { const h = H.map(r => (r[0] * p[0] + r[1] * p[1] + r[2] * p[2]) / 255 * br), g = l[0] * h[0] + l[1] * h[1] + l[2] * h[2]; return h.map(v => cl(g + (v - g) * st)); }; };   // 색조 돌림 · 밝기 · 채도
  /* 흘러 다니는 봉우리: [몇 번째 물결 사이의 거리(화면 폭의 배), 뾰족함, 높이, 화면을 가로지르는 초(음수면 왼쪽으로), 첫 자리] */
  const PEAK = [[1.25, 2.9, .92, 13, .30], [1.7, 3.4, .84, 23, .92], [2.3, 5.0, .66, -31, 1.35]];
  const frame = u => { const { W, H, tm, dk, lv, k } = u, w = (p, f) => sin(T * tm / p + f), z = W / 475, m = u.mv, m1 = 1 - (1 - m) ** 2.4;
   const br = .5 + .24 * w(6.1, 0) + .16 * w(9.7, 1.9) + .10 * w(15.3, 4), Rv = min(56, W / 4), La = W / 2 - Rv, Lc = PI * Rv / 2, Lb = H - 2 * Rv, P = 2 * La + 2 * Lc + Lb, rho = min(130, W * .28, H * .28);
-  const hue = dk ? 14 * w(12, 0) + 9 * w(19.7, 2) : 20 + 13 * w(17, 0) + 7 * w(10.6, 2), M = [-14, 14].map(d => turn(hue + d, dk ? 1.2 : .95, dk ? 1.5 : 1.6)), M0 = turn(dk ? hue : (hue - 20) * .7, dk ? 1.2 : .95, dk ? 1.5 : 1.35);
-  const span = 651 * z, flow = 24 * z * tm + 16 * z * w(11.3, 1) + 22 * z * w(18.1, 3), n = 7, c = new Float64Array(n), ix = new Float64Array(n), ih = new Float64Array(n), q = new Float64Array(n * 3);
-  LOB.forEach(([x, a, b], i) => { let v = x / 36 * 93 * z + flow; v -= span * round(v / span); c[i] = v; ix[i] = 1 / ((a * .55 + 30) * 2.15 * z); ih[i] = 1 / (mx(.5 + .5 * cos(v / span * PI) ** 2, 1, m) * (b / 46 * .6 + .75)); M0(PAL[dk][i]).forEach((t, j) => { q[i * 3 + j] = t * t; }); });
-  const A = mx(mx(28, 54, u.kind === 'voice' ? br : .62 + .3 * br), mx(80, 94, br), lv) * k, sg = mx(mx(9.5, 13, lv), 8, m), Ry = mx(mx(126, 222, lv) * (.35 + .65 * k), 60, m);
-  u.F = { m, m1, n, c, ix, ih, q, span, A, B: 14 + .25 * A, cx: W * (.07 * w(23, 0) + .05 * w(14.3, 1.2)), sk: .12 + .1 * w(27, 2), pk: PEAK.map(([d, s, a, v, p], i) => ({ f: T / d, s, a2: (a * (.9 + .1 * w(17 + 5 * i, i * 2))) ** 2, p: T * (p + tm / v + .02 * w(13 + 4 * i, i)) / d })), B0: M.map(f => BAND[dk].map(f)), sg, s2: 1 / (2 * sg * sg), dy: mx(mx(10, 16, lv), 7.5, m), Ry, hf: W * .34, La, Lc, P, Rv, rho, Ls: (Lc + 2 * rho - 2 * Rv) * 2 / PI,
-   wv: mx(PI / (W * 1.15), T / P, m1), qs: mx(1, span / (2 * P), m1), wp: T * tm / 21, wr: T * max(1, round(.022 * P / T)) / (2 * P), /* 위에서 만나는 두 끝의 값이 같도록 한 바퀴에 정수 번 */ e: mx(.46 + .2 * br, .9 + .1 * br, lv) * (1 - m) + .5 * m, bw: 1 / (u.bw * W), bx: (u.bx - .5) * W, ba: 46 * u.ba * k, loc: u.loc };
+  const M = turn((dk ? .5 : .35) * (14 * w(12, 0) + 9 * w(19.7, 2)), dk ? 1.12 : 1, dk ? 1.15 : 1.05);   // 색조는 거의 제자리에서 숨만 쉰다
+  const span = 651 * z, flow = 24 * z * tm + 16 * z * w(11.3, 1) + 22 * z * w(18.1, 3), n = 7, c = new Float64Array(n), ix = new Float64Array(n), q = new Float64Array(n * 3);
+  LOB.forEach(([x, a], i) => { let v = x / 36 * 93 * z + flow; v -= span * round(v / span); c[i] = v; ix[i] = 1 / ((a * .55 + 30) * 2.62 * z); M(PAL[dk][i]).forEach((t, j) => { q[i * 3 + j] = t * t; }); });
+  const A = mx(mx(28, 54, u.kind === 'voice' ? br : .62 + .3 * br), mx(80, 94, br), lv) * k, Ry = mx(mx(132, 222, lv) * (.35 + .65 * k), 60, m);
+  u.F = { m, m1, n, c, ix, q, span, A, B: 14 + .25 * A, cx: W * (.07 * w(23, 0) + .05 * w(14.3, 1.2)), sk: .12 + .1 * w(27, 2), pk: PEAK.map(([d, s, a, v, p], i) => ({ f: T / d, s, a2: (a * (.9 + .1 * w(17 + 5 * i, i * 2))) ** 2, p: T * (p + tm / v + .02 * w(13 + 4 * i, i)) / d })), so: mx(mx(20, 28, lv), 9, m), Ry, hf: W * .34, La, Lc, P, Rv, rho, Ls: (Lc + 2 * rho - 2 * Rv) * 2 / PI,
+   qs: mx(1, span / (2 * P), m1), wr: T * max(1, round(.022 * P / T)) / (2 * P), /* 위에서 만나는 두 끝의 값이 같도록 한 바퀴에 정수 번 */ e: mx(.46 + .2 * br, .9 + .1 * br, lv) * (1 - m) + .5 * m, bw: 1 / (u.bw * W), bx: (u.bx - .5) * W, ba: 46 * u.ba * k, loc: u.loc };
   u.reach = m > .999 ? 60 : Ry; u.side = m > 0 || u.loc ? 60 : 0; };
  const frag = (x, y, u, Z) => { const f = u.F, { W, H, dk } = u, m = f.m, Y = H - y; Z[3] = 0;
   /* 자리: v = 변에서 안쪽으로, q = 둘레를 따라(아래 가운데 0). 진입 때는 화면 좌표에서 둘레 좌표로 매끈하게 옮겨 간다 */
@@ -130,17 +130,13 @@ const Lux = (() => {
   if (f.ba > .1) { const t = (q - f.bx) * f.bw, b = f.ba * exp(-t * t); r += b; sl -= 2 * t * f.bw * b; }
   r = mx(r, 10 + 2.5 * sin(q * f.wr - u.tm * .9), up); sl *= 1 - up;
   const nn = 1 / sqrt(1 + sl * sl), d = (v - r) * nn;
-  /* 번진 층: 얼룩 일곱을 빛의 세기(제곱)에서 섞는다 */
-  let R = 0, G = 0, B = 0, S = 0; const flow = u.kind !== 'voice', vy = v / mx(flow ? f.Ry * (.52 + .48 * P1) : f.Ry, 60, up); if (vy >= 1.35) return; for (let i = 0; i < 7; i++) { let a = cq * f.qs - f.c[i]; a = (a - f.span * round(a / f.span)) * f.ix[i]; const b = vy * f.ih[i], o = 1 - a * a - b * b; if (o > 0) { const p = o * o; R += f.q[i * 3] * p; G += f.q[i * 3 + 1] * p; B += f.q[i * 3 + 2] * p; S += p; } }
-  const mq = (q - f.cx) / (W * .72), ms = cl(1 - (flow ? 0 : mq * mq * (1 - up)) - vy * vy); let a = S > 0 ? (dk ? .74 - .3 * (1 - up) * (1 - sm(-24, 4, d)) : .42) * ms * ms * (S / (S + .35)) * (.4 + .6 * f.e) : 0; const n = S > 0 ? 1 / S : 0, hr = sqrt(R * n), hg = sqrt(G * n), hb = sqrt(B * n); R = hr * a; G = hg * a; B = hb * a;
-  /* 밝은 바탕: 마루 아래는 종이빛 */
-  if (!dk) { const wq = (q - f.cx) / (W * .40), wa = (1 - up) * (flow ? sm(.3, .85, P1) : cl(1.25 - wq * wq)) * .8 * (1 - sm(-22, 2, d)); R *= 1 - wa; G *= 1 - wa; B *= 1 - wa; a *= 1 - wa; }
-  /* 마루: 위 결 · 사이 결 · 아래 결 · 가운데 빛을 차례로 얹는다 */
-  const ho = .5 + .5 * sin(cq * f.wv - f.wp), al = (dk ? .44 : .42) * cl(f.e * 1.35), C0 = f.B0[0], C1 = f.B0[1], dy = f.dy * nn, ti = S > 0 ? 1 : 0;
-  for (let j = 0; j < 4; j++) { const i = j < 3 ? j + 1 : 0, o = j === 0 ? dy : j === 1 ? dy * .35 : j === 2 ? -dy : 0, k = j === 1 ? .5 : j === 3 ? .8 : 1, e = d - o, s = j === 3 ? 1.7 : j === 0 && e > 0 ? .42 : j === 2 && e <= 0 ? .7 : 1, p = al * k * exp(-e * e * f.s2 * s); if (p < .001) continue; const t = (j === 3 ? dk ? .4 : .25 : .2) * ti, c0 = C0[i], c1 = C1[i], z = 1 - p; R = R * z + mx(mx(c0[0], c1[0], ho), hr, t) * p; G = G * z + mx(mx(c0[1], c1[1], ho), hg, t) * p; B = B * z + mx(mx(c0[2], c1[2], ho), hb, t) * p; a = a * z + p; }
-  if (a < .002) return; const ia = 1 / a; R *= ia; G *= ia; B *= ia;
-  /* 맞은편 색이 겹쳐 잿빛이 되는 자리: 색기를 살리고, 밝은 화면에서는 종이 쪽으로 옅게 */
-  const g = (R + G + B) / 3, w = 1 - sm(.04, .42, max(R, G, B) - min(R, G, B)), b = 1 + (dk ? .8 : 1.7) * w, l = dk ? 0 : .34 * w; Z[0] = mx(g + (R - g) * b, 1, l); Z[1] = mx(g + (G - g) * b, 1, l); Z[2] = mx(g + (B - g) * b, 1, l); Z[3] = a * win * (dk ? 1 : 1 - .3 * w); };
+  /* 색: 일곱 얼룩을 빛의 세기(제곱)에서 섞은 한 줄. 깊이만큼 비껴 읽어 색결이 마루를 따라 휜다 */
+  const flow = u.kind !== 'voice', vy = v / mx(flow ? f.Ry * (.52 + .48 * P1) : f.Ry, 60, up); if (vy >= 1) return; const cd = cq + .9 * (1 - up) * max(-40, min(40, d)) / nn; let R = 0, G = 0, B = 0, S = 0;
+  for (let i = 0; i < 7; i++) { let a = cd * f.qs - f.c[i]; a = (a - f.span * round(a / f.span)) * f.ix[i]; const o = 1 - a * a; if (o > 0) { const p = o * o; R += f.q[i * 3] * p; G += f.q[i * 3 + 1] * p; B += f.q[i * 3 + 2] * p; S += p; } }
+  /* 짙기: 높고 옅은 안개 + 마루 아래를 채운 몸(바닥으로 갈수록 짙음, 밝은 화면에서 둘레를 탈 때는 덜어 냄) + 부드러운 마루 */
+  const so = mx(f.so, 9, up), mq = (q - f.cx) / (W * .72), ms = cl(1 - (flow ? 0 : mq * mq * (1 - up)) - vy * vy), en = .45 + .55 * f.e, lo = LOW[dk], cr = EDGE[dk] * exp(-d * d / 162) * en;
+  const a = 1 - (1 - HAZE[dk] * ms * ms * en) * (1 - BODY[dk] * (dk ? 1 : 1 - .3 * up) * (1 - sm(-so, so * 1.15, d)) * (lo + (1 - lo) * exp(-v / (dk ? 16 : 24))) * en) * (1 - cr); if (a < .002) return;
+  const n = 1 / S, k = WHITE[dk] * cr / a; Z[0] = mx(sqrt(R * n), 1, k); Z[1] = mx(sqrt(G * n), 1, k); Z[2] = mx(sqrt(B * n), 1, k); Z[3] = a * win; };
  return { frame, frag }; })();
 
  /* 낮은 해상도(q칸마다 한 화소)로 셈해 늘려 그린다. 빛이 닿지 않는 안쪽은 건너뛴다 */
@@ -265,7 +261,7 @@ K.rub = (v, a, b, d = 160) => v < a ? a - (a - v) * d * .55 / (d + .55 * (a - v)
 K.toss = (v, dec = .99) => v / 1000 * dec / (1 - dec);                    // 던진 속도(px/s)로 더 갈 거리
 /* ── 내려앉은 자리의 테두리 빛. 놓은 손가락에 가까운 변에서 불이 붙어 양쪽으로 테두리를 돌고, 만나는 순간 같은 모양으로 한 번 바깥으로 튕기며 꺼진다.
    글과 버튼의 뒤(.fx)에만 그린다. p = 세기 0–1, c = 색 이름들, pad = 테두리까지의 바깥 여백 [세로, 가로], r = 모서리 ── */
-const HUES = { vi: ['165,146,245', '122,98,230'], pk: ['245,163,211', '200,88,172'], am: ['255,201,138', '196,132,58'], sk: ['134,210,242', '52,150,190'], gr: ['149,224,188', '52,156,118'] }, rings = [];
+const HUES = { vi: ['101,72,215', '122,98,230'], pk: ['206,72,151', '200,88,172'], am: ['232,132,49', '196,132,58'], sk: ['33,144,197', '52,150,190'], gr: ['52,156,112', '52,156,118'] }, rings = [];
 const rim = (b, py, px, r, g) => { const x = b.x - px - g, y = b.y - py - g, w = b.w + 2 * (px + g), h = b.h + 2 * (py + g), R = Math.min(r + g, w / 2, h / 2), a = w - 2 * R, c = h - 2 * R, q = Math.PI * R / 2, P = 2 * (a + c) + 4 * q; return { P, at: u => { u = (u % P + P) % P; if (u < a) return [x + R + u, y]; u -= a; if (u < q) { const t = u / R; return [x + w - R + Math.sin(t) * R, y + R - Math.cos(t) * R]; } u -= q; if (u < c) return [x + w, y + R + u]; u -= c; if (u < q) { const t = u / R; return [x + w - R + Math.cos(t) * R, y + h - R + Math.sin(t) * R]; } u -= q; if (u < a) return [x + w - R - u, y + h]; u -= a; if (u < q) { const t = u / R; return [x + R - Math.sin(t) * R, y + h - R + Math.cos(t) * R]; } u -= q; if (u < c) return [x, y + h - R - u]; u -= c; const t = u / R; return [x + R - Math.cos(t) * R, y + R - Math.sin(t) * R]; } }; };
 /* 색을 끊김 없이 잇는 셈(tint.py와 같은 식). sRGB로 곧게 섞으면 사이가 탁해지고 마디가 보인다. OKLab에서 매끈한 고리(Catmull-Rom)로 잇는다 */
 const Tint = (() => {

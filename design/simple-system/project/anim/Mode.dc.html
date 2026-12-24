@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ctl button{background:var(--press);color:var(--on);transition:background-color .15s,color .15s}.ctl button.on{background:var(--on);color:var(--inv)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;opacity:.25}.dot.bz{animation:bz .32s linear}@keyframes bz{0%{opacity:1;transform:scale(1.9)}100%{opacity:.25;transform:none}}
 .fg{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#7F7F7F4D;box-shadow:0 0 0 1.5px #FFFFFFCC,0 0 0 3px #0000004D;opacity:0;pointer-events:none;z-index:9}
-.an.cv-light .fx{opacity:0.72}.an.cv-dark .fx{opacity:0.9}
+.an.cv-light .fx{opacity:0.41}.an.cv-dark .fx{opacity:0.9}
 .over{position:absolute;inset:0;pointer-events:none;z-index:6}
 .scroll{overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.scroll::-webkit-scrollbar{display:none}
 /* 든 것: 종이가 떠오른다. 크기는 K가, 그림자와 바탕은 여기서 */
@@ -208,7 +208,7 @@ K.rub = (v, a, b, d = 160) => v < a ? a - (a - v) * d * .55 / (d + .55 * (a - v)
 K.toss = (v, dec = .99) => v / 1000 * dec / (1 - dec);                    // 던진 속도(px/s)로 더 갈 거리
 /* ── 내려앉은 자리의 테두리 빛. 놓은 손가락에 가까운 변에서 불이 붙어 양쪽으로 테두리를 돌고, 만나는 순간 같은 모양으로 한 번 바깥으로 튕기며 꺼진다.
    글과 버튼의 뒤(.fx)에만 그린다. p = 세기 0–1, c = 색 이름들, pad = 테두리까지의 바깥 여백 [세로, 가로], r = 모서리 ── */
-const HUES = { vi: ['165,146,245', '122,98,230'], pk: ['245,163,211', '200,88,172'], am: ['255,201,138', '196,132,58'], sk: ['134,210,242', '52,150,190'], gr: ['149,224,188', '52,156,118'] }, rings = [];
+const HUES = { vi: ['101,72,215', '122,98,230'], pk: ['206,72,151', '200,88,172'], am: ['232,132,49', '196,132,58'], sk: ['33,144,197', '52,150,190'], gr: ['52,156,112', '52,156,118'] }, rings = [];
 const rim = (b, py, px, r, g) => { const x = b.x - px - g, y = b.y - py - g, w = b.w + 2 * (px + g), h = b.h + 2 * (py + g), R = Math.min(r + g, w / 2, h / 2), a = w - 2 * R, c = h - 2 * R, q = Math.PI * R / 2, P = 2 * (a + c) + 4 * q; return { P, at: u => { u = (u % P + P) % P; if (u < a) return [x + R + u, y]; u -= a; if (u < q) { const t = u / R; return [x + w - R + Math.sin(t) * R, y + R - Math.cos(t) * R]; } u -= q; if (u < c) return [x + w, y + R + u]; u -= c; if (u < q) { const t = u / R; return [x + w - R + Math.cos(t) * R, y + h - R + Math.sin(t) * R]; } u -= q; if (u < a) return [x + w - R - u, y + h]; u -= a; if (u < q) { const t = u / R; return [x + R - Math.sin(t) * R, y + h - R + Math.cos(t) * R]; } u -= q; if (u < c) return [x, y + h - R - u]; u -= c; const t = u / R; return [x + R - Math.cos(t) * R, y + R - Math.sin(t) * R]; } }; };
 /* 색을 끊김 없이 잇는 셈(tint.py와 같은 식). sRGB로 곧게 섞으면 사이가 탁해지고 마디가 보인다. OKLab에서 매끈한 고리(Catmull-Rom)로 잇는다 */
 const Tint = (() => {
