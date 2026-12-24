@@ -35,6 +35,13 @@ BAD = {
  "나란한 높이 다름": '<div style="display:flex"><button style="border:0;height:48px;padding:0 20px">취소</button><button style="border:0;height:56px;padding:0 20px">확인</button></div>',
  "둥근 면 잘림": '<div style="overflow:hidden;width:200px"><div style="width:224px;margin-left:-12px;height:48px;border-radius:16px;background:#ddd">하늬</div></div>',
  "글 겹침": '<div><p style="margin:0">대사 삭제됨</p><p style="margin:-14px 0 0">무릎을 꿇는다</p></div>',
+ "넘침": '<button style="border:0;width:60px;height:48px;padding:0;border-radius:24px;background:#eee;white-space:nowrap;display:flex;justify-content:center;align-items:center"><span style="flex:none">새 장 추가하기</span></button>',
+ "위아래 다름": '<button style="border:0;height:48px;padding:0 20px 16px;border-radius:24px;background:#eee">새 장</button>',
+ "글 넘침": '<button style="border:0;width:80px;height:48px;padding:0 16px;background:#eee;white-space:nowrap;overflow:visible">새 장 추가하기 버튼</button>',
+ "글 잘림": '<p style="margin:0;width:60px;overflow:hidden;white-space:nowrap">이름 부르는 목소리</p>',
+ "상자 좌우 다름": '<div style="display:flex;justify-content:space-between;background:#eee;border-radius:24px;padding:12px 32px 12px 12px;width:200px;box-sizing:border-box"><span>가</span><span>나</span></div>',
+ "화면 밖": '<button style="border:0;height:48px;padding:0 20px;background:#eee;margin-left:420px;white-space:nowrap">새 장</button>',
+ "세로 넘침": '<main><div style="height:20px;overflow:hidden"><p style="margin:0;line-height:28px">가</p><p style="margin:0;line-height:28px">나</p></div></main>',
  "외톨이 줄": '<p style="margin:0;width:100px;font-size:16px;line-height:24px;word-break:keep-all">이름을 부르는 목 소</p>',
 }
 BADHTML = '<div id="bad" style="position:absolute;left:-3000px;top:0;font:400 15px sans-serif">' + "".join(f'<div data-bad="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in BAD.items()) + "</div>"
