@@ -1,0 +1,8 @@
+// 멈춘 그림에 쓰는 빛. lux.js를 그대로 돌려 PNG(data URI)로 적는다. 입력: [{...값, y0}] 한 줄 JSON, 출력: 같은 순서의 주소 목록
+const fs = require('fs'), zlib = require('zlib'), path = require('path'), rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const Lux = new Function(rd('lux.js').replace('/*FIELD*/', () => rd('lux_field.js')) + '\nreturn Lux')();
+const T = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = b => { let c = ~0; for (const v of b) c = T[(c ^ v) & 255] ^ (c >>> 8); return ~c >>> 0; };
+const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length, 0); b.copy(o, 4); o.writeUInt32BE(crc(b), 4 + b.length); return o; };
+const png = (px, w, h) => { const raw = Buffer.alloc(h * (w * 4 + 1)); for (let j = 0; j < h; j++) { raw[j * (w * 4 + 1)] = 1; for (let i = 0; i < w * 4; i++) raw[j * (w * 4 + 1) + 1 + i] = px[j * w * 4 + i] - (i > 3 ? px[j * w * 4 + i - 4] : 0) & 255; } const H = Buffer.alloc(13); H.writeUInt32BE(w, 0); H.writeUInt32BE(h, 4); H[8] = 8; H[9] = 6; return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', H), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]); };
+const jobs = JSON.parse(fs.readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(jobs.map(o => { const q = o.q || 4, r = Lux.raster(o, q), j0 = Math.floor((o.y0 || 0) / q), h = r.h - j0; return { h: h * q, uri: 'data:image/png;base64,' + png(r.px.subarray(j0 * r.w * 4), r.w, h).toString('base64') }; })));

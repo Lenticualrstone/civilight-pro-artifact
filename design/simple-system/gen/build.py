@@ -66,6 +66,7 @@ import re
 for f in OUT.rglob("*.dc.html"):
     for t in re.findall(r'href="/?([\w/]+\.dc\.html)"', f.read_text()): assert (OUT / t).exists(), f"{f.name} → {t}"
 print(len(boards), "장")
+import lux; lux.save()   # 이번에 쓴 빛 그림만 남긴다
 
 # 버튼 안의 버튼 · 따옴표 빠진 속성 · 숨은 글 · 간격 단계
 import build_checks; build_checks.html(OUT); build_checks.space(OUT)

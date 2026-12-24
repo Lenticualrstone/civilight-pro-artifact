@@ -1,9 +1,8 @@
 """17 아이콘과 스플래시: 한눈에 비교 · 방향마다 견본 한 장 + 접은 화면 · 펼친 화면의 스플래시. 그림은 ic/<이름>.py, 움직임의 틀은 anim/splash.py."""
-from lib import *; import lib, spec as d, net as n_, ic
+from lib import *; import lib, spec as d, net as n_, ic, lux
 from ic.base import *
 b = d.b
 cap = lambda t, st="": sub(t, "line-height: 20px; " + st)
-def now(size): return n_.mark(n_._IC[0], size)
 def small(f): return row("".join(f(s) for s in (48, 32, 24, 16)), 12)
 def look(m):
     """비교 표의 한 줄."""
@@ -16,18 +15,17 @@ def strip(m):
     """스플래시의 다섯 순간. 화면 한 장을 작게 그린 도식."""
     W, H = 176, 266; body = lambda x: f'<svg data-free aria-hidden="true" width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display: block; border-radius: 20px; background: var(--bg); box-shadow: 0 0 0 1px var(--line)">{x}</svg>'
     ic_ = lambda x, y, s: f'<svg x="{x - s/2}" y="{y - s/2}" width="{s}" height="{s}" viewBox="18 18 72 72">{inner(m, LIGHT)}</svg>'
-    word = '<text x="92" y="53" font-size="16" font-weight="700" letter-spacing="-.4" fill="#1F1F22" text-anchor="middle" font-family="Pretendard, sans-serif">Civilight</text>'; hue = lambda i, x, r, a: f'<radialGradient id="ig{i}"><stop offset="0" stop-color="{LIGHT.hues[i]}" stop-opacity="{a}"/><stop offset="1" stop-color="{LIGHT.hues[i]}" stop-opacity="0"/></radialGradient><ellipse cx="{x}" cy="{H}" rx="{r}" ry="30" fill="url(#ig{i})"/>'
-    glow = "".join(hue(i, x, 52, .7) for i, x in enumerate((24, 64, 104, 144))); hint = "".join(f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="{r}" fill="#EFEFF0"/>' for y, h, r in ((74, 22, 11), (112, 26, 10), (150, 34, 10), (192, 34, 10)))
-    F = [("0초", "빈 바탕", ""), ("0.1 – 0.6초", "아이콘이 그려짐", ic_(84, 133, 76)), ("0.8초", "아이콘은 위로, 빛 한 방울은 아래로", ic_(60, 74, 34) + f'<ellipse cx="86" cy="186" rx="3" ry="8" fill="{LIGHT.hues[0]}"/>'), ("1초", "이름 옆에 앉고, 빛은 바닥에 고임", ic_(44, 47, 22) + word + glow), ("1.3초", "메인 홈", ic_(44, 47, 22) + word + hint + glow)]
+    word = '<text x="92" y="53" font-size="16" font-weight="700" letter-spacing="-.4" fill="#1F1F22" text-anchor="middle" font-family="Pretendard, sans-serif">Civilight</text>';
+    glow = f'<image href="{lux.still(W=475, H=718, y0=476, dk=0, tm=2)[0]}" x="0" y="{476 * W / 475:.1f}" width="{W}"/>'; hint = "".join(f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="{r}" fill="#EFEFF0"/>' for y, h, r in ((74, 22, 11), (112, 26, 10), (150, 34, 10), (192, 34, 10)))
+    F = [("0초", "빈 바탕", ""), ("0.1 – 0.6초", "아이콘이 그려짐", ic_(84, 133, 76)), ("0.8초", "아이콘은 위로, 빛 한 방울은 아래로", ic_(60, 74, 34) + f'<ellipse cx="86" cy="186" rx="3" ry="8" fill="{LIGHT.hues[-1]}"/>'), ("1초", "이름 옆에 앉고, 빛은 바닥에 고임", ic_(44, 47, 22) + word + glow), ("1.3초", "메인 홈", ic_(44, 47, 22) + word + hint + glow)]
     return '<div style="display: flex; gap: 48px">' + "".join(col(body(x) + col(b(t) + cap(s), 0), 12, f"width: {W}px; flex: none") for t, s, x in F) + "</div>"
 def spec():
     head = ("방향", "흰 바탕", "검은 바탕", "빛을 한 색으로", "테마 아이콘", "48 · 32 · 24 · 16")
-    cur = (col(b("지금 아이콘") + sub("한 색 펜촉 불꽃", "line-height: 20px"), 4), now(72), "", "", "", small(now))
     near = [(b(m.NAME), m.NEAR[0], m.NEAR[1]) for m in ic.all() if getattr(m, "NEAR", None)]
-    return d.doc("아이콘과 스플래시", "모양은 먹 한 색 · 빛은 한 곳에만 · 메인 홈의 일렁임과 같은 네 색",
+    return d.doc("아이콘과 스플래시", "기본은 「열리는 책」 · 모양은 먹 한 색 · 빛은 한 곳에만 · 메인 홈의 일렁임과 같은 네 색",
       d.sec("홈 화면에서", col(wall("#D5D9E2", LIGHT, "squircle") + wall("#23262E", DARK, "circle"), 24), "위는 밝은 배경 · 둥근 네모, 아래는 어두운 배경 · 원"),
-      *[d.sec(g, d.table(head, ([cur] if i == 0 else []) + [look(ic.load(k)) for k in ks], "minmax(0, 1fr) 96px 96px 112px 120px 176px")) for i, (g, ks) in enumerate(ic.GROUPS)],
-      d.sec("스플래시의 흐름", strip(ic.load("mark")), "방향마다 다른 것은 아이콘이 그려지는 장면뿐 · 끝은 모두 메인 홈으로 이어짐"),
+      *[d.sec(g, d.table(head, [look(ic.load(k)) for k in ks], "minmax(0, 1fr) 96px 96px 112px 120px 176px"), "정함 · 처음 설치와 앱 이름 옆, 설정의 첫 칸" if ks == [ic.BASE] else "") for g, ks in ic.GROUPS],
+      d.sec("스플래시의 흐름", strip(ic.load(ic.BASE)), "방향마다 다른 것은 아이콘이 그려지는 장면뿐 · 끝은 모두 메인 홈으로 이어짐"),
       d.sec("규칙", d.table(("", ""), [
         (b("크기"), "108 캔버스 · 그림은 지름 66의 원 안 · 어떤 모양으로 잘려도 그대로"),
         (b("색"), "먹과 바탕 + 빛 하나 · 빛을 한 색으로 바꾼 판도 함께"),

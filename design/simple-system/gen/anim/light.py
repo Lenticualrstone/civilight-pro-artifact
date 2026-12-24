@@ -1,29 +1,29 @@
 """배경 빛: 메인 홈의 일렁임이 프로젝트로 들어갈 때 가장자리를 타고 오름 · 스크롤 방향을 따르는 오로라."""
 from anim.kit import *
-import glow as gw, home as hm
-LJS = pathlib.Path(__file__).with_name("light.js").read_text()
-LCSS = hm.HM + ".an{" + gw.VARS + """
-.lx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--z:40px;-webkit-mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 8px,transparent 28px),linear-gradient(to left,#000 8px,transparent 28px),linear-gradient(to bottom,#000 8px,transparent 28px),linear-gradient(var(--cap),var(--cap));mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 8px,transparent 28px),linear-gradient(to left,#000 8px,transparent 28px),linear-gradient(to bottom,#000 8px,transparent 28px),linear-gradient(var(--cap),var(--cap))}
+import glow as gw, home as hm, lux
+from ic.base import VCSS
+LJS = pathlib.Path(__file__).with_name("light.js").read_text().replace("/*LUX*/", lux.JS)
+LCSS = VCSS + hm.HM + ".an{" + gw.VARS + """
+.lx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--z:64px;-webkit-mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap));mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap))}
 .pg{position:absolute;inset:0;display:flex}.pg[inert]{pointer-events:none}
 .bk{will-change:transform}
 }
 """ + gw.GCSS.replace(".gw{", ".an{", 1)
 SCSS = LCSS + ".lx{--z:20px!important}.cmp{box-shadow:0 -1px 0 var(--line)!important}\n"
 OCSS = LCSS + '.frame{background:var(--fill)!important}.frame::before{content:"";position:absolute;left:256px;top:8px;right:8px;bottom:8px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}.stage main{background:transparent!important;box-shadow:none!important}\n'   # 바닥(회색) 위에 본문만 흰 종이. 빛은 그 사이에 놓인다
-def lit(id, title, html, init, demo, css, size="cover", note=""):
-    """빛이 있는 화면. 경로는 15쪽(glow/)."""
-    p, t, f, q, z = board(id, title, html, LJS + init, demo, css, size, note); g = lambda: f().replace('<canvas data-free class="fx"', '<canvas data-free class="lx" aria-hidden="true"></canvas><canvas data-free class="fx"', 1)
+def lit(id, title, html, init, demo, css, size="cover", note="", kind="flow"):
+    """빛이 있는 화면. 경로는 15쪽(glow/). kind = 바닥의 빛의 모양(lux_field.js)."""
+    p, t, f, q, z = board(id, title, html, (f"K.kind = '{kind}';\n" if kind != "flow" else "") + LJS + init, demo, css, size, note); g = lambda: f().replace('<canvas data-free class="fx"', '<canvas data-free class="lx" aria-hidden="true"></canvas><canvas data-free class="fx"', 1)
     return (f"glow/{id}", t, g, q, z)
 # ── 가 메인 홈 → 프로젝트 홈 ─────────────────────────────
 def pages(a, b):
-    a = gw.put(a, gw.light()); b = b.replace('class="bd"', 'class="bd scroll" data-scroll="down"', 1)
+    b = b.replace('class="bd"', 'class="bd scroll" data-scroll="down"', 1)
     fix = lambda x: re.sub(r'(class="(?:bd|r0|r1) scroll[^>]*?)overflow: hidden; ', r'\1', x)
     return f'<div class="pg hm" data-pg="a">{fix(a)}</div><div class="pg" data-pg="b" inert style="visibility: hidden">{fix(b)}</div>'
-def c_enter(mark=""): return pages(hm.finder(hm.c_main(mark), 24), s.c_over())
-def o_enter(mark=""): return pages(hm.finder(hm.shelf(hm.o_main(mark)), 48), hm.shelf(s.o_overview().replace(s.resume(), hm.resume(True))))
+def c_enter(mark=None): return pages(hm.finder(hm.c_main(mark), 24), s.c_over())
+def o_enter(mark=None): return pages(hm.finder(hm.shelf(hm.o_main(mark)), 48), hm.shelf(s.o_overview().replace(s.resume(), hm.resume(True))))
 ENTER = r"""
 const A = K.$('[data-pg=a]'), B = K.$('[data-pg=b]'), W = stage.offsetWidth, sc = K.$('.bd', A), flow = K.flow(sc), open = !!K.$('nav', A), mA = K.$('main', A);
-K.$$('.bl').forEach(e => { e.style.display = 'none'; });
 /* ── 검색: 가운데의 입력란이 그대로 위로 올라가 검색 화면의 입력란이 된다 ── */
 const fs = K.$('.fs', A), pl = K.$('.pl', A), pq = K.$('.pq', A), pi = K.$('.pi', A), pX = K.$('.px', A), fd = K.$('.fd', A), r0 = K.$('.r0', fd), r1 = K.$('.r1', fd), no = K.$('.no', fd), rest = [...sc.children].filter(e => e !== fs), hb = K.box(mA), s0 = K.box(fs), P0 = { x: s0.x - hb.x, y: s0.y - hb.y, w: s0.w }, P1 = { x: 16, y: 4, w: hb.w - 32 };
 mA.appendChild(pl); Object.assign(pl.style, { inset: 'auto', left: 0, top: 0, width: P0.w + 'px', height: '56px', zIndex: 2 }); K.set(pl, { x: P0.x, y: P0.y });
@@ -39,7 +39,7 @@ const leaf = (r, t) => K.$$('span,h1', r).find(e => !e.children.length && e.text
 const bd = K.$('.bd', B), kids = [...bd.children].slice(1).flatMap(e => e.tagName === 'DIV' && !e.classList.contains('res') ? [...e.querySelectorAll('.h2,.it')] : [e]), para = K.$('p', bd), cardA = open && K.$('.res', A), cardB = open && K.$('.res', B), word = open ? [...cardB.children] : [];   // 펼친 화면: 이어 쓰기 칸은 두 화면에 모두 있으므로 이어서 옮긴다
 const al = e => e.getAttribute('aria-label'), icB = [...bb.children].filter(e => al(e) !== '더 보기' && al(e) !== '사이드바 열기' && e.children.length + e.textContent.length);
 const navA = open ? [...K.$('nav', A).children].filter(e => e.textContent) : [], navB = open ? [...K.$('nav', B).children].filter(e => e.textContent) : [], same = e => ['검색', '메모', '설정'].includes(e.textContent.trim());
-let to = 0, q = { v: 0, d: 0 }, L = { v: 0, d: 0 }, tm = 2, tap = 0, tx = .5, held = false, m0 = null, shown = 0;
+let to = 0, q = { v: 0, d: 0 }, L = { v: 0, d: 0 }, tm = 12, tap = 0, tx = .5, held = false, m0 = null, shown = 0;
 const spr1 = (o, T, k, dt) => { for (let i = 0; i < 4; i++) { const h = dt / 4; o.d += ((T - o.v) * k - 2 * Math.sqrt(k) * o.d) * h; o.v += o.d * h; } if (Math.abs(T - o.v) < .0015 && Math.abs(o.d) < .02) { o.v = T; o.d = 0; } };
 const measure = () => { K.set(tb, { x: 0, y: 0, s: 1 }); open && K.set(cardB, { y: 0 }); const a = K.box(ta), b = K.box(tb), c = open && K.box(cardA), d = open && K.box(cardB); m0 = { x: a.x - b.x, y: a.cy - b.cy, s: 15 / 28, cy: open ? c.y - d.y : 0, card: open && c.b > 72 }; Object.assign(tb.style, { transformOrigin: '0 50%', position: 'relative', zIndex: 3 }); };
 const paintQ = v => { if (v === shown) return; const on = v > .001; if (on && !m0) measure(); if (!on) m0 = null; shown = v; const c = K.calm, sm = K.sm, r = 1 - sm(0, .72, v);   // r = 제목이 아직 갈 거리. 제목이 먼저 닿고 나머지가 뒤따른다
@@ -55,9 +55,9 @@ K.$$('.tl, .fd .it', A).slice(0).forEach(e => e !== row && !(r0.contains(e) && K
 K.drag(root, { axis: 'x', slop: 6, when: () => to === 1, start: g => { if (g.x0 > 32) { g.no = true; return; } held = true; K.say('뒤로 끄는 만큼 빛이 거꾸로 내려옴', '뒤로 끄는 중'); }, move: g => { if (g.no) return; L.v = Math.max(0, Math.min(1, 1 - Math.max(0, g.dx) / (W * .9))); q.v = 1 - .2 * (1 - L.v); q.d = L.d = 0; /* 끄는 동안 지금 화면은 읽을 수 있게 남고, 빛만 손가락을 따른다 */ },
  end: g => { if (g.no) return; held = false; const p = (g.dx + K.toss(g.vx)) / W; if (p > .35) { K.buzz(); go(0, -g.vx / W); K.say('빛이 다시 아래에 모임', '홈으로 돌아옴'); } else { go(1, -g.vx / W); K.say('놓으면 제자리로'); } }, cancel: g => { if (!g.no) { held = false; go(1); } } });
 K.every(dt => { if (!K.calm) tm += dt; tap *= Math.exp(-dt * 3.2); flow.step(dt); if (!held) { if (K.calm) { const s1 = o => { o.v += Math.sign(to - o.v) * Math.min(Math.abs(to - o.v), dt / .16); }; s1(q); s1(L); } else { spr1(q, to, to ? 190 : 230, dt); spr1(L, to, 26, dt); } } const f0 = f.v; if (K.calm) f.v += Math.sign(ft - f.v) * Math.min(Math.abs(ft - f.v), dt / .16); else spr1(f, ft, ft ? 210 : 260, dt); if (f.v !== f0 || f.v > 0 && f.v < 1) paintF(f.v); if (!ft && f.v === 0) paintQ(q.v);
- K.wipe(); const l = Math.max(0, Math.min(1, L.v)), mv = K.calm ? 0 : K.sm(0, .22, l), P = K.P, g = Math.min(1, flow.down + flow.up); if (l < .999) K.band({ t: K.calm ? 0 : (P + 40) * K.sm(.1, 1, l), h: K.calm ? K.half : K.half + (P - K.half) * K.sm(0, .7, l), ht: 40 + 300 * mv, hh: 80, drift: tm * .05 + l * 1.5, a: (.8 + .2 * mv) * (1 - K.sm(.82, 1, l)) * (K.calm ? 1 - l : 1) * (1 - K.sm(0, .6, f.v)), core: mv * .95,
-  d: (w, side) => { const x = .5 + side * w * .5, lap = (34 + 74 * K.plume(w, side, tm)) * (1 + .7 * tap * Math.exp(-(((x - tx) / .2) ** 2)) + .25 * g); return lap * (1 - mv) * (1 - .8 * K.sm(0, .6, f.v)) + (12 + 40 * (1 - w)) * mv; } });
- if (l < .02 && f.v < .02) K.aurora(flow, tm, .9); });
+ K.wipe(); const l = Math.max(0, Math.min(1, L.v)), g = Math.min(1, flow.down + flow.up), hid = K.sm(0, .6, f.v);
+ if (l < .999) K.enter(K.calm ? 0 : l, { seen: l, lv: .12 * g, k: 1 - .85 * hid, bx: tx, bw: .2, ba: .9 * tap, a: (K.calm ? 1 - l : 1) * (1 - hid) });
+ if (l < .02 && f.v < .02) K.aurora(flow, .9); K.shine(tm); });
 """
 ENTER_DEMO = r"""
 const row = K.$$('[data-pg=a] .tl').find(e => e.textContent.includes('유리등 항로')), H = stage.offsetHeight, W = stage.offsetWidth;
@@ -80,7 +80,7 @@ K.on(root, 'pointermove', e => { const r = stage.getBoundingClientRect(); fy = (
 const word = m => m.down > .35 ? '내리는 중 · 빛이 아래에서 일어남' : m.up > .35 ? '올리는 중 · 빛이 위에서 일어남' : 0; let last = 0;
 K.every(dt => { if (!K.calm) tm += dt; const m = flow.step(dt), w = word(m); if (w && w !== last) { last = w; K.say(w); } if (!K.calm) K.lag(bk, m, fy);
  if (m.hit && !K.calm) { inn.style.transformOrigin = m.hit > 0 ? '50% 100%' : '50% 0'; K.to(inn, { sy: 1 }, 'drop', { sy: .9 * Math.abs(m.hit) }); K.buzz(); last = 0; K.say(m.hit > 0 ? '끝에 닿음 · 글이 조금 늘어났다 돌아옴' : '처음에 닿음 · 글이 조금 늘어났다 돌아옴'); }
- K.wipe(); K.aurora(K.calm ? { ...m, run: 0 } : m, tm); });
+ K.wipe(); K.aurora(m); K.shine(tm); });
 """
 ROLL_DEMO = r"""
 const sc = K.$('.list'), W = stage.offsetWidth, H = stage.offsetHeight, x = W * .72;
@@ -88,6 +88,8 @@ const flick = async (dy, ms) => { const a = dy > 0 ? H * .7 : H * .3, b = dy > 0
 await D.wait(500); D.say('천천히 읽을 때는 빛 없음'); await D.scroll(sc, 110, 1500); await D.wait(300);
 await flick(900, 900); await D.wait(500); await flick(1500, 700); await D.wait(1100); await flick(-1100, 900); await D.wait(400); await flick(-2600, 500); await D.wait(1200);
 """
-BOARDS = [("메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", [lit("Enter", "메인 홈에서 프로젝트로", c_enter, ENTER, ENTER_DEMO, LCSS, note="유리등 항로를 누르기 · 왼쪽 끝에서 밀면 뒤로"), lit("OEnter", "메인 홈에서 프로젝트로, 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note="유리등 항로를 누르기 · 왼쪽 끝에서 밀면 뒤로")]),
+BACK = "유리등 항로를 누르기 · 왼쪽 끝에서 밀면 뒤로"
+BOARDS = [("빛의 모양 고르기 · 메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", [lit("Enter", "가 · 흘러 다니는 봉우리 (추천)", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK), lit("EnterB", "나 · 자료 그대로의 언덕", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK, kind="voice"),
+   lit("OEnter", "가 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK), lit("OEnterB", "나 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK, kind="voice")]),
  ("메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)", [lit("Find", "메인 홈에서 검색", c_enter, ENTER, FIND_DEMO, LCSS, note="입력란을 누르고 「등불」 입력"), lit("OFind", "메인 홈에서 검색, 펼친 화면", o_enter, ENTER, FIND_DEMO, OCSS, "open", note="입력란을 누르고 「등불」 입력")]),
  ("스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)", [lit("Scroll", "원고를 스크롤할 때", c_roll, ROLL, ROLL_DEMO, SCSS, note="빠르게 내리고 올리기"), lit("OScroll", "원고를 스크롤할 때, 펼친 화면", o_roll, ROLL, ROLL_DEMO, SCSS + OCSS.replace(LCSS, ""), "open", note="빠르게 내리고 올리기")])]

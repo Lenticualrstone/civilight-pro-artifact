@@ -3,7 +3,7 @@
 import json, pathlib
 from lib import *; import lib, screens as s, motion as mo, sep, glow as gw
 WAVE = (gw.cap(0, 3), gw.cap(1, 3))   # 1초 안에 지나가는 빛의 한도: 가장 짙은 순간에도 모든 글자 3:1 이상
-KIT = (pathlib.Path(__file__).with_name("kit.js")).read_text()
+KIT = (pathlib.Path(__file__).with_name("kit.js")).read_text().replace("/*TINT*/", (pathlib.Path(__file__).parents[1] / "tint.js").read_text())
 SIZE = {"cover": (475, 751), "open": (932, 704)}
 CSS = mo.CSS + sep.LINE + """
 .an{width:100%;height:100%;display:flex;flex-direction:column;background:var(--side);color:var(--on)}

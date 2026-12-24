@@ -126,6 +126,7 @@ def item(lead, title, desc="", right="", href=None, h=56, on=False, last=False, 
 
 def page(path, title, w, h, inner, dark=False, bg="bg", css="", js="", stills=None, root=""):
     dots = "./"
+    if "var(--h0" in inner and "--h0:" not in css: from ic.base import VCSS; css = VCSS + css   # 앱 이름 옆 표식의 색
     light = ";".join(f"--{k}:{v[0]}" for k, v in V.items()); dk = ";".join(f"--{k}:{v[1]}" for k, v in V.items())
     props = json.dumps({"dark": {"editor": "boolean", "default": dark}, "$preview": {"width": w, "height": h}}, ensure_ascii=False)
     theme = f"(this.props.dark ?? {str(dark).lower()}) ? 'cv-dark' : 'cv-light'"

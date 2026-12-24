@@ -4,8 +4,9 @@
   art(c)  색 있는 그림. c.ink 먹 · c.bg 바탕 · c.mid 중간 회색 · c.L 빛(그러데이션) · c.acc 한 색. 움직일 부분은 <g data-p="이름">으로 묶는다
   mono()  한 색 그림(테마 아이콘). 모두 currentColor. 투명도로 구분하지 않고 틈으로 구분한다"""
 import types
-LIGHT = types.SimpleNamespace(name="흰 바탕", ink="#1F1F22", bg="#FCFCFC", mid="#8C8C92", acc="#5B45C9", hues=("#35ADE0", "#7A5FF0", "#E564B0", "#FF9F45"))
-DARK = types.SimpleNamespace(name="검은 바탕", ink="#F4F4F5", bg="#17171A", mid="#85858C", acc="#B9A9FF", hues=("#6CCBF2", "#A08BFA", "#F48CCB", "#FFBE7D"))
+from tint import smooth
+LIGHT = types.SimpleNamespace(name="흰 바탕", ink="#1F1F22", bg="#FCFCFC", mid="#8C8C92", acc="#5B45C9", hues=smooth(("#35ADE0", "#7A5FF0", "#E564B0", "#FF9F45")))
+DARK = types.SimpleNamespace(name="검은 바탕", ink="#F4F4F5", bg="#17171A", mid="#85858C", acc="#B9A9FF", hues=smooth(("#6CCBF2", "#A08BFA", "#F48CCB", "#FFBE7D")))
 _n = [0]
 def grad(id, hues, x1=26, y1=0, x2=82, y2=0): return f'<linearGradient id="{id}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">' + "".join(f'<stop offset="{i/(len(hues)-1):.3f}" stop-color="{h}"/>' for i, h in enumerate(hues)) + "</linearGradient>"
 def colors(t, one=False):
@@ -17,6 +18,12 @@ def tile(m, t, size=72, mask="circle", one=False, view=72, line=True):
     """런처가 자른 모습. view = 보이는 캔버스 폭(기기에서는 72)."""
     o = (108 - view) / 2; r = {"circle": "50%", "squircle": "30%", "round": "22%", "none": "0"}[mask]
     return f'<svg data-free aria-hidden="true" width="{size}" height="{size}" viewBox="{o} {o} {view} {view}" style="display: block; flex: none; border-radius: {r}; background: {t.bg}{"; box-shadow: 0 0 0 1px #0000001a" if line and t is LIGHT else "; box-shadow: 0 0 0 1px #ffffff1f" if line else ""}">{inner(m, t, one)}</svg>'
+VAR = types.SimpleNamespace(name="", ink="var(--ci)", bg="var(--cb)", mid="var(--cm)", acc="var(--ca)", hues=tuple(f"var(--h{i})" for i in range(len(LIGHT.hues))))   # 밝게 · 어둡게를 따라 바뀌는 색
+_v = lambda t: f"--ci:{t.ink};--cb:{t.bg};--cm:{t.mid};--ca:{t.acc};" + "".join(f"--h{i}:{h};" for i, h in enumerate(t.hues))
+VCSS = f".cv-light{{{_v(LIGHT)}}}.cv-dark{{{_v(DARK)}}}\n"
+def seat(m, size=44):
+    """앱 이름 옆의 표식. 바탕 없이 그림만."""
+    return f'<span class="seat" aria-hidden="true" style="flex: none; width: {size}px; height: {size}px; display: block"><svg data-free width="{size}" height="{size}" viewBox="18 18 72 72" style="display: block">{inner(m, VAR)}</svg></span>'
 def themed(m, fg, bg, size=72, mask="circle", view=72):
     o = (108 - view) / 2; r = {"circle": "50%", "squircle": "30%", "round": "22%", "none": "0"}[mask]
     return f'<svg data-free aria-hidden="true" width="{size}" height="{size}" viewBox="{o} {o} {view} {view}" style="display: block; flex: none; border-radius: {r}; background: {bg}; color: {fg}">{m.mono()}</svg>'
