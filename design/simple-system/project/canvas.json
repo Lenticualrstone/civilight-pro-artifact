@@ -2016,34 +2016,14 @@
    "x": 0,
    "y": 0,
    "w": 1200,
-   "h": 1608,
+   "h": 2452,
    "title": "배경 빛의 규칙",
    "page": "glow",
    "radius": 24
   },
-  "glow/Send.dc.html": {
-   "x": 0,
-   "y": 2028,
-   "w": 475,
-   "h": 751,
-   "title": "보낼 때 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/SendDark.dc.html": {
-   "x": 555,
-   "y": 2028,
-   "w": 475,
-   "h": 751,
-   "title": "보낼 때 · 어둡게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
   "glow/Home.dc.html": {
    "x": 0,
-   "y": 3199,
+   "y": 2872,
    "w": 475,
    "h": 751,
    "title": "홈 · 밝게",
@@ -2053,7 +2033,7 @@
   },
   "glow/HomeDark.dc.html": {
    "x": 555,
-   "y": 3199,
+   "y": 2872,
    "w": 475,
    "h": 751,
    "title": "홈 · 어둡게",
@@ -2063,7 +2043,7 @@
   },
   "glow/OHome.dc.html": {
    "x": 1110,
-   "y": 3199,
+   "y": 2872,
    "w": 932,
    "h": 704,
    "title": "홈, 펼친 화면 · 밝게",
@@ -2073,7 +2053,7 @@
   },
   "glow/OHomeDark.dc.html": {
    "x": 2122,
-   "y": 3199,
+   "y": 2872,
    "w": 932,
    "h": 704,
    "title": "홈, 펼친 화면 · 어둡게",
@@ -2081,29 +2061,49 @@
    "radius": 28,
    "is_interactive": true
   },
-  "glow/Person.dc.html": {
+  "glow/SendNow.dc.html": {
    "x": 0,
-   "y": 4370,
+   "y": 4043,
    "w": 475,
    "h": 751,
-   "title": "인물 페이지 · 밝게",
+   "title": "보낸 순간 · 밝게",
    "page": "glow",
    "radius": 28,
    "is_interactive": true
   },
-  "glow/PersonDark.dc.html": {
+  "glow/SendNowDark.dc.html": {
    "x": 555,
-   "y": 4370,
+   "y": 4043,
    "w": 475,
    "h": 751,
-   "title": "인물 페이지 · 어둡게",
+   "title": "보낸 순간 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Send.dc.html": {
+   "x": 1110,
+   "y": 4043,
+   "w": 475,
+   "h": 751,
+   "title": "보낼 때 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/SendDark.dc.html": {
+   "x": 1665,
+   "y": 4043,
+   "w": 475,
+   "h": 751,
+   "title": "보낼 때 · 어둡게",
    "page": "glow",
    "radius": 28,
    "is_interactive": true
   },
   "glow/Edge.dc.html": {
    "x": 0,
-   "y": 5541,
+   "y": 5214,
    "w": 475,
    "h": 751,
    "title": "웹 연결 · 밝게",
@@ -2113,30 +2113,10 @@
   },
   "glow/EdgeDark.dc.html": {
    "x": 555,
-   "y": 5541,
+   "y": 5214,
    "w": 475,
    "h": 751,
    "title": "웹 연결 · 어둡게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/Wave.dc.html": {
-   "x": 0,
-   "y": 6712,
-   "w": 475,
-   "h": 751,
-   "title": "장 이동 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/WaveDark.dc.html": {
-   "x": 555,
-   "y": 6712,
-   "w": 475,
-   "h": 751,
-   "title": "장 이동 · 어둡게",
    "page": "glow",
    "radius": 28,
    "is_interactive": true
@@ -2340,18 +2320,16 @@
   "sep/DWiki1.dc.html",
   "sep/DWiki2.dc.html",
   "glow/Rule.dc.html",
-  "glow/Send.dc.html",
-  "glow/SendDark.dc.html",
   "glow/Home.dc.html",
   "glow/HomeDark.dc.html",
   "glow/OHome.dc.html",
   "glow/OHomeDark.dc.html",
-  "glow/Person.dc.html",
-  "glow/PersonDark.dc.html",
+  "glow/SendNow.dc.html",
+  "glow/SendNowDark.dc.html",
+  "glow/Send.dc.html",
+  "glow/SendDark.dc.html",
   "glow/Edge.dc.html",
-  "glow/EdgeDark.dc.html",
-  "glow/Wave.dc.html",
-  "glow/WaveDark.dc.html"
+  "glow/EdgeDark.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -2826,8 +2804,8 @@
   },
   "glow-1": {
    "x": 0,
-   "y": 1728,
-   "text": "가 · 보낼 때  (▶ 재생 후 보내기를 누름)",
+   "y": 2572,
+   "text": "가 · 홈  (▶ 재생 후 누르거나 스크롤)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2836,8 +2814,8 @@
   },
   "glow-2": {
    "x": 0,
-   "y": 2899,
-   "text": "나 · 홈",
+   "y": 3743,
+   "text": "나 · 보낼 때  (▶ 재생 후 보내기를 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2846,28 +2824,8 @@
   },
   "glow-3": {
    "x": 0,
-   "y": 4070,
-   "text": "다 · 인물 페이지",
-   "kind": "title1",
-   "maxW": 1800,
-   "maxH": 60,
-   "size": 44,
-   "page": "glow"
-  },
-  "glow-4": {
-   "x": 0,
-   "y": 5241,
-   "text": "라 · 진행 중  (▶ 재생 후 연결을 누름)",
-   "kind": "title1",
-   "maxW": 1800,
-   "maxH": 60,
-   "size": 44,
-   "page": "glow"
-  },
-  "glow-5": {
-   "x": 0,
-   "y": 6412,
-   "text": "마 · 장 이동  (▶ 재생 후 장 제목을 누름)",
+   "y": 4914,
+   "text": "다 · 진행 중  (▶ 재생 후 연결을 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,

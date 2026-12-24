@@ -11,7 +11,7 @@ def bodies(P, f):
     """화면 하나를 멈춘 모습들로 바꾼다. 움직이는 시안은 /*stills [...]*/에 적어 둔 상태마다 한 장씩."""
     s = (P / f).read_text(); css = re.search(r"<style>(.*?)</style>", s, re.S)[1]; m = re.search(r"</helmet>(.*)</x-dc>", s, re.S)[1]
     d = re.search(r'"dark": {"editor": "boolean", "default": (\w+)', s); base = {"theme": "cv-dark" if d and d[1] == "true" else "cv-light"}
-    p = re.search(r"/\*stills (.*?)\*/", s, re.S); m = re.sub(r'\son[A-Z]\w+="\{\{[^}]*\}\}"', "", m)
+    p = re.search(r"/\*stills (.*?)\*/", s, re.S); m = re.sub(r'\s(?:on[A-Z]\w+|ref)="\{\{[^}]*\}\}"', "", m)
     return css, [re.sub(r"\{\{\s*([\w.]+)\s*\}\}", lambda k: str({**base, **v}[k[1]]), m) for v in (json.loads(p[1]) if p else [{}])]
 def heights(P, names):
     """규격 보드(폭 고정, 높이는 글에 따라)의 높이를 잰다."""

@@ -47,7 +47,7 @@ for pid, pname, rows in L:
         for b in bs:
             path, title, fn = b[:3]; live = len(b) > 4 and isinstance(b[3], dict); dark = len(b) > 3 and not live and bool(b[3]); isp = path.split("/")[0] in ("base", "part") or path.endswith(("/Spec", "/Compare", "/Rule"))
             w, h = (d.W, H.get(path, 1200)) if isp else (O if path.startswith("open/") or path in ("Main", "dark/Home", "dark/Write", "dark/Wiki", "dark/Nodes", "dark/Timeline", "dark/Notes", "dark/Search", "dark/Settings") else C)
-            if len(b) > 4: w, h = b[4]
+            if len(b) > 4 and b[4]: w, h = b[4]
             page(path, title, w, h, fn(), b[3].get("dark", dark) if live else dark, **({k: q for k, q in b[3].items() if k != "dark"} if live else {}))
             e = {"x": X, "y": y, "w": w, "h": h, "title": title, "page": pid, "radius": 28 if not isp else 24}
             if not isp: e["is_interactive"] = True
