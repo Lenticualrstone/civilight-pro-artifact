@@ -1,6 +1,8 @@
 """원고의 이어지는 동작과 13 파일: 화자 바꾸기 · 옮기기 · 장 넘기기 · 긴 입력 · 가져오기 · 못 읽은 것."""
 from lib import *; from screens import *; import extra as x, spec as d
-import home as hm
+class _Late:   # home은 sep · glow를 부르고 sep은 이 파일을 부른다. 서로 맞물리지 않게 쓸 때 불러온다
+    def __getattr__(self, n): import home; return getattr(home, n)
+hm = _Late()
 END = "justify-content: flex-end; padding-bottom: 16px"
 def top(right=None): return cbar("1장 · 첫 번째 등", right or (saved() + icon("more", "더 보기")), "cover/Overview")
 CUR = lambda: say("하늬", "이건… 제 발자국이 아니에요.", True)
