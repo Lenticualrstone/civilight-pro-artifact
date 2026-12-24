@@ -12,7 +12,7 @@ def c_direct(): return main(cbar("1장 · 첫 번째 등", saved() + icon("more"
 def c_insert():
     here = row(f'<span style="flex: 1 1 0; height: 2px; border-radius: 1px; background: var(--accent)"></span><span style="font-size: 13px; color: var(--accent); font-weight: 600">여기에 추가</span><span style="flex: 1 1 0; height: 2px; border-radius: 1px; background: var(--accent)"></span>', 8)
     return main(cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2, 6) + here + lines(6), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24, mode="지침"))
-def c_readonly(): return main(cbar("1장 · 첫 번째 등", icon("more", "더 보기"), "cover/Overview") + banner("lock", "새 버전에서 만든 파일 · 읽기 전용", "자세히") + body(col(lines(2), 16), 24, st="padding-top: 20px"))
+def c_readonly(): return c_read("lock", "새 버전에서 만든 파일 · 읽기 전용", "자세히")
 # 위키
 BLK = [("text", "텍스트"), ("text", "제목 1"), ("text", "제목 2"), ("quote", "인용"), ("call", "콜아웃"), ("image", "이미지"), ("board", "관계도"), ("drop", "색상")]
 def c_blockadd():
@@ -23,7 +23,7 @@ def menu(xs, st):
     return f'<div role="menu" style="position: absolute; {st} width: 240px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">{m}</div>'
 def c_turn(): return c_wiki() + menu([("text", "텍스트", "sub", 1), ("text", "제목 1", "sub", 0), ("text", "제목 2", "sub", 0), ("quote", "인용", "sub", 0), ("call", "콜아웃", "sub", 0)], "left: 24px; top: 406px;")
 def c_pagemenu(): return c_wiki() + menu([("board", "관계도에서 보기", "sub", 0), ("image", "프로필 변경", "sub", 0), ("swap", "페이지 종류 변경", "sub", 0), ("book", "보관함으로 이동", "sub", 0), ("trash", "삭제", "danger", 0)], "right: 12px; top: 64px;")
-def c_locked(): return main(cbar("", icon("lock", "페이지 잠금 해제") + icon("more", "더 보기"), "cover/WikiList") + body(person() + props() + col(h2("소개") + para(INTRO)) + col(h2("관계") + rels()) + col(h2("백링크") + seen()), 24, 12))
+def c_locked(): return main(cbar("", icon("lock", "페이지 잠금 해제") + icon("more", "더 보기"), "cover/WikiList") + body(person() + props() + col(h2("소개") + para(INTRO)) + col(h2("관계", st="min-height: 48px") + rels()) + col(h2("백링크") + seen()), 24, 12))
 def c_wikiempty(): return main(cbar("", icon("more", "더 보기"), "cover/Overview") + body(h1("인물") + '<div style="flex: 1 1 0"></div>' + col(h1("인물 없음", 22) + para("이름만 적어도 원고의 화자로 사용 가능", "color: var(--sub)"), 8) + primary("새 인물", "plus", href="cover/NewDoc"), 24, 24, "padding-bottom: 32px"))
 def c_newwiki():
     ghost = lambda t: f'<p style="margin: 0; font-size: 17px; line-height: 28px; color: var(--sub)">{t}</p>'

@@ -60,7 +60,7 @@ P = dict(
  undo='<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/>', star='<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
  lock='<rect x="5.5" y="10.500" width="13" height="9.500" rx="3"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>', open='<rect x="5.5" y="10.500" width="13" height="9.500" rx="3"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 6.700-1.400"/>',
  link='<path d="M10 14l4-4M9 9l-2 2a3.5 3.5 0 0 0 5 5l1-1M15 15l2-2a3.5 3.5 0 0 0-5-5l-1 1"/>', clip='<path d="M18 11l-6 6a4 4 0 0 1-6-6l7-7a2.7 2.7 0 0 1 4 4l-7 7a1.3 1.3 0 0 1-2-2l6-6"/>',
- check='<path d="M5 12l5 5 9-10"/>', panel='<rect x="3.5" y="5" width="17" height="14" rx="3.500"/><path d="M14 5v14"/>', fit='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ check='<path d="M5 12l5 5 9-10"/>', panel='<rect x="3.5" y="5" width="17" height="14" rx="3.500"/><path d="M10 5v14"/>', fit='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  web='<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/>', theme='<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
  text='<path d="M6 6h12M12 6v13"/>', file='<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>', drag='<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',
 )

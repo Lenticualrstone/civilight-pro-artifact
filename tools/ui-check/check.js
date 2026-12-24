@@ -109,3 +109,12 @@ window.uiCheck = function (root, name) {
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const a = texts[i], c = texts[j]; if (a.e === c.e || a.L !== c.L && a.L !== root) continue; if (a.L !== c.L) continue; const x = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), y = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (x > 2 && y > 6) say('글 겹침', a.e, c.e.textContent.trim().slice(0, 12)); }
   return [...new Set(out)];
 };
+// 자리 흔들림: 같은 화면의 여러 상태를 견준다. 같은 버튼 · 입력란은 상태가 바뀌어도 자리와 크기가 같아야 한다.
+// 일부러 옮기거나 펼치는 것(열리는 메뉴, 늘어나는 검색란)만 data-moves로 뺀다.
+window.uiStable = function (roots, name) {
+  const out = [], at = r => { const R = r.getBoundingClientRect(); return [...r.querySelectorAll('button, a, input, [data-slot]')].map(e => { const b = e.getBoundingClientRect(); return { e, off: getComputedStyle(e).visibility === 'hidden' || b.width < 2 || !!e.closest('[data-moves]:not([data-moves="no"])'), v: [b.left - R.left, b.top - R.top, b.width, b.height].map(Math.round) }; }); };
+  const A = at(roots[0]);
+  roots.slice(1).forEach((r, i) => { const B = at(r); if (B.length !== A.length) return out.push([name, '자리 흔들림', '버튼 수가 다름', `${A.length} → ${B.length}`].join(' | '));
+    A.forEach((a, j) => { const b = B[j]; if (a.off || b.off || !a.v.some((x, k) => Math.abs(x - b.v[k]) > 1)) return; out.push([name + '#0→' + (i + 1), '자리 흔들림', (a.e.getAttribute('aria-label') || a.e.textContent || a.e.placeholder || '').trim().slice(0, 18), `x y 폭 높이 ${a.v.join(' ')} → ${b.v.join(' ')}`].join(' | ')); }); });
+  return out;
+};
