@@ -30,7 +30,7 @@ def c_order():
     ghost = box(r(*C[2]), "position: absolute; left: 20px; right: 4px; top: 212px; z-index: 1; background: var(--menu); border-radius: 16px; padding: 0 16px; box-shadow: 0 4px 24px #0000002e", extra=" data-free")
     return main(cbar("", quiet("완료", st="font-weight: 600; color: var(--on)"), "cover/Chapters") + body(h1("순서 변경") + col(r(*C[0]) + line("여기로", 0) + r(*C[1]) + r(*C[2], "opacity: .38")), 24, 12)) + ghost
 # ── 파일
-def ask(t, desc, *acts): return '<div style="position: absolute; inset: 0; background: #00000066"></div>' + f'<section role="dialog" aria-label="{t}" style="position: absolute; left: 32px; right: 32px; top: 252px; box-sizing: border-box; background: var(--sheet); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">' + h1(t, 22) + para(desc, "font-size: 15px; line-height: 24px; color: var(--sub)") + row("".join(acts), 8, "margin-top: 8px") + "</section>"
+def ask(t, desc, *acts): return '<div style="position: absolute; inset: 0; background: #00000066"></div>' + f'<section role="dialog" aria-label="{t}" style="position: absolute; left: 32px; right: 32px; top: 252px; box-sizing: border-box; background: var(--sheet); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px">' + h1(t, 22) + para(desc, "font-size: 15px; line-height: 24px; color: var(--sub)") + row("".join(acts), 8, "margin-top: 8px") + "</section>"
 INFO = lambda: col(prop("프로젝트", "유리등 항로") + prop("내용", "원고 3장 · 페이지 14 · 이미지 6") + prop("마지막 편집", "12월 20일"))
 W100 = "width: 100%; box-sizing: border-box"
 def c_import(): return x.sheet("파일 가져오기", INFO() + primary("가져오기", st=W100), hm.c_main())

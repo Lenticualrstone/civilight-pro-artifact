@@ -1,4 +1,4 @@
-"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 빛은 화면의 둘레만 탄다. 메인 홈 진입 · 검색 · 스크롤은 anim/light.py, 웹 연결은 여기.
+"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 빛은 화면의 둘레만 탄다. 메인 홈 진입 · 검색 · 스크롤은 anim/light.py, 웹 연결은 weblink.py · anim/link.py.
 그리는 식은 lux.js · lux_field.js 하나(멈춘 그림은 lux.py가 같은 코드로 만든다). 글이 놓이는 자리에서는 빛의 짙기에 한도(CAP)를 둔다."""
 import itertools, math
 from lib import *; import lib, screens as s, motion as mo, sep, spec as d, lux, tint
@@ -50,31 +50,12 @@ GCSS = ".gw{" + VARS + f"""
 def light(W=475, H=751, tm=12.0, k=1, lv=0, kind="flow"):
     """바닥에 고인 빛 한 장(멈춘 그림). 밝은 것과 어두운 것을 함께 넣고 테마가 고른다."""
     y0 = (H - HT) // 4 * 4; return '<div data-free class="bl" aria-hidden="true">' + "".join(lux.tag(W, H, d_, y0, cls="lk"[d_], tm=tm, k=k, lv=lv, kind=kind) for d_ in (0, 1)) + "</div>"
-def lamp(ref, z, W=475, H=751): return f'<div data-free class="bl" aria-hidden="true" style="--z: {z}px; --ft: var(--foot)"><canvas ref="{{{{{ref}}}}}" style="width: {W}px; height: {H}px"></canvas></div>'
-# 웹 연결의 빛을 움직이는 코드. goal = 가려는 값(v 켜짐 · k 키 · lv 솟음 · sweep 훑음), 스프링으로 따라가므로 도중에 바뀌어도 이어진다
-LJS = """
-lamp(k) { this.ls = this.ls || {}; return this.ls[k] || (this.ls[k] = el => { this.el = this.el || {}; if (el) { this.el[k] = el; if (!this.raf) this.run(); } else { delete this.el[k]; if (!Object.keys(this.el).length) { cancelAnimationFrame(this.raf); this.raf = 0; } } }); }
-run() { let last = performance.now(); this.t = 2; this.l = this.l || {}; const f = now => { this.raf = requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000) / (this.state.slow ? 4 : 1); last = now; this.t += dt; for (const k in this.el) this.draw(k, this.el[k], dt); }; this.raf = requestAnimationFrame(f); }
-draw(k, el, dt) { const l = this.l[k] = this.l[k] || { v: 0, k: 0, lv: 0, s: 0, ph: 0 }, g = this.goal(k), calm = this.state.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, go = (n, to, up, down) => { l[n] = calm ? to : l[n] + (to - l[n]) * (1 - Math.exp(-dt * (to > l[n] ? up : down))); };
- go('v', g.v, 9, 5); go('k', g.k, 7, 3.4); go('lv', g.lv, 6, 3); go('s', g.sweep ? 1 : 0, 5, 4); if (l.s > .01) l.ph += dt * 1.5; else l.ph = 0;
- const W = el.offsetWidth, H = el.offsetHeight; if (W) this.lux.paint(el, { W, H, tm: calm ? 2 : this.t, dk: el.closest('.cv-dark') ? 1 : 0, pal: this.pal || 0, list: l.v > .01 ? [{ a: l.v, k: l.k, lv: l.lv, bx: .5 + .36 * Math.sin(l.ph), bw: .17, ba: calm ? 0 : .8 * l.s }] : [] }); }
-"""
-def js(state, body, more=""): return "class Component extends DCLogic {\nlux = (() => {\n" + lux.JS + "\nreturn Lux; })();\nstate = " + state + ";\n" + mo.BASEJS.replace("componentWillUnmount() { this.stop(); }", "componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }") + LJS + more + "\nrenderVals() { const s = this.state, v = this.common();" + body + "\nreturn v; }\n}"
-TG = lambda: f'<div style="flex: none; padding: 8px 16px">{mo.toggles()}</div>'
 def put(x, li): return re.sub(r'(<main class="mn0"[^>]*>)', lambda m: m[1] + li, x, count=1)
 def S(f): return sep.on(f)
 def th(dk): return "cv-dark mv" if dk else "cv-light mv"
 BST = lambda dk, **k: dict(dict(theme=th(dk), tS="", tSP="false", tR="", tRP="false"), **k)
 def low(x, pad):   # 마지막 줄이 빛 위로 올라올 수 있게 아래 여백을 둔다
     i = x.index('class="bd'); j = x.index("</main>", i); k = x.rindex("</div>", i, j); return x[:k] + f'<div style="flex: none; height: {pad}px"></div>' + x[k:]
-# ── 진행 중 ───────────────────────────────────────────
-def c_link():
-    st = lambda i, a, b: f'<span class="t t{i}" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">{a}</span>{sub(b, 'color: var(--on)')}</span></span>'
-    foot = f'<footer class="{{{{ec}}}}" style="flex: none; padding: 16px 24px; display: flex; align-items: center; gap: 12px"><span class="{{{{ec}}}}" style="flex: 1 1 0; display: grid">{st(0, "웹에 연결", "이 화면을 웹에서 편집")}{st(1, "연결하는 중", "휴대폰과 같은 와이파이")}{st(2, "웹에서 편집 중", "여기서는 읽기만")}</span>' + mo.morph("ec", "next", [("", "연결"), ("", "취소"), ("", "연결 끊기")], "background: var(--on); color: var(--inv)") + "</footer>"
-    return put(s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기"), "cover/Overview") + TG() + s.body(col("".join(f() for f in s.LINES[3:]), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + foot), lamp("lamp", 64))
-EJS = js("{ e: 0 }", """ v.ec = 's' + s.e; v.lamp = this.lamp('a');
-v.next = () => { this.stop(); if (s.e) { this.setState({ e: 0 }); return; } this.setState({ e: 1 }); this.tick(3600, () => this.setState({ e: 2 })); };""",
- "goal() { const e = this.state.e; return { v: e ? 1 : 0, k: [.3, .9, .62][e], lv: 0, sweep: e === 1 }; }")
 # ── 규격 ─────────────────────────────────────────────────
 def strip(t, desc, dk=0, **o):
     """화면 한 장을 줄여 그린 빛. 값은 lux.js에 그대로 넘긴다. o가 비면 빛 없음."""
@@ -128,7 +109,7 @@ def spec():
         (b("메인 홈"), "검색 · 새로 만들기가 있는 첫 화면", "맨 아래에서 일렁임 · 프로젝트를 누르면 양옆을 타고 올라 위에서 사라짐 · 뒤로 가면 거꾸로 내려옴"),
         (b("검색"), "메인 홈의 입력란을 누를 때", "아래의 빛이 가라앉고 입력란의 테두리를 한 바퀴 돌고 꺼짐 · 닫으면 다시 고임"),
         (b("스크롤"), "원고 · 긴 목록을 빠르게 넘길 때", "내리면 아래, 올리면 위에서 · 멈추면 온 길로 돌아감"),
-        (b("진행 중"), "웹 연결 · 웹에서 편집하는 동안", "연결 중에는 훑음 · 편집 중에는 낮게 머묾"),
+        (b("웹 연결"), "스캔한 뒤부터 편집하는 동안 · 화면은 19쪽", "아래에서 올라온 판의 둘레만 · 찾는 중에는 훑고, 이어지면 한 바퀴 돌고, 편집 중에는 낮게 머묾"),
         (b("그 밖의 화면"), "프로젝트 홈 · 위키 · 관계도 · 설정", "빛 없음")], "180px 320px minmax(0, 1fr)")),
       d.sec("값", d.table(("", ""), [
         (b("진입"), "화면 내용은 0.35초 안에 자리 잡음 · 빛은 0.7초에 걸쳐 뒤따라 사라짐 · 그동안에도 모든 것을 누를 수 있음"),
@@ -138,7 +119,7 @@ def spec():
         (b("놓을 때"), "0.24초에 테두리를 한 바퀴 · 16dp 바깥으로 한 번 튕기고 0.72초에 꺼짐 · 던진 속도만큼 진함")], "180px minmax(0, 1fr)")),
       d.sec("지키는 것", d.table(("", ""), [
         (b("바탕"), "흰 바탕 · 어두운 화면은 검은 바탕 · 빛이 바탕을 대신하지 않음"),
-        (b("글자 대비"), f"글이 놓이는 곳에서는 빛을 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%로 줄임(자료의 색은 {CAPR[0]*100:.0f}% · {CAPR[1]*100:.0f}%) · 웹 연결의 아래 줄은 본문 색 글만 두고 어둡게 {FOOT[1]*100:.0f}%(자료의 색은 {CAPR[3]*100:.0f}%) · 실제로 그린 화소로 재어 모든 글자 4.5:1 이상"),
+        (b("글자 대비"), f"글이 놓이는 곳에서는 빛을 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%로 줄임(자료의 색은 {CAPR[0]*100:.0f}% · {CAPR[1]*100:.0f}%) · 웹 연결의 판과 막대는 본문 색 글만 두고 어둡게 {FOOT[1]*100:.0f}%(자료의 색은 {CAPR[3]*100:.0f}%) · 실제로 그린 화소로 재어 모든 글자 4.5:1 이상"),
         (b("놓을 때의 예외"), "1초 안에 꺼지는 테두리 빛은 가장 짙은 순간에도 3:1 이상"),
         (b("글과 버튼"), "빛은 언제나 글과 버튼의 뒤"),
         (b("사이드바"), "빛이 지나가지 않음 · 사이드 보기도 같음"),
@@ -154,7 +135,5 @@ def spec():
         (b("확인할 것"), "Z 폴드8에서의 끊김과 배터리 · 아직 재지 않음")], "180px minmax(0, 1fr)")),
       d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」과 「눈에 보이는 튕김 없음」이 있음. 메인 홈의 빛을 고르면 「메인 홈 아래의 빛은 예외」를, 놓을 때의 테두리 빛을 고르면 「내려앉는 순간은 예외」를 더함.", "font-size: 15px; line-height: 24px")))
 def boards(SP, C, O):
-    def pair(p, t, f, css, code, st, z=C): return [(f"glow/{'Ref' if r else ''}{p}{'Dark' if k else ''}", f"{t} · {'자료의 색' if r else '책의 색'} · {'어둡게' if k else '밝게'}", S(f), dict(css=sep.LINE + css + GCSS, js=code.replace("\nstate = ", "\npal = 1;\nstate = ", 1) if r else code, stills=st(k), dark=bool(k), root="sl gw rf" if r else "sl gw"), z) for k in (0, 1) for r in (0, 1)]
     from anim import light as li
-    return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]), *li.BOARDS,
-      ("진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]
+    return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]), *li.BOARDS]

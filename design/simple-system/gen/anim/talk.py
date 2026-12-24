@@ -37,7 +37,7 @@ CSS_ = """
 .mk{position:absolute;left:0;top:0;z-index:-1;border-radius:4px 20px 20px 20px}.mo .tx{background:none!important}.mo .nt::before{opacity:0}.mo .scn{border-color:transparent!important}
 .was{position:absolute;inset:0;pointer-events:none}.was .tx{visibility:hidden}
 """
-ENG = "const T = " + sep.on(parts)() + r""";
+ENG = ASK() + "const T = " + sep.on(parts)() + r""";
 const sc = K.$('.list'), top = K.$('main'), tail = K.$('.tail'), inp = K.$('input'), sd = K.$('.sd'), tabs = K.$$('.tab'), leads = K.$$('.ld'), strip = K.$('.st'), rg = K.$('.rg'), faces = K.$$('.st [data-n]');
 const mk = (h, c) => { const d = document.createElement('div'); d.innerHTML = h; if (c) { d.className = c; return d; } return d.firstElementChild; }, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const WHO = { 하늬: 1, 무진: 2, 라온: 3, 미르: 4 }, NAME = { say: '대사', note: '지침', scene: '장면' }, KIND = Object.keys(NAME), ro = n => n + ((n.charCodeAt(n.length - 1) - 44032) % 28 ? '으로' : '로'), body = b => K.$(':scope > .say, :scope > .nt, :scope > .scn', b), P = b => b.dataset.k === 'say' ? K.$('.tx', body(b)) : body(b);
@@ -75,7 +75,7 @@ const close = () => { if (!pop) return; const { m, b } = pop, h = K.$(':scope > 
 const show = (b, html, left) => { close(); const m = top.appendChild(mk(html)), y = sc.offsetTop + b.offsetTop - sc.scrollTop, H = m.offsetHeight, up = y - 16 - H >= 68; Object.assign(m.style, { left: left + 'px', top: (up ? y - 16 - H : y + b.offsetHeight + 16) + 'px', transformOrigin: up ? '24px 100%' : '24px 0' });
  const h = K.$(':scope > .hi', b) || b.insertBefore(K.set(mk('<i class="hi"></i>'), { o: 0 }), b.firstChild); h.style.height = h.style.bottom = ''; K.to(h, { o: 1 }, 'fast'); K.set(m, { s: .92, o: 0 }); K.to(m, { s: 1 }, 'fast'); K.to(m, { o: 1 }, QUICK); b.dataset.anchor = ''; pop = { m, b }; return m; };
 const menu = b => { K.buzz(); const m = show(b, T.menu, 68), k = b.dataset.k, nx = KIND[(KIND.indexOf(k) + 1) % 3], [ed, tr, ad, mv, rm] = K.$$('button', m); K.$('span', tr).textContent = ro(NAME[nx]) + ' 전환'; K.say('꾹 누르면 그 블록에서 메뉴가 나옴', '메뉴가 나타남');
- const on = (e, f) => K.on(e, 'click', () => { close(); f(); }), no = () => K.say('이 시안에서는 전환 · 추가 · 삭제만 움직임'); on(ed, no); on(mv, no); on(tr, () => turn(b, nx)); on(ad, () => here(b)); on(rm, () => del(b)); };
+ const on = (e, f) => K.on(e, 'click', () => { close(); f(); }), no = () => K.say('이 시안에서는 전환 · 추가 · 삭제만 움직임'); on(ed, no); on(mv, no); on(tr, () => turn(b, nx)); on(ad, () => here(b)); on(rm, () => ask(`${NAME[b.dataset.k]} 「${cut14(P(b).textContent)}」 삭제`, '휴지통에 30일 보관', '삭제').then(v => v && del(b))); };
 K.drag(sc, { from: '.bk', hold: true, skip: 'a', start: g => menu(g.el), tap: g => { if (line()) { unline(); return; } if (g.target.closest('button')) return; g.e.pointerType === 'mouse' ? menu(g.el) : K.say('꾹 누르면 메뉴'); } });
 K.on(stage, 'pointerdown', e => { if (pop && !pop.m.contains(e.target)) close(); }, true); K.on(document, 'keydown', e => { if (e.key === 'Escape') { close(); unline(); } });
 /* ── 추가할 자리의 선 ── */
@@ -138,9 +138,9 @@ await D.tap(K.$$('.tab')[1]); await D.wait(200); await type('등불이 한 번 �
 await hold(at('깜빡인다')); await D.tap(item('추가')); await D.tap(K.$$('.tab')[0]); await type('그럼 누구 거지?'); await D.tap('.sd'); await D.wait(900);
 """
 UNDO_D = TYPE + r"""
-const back = () => K.$('[role=status] button', stage);
-await D.wait(200); await hold(at('제 발자국')); await D.tap(item('삭제')); await D.wait(900); D.mark('접힘'); await D.tap(back()); await D.wait(800); D.mark('펼쳐짐');
-await hold(at('제 발자국')); await D.tap(item('삭제')); await D.go(at('문을'), 200); await hold(at('문을')); await D.go(item('삭제'), 250); await D.down(); await D.up(); await D.go(back(), 60); await D.down(); await D.up(); D.say('접히는 도중에 되돌려도 그 자리에서 이어짐'); await D.wait(90); await D.down(); await D.up(); await D.wait(900);
+const back = () => K.$('[role=status] button', stage), yes = async () => { """ + YES + r""" };
+await D.wait(200); await hold(at('제 발자국')); await D.tap(item('삭제')); await D.wait(500); D.mark('확인'); await yes(); await D.wait(900); D.mark('접힘'); await D.tap(back()); await D.wait(800); D.mark('펼쳐짐');
+await hold(at('제 발자국')); await D.tap(item('삭제')); await yes(); await D.go(at('문을'), 200); await hold(at('문을')); await D.tap(item('삭제')); await yes(); await D.go(back(), 60); await D.down(); await D.up(); D.say('접히는 도중에 되돌려도 그 자리에서 이어짐'); await D.wait(90); await D.down(); await D.up(); await D.wait(900);
 """
 VOICE_D = TYPE + r"""
 const who = b => K.$('.say button', b); const b = at('제 발자국');
@@ -159,5 +159,5 @@ await hold(b); await D.tap(item('전환')); await D.wait(800); D.mark('지침');
 def one(id, t, demo, note, xs=None, **k): return board(id, t, lambda: page(xs, **k), ENG, demo, css=CSS_, note=note)
 RAON = LINES[:3] + [lambda: talk("라온", "발자국 주인을 알아.")] + LINES[4:]
 BOARDS = [("원고 쓰기 · 보내기와 블록", [one("Send", "보내기", SEND_D, "글을 쓰고 보내기 · 얼굴을 눌러 화자 전환", val="그럼 누구 거지?"), one("Insert", "아래에 추가", INSERT_D, "블록을 꾹 눌러 아래에 추가"),
-  one("Undo", "삭제와 되돌리기", UNDO_D, "블록을 꾹 눌러 삭제 · 알림에서 되돌리기"), one("Mode", "대사 · 지침 · 장면", MODE_D, "막대에서 고르기 · 쓴 블록은 꾹 눌러 전환")]),
+  one("Undo", "삭제와 되돌리기", UNDO_D, "블록을 꾹 눌러 삭제 · 확인 창 · 알림에서 되돌리기"), one("Mode", "대사 · 지침 · 장면", MODE_D, "막대에서 고르기 · 쓴 블록은 꾹 눌러 전환")]),
  ("원고 쓰기 · 화자", [one("Revoice", "쓴 대사의 화자 바꾸기", VOICE_D, "대사의 얼굴을 눌러 화자 고르기"), one("Voices", "화자가 많을 때", MANY_D, "얼굴 줄을 옆으로 밀기", RAON, ps=ALL)])]

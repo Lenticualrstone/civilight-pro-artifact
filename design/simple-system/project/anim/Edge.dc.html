@@ -72,6 +72,13 @@ class Component extends DCLogic {
 renderVals() { return { theme: ((this.props.dark ?? false) ? 'cv-dark' : 'cv-light') + ' mv', an: this.an || (this.an = el => { if (el && !this.k) this.k = this.boot(el); else if (!el && this.k) { this.k.end(); this.k = null; } }) }; }
 boot(root) {
 const init = (K, root) => {
+const ASKH = "<div style=\"position: absolute; inset: 0; background: #00000066; padding: 0 32px; display: flex; align-items: center; justify-content: center\"><section role=\"dialog\" aria-label=\"제목\" style=\"flex: 1 1 0; min-width: 0; box-sizing: border-box; background: var(--sheet); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px\"><h1 style=\"margin: 0; font-size: 22px; line-height: 29px; font-weight: 700; letter-spacing: -0.02em; \">제목</h1><p style=\"margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; font-size: 15px; line-height: 24px; color: var(--sub)\">설명</p><div style=\"display: flex; align-items: center; gap: 8px; margin-top: 8px\"><button type=\"button\" style=\"border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; height: 48px; padding: 0 20px;  border-radius: 24px; background: var(--fill); color: var(--on); font-size: 15px; font-weight: 500; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; flex: 1 1 0\"><span>취소</span></button><button type=\"button\" style=\"border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; height: 48px; padding: 0 20px;  border-radius: 24px; background: var(--on); color: var(--inv); font-size: 15px; font-weight: 600; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; flex: 1 1 0; background: var(--danger)\"><span>실행</span></button></div></section></div>";
+const ask = (t, d, act) => new Promise(ok => { const h = document.createElement('div'); h.innerHTML = ASKH; const w = h.firstElementChild, box = w.firstElementChild, [no, yes] = K.$$('button', box), bg = document.createElement('i'); Object.assign(bg.style, { position: 'absolute', inset: 0, background: '#00000066' }); w.style.background = 'none'; w.style.zIndex = 9; box.style.position = 'relative'; w.prepend(bg);
+ box.setAttribute('aria-label', t); K.$('h1', box).textContent = t; K.$('p', box).textContent = d; K.$('span', yes).textContent = act; stage.append(w); K.set(bg, { o: 0 }); K.to(bg, { o: 1 }, 'fast'); K.set(box, { o: 0, s: K.calm ? 1 : .94 }); K.to(box, { o: 1, s: 1 }); const at = K.t; let end = 0;
+ /* 취소 · 바깥 · Esc는 모두 취소. 창이 뜬 뒤 0.3초는 실행을 받지 않는다(연달아 눌림 막기) */
+ const out = v => { if (end) return; end = 1; w.inert = true; w.style.pointerEvents = 'none'; K.to(bg, { o: 0 }, 'fast'); K.to(box, { o: 0, s: K.calm ? 1 : .96 }, 'fast').then(() => w.remove()); if (!v) K.say('취소 · 바뀐 것 없음'); ok(v); };
+ K.on(no, 'click', () => out(false)); K.on(bg, 'click', () => out(false)); K.on(yes, 'click', () => { if (K.t - at > 300) out(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') out(false); }); K.say('확인 창이 가운데에 나타남'); });
+const cut14 = t => t.length > 16 ? t.slice(0, 15) + '…' : t;
 
 /* 판. 자리는 판의 왼쪽 위에서 잰다. 카드의 자리 = 처음 자리 + K가 움직인 만큼. 선 · 화살촉 · 이름은 언제나 draw()가 카드의 지금 자리에서 그린다 */
 const pl = K.$('.pl'), wd = K.$('.wd'), sv = K.$('.sv'), PB = K.box(pl), V = { x: 0, y: 0, z: 1 }, before = [], after = [], hist = [];
@@ -131,7 +138,7 @@ const cut = e => { shut(true); last = e; e.off = true; K.after(90, () => { if (!
 const undo = () => { const e = last; if (!e || !e.off) return; e.off = false; last = null; tm && tm(); show(ts, false); K.to(e.cut, { x: 0 }, [1, 200]).then(() => { if (!e.off) { K.to(e.tx, { o: 1, s: 1 }, 'fast'); heat(e, false); } }); K.say('두 끝이 다시 만남', '연결 되돌림'); wake(); };
 K.set(ts, { o: 0, y: 8 }); cards({ foot: 84, lift: () => { shut(); commit(true); } });
 K.drag(pl, { skip: '.nd,.ed', tap: g => { if (edit) return commit(true); if (cur) return shut(); const e = hit(g); e ? open(e) : pick(null); } });
-K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); K.on(bTurn, 'click', () => { const e = cur; if (!e) return; shut(); turn(e, -e.dir); K.say('화살촉이 반대쪽으로 옮겨 감'); }); K.on(bCut, 'click', () => cur && cut(cur)); K.on(K.$('button', ts), 'click', undo);
+K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); K.on(bTurn, 'click', () => { const e = cur; if (!e) return; shut(); turn(e, -e.dir); K.say('화살촉이 반대쪽으로 옮겨 감'); }); K.on(bCut, 'click', () => { const e = cur; if (!e) return; shut(true); ask(`${e.a.n} · ${e.b.n} 연결 끊기`, `관계 「${e.tx.textContent}」도 함께 삭제 · 두 페이지는 그대로`, '연결 끊기').then(v => v ? cut(e) : heat(e, false)); }); K.on(K.$('button', ts), 'click', undo);
 K.on(stage, 'pointerdown', e => { if (!e.target.closest('.pl,.mn')) { shut(); commit(true); } });
 K.on(inp, 'keydown', e => { if (e.key === 'Enter' && !e.isComposing) commit(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') { shut(); commit(false); } });
 
@@ -141,7 +148,7 @@ const demo = async (K, D, root) => {
 const lb = (a, b) => K.$(`.lb[data-a="${a}"][data-b="${b}"] span`), M = K.$$('.mn button'), inp = K.$('.ed input'), p = K.box(lb('무진', '하늬'));
 await D.wait(300); D.say('선을 누름'); await D.tap([p.cx - 18, p.cy - 20]); await D.wait(700); D.mark('메뉴'); await D.tap(M[0]); await D.wait(450);
 for (const t of ['', '선', '선배']) { inp.value = t; await D.wait(130); } await D.wait(300); D.mark('이름'); D.say('빈 곳을 눌러 마침'); await D.tap([400, 640]); await D.wait(600);
-await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[2]); await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
+await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[2]); await D.wait(400); D.mark('확인'); await D.wait(550); await D.tap(K.$$('[role=dialog] button').at(-1)); await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
 
 };
 /* 움직임 부품. 끌기 · 스프링 · 자리 바꿈 · 시연 손가락. 모든 움직임은 K의 시계 하나로 흐른다(느리게 · 필름 촬영이 그대로 통한다).

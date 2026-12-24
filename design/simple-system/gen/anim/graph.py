@@ -125,7 +125,7 @@ def edge_html():
     ed = '<div style="position: absolute; left: 0; top: 0"><input aria-label="관계 이름" maxlength="12" style="width: 100%; height: 100%; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 24px; background: var(--bg); color: var(--on); font: inherit; text-align: center; padding: 0 16px; display: block"></div>'
     return s.main(more.gbar() + world(more.PTS, s.EDGES, 12, 64, None).replace("</div></div>", away(ed, "ed") + "</div></div>") + more.ADD()) + away(m, "mn") + away(s.toast("연결 끊김", "되돌리기", "position: absolute; left: 28px; right: 28px; bottom: 96px; "), "ts")
 ECSS = css() + ".ed{translate:-50% -50%;z-index:98}.ed input{transition:border-color .15s,background-color .15s}.ed.flat input{border-color:transparent!important;background:var(--side)!important}.mn button>*{opacity:var(--t,0)}.mn button[disabled]{color:var(--sub)!important;opacity:.5}\n"
-EDGE = GRAPH + r"""
+EDGE = ASK() + GRAPH + r"""
 const mn = K.$('.mn'), [bName, bTurn, bCut] = K.$$('button', mn), ed = K.$('.ed'), inp = K.$('input', ed), ts = K.$('.ts'), H = stage.offsetHeight, W = stage.offsetWidth; let cur = null, edit = null, last = null, tm = null;
 const mid = e => { const a = at(e.a), b = at(e.b); return { x: PB.x + (a.x + b.x) / 2, y: PB.y + (a.y + b.y) / 2 }; };
 /* 누른 자리에서 22 안의 가장 가까운 선. 이름을 눌러도 된다 */
@@ -142,7 +142,7 @@ const cut = e => { shut(true); last = e; e.off = true; K.after(90, () => { if (!
 const undo = () => { const e = last; if (!e || !e.off) return; e.off = false; last = null; tm && tm(); show(ts, false); K.to(e.cut, { x: 0 }, [1, 200]).then(() => { if (!e.off) { K.to(e.tx, { o: 1, s: 1 }, 'fast'); heat(e, false); } }); K.say('두 끝이 다시 만남', '연결 되돌림'); wake(); };
 K.set(ts, { o: 0, y: 8 }); cards({ foot: 84, lift: () => { shut(); commit(true); } });
 K.drag(pl, { skip: '.nd,.ed', tap: g => { if (edit) return commit(true); if (cur) return shut(); const e = hit(g); e ? open(e) : pick(null); } });
-K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); K.on(bTurn, 'click', () => { const e = cur; if (!e) return; shut(); turn(e, -e.dir); K.say('화살촉이 반대쪽으로 옮겨 감'); }); K.on(bCut, 'click', () => cur && cut(cur)); K.on(K.$('button', ts), 'click', undo);
+K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); K.on(bTurn, 'click', () => { const e = cur; if (!e) return; shut(); turn(e, -e.dir); K.say('화살촉이 반대쪽으로 옮겨 감'); }); K.on(bCut, 'click', () => { const e = cur; if (!e) return; shut(true); ask(`${e.a.n} · ${e.b.n} 연결 끊기`, `관계 「${e.tx.textContent}」도 함께 삭제 · 두 페이지는 그대로`, '연결 끊기').then(v => v ? cut(e) : heat(e, false)); }); K.on(K.$('button', ts), 'click', undo);
 K.on(stage, 'pointerdown', e => { if (!e.target.closest('.pl,.mn')) { shut(); commit(true); } });
 K.on(inp, 'keydown', e => { if (e.key === 'Enter' && !e.isComposing) commit(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') { shut(); commit(false); } });
 """
@@ -150,7 +150,7 @@ EDGE_DEMO = r"""
 const lb = (a, b) => K.$(`.lb[data-a="${a}"][data-b="${b}"] span`), M = K.$$('.mn button'), inp = K.$('.ed input'), p = K.box(lb('무진', '하늬'));
 await D.wait(300); D.say('선을 누름'); await D.tap([p.cx - 18, p.cy - 20]); await D.wait(700); D.mark('메뉴'); await D.tap(M[0]); await D.wait(450);
 for (const t of ['', '선', '선배']) { inp.value = t; await D.wait(130); } await D.wait(300); D.mark('이름'); D.say('빈 곳을 눌러 마침'); await D.tap([400, 640]); await D.wait(600);
-await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[2]); await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
+await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[2]); await D.wait(400); D.mark('확인'); """ + YES + r""" await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
 """
 # ── 판 옮기기 ────────────────────────────────────────────
 OPTS = {"무진": (104, 280, "선장", ""), "하늬": (342, 280, "견습 항해사", ""), "라온": (580, 280, "밀수선 선장", ""), "북항": (222, 470, "장소", "pin"), "미르": (462, 470, "안개 목소리", "")}

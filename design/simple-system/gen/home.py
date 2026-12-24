@@ -39,9 +39,10 @@ def shelf(x):
 def ground(x): return f'<div style="width: 100%; height: 100%; display: flex; background: var(--fill)">{shelf(x)}</div>'
 def nav(on="home"):
     r = lambda i, t, h, k: s.srow(i, t, h, on == k)
-    return '<nav aria-label="사이드바" style="width: 240px; margin: 8px 0 8px 8px; flex: none; box-sizing: border-box; background: var(--fill); border-radius: 28px; padding: 8px; display: flex; flex-direction: column">' + r("home", "홈", "open/Home", "home") + r("search", "검색", "open/Search", "find") + r("book", "모든 프로젝트", "open/Projects", "all") + r("lock", "숨긴 프로젝트", "cover/Hidden", "hid") + r("web", "웹 연결", "open/SettingsWeb", "web") + '<div style="flex: 1 1 0"></div>' + r("note", "메모", "open/Notes", "note") + r("gear", "설정", "open/Settings", "set") + "</nav>"
+    return '<nav aria-label="사이드바" style="width: 240px; margin: 8px 0 8px 8px; flex: none; box-sizing: border-box; background: var(--fill); border-radius: 28px; padding: 8px; display: flex; flex-direction: column">' + r("home", "홈", "open/Home", "home") + r("search", "검색", "open/Search", "find") + r("book", "모든 프로젝트", "open/Projects", "all") + r("lock", "숨긴 프로젝트", "cover/Hidden", "hid") + r("web", "웹 연결", "open/LinkAsk", "web") + '<div style="flex: 1 1 0"></div>' + r("note", "메모", "open/Notes", "note") + r("gear", "설정", "open/Settings", "set") + "</nav>"
 def bd(x, pad, cls="scroll fade"): return f'<div class="bd {cls}" data-scroll="down" style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 0 {pad}px; display: flex; flex-direction: column">{x}</div>'
-def c_main(mark=None): return s.main(s.cbar("", icon("more", "더 보기"), menu=True) + bd(content(False, mark), 24))
+WEB = lambda: icon("web", "웹 연결", href="cover/LinkFind")   # 설정에 들어가지 않고 첫 화면에서 바로 잇는다
+def c_main(mark=None, link=None): return s.main(s.cbar("", (link or WEB()) + icon("more", "더 보기"), menu=True) + bd(content(False, mark), 24))
 def o_main(mark=None): return nav() + s.omain(s.bar("", icon("more", "더 보기")) + bd(content(True, mark), 48))
 # ── 검색 ─────────────────────────────────────────────────
 FOUND = [("프로젝트", [("cv:p1", "유리등 항로", "원고 3장 · 페이지 14")]), ("페이지", [("shield", "등불조합", "세력 · 유리등 항로"), ("face", "하늬", "소속: 등불조합 · 유리등 항로"), ("word", "유리등", "용어 · 유리등 항로"), ("pin", "안개해", "장소 · 유리등 항로"), ("user", "우편국장", "인물 · 겨울 우편국")]), ("원고", [("pen", "「등불을 낮춰. 안개가 듣는다.」", "유리등 항로 · 2장 · 무진"), ("pen", "「마지막 편지는 등불 아래에 두세요.」", "겨울 우편국 · 1장 · 우편국장")]), ("메모", [("note", "등대선은 왜 이름이 계절일까", "12월 21일")])]

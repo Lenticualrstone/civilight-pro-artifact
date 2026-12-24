@@ -79,25 +79,24 @@ await D.wait(400); await D.tap(K.$('.cmp input')); await D.hide(); await type(K.
 await D.tap('[aria-label="편집 완료"]'); await D.wait(1700); D.mark('저장 실패'); await D.tap('.bn button'); await D.wait(1900);
 """
 
-# ── 스위치 · 별 · 자물쇠 · 칩 · 체크 ─────────────────────
+# ── 스위치 · 별 · 칩 · 체크 ─────────────────────
 def switch_html():
     lay = "position: absolute; left: 0; top: 0; "; full = "position: absolute; inset: 0; "
     sw = (f'<span class="sk" aria-hidden="true" style="width: 68px; height: 48px; margin: 0 -12px; display: flex; align-items: center; justify-content: center; flex: none"><span style="position: relative; width: 44px; height: 26px; flex: none"><i style="{full}box-sizing: border-box; border-radius: 13px; background: var(--bg); border: 2px solid var(--edge)"></i><i class="t1" style="{full}border-radius: 13px; background: var(--on)"></i>'
           f'<i class="kn" style="position: absolute; left: 5px; top: 5px; width: 16px; height: 16px"><i style="{full}border-radius: 8px; background: var(--edge)"></i><i class="k1" style="{full}border-radius: 8px; background: var(--inv)"></i></i></span></span>')
     pic = lambda x: f'<span style="position: relative; width: 20px; height: 20px; flex: none; display: block">{x}</span>'
     star = pic(I("star", 20, "sub") + f'<i class="gs" style="{lay}display: block">{I("staron", 20, "gold")}</i>')
-    lock = pic(I("lock", 20, "sub").replace('<path d="M8.500', '<path class="shk" d="M8.500'))   # 고리의 끝 4만큼을 감추면 열린 자물쇠와 같은 그림
     r = lambda k, lead, t, d, on: item(lead, t, d, sw, h=56).replace('<button type="button"', f'<button type="button" role="switch" aria-checked="{on}" data-k="{k}"', 1)
     dots = lambda *c: row("".join(f'<span style="width: 20px; height: 20px; border-radius: 50%; background: {q}; box-shadow: inset 0 0 0 1px var(--edge)"></span>' for q in c), 4)
     ch = '<div class="chs" style="display: flex; gap: 8px">' + "".join(chip_(t, i == 0) for i, t in enumerate(("기기 설정", "밝게", "어둡게"))) + "</div>"
     th = "".join(choice(dots(*c), a, b, i == 0) for i, (c, a, b) in enumerate(((("#202020", "#4B3AA6", "#76685A"), "탐정", "기본"), (("#202020", "#646464", "#BBBBBB"), "먹", "흑백만"), (("#031C35", "#3A4A8C", "#BBBBBB"), "시빌라이트 네이비", ""))))
-    return s.main(s.cbar("설정") + s.body(s.group(r("star", star, "즐겨찾기", "", "false") + r("hue", I("user", 20, "sub"), "인물 색", "원고와 관계도에 옅은 색으로 표시", "true") + r("lock", lock, "숨기기", "기기 잠금으로 열기", "false")) + col(h2("밝기") + ch, 8) + box(h2("테마") + th, "display: flex; flex-direction: column", extra=' role="radiogroup" aria-label="테마" class="rg"'), 24, 20))
+    return s.main(s.cbar("설정") + s.body(s.group(r("star", star, "즐겨찾기", "", "false") + r("hue", I("user", 20, "sub"), "인물 색", "원고와 관계도에 옅은 색으로 표시", "true")) + col(h2("밝기") + ch, 8) + box(h2("테마") + th, "display: flex; flex-direction: column", extra=' role="radiogroup" aria-label="테마" class="rg"'), 24, 20))
 def chip_(t, on): return s.chip(t, on, "flex: 1 1 0; text-align: center")
 SWITCH = JS + r"""
-const WORD = { star: ['별이 비워짐', '별이 채워짐'], hue: ['인물 색 꺼짐', '인물 색 켜짐'], lock: ['고리가 열림', '고리가 닫힘'] };
-K.$$('[role=switch]').forEach(el => { const kn = K.$('.kn', el), t1 = K.$('.t1', el), k1 = K.$('.k1', el), gs = K.$('.gs', el), shk = K.$('.shk', el), L = shk && shk.getTotalLength(); let on = el.getAttribute('aria-checked') === 'true', held = false, p0 = 0, side = on; if (shk) shk.style.strokeDasharray = `${L} ${L}`;
- /* 손잡이 · 색 · 별 · 고리가 값 하나를 함께 본다. 그래서 끄는 만큼 별이 차고 고리가 닫힌다 */
- const m = mix(p => { p = cl(p); const q = K.calm && !held ? +(p > .5) : p; K.set(kn, { x: 18 * q }); t1.style.opacity = k1.style.opacity = p; if (gs) K.set(gs, { s: K.calm ? 1 : .3 + .7 * p, o: sm(.02, .5, p) }); if (shk) shk.style.strokeDashoffset = 4 * (1 - q); }, +on);
+const WORD = { star: ['별이 비워짐', '별이 채워짐'], hue: ['인물 색 꺼짐', '인물 색 켜짐'] };
+K.$$('[role=switch]').forEach(el => { const kn = K.$('.kn', el), t1 = K.$('.t1', el), k1 = K.$('.k1', el), gs = K.$('.gs', el); let on = el.getAttribute('aria-checked') === 'true', held = false, p0 = 0, side = on;
+ /* 손잡이 · 색 · 별이 값 하나를 함께 본다. 그래서 끄는 만큼 별이 찬다 */
+ const m = mix(p => { p = cl(p); const q = K.calm && !held ? +(p > .5) : p; K.set(kn, { x: 18 * q }); t1.style.opacity = k1.style.opacity = p; if (gs) K.set(gs, { s: K.calm ? 1 : .3 + .7 * p, o: sm(.02, .5, p) }); }, +on);
  const set = (v, vel) => { on = side = v; el.setAttribute('aria-checked', v); m.to(+v, 'base', vel); K.buzz(); K.say(WORD[el.dataset.k][+v]); }, grow = s => K.to(kn, { s }, 'fast');
  K.on(el, 'click', () => set(!on)); K.on(el, 'pointerdown', () => grow(1.15)); K.on(document, 'pointerup', () => grow(1)); K.on(document, 'pointercancel', () => grow(1));
  K.drag(el, { from: '.sk', axis: 'x', slop: 3, start: () => { held = true; p0 = m.v; K.say('손잡이를 끄는 만큼 함께 바뀜'); }, move: g => { m.set(cl(p0 + g.dx / 18)); if (m.v > .5 !== side) { side = !side; K.buzz(); } },
@@ -106,7 +105,7 @@ chips(K.$$('.chs button'), () => K.say('칩은 색으로만 바뀜 · 폭과 자
 """
 SWITCH_DEMO = r"""
 const w = K.$$('[role=switch]'), k = i => K.$('.sk', w[i]), at = (i, x) => { const b = K.box(k(i)); return [b.cx + x, b.cy]; };
-await D.wait(400); await D.tap(w[0]); await D.wait(700); D.mark('별'); D.say('손잡이는 끌어도 됨'); await D.go(at(2, -9)); await D.down(); await D.move(at(2, 3), 500); await D.wait(200); await D.move(at(2, -4), 350); await D.move(at(2, 10), 350); await D.up(); await D.wait(700); D.mark('자물쇠');
+await D.wait(400); await D.tap(w[1]); await D.wait(700); D.say('손잡이는 끌어도 됨'); await D.go(at(0, -9)); await D.down(); await D.move(at(0, 3), 500); await D.wait(200); await D.move(at(0, -4), 350); await D.move(at(0, 10), 350); await D.up(); await D.wait(700); D.mark('별');
 await D.tap(K.$$('.chs button')[1]); await D.wait(500); await D.tap(K.$$('[role=radio]')[1]); await D.wait(700); await D.tap(K.$$('[role=radio]')[2]); await D.wait(120); D.mark('체크'); await D.wait(500); await D.tap(w[1]); await D.wait(500);
 """
 
@@ -143,7 +142,7 @@ def notice_html():
     menu = f'<div class="hm" role="menu" inert style="visibility: hidden; position: absolute; left: 68px; top: 72px; width: 232px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">{m}</div>'
     return s.main(s.cbar("1장 · 첫 번째 등", s.saved() + ACT()) + scroll(blk, cls="list") + f'<div class="ft">{read}{s.composer(24).replace("<footer ", "<footer inert ", 1).replace(chr(34) + "flex: none; padding: 4px", chr(34) + "visibility: hidden; flex: none; padding: 4px", 1)}</div>') + menu
 NOTICE_CSS = CSS_ + ".tst{touch-action:pan-y;cursor:grab}.hm{transform-origin:24px var(--oy,0)}\n"
-NOTICE = JS + "const TOAST = " + json.dumps(s.toast("", " ", "position: absolute; left: 24px; right: 24px; bottom: 128px; ").replace("<div ", '<div class="tst" role="status" ', 1), ensure_ascii=False) + r""";
+NOTICE = JS + ASK() + "const TOAST = " + json.dumps(s.toast("", " ", "position: absolute; left: 24px; right: 24px; bottom: 128px; ").replace("<div ", '<div class="tst" role="status" ', 1), ensure_ascii=False) + r""";
 const sc = K.$('.list'), ro = K.$('.ro'), cmp = K.$('.cmp'), hm = K.$('.hm'), rows = K.$$('button', hm), bks = () => K.$$('.bk', sc), still = p => K.calm ? { o: p.o } : p, SOON = [1, 4200]; let cur = null, live = false, own = null, dn = null; K.set(hm, { o: 0 });
 /* ── 알림: 자리는 하나. 새것이 오면 앞의 것은 위로 비켜나며 사라지고 새것이 그 자리에 앉는다 ── */
 const gone = (t, p, c, v) => { t.inert = true; if (cur && cur.el === t) { cur.tm(); cur = null; } K.to(t, still(p), c, v).then(() => t.remove()); };
@@ -160,46 +159,13 @@ const shut = () => { if (!own) return; delete own.dataset.anchor; own = null; hm
 const open = b => { const r = K.box(b), up = r.b + 272 > 620; own = b; b.dataset.anchor = ''; rows[1].lastChild.textContent = b.dataset.k === '지침' ? '대사로 전환' : '지침으로 전환'; hm.style.top = (up ? r.y - 264 : r.b + 8) + 'px'; hm.style.setProperty('--oy', up ? '256px' : '0px'); hm.style.visibility = ''; hm.inert = false; K.set(hm, still({ s: .92, o: 0 })); K.to(hm, still({ s: 1, o: 1 }), 'fast'); K.to(hm, { o: 1 }, SOON); K.buzz(); };
 const off = () => { dn && dn.tm(); dn = null; };
 K.on(root, 'pointerdown', e => { if (hm.contains(e.target)) return; shut(); const b = e.target.closest('.bk'); if (live && b && !e.button) dn = { x: e.clientX, y: e.clientY, tm: K.after(400 / K.slow, () => open(b)) }; }, true); K.on(document, 'pointermove', e => { if (dn && Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8) off(); }); K.on(document, 'pointerup', off); K.on(document, 'pointercancel', off); K.on(sc, 'scroll', shut); K.on(document, 'keydown', e => { if (e.key === 'Escape') shut(); });
-rows.forEach(r => K.on(r, 'click', () => { const b = own, t = r.textContent; if (!b) return; shut(); t === '삭제' ? del(b) : K.say(`「${t}」 · 이 시안에서는 삭제만`); }));
+rows.forEach(r => K.on(r, 'click', () => { const b = own, t = r.textContent; if (!b) return; shut(); t === '삭제' ? ask(`${b.dataset.k} 「${cut14((K.$('.tx', b) || b).textContent.trim())}」 삭제`, '휴지통에 30일 보관', '삭제').then(v => v && del(b)) : K.say(`「${t}」 · 이 시안에서는 삭제만`); }));
 """
 NOTICE_DEMO = r"""
-const cut = async i => { await D.hold(K.$$('.bk')[i]); await D.wait(150); await D.up(); await D.wait(200); await D.tap(K.$$('.hm button')[4]); };
+const cut = async i => { await D.hold(K.$$('.bk')[i]); await D.wait(150); await D.up(); await D.wait(200); await D.tap(K.$$('.hm button')[4]); """ + YES + r""" };
 await D.wait(400); await D.tap('.ro button'); await D.wait(900); D.mark('나타남'); await D.go('.tst > span'); await D.down(); await D.by(70, 4, 450); await D.wait(200); await D.up(); await D.wait(600);
 D.say('대사를 꾹 눌러 삭제'); await cut(1); await D.wait(1000); D.mark('넘김'); await D.tap('.tst:not([inert]) button'); await D.wait(800);
 await cut(4); await D.wait(800); D.say('옆으로 밀어 치움'); await D.go('.tst:not([inert]) > span', 350); await D.down(); await D.by(130, 6, 170, K.ease.in); await D.up(); await D.wait(800);
-"""
-
-# ── 웹 연결 ──────────────────────────────────────────────
-def web_html():
-    mid = "position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"
-    def step(i, t, d):
-        num = f'<span class="n0" style="{mid}">{i + 1}</span>' + (f'<span class="bl" style="{mid}; border-radius: 50%; background: var(--on); color: var(--inv); opacity: 0">{i + 1}</span>' if i == 2 else "")
-        line = '<i style="position: absolute; left: 15px; top: 52px; width: 2px; height: 24px; background: var(--line)"><i class="ln" style="display: block; height: 100%; background: var(--on); transform-origin: 50% 0"></i></i>' if i < 2 else '<svg class="spn" aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" style="position: absolute; left: -4px; top: 12px; opacity: 0"><path d="M20 1a19 19 0 0 1 19 19"/></svg>'
-        ti = lambda w: f'<span style="font-size: 15px; line-height: 22px; font-weight: {w}">{t}</span>'
-        return f'<div class="st" style="position: relative; display: flex; align-items: center; gap: 16px; height: 64px">{line}<span style="position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--fill); font-size: 15px; font-weight: 600; flex: none">{num}<span style="{mid}">{CHECK}</span></span>' + col((stack([ti(500), ti(600)], 0, "start", "tw") if i == 2 else ti(500)) + sub(d, "overflow-wrap: anywhere"), 0, "flex: 1 1 0; min-width: 0") + "</div>"
-    head = stack([col(h1(a, 22) + para(b, "color: var(--sub)"), 8) for a, b in (("컴퓨터에서 이어서 쓰기", "글은 이 기기에만 저장 · 서버에 남지 않음"), ("브라우저를 찾는 중", "최대 30초"), ("연결됨", "이 기기에서는 읽기 전용"))], 0, "start", "hd", "div")
-    on = nt_.live(True); on = on[on.index('<div style="display: flex; flex-direction: column; gap: 0px; background: var(--fill)'):]; on = on[:on.index(second("읽기 전용으로 보기", st=fl.W100))]; on = on[:on.rindex('<div style="display: flex; flex-direction: column; gap: 8px')]
-    # 세 단계와 연결된 뒤의 세 줄은 같은 칸(200)에서 줄과 글의 자리가 같다
-    two = f'<div style="position: relative; height: 200px; flex: none"><div class="stp" style="position: absolute; inset: 0; box-sizing: border-box; padding: 4px 0">{"".join(step(i, *q) for i, q in enumerate(nt_.STEP))}</div><div class="grp" inert style="position: absolute; inset: 0; visibility: hidden">{on}</div></div>'
-    act = col(wide([("QR 스캔",), ("취소",), ("연결 끊기",)], "b1") + wide([("웹 버전 주소 보내기", "link"), ("읽기 전용으로 보기",)], "b2", False), 8)
-    return s.main(s.cbar("웹 연결") + s.body(col(head + two + act, 24), 24, 0)) + sheet_of(nt_.n_confirm())
-WEB = JS + r"""
-const hd = K.$('.hd'), stp = K.$('.stp'), grp = K.$('.grp'), st = K.$$('.st'), tw = K.$('.tw'), spn = K.$('.spn'), bl = K.$('.bl'), b1 = K.$('.b1'), b2 = K.$('.b2'), l1 = K.$('.stk', b1), l2 = K.$('.stk', b2); let at = 0, tm, back = false, turn = 0;
-const ck = st.map(r => { const p = K.$('.ck path', r), L = p.getTotalLength(); p.style.strokeDasharray = L; return [p, L, K.$('.n0', r), K.$('.ln', r)]; });
-/* 0 연결 전 → 2 찾는 중 → 3 확인됨. 체크 · 선 · 숫자가 모두 이 값 하나를 보고, 끊으면 온 길로 비워진다 */
-const P = mix(p => { const a = back ? 0 : sm(1.6, 2, p) * (1 - sm(2, 2.4, p)); ck.forEach(([c, L, n, ln], i) => { const d = sm(i, i + .45, p), f = sm(i + .35, i + 1, p); c.style.strokeDashoffset = K.calm ? 0 : L * (1 - d); c.style.opacity = K.calm ? d : +(d > .01); n.style.opacity = 1 - sm(0, .5, d); if (ln) K.set(ln, K.calm ? { sy: 1, o: f } : { sy: f, o: 1 }); }); bl.style.opacity = a; K.set(spn, { o: a }); swap(tw, a > .5 ? 1 : 0, 0, 0); });
-const G = mix(v => { v = cl(v); stp.style.visibility = v < .5 ? '' : 'hidden'; K.set(stp, { o: 1 - sm(0, .45, v) }); grp.style.visibility = v > .3 ? '' : 'hidden'; K.set(grp, { o: sm(.35, .9, v) }); });
-K.every(dt => { if (at === 1 && !K.calm) K.set(spn, { r: turn = (turn + 300 * dt) % 360 }); });
-const face = (n, up) => { swap(hd, n, up); swap(l1, n, up); tone(b1, n !== 1); if (n !== 1) b2.style.visibility ? place(l2, n ? 1 : 0) : swap(l2, n ? 1 : 0, up); b2.inert = n === 1; if (n !== 1) b2.style.visibility = ''; K.to(b2, { o: n === 1 ? 0 : 1 }, 'fast').then(() => { if (b2.inert) b2.style.visibility = 'hidden'; }); grp.inert = n !== 2; };
-const go = n => { const was = at; tm && tm(); tm = null; at = n; if (n === 2) { P.to(3, [1, 160]); tm = K.after(420, () => { face(2, 1); G.to(1, [1, 260]); K.say('세 단계가 있던 줄에 연결 정보가 나타남'); }); return; }
- back = was === 2; face(n, n ? 1 : -1); G.to(0, [1, 420]); if (n) { P.to(2, [1, 70]); tm = K.after(2300, () => { ask.open(); K.to(spn, { o: 0 }, 'fast'); K.buzz(); K.say('브라우저를 찾으면 확인 시트가 올라옴', '확인 시트가 나타남'); }); K.say('단계의 선이 위에서부터 채워짐', '두 단계가 끝남'); } else { tm = K.after(back ? 160 : 0, () => P.to(0, [1, back ? 70 : 260])); K.say(back ? '끊으면 선이 거꾸로 비워짐' : '취소 · 온 길로 돌아감', back ? '연결 끊김' : '취소 · 처음 상태로'); } };
-const no = v => { ask.shut(v); go(0); }, ask = sheet(K.$('.sh'), K.$('.dim'), no), key = t => K.$$('.sh button').find(b => b.textContent === t);
-K.on(b1, 'click', () => go(at ? 0 : 1)); K.on(key('연결'), 'click', () => { ask.shut(); go(2); K.say('마지막 단계의 체크가 그어짐', '연결 중'); }); K.on(key('취소'), 'click', () => no()); K.on(b2, 'click', () => K.say(at ? '원고로 돌아가 읽기' : '주소를 다른 앱으로 보내기')); K.$$('.grp button').forEach(b => K.on(b, 'click', () => K.say('숨긴 프로젝트는 기기 잠금을 푼 뒤 열림')));
-"""
-WEB_DEMO = r"""
-const key = t => K.$$('.sh button').find(b => b.textContent === t);
-await D.wait(400); await D.tap('.b1'); await D.wait(1300); D.mark('찾는 중'); await D.wait(1700); D.mark('확인'); await D.tap(key('연결')); await D.wait(1700); D.mark('연결됨');
-await D.tap('.b1'); await D.wait(1700); D.mark('끊음'); await D.tap('.b1'); await D.wait(700); D.say('찾는 도중에 취소'); await D.tap('.b1'); await D.wait(900);
 """
 
 # ── 파일 가져오기 ────────────────────────────────────────
@@ -257,9 +223,8 @@ await D.wait(600); await D.tap('.bt'); await D.wait(900); D.mark('시트'); awai
 D.say('다음부터는 위의 더하기로'); await D.tap('.tb [aria-label="새 인물"]'); await D.wait(800); D.say('아래로 던져 닫기'); await D.go([238, 250], 350); await D.down(); await D.by(0, 130, 140, K.ease.in); await D.up(); await D.wait(800);
 """
 BOARDS = [("작은 상태들", [board("Save", "저장 상태", save_html, SAVE, SAVE_DEMO, SAVE_CSS, note="글을 고치면 저장 · 두 번째 저장은 실패를 보여 줌"),
-  board("Notice", "아래 알림", notice_html, NOTICE, NOTICE_DEMO, NOTICE_CSS, note="연결 끊기 · 대사를 꾹 눌러 삭제 · 알림을 옆으로 밀기"),
-  board("Switch", "스위치 · 별 · 자물쇠 · 칩 · 체크", switch_html, SWITCH, SWITCH_DEMO, CSS_ + ".sk{touch-action:none}\n", note="줄을 누르거나 손잡이를 끌기"),
+  board("Notice", "아래 알림", notice_html, NOTICE, NOTICE_DEMO, NOTICE_CSS, note="연결 끊기 · 대사를 꾹 눌러 삭제하고 확인 · 알림을 옆으로 밀기"),
+  board("Switch", "스위치 · 별 · 칩 · 체크", switch_html, SWITCH, SWITCH_DEMO, CSS_ + ".sk{touch-action:none}\n", note="줄을 누르거나 손잡이를 끌기"),
   board("Font", "글자 크기와 글꼴", font_html, FONT_, FONT_DEMO, FONT_CSS, note="크기와 글꼴 고르기")]),
- ("작은 상태들 · 연결과 가져오기, 첫 항목", [board("Web", "웹 연결", web_html, WEB, WEB_DEMO, CSS_, note="QR 스캔을 누르고 기다리기 · 도중에 취소"),
-  board("Import", "파일 가져오기", import_html, IMPORT, IMPORT_DEMO, CSS_, note="가져오기를 누르기 · 도중에 취소"),
+ ("작은 상태들 · 가져오기, 첫 항목", [board("Import", "파일 가져오기", import_html, IMPORT, IMPORT_DEMO, CSS_, note="가져오기를 누르기 · 도중에 취소"),
   board("First", "빈 화면에서 첫 항목으로", first_html, FIRST, FIRST_DEMO, CSS_, note="새 인물을 누르고 이름 적기")])]

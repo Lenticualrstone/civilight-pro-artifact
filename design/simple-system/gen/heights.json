@@ -15,11 +15,13 @@
  "write/Compare": 794,
  "wiki/Spec": 2156,
  "graph/Spec": 1170,
- "set/Spec": 1398,
+ "set/Spec": 522,
  "device/Spec": 1848,
  "file/Spec": 1270,
  "sep/Compare": 1356,
- "glow/Rule": 5566,
+ "glow/Rule": 5575,
  "anim/Rule": 2432,
- "icon/Rule": 5838
+ "icon/Rule": 5838,
+ "ask/Spec": 2962,
+ "link/Spec": 3488
 }

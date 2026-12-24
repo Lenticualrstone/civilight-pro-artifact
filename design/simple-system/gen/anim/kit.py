@@ -38,3 +38,17 @@ def scroll(inner, pad=24, gap=16, st="", cls=""):
 def handle(label, ic="drag"):
     """잡는 손잡이. 누르자마자 잡힌다."""
     return btn(I(ic, 20, "sub"), "width: 48px; height: 48px; margin-right: -14px; display: flex; align-items: center; justify-content: center; flex: none", label, extra=' class="grab"')
+
+# ── 확인 창. ask(제목, 설명, 버튼).then(예 → …). 메뉴에서 부르는 삭제는 모두 이것 하나를 거친다. 부품은 screens.dialog
+def ASK(ink=False):
+    h = s.asked("", "제목", "설명", "실행", ink)
+    return "const ASKH = " + json.dumps(h, ensure_ascii=False) + r""";
+const ask = (t, d, act) => new Promise(ok => { const h = document.createElement('div'); h.innerHTML = ASKH; const w = h.firstElementChild, box = w.firstElementChild, [no, yes] = K.$$('button', box), bg = document.createElement('i'); Object.assign(bg.style, { position: 'absolute', inset: 0, background: '#00000066' }); w.style.background = 'none'; w.style.zIndex = 9; box.style.position = 'relative'; w.prepend(bg);
+ box.setAttribute('aria-label', t); K.$('h1', box).textContent = t; K.$('p', box).textContent = d; K.$('span', yes).textContent = act; stage.append(w); K.set(bg, { o: 0 }); K.to(bg, { o: 1 }, 'fast'); K.set(box, { o: 0, s: K.calm ? 1 : .94 }); K.to(box, { o: 1, s: 1 }); const at = K.t; let end = 0;
+ /* 취소 · 바깥 · Esc는 모두 취소. 창이 뜬 뒤 0.3초는 실행을 받지 않는다(연달아 눌림 막기) */
+ const out = v => { if (end) return; end = 1; w.inert = true; w.style.pointerEvents = 'none'; K.to(bg, { o: 0 }, 'fast'); K.to(box, { o: 0, s: K.calm ? 1 : .96 }, 'fast').then(() => w.remove()); if (!v) K.say('취소 · 바뀐 것 없음'); ok(v); };
+ K.on(no, 'click', () => out(false)); K.on(bg, 'click', () => out(false)); K.on(yes, 'click', () => { if (K.t - at > 300) out(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') out(false); }); K.say('확인 창이 가운데에 나타남'); });
+const cut14 = t => t.length > 16 ? t.slice(0, 15) + '…' : t;
+"""
+YES = "await D.wait(550); await D.tap(K.$$('[role=dialog] button').at(-1));"   # 시연: 확인 창의 실행
+NO = "await D.wait(550); await D.tap(K.$$('[role=dialog] button').at(-2));"

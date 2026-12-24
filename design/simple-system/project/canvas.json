@@ -77,6 +77,14 @@
   {
    "id": "icon",
    "name": "17 아이콘과 스플래시"
+  },
+  {
+   "id": "ask",
+   "name": "18 확인 창"
+  },
+  {
+   "id": "link",
+   "name": "19 웹 연결"
   }
  ],
  "boards": {
@@ -517,7 +525,7 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/Web.dc.html": {
+  "cover/WriteWeb.dc.html": {
    "x": 1665,
    "y": 6143,
    "w": 475,
@@ -1198,14 +1206,14 @@
    "x": 0,
    "y": 300,
    "w": 1200,
-   "h": 1398,
-   "title": "웹 연결과 설정",
+   "h": 522,
+   "title": "설정",
    "page": "set",
    "radius": 24
   },
   "open/Settings.dc.html": {
    "x": 0,
-   "y": 2118,
+   "y": 1242,
    "w": 932,
    "h": 704,
    "title": "설정",
@@ -1215,7 +1223,7 @@
   },
   "open/SettingsWeb.dc.html": {
    "x": 1012,
-   "y": 2118,
+   "y": 1242,
    "w": 932,
    "h": 704,
    "title": "웹 연결",
@@ -1225,7 +1233,7 @@
   },
   "open/SettingsTerm.dc.html": {
    "x": 2024,
-   "y": 2118,
+   "y": 1242,
    "w": 932,
    "h": 704,
    "title": "용어",
@@ -1235,7 +1243,7 @@
   },
   "dark/Settings.dc.html": {
    "x": 3036,
-   "y": 2118,
+   "y": 1242,
    "w": 932,
    "h": 704,
    "title": "설정 · 어둡게",
@@ -1245,7 +1253,7 @@
   },
   "cover/Settings.dc.html": {
    "x": 0,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "설정",
@@ -1255,7 +1263,7 @@
   },
   "cover/Font.dc.html": {
    "x": 555,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "글꼴",
@@ -1265,7 +1273,7 @@
   },
   "cover/Theme.dc.html": {
    "x": 1110,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "테마",
@@ -1275,7 +1283,7 @@
   },
   "cover/ThemeWarn.dc.html": {
    "x": 1665,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "테마 가져오기 · 흐린 글자",
@@ -1285,7 +1293,7 @@
   },
   "cover/Term.dc.html": {
    "x": 2220,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "용어",
@@ -1293,9 +1301,19 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/AppIcon.dc.html": {
+  "cover/SettingsWeb.dc.html": {
    "x": 2775,
-   "y": 3242,
+   "y": 2366,
+   "w": 475,
+   "h": 751,
+   "title": "웹 연결",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AppIcon.dc.html": {
+   "x": 3330,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "앱 아이콘",
@@ -1304,8 +1322,8 @@
    "is_interactive": true
   },
   "cover/AppIconAsk.dc.html": {
-   "x": 3330,
-   "y": 3242,
+   "x": 3885,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "앱 아이콘 변경 확인",
@@ -1314,8 +1332,8 @@
    "is_interactive": true
   },
   "cover/About.dc.html": {
-   "x": 3885,
-   "y": 3242,
+   "x": 4440,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "정보",
@@ -1324,8 +1342,8 @@
    "is_interactive": true
   },
   "cover/License.dc.html": {
-   "x": 4440,
-   "y": 3242,
+   "x": 4995,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "라이선스",
@@ -1334,8 +1352,8 @@
    "is_interactive": true
   },
   "cover/Trash.dc.html": {
-   "x": 4995,
-   "y": 3242,
+   "x": 5550,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "휴지통",
@@ -1343,92 +1361,12 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/Forever.dc.html": {
-   "x": 5550,
-   "y": 3242,
-   "w": 475,
-   "h": 751,
-   "title": "영구 삭제 확인",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
   "dark/CoverSettings.dc.html": {
    "x": 6105,
-   "y": 3242,
+   "y": 2366,
    "w": 475,
    "h": 751,
    "title": "설정 · 어둡게",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebLink.dc.html": {
-   "x": 0,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "연결 전",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebWait.dc.html": {
-   "x": 555,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "찾는 중",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebConfirm.dc.html": {
-   "x": 1110,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "확인",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebOn.dc.html": {
-   "x": 1665,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "연결됨",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebMobile.dc.html": {
-   "x": 2220,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "연결됨 · 권한 없음",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebFail.dc.html": {
-   "x": 2775,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "실패",
-   "page": "set",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "cover/WebLost.dc.html": {
-   "x": 3330,
-   "y": 4413,
-   "w": 475,
-   "h": 751,
-   "title": "끊겼을 때",
    "page": "set",
    "radius": 28,
    "is_interactive": true
@@ -2044,14 +1982,14 @@
    "x": 0,
    "y": 0,
    "w": 1200,
-   "h": 5566,
+   "h": 5575,
    "title": "배경 빛의 규칙",
    "page": "glow",
    "radius": 24
   },
   "glow/Enter.dc.html": {
    "x": 0,
-   "y": 5986,
+   "y": 5995,
    "w": 507,
    "h": 879,
    "title": "메인 홈 → 프로젝트 홈 · 책의 색",
@@ -2061,7 +1999,7 @@
   },
   "glow/RefEnter.dc.html": {
    "x": 587,
-   "y": 5986,
+   "y": 5995,
    "w": 507,
    "h": 879,
    "title": "메인 홈 → 프로젝트 홈 · 자료의 색",
@@ -2071,7 +2009,7 @@
   },
   "glow/EnterDark.dc.html": {
    "x": 1174,
-   "y": 5986,
+   "y": 5995,
    "w": 507,
    "h": 879,
    "title": "메인 홈 → 프로젝트 홈 · 책의 색 · 어둡게",
@@ -2081,7 +2019,7 @@
   },
   "glow/RefEnterDark.dc.html": {
    "x": 1761,
-   "y": 5986,
+   "y": 5995,
    "w": 507,
    "h": 879,
    "title": "메인 홈 → 프로젝트 홈 · 자료의 색 · 어둡게",
@@ -2091,7 +2029,7 @@
   },
   "glow/OEnter.dc.html": {
    "x": 2348,
-   "y": 5986,
+   "y": 5995,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 책의 색",
@@ -2101,7 +2039,7 @@
   },
   "glow/RefOEnter.dc.html": {
    "x": 3392,
-   "y": 5986,
+   "y": 5995,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 자료의 색",
@@ -2111,7 +2049,7 @@
   },
   "glow/EnterB.dc.html": {
    "x": 0,
-   "y": 7285,
+   "y": 7294,
    "w": 507,
    "h": 879,
    "title": "나 · 자료의 언덕 · 책의 색",
@@ -2121,7 +2059,7 @@
   },
   "glow/RefEnterB.dc.html": {
    "x": 587,
-   "y": 7285,
+   "y": 7294,
    "w": 507,
    "h": 879,
    "title": "나 · 자료의 언덕 · 자료의 색",
@@ -2131,7 +2069,7 @@
   },
   "glow/EnterBDark.dc.html": {
    "x": 1174,
-   "y": 7285,
+   "y": 7294,
    "w": 507,
    "h": 879,
    "title": "나 · 자료의 언덕 · 책의 색 · 어둡게",
@@ -2141,7 +2079,7 @@
   },
   "glow/RefEnterBDark.dc.html": {
    "x": 1761,
-   "y": 7285,
+   "y": 7294,
    "w": 507,
    "h": 879,
    "title": "나 · 자료의 언덕 · 자료의 색 · 어둡게",
@@ -2151,7 +2089,7 @@
   },
   "glow/OEnterB.dc.html": {
    "x": 2348,
-   "y": 7285,
+   "y": 7294,
    "w": 964,
    "h": 832,
    "title": "나 · 펼친 화면 · 책의 색",
@@ -2161,7 +2099,7 @@
   },
   "glow/RefOEnterB.dc.html": {
    "x": 3392,
-   "y": 7285,
+   "y": 7294,
    "w": 964,
    "h": 832,
    "title": "나 · 펼친 화면 · 자료의 색",
@@ -2171,7 +2109,7 @@
   },
   "glow/Find.dc.html": {
    "x": 0,
-   "y": 8584,
+   "y": 8593,
    "w": 507,
    "h": 879,
    "title": "메인 홈에서 검색 · 책의 색",
@@ -2181,7 +2119,7 @@
   },
   "glow/RefFind.dc.html": {
    "x": 587,
-   "y": 8584,
+   "y": 8593,
    "w": 507,
    "h": 879,
    "title": "메인 홈에서 검색 · 자료의 색",
@@ -2191,7 +2129,7 @@
   },
   "glow/OFind.dc.html": {
    "x": 1174,
-   "y": 8584,
+   "y": 8593,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 책의 색",
@@ -2201,7 +2139,7 @@
   },
   "glow/RefOFind.dc.html": {
    "x": 2218,
-   "y": 8584,
+   "y": 8593,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 자료의 색",
@@ -2211,7 +2149,7 @@
   },
   "glow/Scroll.dc.html": {
    "x": 0,
-   "y": 9883,
+   "y": 9892,
    "w": 507,
    "h": 879,
    "title": "원고를 스크롤할 때 · 책의 색",
@@ -2221,7 +2159,7 @@
   },
   "glow/RefScroll.dc.html": {
    "x": 587,
-   "y": 9883,
+   "y": 9892,
    "w": 507,
    "h": 879,
    "title": "원고를 스크롤할 때 · 자료의 색",
@@ -2231,7 +2169,7 @@
   },
   "glow/OScroll.dc.html": {
    "x": 1174,
-   "y": 9883,
+   "y": 9892,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 책의 색",
@@ -2241,50 +2179,10 @@
   },
   "glow/RefOScroll.dc.html": {
    "x": 2218,
-   "y": 9883,
+   "y": 9892,
    "w": 964,
    "h": 832,
    "title": "펼친 화면 · 자료의 색",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/Edge.dc.html": {
-   "x": 0,
-   "y": 11182,
-   "w": 475,
-   "h": 751,
-   "title": "웹 연결 · 책의 색 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/RefEdge.dc.html": {
-   "x": 555,
-   "y": 11182,
-   "w": 475,
-   "h": 751,
-   "title": "웹 연결 · 자료의 색 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/EdgeDark.dc.html": {
-   "x": 1110,
-   "y": 11182,
-   "w": 475,
-   "h": 751,
-   "title": "웹 연결 · 책의 색 · 어둡게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/RefEdgeDark.dc.html": {
-   "x": 1665,
-   "y": 11182,
-   "w": 475,
-   "h": 751,
-   "title": "웹 연결 · 자료의 색 · 어둡게",
    "page": "glow",
    "radius": 28,
    "is_interactive": true
@@ -2658,6 +2556,16 @@
    "radius": 28,
    "is_interactive": true
   },
+  "anim/Hide.dc.html": {
+   "x": 2348,
+   "y": 15795,
+   "w": 507,
+   "h": 879,
+   "title": "숨기기와 숨김 해제",
+   "page": "anim",
+   "radius": 28,
+   "is_interactive": true
+  },
   "anim/Find.dc.html": {
    "x": 0,
    "y": 17094,
@@ -2703,7 +2611,7 @@
    "y": 18393,
    "w": 507,
    "h": 879,
-   "title": "스위치 · 별 · 자물쇠 · 칩 · 체크",
+   "title": "스위치 · 별 · 칩 · 체크",
    "page": "anim",
    "radius": 28,
    "is_interactive": true
@@ -2718,18 +2626,8 @@
    "radius": 28,
    "is_interactive": true
   },
-  "anim/Web.dc.html": {
-   "x": 0,
-   "y": 19692,
-   "w": 507,
-   "h": 879,
-   "title": "웹 연결",
-   "page": "anim",
-   "radius": 28,
-   "is_interactive": true
-  },
   "anim/Import.dc.html": {
-   "x": 587,
+   "x": 0,
    "y": 19692,
    "w": 507,
    "h": 879,
@@ -2739,7 +2637,7 @@
    "is_interactive": true
   },
   "anim/First.dc.html": {
-   "x": 1174,
+   "x": 587,
    "y": 19692,
    "w": 507,
    "h": 879,
@@ -3386,6 +3284,424 @@
    "page": "icon",
    "radius": 28,
    "is_interactive": true
+  },
+  "ask/Spec.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 2962,
+   "title": "확인 창",
+   "page": "ask",
+   "radius": 24
+  },
+  "cover/AskBlock.dc.html": {
+   "x": 0,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "원고 블록",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskChapter.dc.html": {
+   "x": 555,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "장",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskPage.dc.html": {
+   "x": 1110,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "페이지",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskProject.dc.html": {
+   "x": 1665,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "프로젝트",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskEdge.dc.html": {
+   "x": 2220,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "관계도의 선",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskProp.dc.html": {
+   "x": 2775,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "속성",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Forever.dc.html": {
+   "x": 3330,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "영구 삭제",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskEmpty.dc.html": {
+   "x": 3885,
+   "y": 3682,
+   "w": 475,
+   "h": 751,
+   "title": "휴지통 비우기",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskBack.dc.html": {
+   "x": 0,
+   "y": 4853,
+   "w": 475,
+   "h": 751,
+   "title": "페이지 복원",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskBackUp.dc.html": {
+   "x": 555,
+   "y": 4853,
+   "w": 475,
+   "h": 751,
+   "title": "속한 장도 휴지통에 있을 때",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/CoverAskBack.dc.html": {
+   "x": 1110,
+   "y": 4853,
+   "w": 475,
+   "h": 751,
+   "title": "페이지 복원 · 어둡게",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskHide.dc.html": {
+   "x": 0,
+   "y": 6024,
+   "w": 475,
+   "h": 751,
+   "title": "숨기기",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskNoLock.dc.html": {
+   "x": 555,
+   "y": 6024,
+   "w": 475,
+   "h": 751,
+   "title": "기기 잠금이 없을 때",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/HiddenList.dc.html": {
+   "x": 1110,
+   "y": 6024,
+   "w": 475,
+   "h": 751,
+   "title": "숨긴 프로젝트 · 연 뒤",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AskShow.dc.html": {
+   "x": 1665,
+   "y": 6024,
+   "w": 475,
+   "h": 751,
+   "title": "숨김 해제",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/CoverAskShow.dc.html": {
+   "x": 2220,
+   "y": 6024,
+   "w": 475,
+   "h": 751,
+   "title": "숨김 해제 · 어둡게",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/AskPage.dc.html": {
+   "x": 0,
+   "y": 7195,
+   "w": 932,
+   "h": 704,
+   "title": "페이지 삭제",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/AskBack.dc.html": {
+   "x": 1012,
+   "y": 7195,
+   "w": 932,
+   "h": 704,
+   "title": "복원",
+   "page": "ask",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "link/Spec.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 3488,
+   "title": "웹 연결",
+   "page": "link",
+   "radius": 24
+  },
+  "glow/Link.dc.html": {
+   "x": 0,
+   "y": 4208,
+   "w": 507,
+   "h": 879,
+   "title": "프로젝트 안에서",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/LinkHome.dc.html": {
+   "x": 587,
+   "y": 4208,
+   "w": 507,
+   "h": 879,
+   "title": "메인 홈에서 · 처음 한 번",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/LinkDark.dc.html": {
+   "x": 1174,
+   "y": 4208,
+   "w": 507,
+   "h": 879,
+   "title": "프로젝트 안에서 · 어둡게",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/OLink.dc.html": {
+   "x": 1761,
+   "y": 4208,
+   "w": 964,
+   "h": 832,
+   "title": "펼친 화면",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkHome.dc.html": {
+   "x": 0,
+   "y": 5507,
+   "w": 475,
+   "h": 751,
+   "title": "메인 홈 · 위 막대",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkMenu.dc.html": {
+   "x": 555,
+   "y": 5507,
+   "w": 475,
+   "h": 751,
+   "title": "프로젝트 안 · 더 보기",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkAddr.dc.html": {
+   "x": 1110,
+   "y": 5507,
+   "w": 475,
+   "h": 751,
+   "title": "주소 안내",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkFind.dc.html": {
+   "x": 0,
+   "y": 6678,
+   "w": 475,
+   "h": 751,
+   "title": "찾는 중",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkAsk.dc.html": {
+   "x": 555,
+   "y": 6678,
+   "w": 475,
+   "h": 751,
+   "title": "확인",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkFirst.dc.html": {
+   "x": 1110,
+   "y": 6678,
+   "w": 475,
+   "h": 751,
+   "title": "확인 · 처음 한 번",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkJoin.dc.html": {
+   "x": 1665,
+   "y": 6678,
+   "w": 475,
+   "h": 751,
+   "title": "연결하는 중",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkFail.dc.html": {
+   "x": 2220,
+   "y": 6678,
+   "w": 475,
+   "h": 751,
+   "title": "찾지 못함",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Web.dc.html": {
+   "x": 0,
+   "y": 7849,
+   "w": 475,
+   "h": 751,
+   "title": "원고",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkOn.dc.html": {
+   "x": 555,
+   "y": 7849,
+   "w": 475,
+   "h": 751,
+   "title": "메인 홈",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkMore.dc.html": {
+   "x": 1110,
+   "y": 7849,
+   "w": 475,
+   "h": 751,
+   "title": "자세히",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkMobile.dc.html": {
+   "x": 1665,
+   "y": 7849,
+   "w": 475,
+   "h": 751,
+   "title": "자세히 · 권한 없음",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebLost.dc.html": {
+   "x": 2220,
+   "y": 7849,
+   "w": 475,
+   "h": 751,
+   "title": "끊겼을 때",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/CoverLinkFind.dc.html": {
+   "x": 0,
+   "y": 9020,
+   "w": 475,
+   "h": 751,
+   "title": "찾는 중 · 어둡게",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/CoverWeb.dc.html": {
+   "x": 555,
+   "y": 9020,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 어둡게",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/LinkAsk.dc.html": {
+   "x": 1110,
+   "y": 9020,
+   "w": 932,
+   "h": 704,
+   "title": "확인",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/LinkOn.dc.html": {
+   "x": 2122,
+   "y": 9020,
+   "w": 932,
+   "h": 704,
+   "title": "원고",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/LinkKeep.dc.html": {
+   "x": 0,
+   "y": 10191,
+   "w": 475,
+   "h": 751,
+   "title": "확인 창의 스위치",
+   "page": "link",
+   "radius": 28,
+   "is_interactive": true
   }
  },
  "order": [
@@ -3434,7 +3750,7 @@
   "cover/EmptyChapter.dc.html",
   "cover/SaveFail.dc.html",
   "cover/ReadOnly.dc.html",
-  "cover/Web.dc.html",
+  "cover/WriteWeb.dc.html",
   "cover/ChapterMenu.dc.html",
   "cover/Revoice.dc.html",
   "cover/ManyVoices.dc.html",
@@ -3512,20 +3828,13 @@
   "cover/Theme.dc.html",
   "cover/ThemeWarn.dc.html",
   "cover/Term.dc.html",
+  "cover/SettingsWeb.dc.html",
   "cover/AppIcon.dc.html",
   "cover/AppIconAsk.dc.html",
   "cover/About.dc.html",
   "cover/License.dc.html",
   "cover/Trash.dc.html",
-  "cover/Forever.dc.html",
   "dark/CoverSettings.dc.html",
-  "cover/WebLink.dc.html",
-  "cover/WebWait.dc.html",
-  "cover/WebConfirm.dc.html",
-  "cover/WebOn.dc.html",
-  "cover/WebMobile.dc.html",
-  "cover/WebFail.dc.html",
-  "cover/WebLost.dc.html",
   "device/Spec.dc.html",
   "open/Keys.dc.html",
   "cover/Keys.dc.html",
@@ -3608,10 +3917,6 @@
   "glow/RefScroll.dc.html",
   "glow/OScroll.dc.html",
   "glow/RefOScroll.dc.html",
-  "glow/Edge.dc.html",
-  "glow/RefEdge.dc.html",
-  "glow/EdgeDark.dc.html",
-  "glow/RefEdgeDark.dc.html",
   "anim/Rule.dc.html",
   "anim/Block.dc.html",
   "anim/Hold.dc.html",
@@ -3649,13 +3954,13 @@
   "anim/Event.dc.html",
   "anim/Time.dc.html",
   "anim/Trash.dc.html",
+  "anim/Hide.dc.html",
   "anim/Find.dc.html",
   "anim/Give.dc.html",
   "anim/Save.dc.html",
   "anim/Notice.dc.html",
   "anim/Switch.dc.html",
   "anim/Font.dc.html",
-  "anim/Web.dc.html",
   "anim/Import.dc.html",
   "anim/First.dc.html",
   "icon/Rule.dc.html",
@@ -3721,7 +4026,49 @@
   "splash/DawnOpen.dc.html",
   "splash/CaretOpen.dc.html",
   "splash/QuoteOpen.dc.html",
-  "splash/GlobeOpen.dc.html"
+  "splash/GlobeOpen.dc.html",
+  "ask/Spec.dc.html",
+  "cover/AskBlock.dc.html",
+  "cover/AskChapter.dc.html",
+  "cover/AskPage.dc.html",
+  "cover/AskProject.dc.html",
+  "cover/AskEdge.dc.html",
+  "cover/AskProp.dc.html",
+  "cover/Forever.dc.html",
+  "cover/AskEmpty.dc.html",
+  "cover/AskBack.dc.html",
+  "cover/AskBackUp.dc.html",
+  "dark/CoverAskBack.dc.html",
+  "cover/AskHide.dc.html",
+  "cover/AskNoLock.dc.html",
+  "cover/HiddenList.dc.html",
+  "cover/AskShow.dc.html",
+  "dark/CoverAskShow.dc.html",
+  "open/AskPage.dc.html",
+  "open/AskBack.dc.html",
+  "link/Spec.dc.html",
+  "glow/Link.dc.html",
+  "glow/LinkHome.dc.html",
+  "glow/LinkDark.dc.html",
+  "glow/OLink.dc.html",
+  "cover/LinkHome.dc.html",
+  "cover/LinkMenu.dc.html",
+  "cover/LinkAddr.dc.html",
+  "cover/LinkFind.dc.html",
+  "cover/LinkAsk.dc.html",
+  "cover/LinkFirst.dc.html",
+  "cover/LinkJoin.dc.html",
+  "cover/LinkFail.dc.html",
+  "cover/Web.dc.html",
+  "cover/LinkOn.dc.html",
+  "cover/LinkMore.dc.html",
+  "cover/LinkMobile.dc.html",
+  "cover/WebLost.dc.html",
+  "dark/CoverLinkFind.dc.html",
+  "dark/CoverWeb.dc.html",
+  "open/LinkAsk.dc.html",
+  "open/LinkOn.dc.html",
+  "cover/LinkKeep.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -4006,7 +4353,7 @@
   },
   "set-1": {
    "x": 0,
-   "y": 1818,
+   "y": 942,
    "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
@@ -4016,18 +4363,8 @@
   },
   "set-2": {
    "x": 0,
-   "y": 2942,
+   "y": 2066,
    "text": "접은 화면",
-   "kind": "title1",
-   "maxW": 1800,
-   "maxH": 60,
-   "size": 44,
-   "page": "set"
-  },
-  "set-3": {
-   "x": 0,
-   "y": 4113,
-   "text": "웹 연결",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -4196,7 +4533,7 @@
   },
   "glow-1": {
    "x": 0,
-   "y": 5686,
+   "y": 5695,
    "text": "고를 것 하나 · 빛의 색  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)",
    "kind": "title1",
    "maxW": 1800,
@@ -4206,7 +4543,7 @@
   },
   "glow-2": {
    "x": 0,
-   "y": 6985,
+   "y": 6994,
    "text": "고를 것 둘 · 빛의 모양 「나」  (위의 줄은 모두 「가 · 흘러 다니는 봉우리」)",
    "kind": "title1",
    "maxW": 1800,
@@ -4216,7 +4553,7 @@
   },
   "glow-3": {
    "x": 0,
-   "y": 8284,
+   "y": 8293,
    "text": "메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)",
    "kind": "title1",
    "maxW": 1800,
@@ -4226,18 +4563,8 @@
   },
   "glow-4": {
    "x": 0,
-   "y": 9583,
+   "y": 9592,
    "text": "스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)",
-   "kind": "title1",
-   "maxW": 1800,
-   "maxH": 60,
-   "size": 44,
-   "page": "glow"
-  },
-  "glow-5": {
-   "x": 0,
-   "y": 10882,
-   "text": "진행 중  (▶ 재생 후 연결을 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -4377,7 +4704,7 @@
   "anim-14": {
    "x": 0,
    "y": 19392,
-   "text": "작은 상태들 · 연결과 가져오기, 첫 항목",
+   "text": "작은 상태들 · 가져오기, 첫 항목",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -4533,6 +4860,126 @@
    "maxH": 60,
    "size": 44,
    "page": "icon"
+  },
+  "ask-0": {
+   "x": 0,
+   "y": 0,
+   "text": "규격",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "ask"
+  },
+  "ask-1": {
+   "x": 0,
+   "y": 3382,
+   "text": "삭제",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "ask"
+  },
+  "ask-2": {
+   "x": 0,
+   "y": 4553,
+   "text": "복원",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "ask"
+  },
+  "ask-3": {
+   "x": 0,
+   "y": 5724,
+   "text": "숨기기와 숨김 해제",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "ask"
+  },
+  "ask-4": {
+   "x": 0,
+   "y": 6895,
+   "text": "펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "ask"
+  },
+  "link-0": {
+   "x": 0,
+   "y": 0,
+   "text": "규격",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-1": {
+   "x": 0,
+   "y": 3908,
+   "text": "한 판에서 이어지는 흐름  (▶ 재생 후 시연 · 또는 직접 누르기)",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-2": {
+   "x": 0,
+   "y": 5207,
+   "text": "시작하는 자리",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-3": {
+   "x": 0,
+   "y": 6378,
+   "text": "판의 단계",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-4": {
+   "x": 0,
+   "y": 7549,
+   "text": "이어진 뒤",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-5": {
+   "x": 0,
+   "y": 8720,
+   "text": "어둡게 · 펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
+  },
+  "link-6": {
+   "x": 0,
+   "y": 9891,
+   "text": "고를 것 · 이 컴퓨터 기억",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "link"
   }
  },
  "designSystems": []

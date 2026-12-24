@@ -65,14 +65,14 @@ def buttons():
     pk = '<div class="mb {{pkC}}" style="background: var(--menu); border-radius: 28px; padding: 4px; box-shadow: 0 2px 12px #0000002e">' + seg(0, tb("full", "열기", "") + tb("link", "연결", "pk") + rbtn(I("more", 22), IB, "더 보기")) + seg(1, f'<span style="padding-left: 20px; font-size: 15px">이을 카드 선택</span>{tb("", "취소", "pk")}', "justify-content: space-between") + "</div>"
     lk = f'<div class="{{{{lkC}}}}" style="position: relative">{rbtn(f"""<span class="ics {{{{lkI}}}}"><span class="ia">{I("open", 22)}</span><span class="ib">{I("lock", 22)}</span></span>""", IB, "{{lkL}}", "lock")}' + "".join(f'<span class="t{i} tip" style="position: absolute; left: 50%; top: 48px; transform: translateX(-50%); font-size: 13px; line-height: 20px; color: var(--sub); white-space: nowrap">{t}</span>' for i, t in ((1, "페이지 잠금"), (2, "잠금 해제"))) + "</div>"
     sw = f'<div class="{{{{swC}}}}"><button type="button" class="sw" role="switch" aria-checked="{{{{swP}}}}" aria-label="즐겨찾기"{on("onClick", "sw")} style="{B}width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><span class="tr" style="width: 44px; height: 26px; border-radius: 13px; box-sizing: border-box; border: 2px solid var(--edge); background: var(--bg); display: flex; align-items: center; padding: 0 3px"><span class="kn" style="width: 16px; height: 16px; border-radius: 8px; background: var(--edge)"></span></span></button></div>'
-    ts = '<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">' + rbtn(I("trash", 20) + "<span>대사 삭제</span>", f"height: 48px; {pad(20, 1)}border-radius: 24px; background: var(--fill); font-size: 15px; display: flex; align-items: center; gap: 8px", fn="del") + '<div class="{{toC}}"><div class="ts"><div class="mb {{tsC}}" role="status" style="width: 320px; height: 56px; border-radius: 28px; background: var(--on); color: var(--inv); font-size: 15px">' + seg(0, f'<span>대사 삭제됨</span>{rbtn("되돌리기", "height: 48px; padding: 0 16px; border-radius: 24px; font-weight: 600", fn="undo")}', "justify-content: space-between; padding: 0 8px 0 24px") + seg(1, "<span>대사 되돌림</span>", "justify-content: flex-start; padding: 0 24px") + "</div></div></div></div>"
+    ts = '<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">' + rbtn(I("trash", 20) + "<span>삭제한 뒤</span>", f"height: 48px; {pad(20, 1)}border-radius: 24px; background: var(--fill); font-size: 15px; display: flex; align-items: center; gap: 8px", fn="del") + '<div class="{{toC}}"><div class="ts"><div class="mb {{tsC}}" role="status" style="width: 320px; height: 56px; border-radius: 28px; background: var(--on); color: var(--inv); font-size: 15px">' + seg(0, f'<span>대사 삭제됨</span>{rbtn("되돌리기", "height: 48px; padding: 0 16px; border-radius: 24px; font-weight: 600", fn="undo")}', "justify-content: space-between; padding: 0 8px 0 24px") + seg(1, "<span>대사 되돌림</span>", "justify-content: flex-start; padding: 0 24px") + "</div></div></div></div>"
     g = "".join((cell("일이 진행될 때", "내보내기 → 내보내는 중 → 저장됨", morph("ex", "exp", [(I("file", 20), "내보내기"), (SPIN, "내보내는 중"), (I("check", 20), "저장됨")], "background: var(--on); color: var(--inv)"), rule="폭은 가장 긴 글에 맞춰 고정 · 글만 겹쳐 바뀜"),
         cell("고를 때 · 누를 때", "고름도 누름도 색만 바뀜", chips, rule="폭, 굵기, 순서는 그대로 · 이웃은 움직이지 않음"),
         cell("아이콘이 바뀔 때", "잠금을 바꾸면 이름이 아래에 잠깐 뜸", lk, rule="버튼은 48 그대로 · 이름은 떠 있어 아무것도 밀지 않음"),
         cell("묶음이 바뀔 때", "연결을 누르면 같은 막대에서 다음 할 일로", pk, rule="막대의 폭은 그대로 · 안의 내용만 바뀜"),
         cell("버튼에서 메뉴로", "추가 버튼이 그 자리에서 메뉴로 펼쳐짐", fab, 264, "오른쪽 아래 모서리 고정 · 둥글기 28 그대로 · ＋가 45° 돌아 닫기"),
         cell("버튼에서 입력란으로", "검색 아이콘이 빈자리로만 늘어남", sr, 264, "아이콘 자리 고정 · 닫으면 같은 길로 되돌아옴", "flex-start; padding-left: 24px"),
-        cell("알림 막대", "되돌리면 글만 바뀌고 사라짐", ts, 200, "폭은 그대로 · 아래에서 24 올라옴"),
+        cell("알림 막대", "확인 창에서 삭제를 누른 뒤 · 되돌리면 글만 바뀌고 사라짐", ts, 200, "폭은 그대로 · 아래에서 24 올라옴"),
         cell("스위치", "손잡이가 미끄러지고, 누르는 동안 조금 길어짐", sw, 200, "빠른 스프링 · 바탕색 150ms")))
     return f'<div style="width: 100%; box-sizing: border-box; padding: 56px 64px 64px; display: flex; flex-direction: column; gap: 40px">' + row(col(h1("상태가 이어지는 부품", 34) + para("▶ 재생 후 직접 누르기 · 상태가 바뀌어도 이웃의 자리는 그대로", "color: var(--sub)"), 8, "flex: 1 1 0") + toggles(), 24) + f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px">{g}</div></div>'
 BASEJS = """tick(ms, f) { this.ts = this.ts || []; this.ts.push(setTimeout(f, ms * (this.state.slow && !this.state.calm ? 4 : 1))); }
@@ -112,6 +112,7 @@ WCSS = CSS + TCSS + """
 .bk{transition:background-color var(--in) var(--e)}.n1 .bk{background:var(--fill)!important}
 .mn{transform:scale(.92);opacity:0;visibility:hidden;transition:transform var(--out) var(--e),opacity var(--out) linear,visibility 0s var(--out)}.n1 .mn{transform:none;opacity:1;visibility:visible;transition:transform var(--fast) var(--sf),opacity var(--out) linear,visibility 0s}
 .ts{transform:translateY(24px);opacity:0;visibility:hidden;transition:transform var(--in) var(--e),opacity var(--out) linear,visibility 0s var(--in)}.o1 .ts{transform:none;opacity:1;visibility:visible;transition:transform var(--base) var(--sb),opacity var(--in) linear,visibility 0s}
+.ak{opacity:0;visibility:hidden;transition:opacity var(--out) linear,visibility 0s var(--out)}.a1 .ak{opacity:1;visibility:visible;transition:opacity var(--in) linear,visibility 0s}.akb{transform:scale(.96);transition:transform var(--out) var(--e)}.a1 .akb{transform:none;transition:transform var(--base) var(--sb)}
 """
 def hrow(cls, inner, st=""): return f'<div class="h {cls}" style="{st}"><div>{inner}</div></div>'
 def write():
@@ -127,16 +128,18 @@ def write():
     send = rbtn(I("send", 22), IB + "background: var(--on); color: var(--inv); margin-left: 8px", "보내기", "send", "sd")
     foot = f'<footer class="{{{{st}}}}" style="flex: none; padding: 4px 24px 16px"><div style="position: relative">{tabs}{who}{clip}</div><div style="display: flex; align-items: center">{inp}{send}</div></footer>'
     mi = lambda i, t, c, fn: rbtn(I(i, 20, c) + f"<span>{t}</span>", f"display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}", fn=fn)
-    menu = '<div class="mn" role="menu" style="position: absolute; left: 60px; top: {{mt}}; transform-origin: {{mo}}; width: 232px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">' + mi("pen", "편집", "sub", "menu") + mi("text", "지침으로 전환", "sub", "menu") + mi("trash", "삭제", "danger", "del") + "</div>"
+    menu = '<div class="mn" role="menu" style="position: absolute; left: 60px; top: {{mt}}; transform-origin: {{mo}}; width: 232px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">' + mi("pen", "편집", "sub", "menu") + mi("text", "지침으로 전환", "sub", "menu") + mi("trash", "삭제", "danger", "ask") + "</div>"
+    TB = '<button type="button"'; dlg = asked("", "대사 「이건… 제 발자국이 아니에요.」 삭제", "휴지통에 30일 보관", "삭제").replace("<div ", '<div class="ak" ', 1).replace("<section ", '<section class="akb" ', 1)
+    a_, n_, y_ = dlg.split(TB); dlg = a_ + TB + on("onClick", "no") + n_ + TB + on("onClick", "del") + y_
     toastx = '<div class="ts" role="status" style="position: absolute; left: 24px; right: 24px; bottom: 128px; box-sizing: border-box; border-radius: 28px; padding: 4px 8px 4px 24px; background: var(--on); color: var(--inv); display: flex; align-items: center; gap: 8px"><span style="flex: 1 1 0">대사 삭제됨</span>' + rbtn("되돌리기", "height: 48px; padding: 0 16px; font-weight: 600", fn="undo") + "</div>"
     top = cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview")
-    return f'<div class="{{{{ov}}}}" data-mvw style="display: flex; width: 100%; height: 100%; position: relative">' + main(top + f'<div style="padding: 8px 24px 0; flex: none">{toggles()}</div>' + f'<div style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px 24px 0; display: flex; flex-direction: column; justify-content: flex-end"><div data-moves="{{{{mv}}}}" style="flex: none">{th}</div></div>' + foot + menu + toastx) + "</div>"
+    return f'<div class="{{{{ov}}}}" data-mvw style="display: flex; width: 100%; height: 100%; position: relative">' + main(top + f'<div style="padding: 8px 24px 0; flex: none">{toggles()}</div>' + f'<div style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px 24px 0; display: flex; flex-direction: column; justify-content: flex-end"><div data-moves="{{{{mv}}}}" style="flex: none">{th}</div></div>' + foot + menu + toastx) + dlg + "</div>"
 WJS = """class Component extends DCLogic {
-state = { mode: 0, who: 0, draft: '그럼 누구 거지?', sent: [], gone: 0, room: 0, menu: 0, toast: 0, mt: 335, mo: '0 100%' };
+state = { mode: 0, who: 0, draft: '그럼 누구 거지?', sent: [], gone: 0, room: 0, menu: 0, ask: 0, toast: 0, mt: 335, mo: '0 100%' };
 """ + BASEJS + """
 renderVals() {
 const s = this.state, v = this.common(), N = ['하늬', '무진'];
-v.st = 'm' + s.mode + ' w' + s.who + ' e' + (s.draft.trim() ? 0 : 1); v.ov = 'n' + s.menu + ' o' + s.toast; v.mt = s.mt + 'px'; v.mo = s.mo;
+v.st = 'm' + s.mode + ' w' + s.who + ' e' + (s.draft.trim() ? 0 : 1); v.ov = 'n' + s.menu + ' o' + s.toast + ' a' + s.ask; v.mt = s.mt + 'px'; v.mo = s.mo;
 v.ph = [N[s.who] + '의 대사', '지침', '장면'][s.mode];
 [0, 1, 2].forEach(i => v['m' + i] = () => this.setState({ mode: i }));
 v.wa = s.who ? '화자를 하늬로 전환' : '지금 화자 하늬'; v.wb = s.who ? '지금 화자 무진' : '화자를 무진으로 전환';
@@ -146,7 +149,8 @@ v.send = () => { if (!s.draft.trim() || s.sent.length > 5) return; this.setState
 v.key = e => { if (e.key === 'Enter' && !(e.nativeEvent || e).isComposing) v.send(); };
 for (let i = 0; i < 6; i++) { const m = s.sent[i]; v['c' + i] = m ? 'in' : ''; v['w' + i] = m ? N[m.w] : '하늬'; v['x' + i] = m ? m.t : '…'; v['a' + i] = m && m.w ? 'who-b' : ''; }
 v.cd = s.gone ? '' : 'in'; v.mv = 'no'; v.sp = s.room ? 'in' : ''; v.menu = e => { let y = 0, b = e.currentTarget, h = b.offsetHeight; if (!s.menu && b.classList.contains('bk')) { for (let n = b; n && n.offsetParent; n = n.offsetParent) { if (n.dataset && 'mvw' in n.dataset) break; y += n.offsetTop; } const up = y - 168 >= 64; this.setState({ mt: up ? y - 168 : y + h + 8, mo: up ? '0 100%' : '0 0' }); } this.setState({ menu: 1 - s.menu }); };
-v.del = () => { this.setState({ menu: 0, gone: 1, room: 1, toast: 1 }); clearTimeout(this.dt); this.dt = setTimeout(() => this.setState({ toast: 0 }), 8000); };
+v.ask = () => { this.at = Date.now(); this.setState({ menu: 0, ask: 1 }); }; v.no = () => this.setState({ ask: 0 });
+v.del = () => { if (Date.now() - this.at < 300) return; this.setState({ menu: 0, ask: 0, gone: 1, room: 1, toast: 1 }); clearTimeout(this.dt); this.dt = setTimeout(() => this.setState({ toast: 0 }), 8000); };
 v.undo = () => { clearTimeout(this.dt); this.setState({ gone: 0, room: 0, toast: 0 }); };
 return v; }
 }"""
@@ -154,7 +158,7 @@ def wst(**k):
     v = dict(theme="cv-light mv", tS="", tSP="false", tR="", tRP="false", st="m0 w0 e0", ov="n0 o0", mt="335px", mo="0 100%", ph="하늬의 대사", wa="지금 화자 하늬", wb="화자를 무진으로 전환", draft="그럼 누구 거지?", cd="in", sp="", mv="no")
     for i in range(6): v.update({f"c{i}": "", f"w{i}": "하늬", f"x{i}": "…", f"a{i}": ""})
     v.update(k); return v
-WST = [wst(), wst(st="m1 w0 e1", draft="", ph="지침", ov="n1 o0"), wst(st="m0 w1 e1", draft="", ph="무진의 대사", wa="화자를 하늬로 전환", wb="지금 화자 무진", cd="", sp="in", ov="n0 o1"), wst(st="m0 w1 e1", draft="", ph="무진의 대사", wa="화자를 하늬로 전환", wb="지금 화자 무진", c0="in", x0="그럼 누구 거지?", mv="yes")]
+WST = [wst(), wst(st="m1 w0 e1", draft="", ph="지침", ov="n1 o0"), wst(ov="n0 o0 a1"), wst(st="m0 w1 e1", draft="", ph="무진의 대사", wa="화자를 하늬로 전환", wb="지금 화자 무진", cd="", sp="in", ov="n0 o1"), wst(st="m0 w1 e1", draft="", ph="무진의 대사", wa="화자를 하늬로 전환", wb="지금 화자 무진", c0="in", x0="그럼 누구 거지?", mv="yes")]
 
 # ── 3 화면 사이 ──────────────────────────────────────────
 PP = [("하늬", "견습 항해사", "등불조합", "북항", INTRO), ("무진", "「여름별」의 선장", "등불조합", "안개해", "하늬를 배에 태운 사람. 대답하지 말라는 규칙을 만든 까닭은 말하지 않는다."), ("라온", "밀수선 선장", "밀수선단", "북항", "등불 없이 항로를 건너는 법을 아는 사람. 하늬의 옛 친구."), ("미르", "안개 속의 목소리", "소속 없음", "안개해", "이름을 부르는 목소리. 누구인지 아무도 모른다.")]

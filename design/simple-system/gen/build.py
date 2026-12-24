@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm, icon as ic_
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm, icon as ic_, ask as ak, weblink as wl
 from anim import rule as ar, script, talk, wiki, graph, graph2, move, list as rows_, small
 # 16쪽의 순서: 손으로 옮기는 것 → 쓰는 것 → 관계도 → 화면 사이 → 목록 → 작은 상태
 AN = (script, talk, wiki, graph, graph2, move, rows_, small)
@@ -19,7 +19,7 @@ L = [
  ("write", "5 원고", [("규격", [SP("write/Spec", "원고 블록과 입력 막대", d.blocks)]), ("펼친 화면", [("Main", "원고", s.o_write), ("open/WritePeek", "사이드 보기를 열었을 때", s.o_peek), ("dark/Write", "사이드 보기 · 어둡게", s.o_peek, 1)]),
    ("접은 화면", [("cover/Chapters", "장 목록", x.c_chapters), ("cover/Write", "대사 쓰기", s.c_write), ("cover/Direct", "지침 쓰기", x.c_direct), ("cover/Speaker", "화자 전환", x.c_speaker), ("cover/Peek", "사이드 보기", s.c_peek), ("dark/CoverWrite", "대사 쓰기 · 어둡게", s.c_write, 1)]),
    ("블록 다루기", [("cover/BlockMenu", "꾹 눌렀을 때", s.c_block), ("cover/Edit", "편집 중", s.c_edit), ("cover/Insert", "아래에 추가", x.c_insert), ("cover/Delete", "삭제 직후", s.c_delete), ("dark/CoverMenu", "블록 메뉴 · 어둡게", s.c_block, 1)]),
-   ("상태", [("cover/EmptyChapter", "빈 장", s.c_empty), ("cover/SaveFail", "저장 실패", s.c_fail), ("cover/ReadOnly", "읽기 전용", x.c_readonly), ("cover/Web", "웹에서 편집 중", s.c_web)]),
+   ("상태", [("cover/EmptyChapter", "빈 장", s.c_empty), ("cover/SaveFail", "저장 실패", s.c_fail), ("cover/ReadOnly", "읽기 전용", x.c_readonly), ("cover/WriteWeb", "웹에서 편집 중", *wl.LIVE_AT)]),
    ("이어지는 동작", [("cover/ChapterMenu", "장 넘기기", w_.c_chapmenu), ("cover/Revoice", "쓴 대사의 화자 바꾸기", w_.c_revoice), ("cover/ManyVoices", "화자가 많을 때", w_.c_many), ("cover/LongLine", "긴 대사", w_.c_long), ("cover/Drag", "블록을 끌어 옮기기", w_.c_drag), ("cover/MoveBar", "눌러서 옮기기", w_.c_movebar), ("cover/Order", "장 순서 변경", w_.c_order)]),
    ("쓰는 방식 비교 · 펼친 화면", [SP("write/Compare", "쓰는 방식 비교", z.compare), ("open/WriteA", "가 · 입력 막대 (추천)", s.o_write), ("open/WriteB", "나 · 대본", z.o_script), ("open/WriteC", "다 · 대화", z.o_talk)]),
    ("쓰는 방식 비교 · 접은 화면", [("cover/WriteA", "가 · 입력 막대 (추천)", s.c_write), ("cover/WriteB", "나 · 대본", z.c_script), ("cover/WriteC", "다 · 대화", z.c_talk)])]),
@@ -30,7 +30,7 @@ L = [
  ("time", "8 타임라인", [("펼친 화면", [("open/Timeline", "타임라인", s.o_time), ("dark/Timeline", "타임라인 · 어둡게", s.o_time, 1)]), ("접은 화면", [("cover/Timeline", "타임라인", s.c_time), ("cover/Event", "사건 페이지", x.c_event), ("cover/NewEvent", "새 사건", x.c_newevent)])]),
  ("memo", "9 메모", [("펼친 화면", [("open/Notes", "메모", s.o_notes), ("dark/Notes", "메모 · 어둡게", s.o_notes, 1)]), ("접은 화면", [("cover/Notes", "메모 목록", s.c_notes), ("cover/Memo", "메모", x.c_memo), ("cover/MemoSend", "프로젝트로 옮기기", x.c_memosend), ("cover/MemoEmpty", "비어 있을 때", x.c_memoempty)])]),
  ("find", "10 검색 · 새 페이지", [("펼친 화면", [("open/Search", "검색", s.o_search), ("open/NewPage", "새 페이지", x.o_new), ("dark/Search", "검색 · 어둡게", s.o_search, 1)]), ("접은 화면", [("cover/SearchStart", "검색을 열었을 때", x.c_searchstart), ("cover/Search", "검색 결과", s.c_search), ("cover/SearchNone", "결과 없음", x.c_searchnone), ("cover/NewDoc", "새 페이지", s.c_new)])]),
- ("set", "11 설정", [("규격", [SP("set/Spec", "웹 연결과 설정", n_.n_spec)]), ("펼친 화면", [("open/Settings", "설정", s.o_settings), ("open/SettingsWeb", "웹 연결", n_.n_oweb), ("open/SettingsTerm", "용어", n_.n_oterm), ("dark/Settings", "설정 · 어둡게", s.o_settings, 1)]), ("접은 화면", [("cover/Settings", "설정", s.c_settings), ("cover/Font", "글꼴", x.c_font), ("cover/Theme", "테마", x.c_theme), ("cover/ThemeWarn", "테마 가져오기 · 흐린 글자", n_.n_theme), ("cover/Term", "용어", n_.n_term), ("cover/AppIcon", "앱 아이콘", n_.n_icon), ("cover/AppIconAsk", "앱 아이콘 변경 확인", n_.n_iconask), ("cover/About", "정보", n_.n_about), ("cover/License", "라이선스", n_.n_lic), ("cover/Trash", "휴지통", x.c_trash), ("cover/Forever", "영구 삭제 확인", x.c_forever), ("dark/CoverSettings", "설정 · 어둡게", s.c_settings, 1)]), ("웹 연결", [("cover/WebLink", "연결 전", n_.n_link), ("cover/WebWait", "찾는 중", n_.n_wait), ("cover/WebConfirm", "확인", n_.n_confirm), ("cover/WebOn", "연결됨", n_.n_on), ("cover/WebMobile", "연결됨 · 권한 없음", n_.n_mobile), ("cover/WebFail", "실패", n_.n_fail), ("cover/WebLost", "끊겼을 때", n_.n_lost)])]),
+ ("set", "11 설정", [("규격", [SP("set/Spec", "설정", n_.n_spec)]), ("펼친 화면", [("open/Settings", "설정", s.o_settings), ("open/SettingsWeb", "웹 연결", wl.o_set), ("open/SettingsTerm", "용어", n_.n_oterm), ("dark/Settings", "설정 · 어둡게", s.o_settings, 1)]), ("접은 화면", [("cover/Settings", "설정", s.c_settings), ("cover/Font", "글꼴", x.c_font), ("cover/Theme", "테마", x.c_theme), ("cover/ThemeWarn", "테마 가져오기 · 흐린 글자", n_.n_theme), ("cover/Term", "용어", n_.n_term), ("cover/SettingsWeb", "웹 연결", wl.c_set), ("cover/AppIcon", "앱 아이콘", n_.n_icon), ("cover/AppIconAsk", "앱 아이콘 변경 확인", n_.n_iconask), ("cover/About", "정보", n_.n_about), ("cover/License", "라이선스", n_.n_lic), ("cover/Trash", "휴지통", x.c_trash), ("dark/CoverSettings", "설정 · 어둡게", s.c_settings, 1)])]),
  ("dev", "12 기기와 글자", [("규격", [SP("device/Spec", "기기와 글자", v.spec)]), ("키보드가 올라왔을 때", [("open/Keys", "펼친 화면", v.k_open), ("cover/Keys", "접은 화면", v.k_cover)]),
    ("펼친 화면을 세로로 · 704 × 932", [(f"mid/{p}", t, f, 0, M) for p, t, f in (("Overview", "홈", v.m_over), ("Drawer", "사이드바", v.m_drawer), ("Write", "원고", v.m_write), ("Peek", "사이드 보기", v.m_peek), ("Wiki", "인물 페이지", v.m_wiki), ("Nodes", "관계도", v.m_nodes))]),
    ("접은 화면을 가로로 · 751 × 475", [("low/Write", "원고", v.w_write, 0, W), ("low/Keys", "키보드가 올라왔을 때", v.w_keys, 0, W)]),
@@ -42,6 +42,8 @@ L = [
  ("glow", "15 배경 빛", gw.boards(SP, C, O)),
  ("anim", "16 애니메이션", [("", [SP("anim/Rule", "애니메이션의 규칙", ar.spec)])] + [(n.replace(" | ", " · "), b) for m in AN for n, b in m.BOARDS]),
  ("icon", "17 아이콘과 스플래시", ic_.boards(SP)),
+ ("ask", "18 확인 창", ak.boards(SP, C, O)),
+ ("link", "19 웹 연결", wl.boards(SP, C, O)),
 ]
 boards, order, notes, stems = {}, [], {}, set()
 for pid, pname, rows in L:

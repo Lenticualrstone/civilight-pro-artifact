@@ -195,34 +195,63 @@ await D.wait(300); await D.tap(add()); await D.wait(600); await type(nm, '등대
 D.say('이번에는 더 앞의 해'); await D.tap('[aria-label="새 사건"]'); await D.wait(500); await type(nm, '첫 등대선', 45); await type(yr, '312', 45); await D.tap('.go'); await D.wait(1200);
 """
 
-# ── 휴지통: 복원은 옆으로 빠지고, 영구 삭제는 그 줄에서 확인 창이 펼쳐진다 ──
-BIN = [("user", "겨울섬의 선장", "인물 · 28일 남음"), ("pen", "대사 「거기 누구야」", "1장 · 12일 남음"), ("user", "늦봄의 선장", "인물 · 9일 남음"), ("pin", "겨울섬", "장소 · 3일 남음")]
-def tr(i, a, b): return box(f'<div class="ask" role="button" tabindex="0" aria-label="{a} 영구 삭제" style="flex: 1 1 0; min-width: 0; min-height: 64px; display: flex; align-items: center; gap: 12px; cursor: pointer">{I(i, 20, "sub")}' + col(f'<span class="nx" style="font-size: 15px; line-height: 22px; font-weight: 500; align-self: flex-start">{a}</span>' + sub(b), 0, "flex: 1 1 0; min-width: 0") + "</div>" + quiet("복원", st="font-weight: 600; color: var(--on)", edge="right", label=f"{a} 복원"), "display: flex; align-items: center; gap: 12px; min-height: 64px", extra=' class="tr"')
-def trash_html():
-    d = s.dialog("영구 삭제 확인", "복원 불가", "영구 삭제", "position: absolute; left: 32px; right: 32px; top: 272px; visibility: hidden; ").replace("background: var(--sheet); ", "").replace("<section ", '<section class="win" inert ', 1)
+# ── 휴지통: 복원도 영구 삭제도 그 줄에서 확인 창이 펼쳐진다. 복원하면 옆으로, 지우면 그 자리에서 사라진다 ──
+BIN = [("user", "겨울섬의 선장", "인물 · 28일 남음", "위키 › 인물의 원래 자리로"), ("pen", "대사 「거기 누구야」", "1장 · 12일 남음", "「1장 · 첫 번째 등」의 원래 자리로"), ("user", "늦봄의 선장", "인물 · 9일 남음", "위키 › 인물의 원래 자리로"), ("pin", "겨울섬", "장소 · 3일 남음", "위키 › 장소의 원래 자리로")]
+def tr(i, a, b, to): return box(f'<div class="ask" role="button" tabindex="0" aria-label="{a} 영구 삭제" style="flex: 1 1 0; min-width: 0; min-height: 64px; display: flex; align-items: center; gap: 12px; cursor: pointer">{I(i, 20, "sub")}' + col(f'<span class="nx" style="font-size: 15px; line-height: 22px; font-weight: 500; align-self: flex-start">{a}</span>' + sub(b), 0, "flex: 1 1 0; min-width: 0") + "</div>" + quiet("복원", st="font-weight: 600; color: var(--on)", edge="right", label=f"{a} 복원"), "display: flex; align-items: center; gap: 12px; min-height: 64px", extra=f' class="tr" data-to="{to}"')
+def window():
+    """펼쳐지는 확인 창. 제목은 세 조각(앞 · 이어지는 글 · 뒤), 색과 글은 움직임 코드가 넣는다."""
+    d = s.dialog("확인", "설명", "실행", "position: absolute; left: 32px; right: 32px; top: 272px; visibility: hidden; ").replace("background: var(--sheet); ", "").replace("<section ", '<section class="win" inert ', 1)
     i, j = d.index("<h1"), d.index("</h1>") + 5; w = 'style="display: inline-block; white-space: pre"'
-    t = d[i:j].replace("영구 삭제 확인", f'<span data-in=".65" class="q0" {w}>「</span><span class="to" {w}></span><span data-in=".65" class="q1" {w}>」 영구 삭제</span>')
-    body = d[j:].replace("<p ", "<p data-in ", 1).replace("<div ", "<div data-in ", 1)
+    t = d[i:j].replace("확인", f'<span data-in=".65" class="q0" {w}></span><span class="to" {w}></span><span data-in=".65" class="q1" {w}></span>')
+    return DIM + d[:i] + SF + t + d[j:].replace("<p ", "<p data-in ", 1).replace("<div ", "<div data-in ", 1)
+def trash_html():
     none = box(h1("휴지통 비어 있음", 22), "visibility: hidden; margin-top: auto", extra=' class="none"')
-    return roll(s.main(s.cbar("휴지통", icon("more", "더 보기")) + s.body(para("30일 뒤 영구 삭제", "font-size: 15px; line-height: 24px; color: var(--sub)") + box("".join(tr(*r) for r in BIN), "display: flex; flex-direction: column", extra=' class="tl"') + none, 24, 12))) + DIM + d[:i] + SF + t + body
+    return roll(s.main(s.cbar("휴지통", icon("more", "더 보기")) + s.body(para("30일 뒤 영구 삭제", "font-size: 15px; line-height: 24px; color: var(--sub)") + box("".join(tr(*r) for r in BIN), "display: flex; flex-direction: column", extra=' class="tl"') + none, 24, 12))) + s.toast("복원됨", "열기", "position: absolute; left: 24px; right: 24px; bottom: 24px; visibility: hidden; ").replace("<div ", '<div class="tst" role="status" inert ', 1) + window()
 TRASH_CSS = CSS_ + WIN_CSS
-TRASH = JS + UNFOLD + r"""
-const list = K.$('.tl'), win = K.$('.win'), none = K.$('.none'), rows = () => K.$$('.tr', list), U = unfold(win, ['bg', 'sheet'], K.$('.dim')), [no, yes] = K.$$('button', win), name = K.$('.to', win); let row;
+WIN_JS = r"""
+/* 창의 글과 색을 넣는다. [앞, 이어지는 글, 뒤], 설명, 버튼, 빨강인지 */
+const win = K.$('.win'), dim = K.$('.dim'), [no, yes] = K.$$('button', win), name = K.$('.to', win); let since = 0;
+const fillWin = ([a, b, c], d, act, red) => { K.$('.q0', win).textContent = a; name.textContent = b; K.$('.q1', win).textContent = c; K.$('p', win).textContent = d; K.$('span', yes).textContent = act; yes.style.background = `var(--${red ? 'danger' : 'on'})`; win.setAttribute('aria-label', a + b + c); since = K.t; };
+const early = () => K.t - since < 300;   /* 창이 뜬 뒤 0.3초는 실행을 받지 않는다(연달아 눌림 막기) */
+"""
+TRASH = JS + UNFOLD + WIN_JS + r"""
+const list = K.$('.tl'), none = K.$('.none'), tst = K.$('.tst'), rows = () => K.$$('.tr', list), U = unfold(win, ['bg', 'sheet'], dim); let row, kind, tm;
+const KIND = { kill: [' 영구 삭제', () => '복원 불가', '영구 삭제', true], back: [' 복원', r => r.dataset.to, '복원', false] };
 const fill = r => { if (!r.isConnected) return; K.flip(rows().filter(e => e !== r), () => r.remove(), 'base'); if (!rows().length) { none.style.visibility = ''; K.set(none, { o: 0 }); K.after(160, () => K.to(none, { o: 1 })); } };
-/* 복원: 그 줄만 옆으로 빠지고, 빠져나간 뒤에 아래가 메운다 */
-const back = r => { if (r.inert) return; r.inert = true; K.buzz(); K.say('복원한 줄은 옆으로 빠지고 아래가 메움', '복원한 줄이 사라지고 아래가 메움'); const g = K.ghost(r); r.style.visibility = 'hidden'; K.to(g, { x: 475 }, [1, 400], { x: 300 }); K.after(K.calm ? 0 : 120, () => K.to(g, { o: 0 }, 'fast').then(() => g.remove())); K.after(K.calm ? 120 : 170, () => fill(r)); };
-/* 영구 삭제: 줄이 그 자리에서 확인 창으로 커진다. 줄의 이름은 창의 제목이 된다 */
-const ask = r => { if (r.inert || U.on) return; const n = K.$('.nx', r); row = r; const own = /「/.test(n.textContent); K.$('.q0', win).textContent = own ? '' : '「'; K.$('.q1', win).textContent = (own ? '' : '」') + ' 영구 삭제'; name.textContent = n.textContent; win.setAttribute('aria-label', n.textContent + ' 영구 삭제'); if (U.q() < .01) win.style.top = clamp(K.box(r).y, 72, stage.offsetHeight - win.offsetHeight - 24) + 'px'; U.open(r, n, name, 16); K.say('줄이 그 자리에서 확인 창으로 펼쳐짐', '확인 창이 나타남'); };
+const tell = on => { tm && tm(); tm = null; tst.inert = !on; if (on) { if (tst.style.visibility) K.set(tst, { y: K.calm ? 0 : 24, o: 0 }); tst.style.visibility = ''; K.to(tst, { y: 0, o: 1 }); tm = K.after(6000, () => tell(false)); } else K.to(tst, { o: 0 }, 'fast').then(() => { if (tst.inert) tst.style.visibility = 'hidden'; }); };
+/* 복원: 창이 줄로 접힌 뒤 그 줄만 옆으로 빠지고, 빠져나간 뒤에 아래가 메운다 */
+const back = r => { K.buzz(); K.say('복원한 줄은 옆으로 빠지고 아래가 메움', '복원한 줄이 사라지고 아래가 메움'); const g = K.ghost(r); r.style.visibility = 'hidden'; K.to(g, { x: 475 }, [1, 400], { x: 300 }); K.after(K.calm ? 0 : 120, () => K.to(g, { o: 0 }, 'fast').then(() => g.remove())); K.after(K.calm ? 120 : 170, () => fill(r)); tell(true); };
+/* 줄이 그 자리에서 확인 창으로 커진다. 줄의 이름은 창의 제목이 된다 */
+const ask = (r, k) => { if (r.inert || U.on) return; const n = K.$('.nx', r), own = /「/.test(n.textContent), q = KIND[k]; row = r; kind = k; fillWin([own ? '' : '「', n.textContent, (own ? '' : '」') + q[0]], q[1](r), q[2], q[3]); tell(false); if (U.q() < .01) win.style.top = clamp(K.box(r).y, 72, stage.offsetHeight - win.offsetHeight - 24) + 'px'; U.open(r, n, name, 16); K.say('줄이 그 자리에서 확인 창으로 펼쳐짐', '확인 창이 나타남'); };
 const shut = () => { if (!U.on) return; U.shut(); K.say('취소 · 창이 줄로 접힘', '취소 · 창이 사라짐'); };
-const kill = () => { if (!U.on) return; const r = row; r.inert = U.gone = true; K.buzz(); K.say('줄로 접히며 사라지고 아래가 메움', '줄이 사라지고 아래가 메움'); const stop = K.every(() => { if (U.q() < .3) { stop(); fill(r); } }); U.shut(); };
-K.on(list, 'click', e => { const r = e.target.closest('.tr'); if (r) e.target.closest('button') ? back(r) : e.target.closest('.ask') && ask(r); }); K.on(list, 'keydown', e => { if (e.key === 'Enter' && e.target.matches('.ask')) ask(e.target.closest('.tr')); });
-K.on(no, 'click', shut); K.on(yes, 'click', kill); K.on(K.$('.dim'), 'click', shut); K.on(document, 'keydown', e => { if (e.key === 'Escape') shut(); });
+const go = () => { if (!U.on || early()) return; const r = row; r.inert = true; if (kind === 'back') { const stop = K.every(() => { if (U.q() < .004 && r.style.visibility !== 'hidden') { stop(); back(r); } }); U.shut(); return; }
+ U.gone = true; K.buzz(); K.say('줄로 접히며 사라지고 아래가 메움', '줄이 사라지고 아래가 메움'); const stop = K.every(() => { if (U.q() < .3) { stop(); fill(r); } }); U.shut(); };
+K.on(list, 'click', e => { const r = e.target.closest('.tr'); if (r) e.target.closest('button') ? ask(r, 'back') : e.target.closest('.ask') && ask(r, 'kill'); }); K.on(list, 'keydown', e => { if (e.key === 'Enter' && e.target.matches('.ask')) ask(e.target.closest('.tr'), 'kill'); });
+K.on(no, 'click', shut); K.on(yes, 'click', go); K.on(dim, 'click', shut); K.on(K.$('button', tst), 'click', () => { tell(false); K.say('원래 자리의 페이지로 이동'); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') shut(); });
 """
 TRASH_DEMO = r"""
-const r = t => K.$$('.tr').find(e => e.textContent.includes(t)), b = t => K.$$('.win button').find(e => e.textContent === t);
-await D.wait(400); D.say('복원'); await D.tap(K.$('button', r('거기 누구야'))); await D.wait(1100);
+const r = t => K.$$('.tl .tr').find(e => K.$('.nx', e).textContent.includes(t)), b = t => K.$$('.win button').filter(e => e.textContent === t).at(-1);   /* 창 속에는 접힌 줄의 사본도 있다 */
+await D.wait(400); D.say('복원'); await D.tap(K.$('button', r('거기 누구야'))); await D.wait(900); D.mark('복원 확인'); await D.tap(b('복원')); await D.wait(1400); D.mark('복원됨');
 D.say('줄을 누르면 영구 삭제 확인'); await D.tap([170, K.box(r('늦봄')).cy]); await D.wait(800); D.mark('확인'); await D.tap(b('취소')); await D.wait(700);
-await D.tap([170, K.box(r('겨울섬')).cy]); await D.wait(700); await D.tap(b('영구 삭제')); await D.wait(1000); await D.tap(K.$('button', r('장소'))); await D.wait(900);
+await D.tap([170, K.box(K.$$('.tl .tr').at(-1)).cy]); await D.wait(700); await D.tap(b('영구 삭제')); await D.wait(1000); D.mark('삭제됨');
+"""
+# ── 숨기기와 숨김 해제: 프로젝트 설정의 줄에서 확인 창이 펼쳐진다 ──
+def hide_html():
+    p = s.c_project(); a = s.HIDE(); assert a in p
+    return p.replace(a, cls(a, "hd").replace('<path d="M8.500', '<path class="shk" d="M8.500', 1)) + window()
+HIDE = JS + UNFOLD + WIN_JS + r"""
+const hd = K.$('.hd'), U = unfold(win, ['fill', 'sheet'], dim), [t, d] = words(hd), shk = K.$('.shk', hd), L = shk.getTotalLength(); let hid = false;
+shk.style.strokeDasharray = `${L} ${L}`; const ring = dial({ x: 4 }, v => { shk.style.strokeDashoffset = v.x; }); ring.draw();   /* 고리의 끝 4를 감추면 열린 자물쇠 */
+const TX = [['숨기기', '홈 · 목록 · 검색에서 사라짐 · 지문이나 기기 잠금으로 열기', '기기 잠금으로 열기'], ['숨김 해제', '홈 · 목록 · 검색에 다시 보임 · 잠금 없이 열림', '숨긴 프로젝트에만 보임']];
+const ask = () => { if (U.on || hd.inert) return; const [a, b] = TX[+hid]; fillWin(['「유리등 항로」 ', a, ''], b, a, false); if (U.q() < .01) win.style.top = clamp(K.box(hd).y - 40, 72, stage.offsetHeight - win.offsetHeight - 24) + 'px'; U.open(hd, t, name, 16); K.say('누른 줄이 확인 창으로 펼쳐짐', '확인 창이 나타남'); };
+const shut = () => { if (!U.on) return; U.shut(); K.say('취소 · 창이 줄로 접힘', '취소 · 창이 사라짐'); };
+const go = () => { if (!U.on || early()) return; hd.inert = true; U.shut(); K.buzz(); const stop = K.every(() => { if (U.q() > .004 || hd.style.visibility === 'hidden') return; stop(); hid = !hid; hd.inert = false; ring.go({ x: hid ? 0 : 4 }, 'base'); swap(t, TX[+hid][0]); swap(d, TX[+hid][2]); K.say(hid ? '숨김 · 줄이 「숨김 해제」로 바뀌고 고리가 닫힘' : '숨김 해제됨 · 고리가 열림'); }); };
+K.on(hd, 'click', ask); K.on(no, 'click', shut); K.on(yes, 'click', go); K.on(dim, 'click', shut); K.on(document, 'keydown', e => { if (e.key === 'Escape') shut(); });
+"""
+HIDE_DEMO = r"""
+const b = t => K.$$('.win button').find(e => e.textContent === t);
+await D.wait(400); await D.tap('.hd'); await D.wait(900); D.mark('숨기기 확인'); await D.tap(b('취소')); await D.wait(700); await D.tap('.hd'); await D.wait(700); await D.tap(b('숨기기')); await D.wait(1300); D.mark('숨김');
+await D.tap('.hd'); await D.wait(900); D.mark('해제 확인'); await D.tap(b('숨김 해제')); await D.wait(1300); D.mark('해제됨');
 """
 
 # ── 펼친 화면: 메모를 사이드바의 원고 · 위키로 ───────────
@@ -282,7 +311,7 @@ BOARDS = [("목록 · 메모 · 검색 · 타임라인 | 줄이 생기고 옮겨
   board("Memo", "메모 추가와 고정", memo_html, sep.on(memo_js)() + MEMO, MEMO_DEMO, MEMO_CSS, note="메모 쓰고 저장 · 메모를 열어 상단에 고정"),
   board("Event", "새 사건이 제자리로", event_html, sep.on(event_js)() + EVENT, EVENT_DEMO, EVENT_CSS, note="새 사건 · 이름과 연도 쓰고 만들기"),
   board("Time", "제안 · 사건 끌어 옮기기", lambda: tl(EV), TIME, TIME_DEMO, TIME_CSS, note="사건을 꾹 눌러 끌기 · 마우스는 바로 끌기"),
-  board("Trash", "복원과 영구 삭제", trash_html, TRASH, TRASH_DEMO, TRASH_CSS, note="복원 누르기 · 줄을 눌러 영구 삭제")]),
+  board("Trash", "복원과 영구 삭제", trash_html, TRASH, TRASH_DEMO, TRASH_CSS, note="복원 누르기 · 줄을 눌러 영구 삭제"), board("Hide", "숨기기와 숨김 해제", hide_html, HIDE, HIDE_DEMO, TRASH_CSS, note="숨기기 줄을 누르기")]),
  ("목록 · 메모 · 검색 · 타임라인 | 찾기와 보내기", [
   board("Find", "글자마다 바뀌는 검색", find_html, sep.on(find_js)() + FIND, FIND_DEMO, FIND_CSS, note="검색란에 등 · 등불 · 등대지기 쳐 보기"),
   board("Give", "제안 · 메모를 프로젝트로", give_html, GIVE, GIVE_DEMO, GIVE_CSS, "open", note="메모를 꾹 눌러 왼쪽 원고나 위키로 끌기 · 프로젝트로 보내기 누르기")])]
