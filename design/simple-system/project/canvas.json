@@ -53,6 +53,10 @@
   {
    "id": "set",
    "name": "11 설정"
+  },
+  {
+   "id": "dev",
+   "name": "12 기기와 글자"
   }
  ],
  "boards": {
@@ -1049,6 +1053,205 @@
    "page": "set",
    "radius": 28,
    "is_interactive": true
+  },
+  "device/Spec.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 1848,
+   "title": "기기와 글자",
+   "page": "dev",
+   "radius": 24
+  },
+  "open/Keys.dc.html": {
+   "x": 0,
+   "y": 2568,
+   "w": 932,
+   "h": 704,
+   "title": "펼친 화면",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Keys.dc.html": {
+   "x": 1012,
+   "y": 2568,
+   "w": 475,
+   "h": 751,
+   "title": "접은 화면",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Overview.dc.html": {
+   "x": 0,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "홈",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Drawer.dc.html": {
+   "x": 784,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "사이드바",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Write.dc.html": {
+   "x": 1568,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "원고",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Peek.dc.html": {
+   "x": 2352,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "사이드 보기",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Wiki.dc.html": {
+   "x": 3136,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "인물 페이지",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "mid/Nodes.dc.html": {
+   "x": 3920,
+   "y": 3739,
+   "w": 704,
+   "h": 932,
+   "title": "관계도",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "low/Write.dc.html": {
+   "x": 0,
+   "y": 5091,
+   "w": 751,
+   "h": 475,
+   "title": "원고",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "low/Keys.dc.html": {
+   "x": 831,
+   "y": 5091,
+   "w": 751,
+   "h": 475,
+   "title": "키보드가 올라왔을 때",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Write.dc.html": {
+   "x": 0,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "원고",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Overview.dc.html": {
+   "x": 555,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "홈",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Wiki.dc.html": {
+   "x": 1110,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Timeline.dc.html": {
+   "x": 1665,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "타임라인",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Block.dc.html": {
+   "x": 2220,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "블록 메뉴",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "big/Settings.dc.html": {
+   "x": 2775,
+   "y": 5986,
+   "w": 475,
+   "h": 751,
+   "title": "설정",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "long/Overview.dc.html": {
+   "x": 0,
+   "y": 7157,
+   "w": 475,
+   "h": 751,
+   "title": "홈",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "long/Write.dc.html": {
+   "x": 555,
+   "y": 7157,
+   "w": 475,
+   "h": 751,
+   "title": "원고",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "long/Wiki.dc.html": {
+   "x": 1110,
+   "y": 7157,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지",
+   "page": "dev",
+   "radius": 28,
+   "is_interactive": true
   }
  },
  "order": [
@@ -1152,7 +1355,27 @@
   "cover/Forever.dc.html",
   "dark/CoverSettings.dc.html",
   "cover/WebLink.dc.html",
-  "cover/WebOn.dc.html"
+  "cover/WebOn.dc.html",
+  "device/Spec.dc.html",
+  "open/Keys.dc.html",
+  "cover/Keys.dc.html",
+  "mid/Overview.dc.html",
+  "mid/Drawer.dc.html",
+  "mid/Write.dc.html",
+  "mid/Peek.dc.html",
+  "mid/Wiki.dc.html",
+  "mid/Nodes.dc.html",
+  "low/Write.dc.html",
+  "low/Keys.dc.html",
+  "big/Write.dc.html",
+  "big/Overview.dc.html",
+  "big/Wiki.dc.html",
+  "big/Timeline.dc.html",
+  "big/Block.dc.html",
+  "big/Settings.dc.html",
+  "long/Overview.dc.html",
+  "long/Write.dc.html",
+  "long/Wiki.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -1434,6 +1657,66 @@
    "maxH": 60,
    "size": 44,
    "page": "set"
+  },
+  "dev-0": {
+   "x": 0,
+   "y": 0,
+   "text": "규격",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
+  },
+  "dev-1": {
+   "x": 0,
+   "y": 2268,
+   "text": "키보드가 올라왔을 때",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
+  },
+  "dev-2": {
+   "x": 0,
+   "y": 3439,
+   "text": "펼친 화면을 세로로 · 704 × 932",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
+  },
+  "dev-3": {
+   "x": 0,
+   "y": 4791,
+   "text": "접은 화면을 가로로 · 751 × 475",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
+  },
+  "dev-4": {
+   "x": 0,
+   "y": 5686,
+   "text": "글자 200%",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
+  },
+  "dev-5": {
+   "x": 0,
+   "y": 6857,
+   "text": "긴 이름",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "dev"
   }
  },
  "designSystems": []

@@ -10,7 +10,7 @@ window.uiCheck = function (root, name) {
   function ink(e) {
     const r = [];
     (function walk(n) {
-      if (n.nodeType === 3) { if (n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); for (const b of g.getClientRects()) r.push({ l: b.left, r: b.right, t: b.top, b: b.bottom, k: 'text', n }); } return; }
+      if (n.nodeType === 3) { if (n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); const c = S(n.parentElement).textOverflow === 'ellipsis' ? n.parentElement.getBoundingClientRect() : { left: -1e9, right: 1e9 }; for (const b of g.getClientRects()) if (b.left < c.right) r.push({ l: Math.max(b.left, c.left), r: Math.min(b.right, c.right), t: b.top, b: b.bottom, k: 'text', n }); } return; }   // 말줄임은 보이는 만큼만
       if (n.nodeType !== 1) return;
       if (n !== e && (hid(n) || S(n).opacity === '0')) return;
       const b = n.getBoundingClientRect(); if (b.width < 2) return;
@@ -68,18 +68,19 @@ window.uiCheck = function (root, name) {
     if (px(S(e.lastElementChild).flexGrow) > 0 && r > l) return;   // 글이 짧아 오른쪽이 빈 것
     if (Math.abs(l - r) > 4.5) say('상자 좌우 다름', e, `왼 ${l.toFixed(1)} 오 ${r.toFixed(1)}`);
   });
-  // 화면 밖 · 잘림
+  // 화면 밖 · 잘림. 넘겨 보는 칸은 data-scroll="up"(위로 이어짐) · "down"(아래로 이어짐)으로 밝힌다: 그 방향의 세로 넘침만 눈감고 나머지는 그대로 잰다
+  const goes = (e, d) => { const c = e.closest('[data-scroll]'); return !!c && root.contains(c) && c.dataset.scroll === d; };
   root.querySelectorAll('*').forEach(e => {
     if (e.closest('svg') && e.tagName !== 'svg') return; const b = e.getBoundingClientRect(); if (b.width < 3 || hid(e) || e.closest('[data-free]')) return;
-    if (b.right > R.right + 1 || b.bottom > R.bottom + 1 || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
+    if (b.right > R.right + 1 || (b.bottom > R.bottom + 1 && !goes(e, 'down')) || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
     if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
   });
-  root.querySelectorAll('main > div').forEach(e => { if (e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
+  root.querySelectorAll('main > div').forEach(e => { if (!e.dataset.scroll && e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
   // 여백 먹힘: 내용이 상자보다 길어 아래(위) 여백을 파고든 곳. 상자 밖으로 나가지 않아 위의 규칙이 못 잡는다
   root.querySelectorAll('div, section, main, nav, aside, footer').forEach(e => {
     const s = S(e), pb = px(s.paddingBottom), pt = px(s.paddingTop); if (!seen(e) || hid(e) || e.closest('[data-free]') || Math.max(pb, pt) < 8) return; const b = e.getBoundingClientRect();
     [...e.children].forEach(c => { const k = S(c); if (!seen(c) || hid(c) || k.position === 'absolute') return; const r = c.getBoundingClientRect(), d = r.bottom + Math.min(0, px(k.marginBottom)) - (b.bottom - pb), u = b.top + pt - r.top + Math.min(0, px(k.marginTop));
-      if (pb >= 8 && d > 2) say('여백 먹힘', c, `아래 ${d.toFixed(0)}`); if (pt >= 8 && u > 2) say('여백 먹힘', c, `위 ${u.toFixed(0)}`); });
+      if (pb >= 8 && d > 2 && e.dataset.scroll !== 'down') say('여백 먹힘', c, `아래 ${d.toFixed(0)}`); if (pt >= 8 && u > 2 && e.dataset.scroll !== 'up') say('여백 먹힘', c, `위 ${u.toFixed(0)}`); });
   });
   const vis = e => seen(e) && !hid(e) && S(e).opacity !== '0' && !(function up(n) { return n && n !== root && (S(n).opacity === '0' || up(n.parentElement)); })(e.parentElement);
   const layer = e => { for (let n = e; n && n !== root; n = n.parentElement) if (S(n).position === 'absolute' || S(n).position === 'fixed') return n; return root; };
@@ -102,7 +103,7 @@ window.uiCheck = function (root, name) {
     const count = new Map(); k.forEach(x => count.set(Math.round(x.l), (count.get(Math.round(x.l)) || 0) + 1));
     k.forEach(x => { const l = Math.round(x.l); if (count.get(l) > 1) return; const near = [...count].find(([v, n]) => n >= 3 && Math.abs(v - l) >= 1.5 && Math.abs(v - l) <= 7); if (near) say('왼쪽 끝선', x.e, `${l - Math.round(R.left)} · 다른 것들은 ${near[0] - Math.round(R.left)}`); }); });
   // 같은 부품은 같은 높이
-  root.querySelectorAll('button').forEach(e => { const h = Math.round(e.getBoundingClientRect().height); if (vis(e) && h % 8 && !e.querySelector('p')) say('높이 단계 밖', e, h); });
+  root.querySelectorAll('button').forEach(e => { const h = Math.round(e.getBoundingClientRect().height); if (vis(e) && h % 8 && !e.querySelector('p') && !e.closest('[data-big]')) say('높이 단계 밖', e, h); });
   // 둥근 면 잘림: 둥글기가 있는 면이 넘침을 숨기는 부모에게 좌우로 잘려 각져 보이는 곳
   root.querySelectorAll('*').forEach(e => { const s = S(e); if (!vis(e) || !surf(s) || px(s.borderTopLeftRadius) < 8 || e.closest('[data-free]')) return; const b = e.getBoundingClientRect(); if (b.width < 40) return;
     for (let n = e.parentElement; n && n !== root; n = n.parentElement) { if (S(n).overflowX === 'visible' || S(n).overflowX === 'auto' || S(n).overflowX === 'scroll') continue; const c = n.getBoundingClientRect(); if (c.width < 2 || c.height < 2) return; if (b.left < c.left - 1 || b.right > c.right + 1) { say('둥근 면 잘림', e, `왼 ${(c.left - b.left).toFixed(0)} 오 ${(b.right - c.right).toFixed(0)}`); return; } } });
@@ -110,7 +111,10 @@ window.uiCheck = function (root, name) {
   root.querySelectorAll('*').forEach(e => { const s = S(e); if (s.display !== 'flex' || s.flexDirection !== 'row') return; const h = [...e.children].filter(c => c.tagName === 'BUTTON' && vis(c)).map(c => Math.round(c.getBoundingClientRect().height)); if (new Set(h).size > 1) say('나란한 높이 다름', e, h.join(' ')); });
   // 글자끼리 겹침 · 한두 글자만 남은 마지막 줄
   const texts = []; const w = document.createTreeWalker(root, 4);
-  while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !vis(e) || e.closest('svg')) continue; const g = document.createRange(); g.selectNodeContents(n); const L = layer(e); const rs = [...g.getClientRects()].filter(b => b.width > 2); rs.forEach(b => texts.push({ e, b, L }));
+  while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !vis(e) || e.closest('svg')) continue; const g = document.createRange(); g.selectNodeContents(n); const L = layer(e);
+    // 스크롤로 가려진 글은 세지 않는다: 넘침을 숨기는 조상 안에 보이는 만큼만
+    let cl = { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 }; for (let n = e; n && n !== root.parentElement; n = n.parentElement) if (S(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); cl = { left: Math.max(cl.left, c.left), right: Math.min(cl.right, c.right), top: Math.max(cl.top, c.top), bottom: Math.min(cl.bottom, c.bottom) }; }
+    const rs = [...g.getClientRects()].map(b => { const l = Math.max(b.left, cl.left), r = Math.min(b.right, cl.right), t = Math.max(b.top, cl.top), u = Math.min(b.bottom, cl.bottom); return { left: l, right: r, top: t, bottom: u, width: r - l, height: u - t }; }).filter(b => b.width > 2 && b.height > 2); rs.forEach(b => texts.push({ e, b, L }));
     if (e.tagName === 'P' && e.childNodes.length === 1 && rs.length > 1 && rs[rs.length - 1].width < 34) say('외톨이 줄', e, `${rs[rs.length - 1].width.toFixed(0)}px`); }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const a = texts[i], c = texts[j]; if (a.e === c.e || a.L !== c.L && a.L !== root) continue; if (a.L !== c.L) continue; const x = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), y = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (x > 2 && y > 6) say('글 겹침', a.e, c.e.textContent.trim().slice(0, 12)); }
   return [...new Set(out)];
@@ -123,4 +127,21 @@ window.uiStable = function (roots, name) {
   roots.slice(1).forEach((r, i) => { const B = at(r); if (B.length !== A.length) return out.push([name, '자리 흔들림', '버튼 수가 다름', `${A.length} → ${B.length}`].join(' | '));
     A.forEach((a, j) => { const b = B[j]; if (a.off || b.off || !a.v.some((x, k) => Math.abs(x - b.v[k]) > 1)) return; out.push([name + '#0→' + (i + 1), '자리 흔들림', (a.e.getAttribute('aria-label') || a.e.textContent || a.e.placeholder || '').trim().slice(0, 18), `x y 폭 높이 ${a.v.join(' ')} → ${b.v.join(' ')}`].join(' | ')); }); });
   return out;
+};
+// 큰 글자 시험: 안드로이드의 비선형 글자 확대 표(androidx FontScaleConverterFactory, Apache-2.0)로 글자와 줄 높이를 키운다.
+window.uiScale = function (root, k) {
+  const F = [8, 10, 12, 14, 18, 20, 24, 30, 100], T = { 1.15: [9.2, 11.5, 13.8, 16.4, 19.8, 21.8, 25.2, 30, 100], 1.3: [10.4, 13, 15.6, 18.8, 21.6, 23.6, 26.4, 30, 100], 1.5: [12, 15, 18, 22, 24, 26, 28, 30, 100], 1.8: [14.4, 18, 21.6, 24.4, 27.6, 30.8, 32.8, 34.8, 100], 2: [16, 20, 24, 26, 30, 34, 36, 38, 100] }[k];
+  const f = v => { let i = F.findIndex(x => x >= v); if (i < 1) i = 1; return T[i - 1] + (v - F[i - 1]) / (F[i] - F[i - 1]) * (T[i] - T[i - 1]); };
+  [root, ...root.querySelectorAll('*')].filter(e => !e.closest('svg')).map(e => { const s = getComputedStyle(e), a = parseFloat(s.fontSize), l = parseFloat(s.lineHeight); return [e, a, l]; }).forEach(([e, a, l]) => { const b = f(a); e.style.fontSize = b + 'px'; if (l) e.style.lineHeight = l * b / a + 'px'; });
+};
+// 견본이 다 잡히는지 먼저 보고, 화면마다 재고, 같은 화면의 상태끼리 견준다. scale이 있으면 글자를 키운 뒤 잰다.
+window.uiReport = function (scale) {
+  const all = q => [...document.querySelectorAll(q)];
+  const out = all('[data-bad]').filter(e => !uiCheck(e.firstElementChild, '견본').some(x => x.split(' | ')[1] === e.dataset.bad)).map(e => '견본 놓침 | ' + e.dataset.bad);
+  if (!uiStable(all('[data-sway]'), '견본').length) out.push('견본 놓침 | 자리 흔들림');
+  const boards = all('[data-name]'); if (scale) boards.forEach(e => uiScale(e.firstElementChild, scale));
+  boards.forEach(e => out.push(...uiCheck(e.firstElementChild, e.dataset.name)));
+  const groups = new Set(boards.filter(e => e.dataset.name.includes('#')).map(e => e.dataset.name.split('#')[0]));
+  groups.forEach(n => out.push(...uiStable(boards.filter(e => e.dataset.name.startsWith(n + '#')).map(e => e.firstElementChild), n)));
+  return out.join('\n');
 };

@@ -28,7 +28,7 @@ def crumb(*xs):
     return '<div style="display: flex; gap: 8px; font-size: 15px; padding-left: 12px; white-space: nowrap">' + '<span style="color: var(--sub)">/</span>'.join(out) + "</div>"
 def saved(t="저장됨"): return sub(t, "padding: 0 8px; white-space: nowrap")
 def main(inner, st=""): return f'<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; position: relative; {st}">{inner}</main>'
-def body(inner, pad=48, gap=0, st=""): return f'<div style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px {pad}px 0; display: flex; flex-direction: column; gap: {gap}px; {st}">{inner}</div>'
+def body(inner, pad=48, gap=0, st="", go=""): return f'<div{f""" data-scroll="{go}" """.rstrip() if go else ""} style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px {pad}px 0; display: flex; flex-direction: column; gap: {gap}px; {st}">{inner}</div>'
 def omain(inner): return main(inner, "padding-top: 8px")   # 펼친 화면: 사이드바의 바깥 여백 8과 맞춰 막대와 첫 줄의 가운데가 같다
 def cbar(title="", right="", back=None, menu=False):
     l = icon("menu", "사이드바 열기", href="cover/Drawer") if menu else icon("back", "뒤로", href=back)
@@ -49,12 +49,12 @@ LINES = [lambda: scene("선실 복도. 젖은 발자국이 하늬의 방 앞에�
  lambda: note("하늬, 발자국을 따라 무릎을 꿇는다."), lambda: say("하늬", "이건… 제 발자국이 아니에요."), lambda: say("무진", "알아. 그래서 문을 잠갔어.")]
 def lines(a=0, b=None, cur=None): return "".join(f() if i != cur else say("하늬", "이건… 제 발자국이 아니에요.", True) for i, f in list(enumerate(LINES))[a:b])
 def modes(on="대사", w=48):   # 글이 본문의 세로줄(얼굴 24 · 글 72)에 앉도록 한 칸의 폭을 맞춘다
-    return row("".join(btn(m, f"width: {w}px; height: 48px; text-align: center; font-size: 15px; {'font-weight: 700; box-shadow: inset 0 -2px 0 var(--on)' if m == on else 'color: var(--sub)'}", extra=f' aria-pressed="{"true" if m == on else "false"}"') for m in ("대사", "지침", "장면")), 0, f"margin-left: {(28 - w) // 2}px")
+    return row("".join(btn(m, f"min-width: {w}px; padding: 0 {(w - 28) // 2}px; box-sizing: border-box; height: 48px; text-align: center; white-space: nowrap; flex: none; font-size: 15px; {'font-weight: 700; box-shadow: inset 0 -2px 0 var(--on)' if m == on else 'color: var(--sub)'}", extra=f' aria-pressed="{"true" if m == on else "false"}"') for m in ("대사", "지침", "장면")), 0, f"margin-left: {(28 - w) // 2}px")
 def field(ph, val="", focus=False, id="line", h=48, bare=False):
     b = "0" if bare else "2px solid var(--accent)" if focus else "1px solid var(--edge)"
     return (f'<label for="{id}" style="position: absolute; width: 1px; height: 1px; overflow: hidden">{ph}</label><input id="{id}" placeholder="{ph}" value="{val}" style="flex: 1 1 0; min-width: 0; width: 100%; height: {h}px; box-sizing: border-box; border: {b}; '
             f'border-radius: 24px; background: {"transparent" if bare else "var(--bg)"}; color: var(--on); font: inherit; font-size: 17px; padding: 0 20px">')
-def composer(pad=48, edit=False, mode="대사", val=""):
+def composer(pad=48, edit=False, mode="대사", val="", focus=False):
     who = row(btn(face("하늬", 36, True), "width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none", "지금 화자 하늬") +
               btn(face("무진", 36), "width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none", "화자를 무진으로 전환") , 0, "margin: 0 -6px 0 auto; flex: none")
     lead = who if mode == "대사" else (icon("clip", "페이지 링크", c="sub", st="margin: 0 -14px 0 auto") if mode == "지침" else "")
@@ -62,13 +62,13 @@ def composer(pad=48, edit=False, mode="대사", val=""):
     head = modes(mode) if not edit else row(I("pen", 18, "sub") + '<span style="font-size: 15px; font-weight: 600">편집 중</span>' + quiet("취소"), 8, "flex: none")
     send = btn(I("check" if edit else "send", 22), "width: 48px; height: 48px; border-radius: 24px; background: var(--on); color: var(--inv); display: flex; align-items: center; justify-content: center; flex: none", "편집 완료" if edit else "보내기")
     head = head.replace("box-shadow: inset 0 -2px 0 var(--on)", "text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px")
-    return f'<footer style="flex: none; padding: 4px {pad}px 16px">{row(head + lead, 0)}{row(field(ph, val, edit) + send, 8)}</footer>'
+    return f'<footer style="flex: none; padding: 4px {pad}px 16px">{row(head + lead, 0)}{row(field(ph, val, edit or focus) + send, 8)}</footer>'
 def write_body(pad=48, a=0, b=None, cur=None, size=28, st="", title=True):
     t = h1("첫 번째 등", size) + sub("1장") if title else ""
     return body((col(t, 2, "margin-bottom: 20px; flex-direction: column-reverse; ") if title else "") + col(lines(a, b, cur), 16), pad, 0, st)
 
 # ── 위키 문서 조각 ───────────────────────────────────────
-def prop(k, v): return row(f'<span style="width: 72px; flex: none; color: var(--sub); font-size: 15px">{k}</span><span style="font-size: 15px">{v}</span>', 12, "min-height: 40px")
+def prop(k, v): return row(f'<span style="width: 4.8em; flex: none; color: var(--sub); font-size: 15px">{k}</span><span style="font-size: 15px">{v}</span>', 12, "min-height: 40px")
 PROPS = (("역할", "견습 항해사"), ("소속", "등불조합"), ("고향", "북항"), ("나이", "17"))
 def props(n=4): return col("".join(prop(k, v if k not in ("소속", "고향") else lk(v)) for k, v in PROPS[:n]))
 def rels(h=56): return col("".join(item(face(n, 32), n, "", r, h=h, last=i == 1) for i, (n, r) in enumerate((("무진", "스승"), ("라온", "옛 친구")))))
@@ -112,7 +112,7 @@ def nodes(w, h, pts, edges, on="하늬"):
     for n, (x, y, d, ic) in pts.items():
         bd = "2px solid var(--accent)" if n == on else "1px solid var(--edge)"
         lead = face(n, 32) if n in WHO else I(ic, 20, "sub")
-        out += btn(lead + col(f'<span style="font-size: 15px; line-height: 20px; font-weight: 600">{n}</span>' + sub(d, "white-space: nowrap"), 0), f"position: absolute; left: {x}px; top: {y-28}px; transform: translateX(-50%); height: 56px; box-sizing: border-box; border: {bd}; border-radius: 28px; background: var(--bg); padding: 0 16px 0 12px; display: flex; align-items: center; gap: 12px")
+        out += btn(lead + col(f'<span style="font-size: 15px; line-height: 20px; font-weight: 600">{n}</span>' + sub(d, "white-space: nowrap"), 0), f"position: absolute; left: {x}px; top: {y}px; transform: translate(-50%, -50%); min-height: 56px; padding: 4px 16px 4px 12px; box-sizing: border-box; border: {bd}; border-radius: 28px; background: var(--bg); display: flex; align-items: center; gap: 12px")
     return out
 EDGES = [("무진", "하늬", "스승"), ("하늬", "라온", "옛 친구"), ("하늬", "북항", "고향"), ("하늬", "미르", "쫓는 목소리")]
 def pick(st): return row(quiet("열기", "full", "color: var(--on)", "open/Wiki") + quiet("연결", "link", "color: var(--on)") + icon("more", "더 보기"), 0, "position: absolute; background: var(--menu); border-radius: 28px; padding: 4px; box-shadow: 0 2px 12px #0000002e; " + st)
@@ -120,7 +120,7 @@ def o_nodes():
     pts = {"무진": (104, 280, "선장", ""), "하늬": (342, 280, "견습 항해사", ""), "라온": (580, 280, "밀수선 선장", ""), "북항": (222, 470, "장소", "pin"), "미르": (462, 470, "안개 목소리", "")}
     return side("board") + omain(bar(crumb("관계도"), saved() + icon("undo", "되돌리기") + icon("fit", "화면에 맞추기") + icon("word", "리스트로 보기") + icon("more", "더 보기")) + f'<div style="position: absolute; left: 12px; right: 12px; top: 72px; bottom: 12px; border-radius: 28px; background: var(--side)"></div>' + nodes(684, 704, pts, EDGES) + pick("left: 230px; top: 176px") + primary("페이지 추가", "plus", "position: absolute; right: 28px; bottom: 28px"))
 EV = [("312년", "대소등", "바다의 등이 한꺼번에 꺼진 날"), ("318년경", "여름별 출항", "하늬가 처음 배에 오른다"), ("때 모름", "안개 목소리", "누가 먼저 들었는지 알 수 없다")]
-def ev(sel=False, link=None): return "".join(item(f'<span style="width: 64px; flex: none; font-size: 15px; color: var(--sub)">{y}</span>', t, d, h=64, on=sel and i == 0, href=link if i == 0 else None) for i, (y, t, d) in enumerate(EV))
+def ev(sel=False, link=None): return "".join(item(f'<span style="width: 4.2em; flex: none; font-size: 15px; color: var(--sub); white-space: nowrap">{y}</span>', t, d, h=64, on=sel and i == 0, href=link if i == 0 else None) for i, (y, t, d) in enumerate(EV))
 def evdoc(): return col(h1("대소등") + sub("사건 · 312년"), 2) + col(prop("때", "312년") + prop("장소", lk("안개해")) + prop("관련 인물", lk("무진"))) + col(h2("소개") + para("바다의 유리등이 한꺼번에 꺼진 날. 그날 이후 항로마다 등대선을 띄운다."))
 def o_time(): return side("wiki") + omain(bar(crumb("위키", "타임라인"), icon("plus", "새 사건") + icon("more", "더 보기")) + row(f'<div style="width: 300px; flex: none; box-sizing: border-box; padding: 12px 32px 0; align-self: stretch">{h1("타임라인")}<div style="height: 16px"></div>{col(ev(True))}</div>' + f'<div style="flex: 1 1 0; min-width: 0; align-self: stretch; padding: 12px 32px 0; display: flex; flex-direction: column; gap: 16px">{evdoc()}</div>', 0, "flex: 1 1 0; align-items: stretch"))
 NOTES = [("등대선은 왜 이름이 계절일까", "여름별, 겨울섬… 조합의 관습?", "오늘"), ("안개 소리 자료", "링크 2 · 이미지 1", "어제"), ("2장 끝 대사 후보", "「문은 안에서 잠겨 있었어」", "12월 21일")]
@@ -150,7 +150,7 @@ def c_over(): return main(cbar("", icon("search", "검색", href="cover/Search")
 def c_write(): return main(cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24))
 def c_peek(): return c_write() + scrim(person(22, 48) + col(props(3), st="margin-top: 8px") + para(INTRO, "font-size: 15px; line-height: 24px; margin-top: 8px") + col(h2("관계") + rels(), st="margin-top: 12px"), 480, "하늬")
 def c_block():
-    m = "".join(btn(I(i, 20, c) + f"<span>{t}</span>", f"display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}") for i, t, c in (("pen", "편집", "sub"), ("text", "지침으로 전환", "sub"), ("plus", "아래에 추가", "sub"), ("swap", "옮기기", "sub"), ("trash", "삭제", "danger")))
+    m = "".join(btn(I(i, 20, c) + f"<span>{t}</span>", f"display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}") for i, t, c in (("pen", "편집", "sub"), ("text", "지침으로 전환", "sub"), ("plus", "아래에 추가", "sub"), ("swap", "옮기기", "sub"), ("trash", "삭제", "danger")))
     return main(cbar("1장 · 첫 번째 등", saved() + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2, None, 5), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24)) + f'<div role="menu" style="position: absolute; left: 68px; bottom: 262px; width: 232px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">{m}</div>'
 def c_edit(): return main(cbar("1장 · 첫 번째 등", saved("저장 중") + icon("more", "더 보기"), "cover/Overview") + body(col(lines(2, None, 5), 16), 24, st="justify-content: flex-end; padding-bottom: 16px") + composer(24, True, val="이건… 제 발자국이 아니에요."))
 def c_empty(): return main(cbar("3장 · 북항의 밤", icon("more", "더 보기"), "cover/Overview") + body('<div style="flex: 1 1 0"></div>' + col(h1("북항의 밤", 22) + para("아래에 첫 줄 입력 · 얼굴을 눌러 화자 전환", "color: var(--sub)"), 8), 24, st="padding-bottom: 24px") + composer(24, mode="장면"))

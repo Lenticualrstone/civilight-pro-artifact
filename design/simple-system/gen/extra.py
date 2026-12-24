@@ -19,7 +19,7 @@ def c_blockadd():
     g = '<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">' + "".join(btn(I(i, 22) + f'<span style="font-size: 13px; line-height: 18px">{t}</span>', "height: 80px; border-radius: 16px; background: var(--fill); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px") for i, t in BLK) + "</div>"
     return sheet("블록 추가", g, c_wiki())
 def menu(xs, st):
-    m = "".join(btn(I(i, 20, c) + f'<span style="flex: 1 1 0">{t}</span>' + (I("check", 20) if k else ""), f"display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}") for i, t, c, k in xs)
+    m = "".join(btn(I(i, 20, c) + f'<span style="flex: 1 1 0">{t}</span>' + (I("check", 20) if k else ""), f"display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}") for i, t, c, k in xs)
     return f'<div role="menu" style="position: absolute; {st} width: 240px; background: var(--menu); border-radius: 24px; padding: 8px 0; box-shadow: 0 4px 24px #0000002e">{m}</div>'
 def c_turn(): return c_wiki() + menu([("text", "텍스트", "sub", 1), ("text", "제목 1", "sub", 0), ("text", "제목 2", "sub", 0), ("quote", "인용", "sub", 0), ("call", "콜아웃", "sub", 0)], "left: 24px; top: 406px;")
 def c_pagemenu(): return c_wiki() + menu([("board", "관계도에서 보기", "sub", 0), ("image", "프로필 변경", "sub", 0), ("swap", "페이지 종류 변경", "sub", 0), ("book", "보관함으로 이동", "sub", 0), ("trash", "삭제", "danger", 0)], "right: 12px; top: 64px;")

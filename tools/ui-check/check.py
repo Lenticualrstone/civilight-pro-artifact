@@ -48,7 +48,8 @@ BAD = {
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩
 SWAY = "".join(f'<div data-sway style="position:relative;width:475px;display:flex;gap:8px"><button style="border:0;height:48px;padding:0 {p}px">전체</button><button style="border:0;height:48px;padding:0 20px">원고</button></div>' for p in (20, 32))
 BADHTML = '<div id="bad" style="position:absolute;left:-3000px;top:0;font:400 15px sans-serif">' + "".join(f'<div data-bad="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in BAD.items()) + SWAY + "</div>"
-def run(P, page=None, only=None, png=None, cols=8):
+def run(P, page=None, only=None, png=None, cols=8, scale=None):
+    """scale(1.15 · 1.3 · 1.5 · 1.8 · 2)을 주면 큰 글자로 그려, 읽지 못하게 되는 어긋남만 고른다."""
     P = pathlib.Path(P).resolve(); c = json.loads((P / "canvas.json").read_text()); x = y = rh = n = W = 0; fr = []; css = ""
     for f in c["order"]:
         b = c["boards"][f]
@@ -59,14 +60,16 @@ def run(P, page=None, only=None, png=None, cols=8):
             fr.append(f'<div data-name="{f[:-8]}{"#" + str(i) if len(ms) > 1 else ""}" data-board style="position:absolute;left:{x}px;top:{y}px">{m}</div>'); x += b["w"] + 24; rh = max(rh, b["h"]); n += 1; W = max(W, x)
     T = pathlib.Path(tempfile.mkdtemp()); h = T / "v.html"
     h.write_text(f'<!doctype html><meta charset=utf-8><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap"><style>{css}*{{transition:none!important;animation:none!important}}</style><body style="margin:0;background:#aaa">' + "".join(fr) + BADHTML
-      + "<script>window.uiErrors=[];addEventListener('error',e=>uiErrors.push(e.message))</script><script>" + (HERE / "check.js").read_text() + "\nwindow.report=()=>[...document.querySelectorAll('[data-bad]')].filter(e=>!uiCheck(e.firstElementChild,'견본').some(x=>x.split(' | ')[1]===e.dataset.bad)).map(e=>'견본 놓침 | '+e.dataset.bad).concat(uiStable([...document.querySelectorAll('[data-sway]')],'견본').length?[]:['견본 놓침 | 자리 흔들림']).concat([...document.querySelectorAll('[data-name]')].flatMap(e=>uiCheck(e.firstElementChild,e.dataset.name))).concat([...new Set([...document.querySelectorAll(`[data-name*='#']`)].map(e=>e.dataset.name.split('#')[0]))].flatMap(n=>uiStable([...document.querySelectorAll(`[data-name^='${n}#']`)].map(e=>e.firstElementChild),n))).join('\\n')</script>")
+      + "<script>window.uiErrors=[];addEventListener('error',e=>uiErrors.push(e.message))</script><script>" + (HERE / "check.js").read_text() + f"\nwindow.report=()=>uiReport({scale or 0})</script>")
     r = subprocess.run([str(tool()), str(h), str(T / "v.png"), str(W), str(y + rh)], capture_output=True, text=True)
     if r.returncode: sys.exit("그리지 못함: " + r.stdout + r.stderr)
     if png: shutil.copy(T / "v.png", png)
     shutil.rmtree(T)
     miss = [l for l in r.stdout.split("\n") if l.startswith("견본 놓침")]
     if miss: sys.exit("검사가 고장 남\n" + "\n".join(miss))
-    return n, [l for l in r.stdout.split("\n") if l.strip()]
+    out = [l for l in r.stdout.split("\n") if l.strip()]
+    if scale: out = [l for l in out if l.split(" | ")[1] in ("넘침", "글 넘침", "글 잘림", "글 겹침", "화면 밖", "둥근 면 잘림", "자리 흔들림") and not re.search(r"\| -?\d+ ~ (\d+), 아래 \d", l)]
+    return n, out
 def page(f, w, h, png=None):
     """캔버스가 아닌 보통 HTML 화면 하나. 같은 폴더에 잠깐 사본을 두고(그림 · 글꼴 경로 때문에) 재고 지운다."""
     f = pathlib.Path(f).resolve(); t = f.with_name(f".ui-check-{f.stem}.html"); T = pathlib.Path(tempfile.mkdtemp())
@@ -81,6 +84,6 @@ def page(f, w, h, png=None):
     if miss: sys.exit("검사가 고장 남\n" + "\n".join(miss))
     return 1, L
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("project"); a.add_argument("--page"); a.add_argument("--only"); a.add_argument("--png"); a.add_argument("--cols", type=int, default=8); a.add_argument("--size", default="1200x900"); a = a.parse_args()
-    n, bad = page(a.project, *a.size.split("x"), a.png) if a.project.endswith((".html", ".htm")) else run(a.project, a.page, a.only and a.only.split(","), a.png, a.cols)
+    a = argparse.ArgumentParser(); a.add_argument("project"); a.add_argument("--page"); a.add_argument("--only"); a.add_argument("--png"); a.add_argument("--cols", type=int, default=8); a.add_argument("--size", default="1200x900"); a.add_argument("--scale", type=float); a = a.parse_args()
+    n, bad = page(a.project, *a.size.split("x"), a.png) if a.project.endswith((".html", ".htm")) else run(a.project, a.page, a.only and a.only.split(","), a.png, a.cols, a.scale and f"{a.scale:g}")
     print("\n".join(bad)); print(f"{n}장 · 어긋남 {len(bad)}곳"); sys.exit(1 if bad else 0)

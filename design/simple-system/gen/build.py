@@ -1,10 +1,10 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v
 check()
 if OUT.exists(): shutil.rmtree(OUT)
-C, O = (s.CW, s.CH), (s.OW, s.OH)
+C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
 HF = pathlib.Path(__file__).with_name("heights.json"); H = json.loads(HF.read_text()) if HF.exists() else {}
 # 쪽 = 기능 하나. 줄마다 [왼쪽 제목, 보드들]. 보드 = (경로, 제목, 그리기[, 어둡게])
 SP = lambda p, t, f: (p, t, f)
@@ -27,6 +27,11 @@ L = [
  ("memo", "9 메모", [("펼친 화면", [("open/Notes", "메모", s.o_notes), ("dark/Notes", "메모 · 어둡게", s.o_notes, 1)]), ("접은 화면", [("cover/Notes", "메모 목록", s.c_notes), ("cover/Memo", "메모", x.c_memo), ("cover/MemoSend", "프로젝트로 옮기기", x.c_memosend), ("cover/MemoEmpty", "비어 있을 때", x.c_memoempty)])]),
  ("find", "10 검색 · 새 페이지", [("펼친 화면", [("open/Search", "검색", s.o_search), ("open/NewPage", "새 페이지", x.o_new), ("dark/Search", "검색 · 어둡게", s.o_search, 1)]), ("접은 화면", [("cover/SearchStart", "검색을 열었을 때", x.c_searchstart), ("cover/Search", "검색 결과", s.c_search), ("cover/SearchNone", "결과 없음", x.c_searchnone), ("cover/NewDoc", "새 페이지", s.c_new)])]),
  ("set", "11 설정", [("펼친 화면", [("open/Settings", "설정", s.o_settings), ("dark/Settings", "설정 · 어둡게", s.o_settings, 1)]), ("접은 화면", [("cover/Settings", "설정", s.c_settings), ("cover/Font", "글꼴", x.c_font), ("cover/Theme", "테마", x.c_theme), ("cover/Trash", "휴지통", x.c_trash), ("cover/Forever", "영구 삭제 확인", x.c_forever), ("dark/CoverSettings", "설정 · 어둡게", s.c_settings, 1)]), ("웹 연결", [("cover/WebLink", "연결 전", x.c_weblink), ("cover/WebOn", "연결됨", x.c_webon)])]),
+ ("dev", "12 기기와 글자", [("규격", [SP("device/Spec", "기기와 글자", v.spec)]), ("키보드가 올라왔을 때", [("open/Keys", "펼친 화면", v.k_open), ("cover/Keys", "접은 화면", v.k_cover)]),
+   ("펼친 화면을 세로로 · 704 × 932", [(f"mid/{p}", t, f, 0, M) for p, t, f in (("Overview", "홈", v.m_over), ("Drawer", "사이드바", v.m_drawer), ("Write", "원고", v.m_write), ("Peek", "사이드 보기", v.m_peek), ("Wiki", "인물 페이지", v.m_wiki), ("Nodes", "관계도", v.m_nodes))]),
+   ("접은 화면을 가로로 · 751 × 475", [("low/Write", "원고", v.w_write, 0, W), ("low/Keys", "키보드가 올라왔을 때", v.w_keys, 0, W)]),
+   ("글자 200%", [(f"big/{p}", t, (lambda f=f, g=g: v.big(f(), g).replace("bottom: 262px", "bottom: 330px"))) for p, t, f, g in (("Write", "원고", s.c_write, "up"), ("Overview", "홈", s.c_over, "down"), ("Wiki", "인물 페이지", s.c_wiki, "down"), ("Timeline", "타임라인", s.c_time, ""), ("Block", "블록 메뉴", s.c_block, "up"), ("Settings", "설정", s.c_settings, ""))]),
+   ("긴 이름", [("long/Overview", "홈", v.l_over), ("long/Write", "원고", v.l_write), ("long/Wiki", "인물 페이지", v.l_wiki)])]),
 ]
 boards, order, notes, stems = {}, [], {}, set()
 for pid, pname, rows in L:
@@ -35,9 +40,9 @@ for pid, pname, rows in L:
         X = 0; big = 0
         if label: y += 300; notes[f"{pid}-{ri}"] = {"x": 0, "y": y - 300, "text": label, "kind": "title1", "maxW": 1800, "maxH": 60, "size": 44, "page": pid}
         for b in bs:
-            path, title, fn = b[:3]; live = len(b) > 4; dark = len(b) > 3 and not live; isp = path.split("/")[0] in ("base", "part") or path.endswith(("/Spec", "/Compare", "/Rule"))
+            path, title, fn = b[:3]; live = len(b) > 4 and isinstance(b[3], dict); dark = len(b) > 3 and not live and bool(b[3]); isp = path.split("/")[0] in ("base", "part") or path.endswith(("/Spec", "/Compare", "/Rule"))
             w, h = (d.W, H.get(path, 1200)) if isp else (O if path.startswith("open/") or path in ("Main", "dark/Home", "dark/Write", "dark/Wiki", "dark/Nodes", "dark/Timeline", "dark/Notes", "dark/Search", "dark/Settings") else C)
-            if live: w, h = b[4]
+            if len(b) > 4: w, h = b[4]
             page(path, title, w, h, fn(), dark, **(b[3] if live else {}))
             e = {"x": X, "y": y, "w": w, "h": h, "title": title, "page": pid, "radius": 28 if not isp else 24}
             if not isp: e["is_interactive"] = True
@@ -64,7 +69,7 @@ class N(HTMLParser):
 for f in OUT.rglob("*.dc.html"): p = N(); p.f = f.name; p.feed(f.read_text())
 
 # 간격 단계 검사: 4의 배수와 2만. 나머지는 이유가 있는 값만 받는다.
-WHY = {"margin 6": "누르는 자리 48 안의 얼굴 36을 본문의 얼굴 줄에 맞춤", "margin 14": "아이콘 버튼(48)의 아이콘(20)을 칸 끝에 맞춤", "margin 10": "줄 높이 28에 누르는 자리 48", "padding 3": "스위치 손잡이", "border-radius 13": "스위치", "border-radius 1": "2짜리 선", "margin-left 1": "글자 커서"}
+WHY = {"padding 14": "대본의 모드 이름(28)을 56 칸에", "padding 10": "모드 이름(28)의 누르는 자리를 48로", "margin 6": "누르는 자리 48 안의 얼굴 36을 본문의 얼굴 줄에 맞춤", "margin 14": "아이콘 버튼(48)의 아이콘(20)을 칸 끝에 맞춤", "margin 10": "줄 높이 28에 누르는 자리 48", "padding 3": "스위치 손잡이", "border-radius 13": "스위치", "border-radius 1": "2짜리 선", "margin-left 1": "글자 커서"}
 bad = set()
 for f in OUT.rglob("*.dc.html"):
     for p, v in re.findall(r"(?<![\w-])(padding(?:-\w+)?|gap|column-gap|row-gap|margin(?:-\w+)?|border-radius): ([^;\"{]+)", f.read_text().split("</helmet>")[1].split("</x-dc>")[0]):
