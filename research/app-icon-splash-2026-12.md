@@ -14,7 +14,23 @@
 정한 것
 - 모양은 먹 한 색, 빛은 한 곳. 빛의 네 색은 메인 홈의 일렁임과 같다. 빛을 한 색으로 바꾼 판도 함께 보인다.
 - 시험: 안전 원 · 원과 둥근 네모로 자르기 · 검은 실루엣 · 테마 색 넷 · 48 / 32 / 24 / 16 실제 화소 · 흐리게 보기(`gen/ic/sheet.py`).
-- 그렸다가 버린 것: 커서 촛불(작게 보면 흩어짐) · 두 목소리 · 문틈 · 빛이 고인 종이(문서 앱과 닮음) · 시옷(사람처럼 보임) · 막(한 색에서 펜촉이나 옷처럼 보임).
+- 조각 사이의 틈은 5.5 이상(16화소에서 1화소는 4.5). 시험지가 이것도 잰다.
+- 닮은 로고가 있어 뺀 것: 괄호 속 불꽃 · 두 말풍선 · 들린 모서리. 대신 불 켜진 문단 · C와 커서를 더했다.
+- 그렸다가 버린 것: 커서 촛불(작게 보면 흩어짐) · 두 목소리 · 문틈 · 빛이 고인 종이(문서 앱과 닮음) · 등대(사람과 확성기처럼 보임) · 시옷(사람처럼 보임) · 막(한 색에서 펜촉이나 옷처럼 보임).
+
+## 닮은 로고
+주로 Google Play 웹에서 아이콘 그림을 눈으로 보고 견주었다. 상표 판단이 아니며, App Store · 갤럭시 스토어 · 상표 도형 검색은 하지 않았다. 고른 뒤에 따로 확인해야 한다.
+
+| 방향 | 가까운 것 | 헷갈릴 위험 |
+| --- | --- | --- |
+| 따옴표 불꽃 | [Motivation](https://play.google.com/store/apps/details?id=com.hrd.motivation)(검은 바탕의 흰 겹따옴표) · [카카오스토리](https://play.google.com/store/apps/details?id=com.kakao.story)(보라 따옴표 하나) · [Tinder](https://play.google.com/store/apps/details?id=com.tinder)(불꽃 하나) | 중간 |
+| 한 획 | [PyTorch](https://pytorch.org/brand-guidelines/)(선 불꽃과 점) · [Flame Connect](https://play.google.com/store/apps/details?id=com.Dimplex.Fires)(그러데이션 선 불꽃) · [Campfire](https://play.google.com/store/apps/details?id=com.campfiremobile)(소설 쓰기 앱의 불꽃) | 중간 |
+| 새벽 | [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox) · [삼성 브라우저](https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser) | 낮음 |
+| 낫표 | [Google 렌즈](https://play.google.com/store/apps/details?id=com.google.ar.lens)(끊어진 틀과 가운데 점) | 중간 |
+| 글줄 세계 | [Descript](https://www.descript.com/)(끊긴 가로줄) · AT&T(줄무늬 공) · Spotify(둥근 줄 셋) | 낮음 |
+| 뺀 것: 괄호 속 불꽃 | [freeCodeCamp](https://play.google.com/store/apps/details?id=org.freecodecamp)(괄호 사이의 불꽃, 짜임이 같음) | 높음 |
+| 뺀 것: 두 말풍선 | [톡스토리](https://play.google.com/store/apps/details?id=com.hms.talkstory)(어긋난 말풍선 둘, 대화 이야기 앱) | 높음 |
+| 뺀 것: 들린 모서리 | [Samsung Notes](https://play.google.com/store/apps/details?id=com.samsung.android.app.notes)(오른쪽 아래가 들린 종이) | 높음 |
 
 ## 스플래시
 | 참고안 | 본 것 | 가져온 것 |
@@ -25,7 +41,7 @@
 | [UXPin의 정리](https://www.uxpin.com/studio/blog/splash-screen/) | 짧게 · 한 번만 | 반복 없음 |
 
 정한 것
-- 창 열림 → 방향마다 다른 그리기(0.6–0.9초) → 아이콘은 이름 옆으로, 빛 한 방울은 바닥으로 → 메인 홈.
+- 창 열림 → 방향마다 다른 그리기(0.6–0.8초) → 아이콘은 이름 옆으로, 빛 한 방울은 바닥으로 → 메인 홈.
 - 펼친 화면은 하얀 창이 그대로 줄어들어 본문 종이가 된다.
 - 동작 줄이기면 장면 없이 바로 메인 홈.
 

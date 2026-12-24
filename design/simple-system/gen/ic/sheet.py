@@ -1,9 +1,9 @@
 """아이콘 시험지. python3 ic/sheet.py [방향 …] --out 그림.png
 한 방향에 한 줄: 큰 그림(안전 원) · 검은 바탕 · 한 색 빛 · 마스크 셋 · 검은 실루엣 · 테마 색 넷 · 48/32/24/16 실제 화소(네 배로 키워 보임) · 흐리게.
-크기 검사: 안전 원(지름 66) 밖으로 나가면, 48보다 작으면, 16에서 뭉개지면 알린다."""
+크기 검사: 안전 원(지름 66) 밖으로 나가면, 48보다 작으면, 조각 사이의 틈이 5.5보다 좁으면 알린다."""
 import sys, pathlib, tempfile, subprocess, argparse
 G = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(G), str(G.parents[2] / "tools/ui-check")]
-import ic, check as ui; from ic.base import *; from PIL import Image, ImageDraw, ImageFilter
+import ic, check as ui; from ic.base import *; from PIL import Image, ImageDraw, ImageFilter; import numpy as np; from scipy import ndimage as nd
 a = argparse.ArgumentParser(); a.add_argument("keys", nargs="*"); a.add_argument("--out", required=True); a = a.parse_args()
 ms = [ic.load(k) for k in (a.keys or ic.ORDER)]; T = pathlib.Path(tempfile.mkdtemp())
 def shot(html, w, h, png):
@@ -36,6 +36,7 @@ for i, m in enumerate(ms):
     im_l = shot(at(themed(m, "#000", "#fff", 864, "none", 108), 0, 0), 864, 864, T / "c.png").convert("L"); bb = im_l.point(lambda v: 255 if v < 128 else 0).getbbox(); px = im_l.load(); u = [v / 8 for v in bb]
     far = max((((X + .5) / 8 - 54) ** 2 + ((Y + .5) / 8 - 54) ** 2) ** .5 for Y in range(bb[1], bb[3], 2) for X in range(bb[0], bb[2], 2) if px[X, Y] < 128)
     area = sum(1 for Y in range(0, 864, 4) for X in range(0, 864, 4) if px[X, Y] < 128) / 216 ** 2 * 108 ** 2 / 4071.5
-    msg = f"{m.KEY:8} {u[2]-u[0]:.1f} × {u[3]-u[1]:.1f}  가운데 어긋남 {(u[0]+u[2])/2-54:+.1f}, {(u[1]+u[3])/2-54:+.1f}  가장 먼 곳 {far:.1f}/33(보이는 원 36)  채움 {area*100:.0f}%"
-    bad = [t for t, q in (("안전 원 밖", far > 33.6), ("48보다 작음", max(u[2]-u[0], u[3]-u[1]) < 48)) if q]; print(msg, "✗ " + " · ".join(bad) if bad else "✓"); warn += bad
+    lab, n = nd.label(np.array(im_l) < 128); gap = min((nd.distance_transform_edt(lab != k)[(lab > 0) & (lab != k)].min() / 8 for k in range(1, n + 1)), default=99) if n > 1 else 99   # 16화소에서 1화소 = 4.5
+    msg = f"{m.KEY:8} {u[2]-u[0]:.1f} × {u[3]-u[1]:.1f}  가운데 어긋남 {(u[0]+u[2])/2-54:+.1f}, {(u[1]+u[3])/2-54:+.1f}  가장 먼 곳 {far:.1f}/33(보이는 원 36)  채움 {area*100:.0f}%  좁은 틈 {"없음" if gap == 99 else f"{gap:.1f}"}"
+    bad = [t for t, q in (("안전 원 밖", far > 33.2), ("틈 5.5 미만", gap < 5.4), ("48보다 작음", max(u[2]-u[0], u[3]-u[1]) < 48)) if q]; print(msg, "✗ " + " · ".join(bad) if bad else "✓"); warn += bad
 im.save(a.out); print("그림", a.out, im.size); sys.exit(1 if warn else 0)

@@ -44,7 +44,7 @@ const scenePlay = async (S, K) => {
 const blob = (c, n, x, y, rx, ry, a) => { c.globalAlpha = Math.min(1, a); c.drawImage(spr(n), x - rx, y - ry, rx * 2, ry * 2); };
 const paintS = () => { const c = sx.getContext('2d'); if (sx.width !== W) { sx.width = W; sx.height = T; } c.clearRect(0, 0, W, T); const dk = an.classList.contains('cv-dark') ? 1 : 0;
  if (lamp.a > .01 && lamp.r > 0) { const [x, y] = px(lamp.x, lamp.y), r = lamp.r * U; ['sk', 'vi', 'pk', 'am'].forEach((n, i) => { const t = tm * .9 + i * Math.PI / 2; blob(c, HUES[n][dk], x + Math.cos(t) * r * .3, y + Math.sin(t) * r * .3, r, r, lamp.a * .42); }); }
- if (drop.on) { const l = Math.min(1, Math.abs(drop.v) / 1800), w = 10 - 3 * l, h = 10 + 16 * l; blob(c, HUES.vi[dk], drop.x, drop.y - h * .5, w * 3.2, h * 2.2, .4); blob(c, HUES.pk[dk], drop.x, drop.y - h * .2, w * 2.2, h * 1.7, .5); c.globalAlpha = 1; c.fillStyle = `rgb(${HUES.vi[1 - dk]})`; c.beginPath(); c.ellipse(drop.x, drop.y, w * .55, h * .5, 0, 0, 7); c.fill(); } c.globalAlpha = 1; };
+ if (drop.on) { const l = Math.min(1, Math.abs(drop.v) / 1800), w = 10 - 3 * l, h = 10 + 16 * l; blob(c, HUES[DROPHUE][dk], drop.x, drop.y - h * .5, w * 3.2, h * 2.2, .4); blob(c, HUES[DROPHUE][dk], drop.x, drop.y - h * .2, w * 2.2, h * 1.7, .5); c.globalAlpha = 1; c.fillStyle = `rgb(${HUES[DROPHUE][1 - dk]})`; c.beginPath(); c.ellipse(drop.x, drop.y, w * .55, h * .5, 0, 0, 7); c.fill(); } c.globalAlpha = 1; };
 /* 빛방울: 살짝 솟았다가 떨어져 본문 바닥에 닿으면 양쪽으로 번진다 */
 const fall = (x, y) => new Promise(done => { [drop.x, drop.y] = px(x, y); const X0 = drop.x, X1 = host.x + host.w / 2; drop.v = -170; drop.on = true; const Y0 = drop.y, stop = K.every(dt => { drop.v += 7600 * dt; drop.y += drop.v * dt; const f = Math.max(0, Math.min(1, (drop.y - Y0) / (base - Y0))); drop.x = X0 + (X1 - X0) * f * f; if (drop.y >= base - 6) { stop(); drop.on = false; done(); } }); });
 const seat = K.$('.seat', H), word = seat.nextElementSibling, base = host.y + host.h, box0 = K.box(seat);
@@ -59,7 +59,7 @@ const open = () => { if (K.calm) { win.style.visibility = 'hidden'; return Promi
 K.done = null; K.go = () => { if (going) return K.done; going = true; K.buzz(); return K.done = (async () => { const f = open(); await K.wait(K.calm ? 1 : 250);
  if (K.calm) { K.say('장면 없이 바로 메인 홈'); home(); await land(); return; }
  K.say('빈 바탕에서 아이콘이 그려짐'); seat.style.visibility = 'hidden'; const t0 = K.t, pr = scenePlay(S, K); sv.style.opacity = sx.style.opacity = 1; await pr; K.scene = Math.round(K.t - t0); K.say('아이콘은 이름 옆으로, 빛 한 방울은 아래로');
- kids().forEach(e => K.set(e, { o: 0 })); K.set(word, { o: 0 }); home(); S.light({ a: 0, r: 6 }, 200); const D0 = DROPXY, dr = fall(D0[0], D0[1]); K.after(40, sit); await dr; await land();
+ kids().forEach(e => K.set(e, { o: 0 })); K.set(word, { o: 0 }); home(); S.light({ a: 0, r: 6 }, 200); const D0 = DROPXY, dr = fall(D0[0], D0[1]); K.after(120, sit); await dr; await land();
  K.total = Math.round(K.t - t0 + 250); await K.wait(260); seat.style.visibility = ''; sv.style.visibility = sx.style.visibility = 'hidden'; sv.style.opacity = sx.style.opacity = 0; K.say('메인 홈'); })(); };
 K.on(app, 'click', () => K.go());
 K.every(dt => { if (!K.calm) tm += dt; sp.t += dt; flow.step(dt); paintS(); K.wipe(); if (!sp.on) return; const p = sp.p, j = K.calm ? 0 : Math.exp(-sp.t * 5), g = Math.min(1, flow.down + flow.up);
@@ -67,6 +67,6 @@ K.every(dt => { if (!K.calm) tm += dt; sp.t += dt; flow.step(dt); paintS(); K.wi
 """
 DEMO = "D.say('홈 화면에서 앱을 누름'); await D.wait(400); await D.tap('.app'); await D.hide(); await K.done; D.mark('scene ' + K.scene + ' total ' + K.total); await D.wait(1500);"
 def play(m, size="cover"):
-    p, t, f, q, z = li.lit(m.KEY.capitalize() + ("Open" if size == "open" else ""), f"{m.NAME} · 스플래시" + (", 펼친 화면" if size == "open" else ""), lambda: html(m, size), STAGE.replace("/*PLAY*/", m.PLAY).replace("DROPXY", json.dumps(list(m.DROP))), DEMO, (li.LCSS if size == "cover" else li.OCSS) + CSS, size, "시연을 누르거나 아이콘을 누르기")
+    p, t, f, q, z = li.lit(m.KEY.capitalize() + ("Open" if size == "open" else ""), f"{m.NAME} · 스플래시" + (", 펼친 화면" if size == "open" else ""), lambda: html(m, size), STAGE.replace("/*PLAY*/", m.PLAY).replace("DROPXY", json.dumps(list(m.DROP))).replace("DROPHUE", json.dumps(m.HUE)), DEMO, (li.LCSS if size == "cover" else li.OCSS) + CSS, size, "시연을 누르거나 아이콘을 누르기")
     return (p.replace("glow/", "splash/"), t, f, q, z)
 BOARDS = [(m.NAME, [play(m), play(m, "open")]) for m in ic.all() if hasattr(m, "PLAY")]
