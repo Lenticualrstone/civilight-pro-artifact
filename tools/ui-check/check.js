@@ -15,8 +15,8 @@ window.uiCheck = function (root, name) {
       if (n !== e && (hid(n) || S(n).opacity === '0')) return;
       const b = n.getBoundingClientRect(); if (b.width < 2) return;
       if (n.tagName.toLowerCase() === 'svg') {
-        let L = 1e9, R = -1e9, T = 1e9, B = -1e9; const k = b.width / n.viewBox.baseVal.width, h = px(S(n).strokeWidth) / 2;
-        n.querySelectorAll('path,circle,rect,line,polyline').forEach(p => { const q = p.getBBox(); L = Math.min(L, q.x - h); R = Math.max(R, q.x + q.width + h); T = Math.min(T, q.y - h); B = Math.max(B, q.y + q.height + h); });
+        let L = 1e9, R = -1e9, T = 1e9, B = -1e9; const k = b.width / n.viewBox.baseVal.width, h = S(n).stroke === 'none' ? 0 : px(S(n).strokeWidth) / 2, vb = n.viewBox.baseVal;
+        n.querySelectorAll('path,circle,rect,line,polyline').forEach(p => { const q = p.getBBox(); L = Math.min(L, q.x - vb.x - h); R = Math.max(R, q.x - vb.x + q.width + h); T = Math.min(T, q.y - vb.y - h); B = Math.max(B, q.y - vb.y + q.height + h); });
         r.push({ l: b.left + L * k, r: b.left + R * k, t: b.top + T * k, b: b.top + B * k, k: 'icon', n, box: b }); return;
       }
       if (n !== e && surf(S(n))) { r.push({ l: b.left, r: b.right, t: b.top, b: b.bottom, k: 'box', n }); return; }
@@ -89,6 +89,8 @@ window.uiCheck = function (root, name) {
   // 메뉴는 누른 것을 덮지 않는다. 누른 것에는 data-anchor를 단다
   root.querySelectorAll('[role=menu], [data-menu]').forEach(m => { if (!vis(m) || m.closest('[data-free]')) return; const a = [...root.querySelectorAll('[data-anchor]')].filter(vis), x = m.getBoundingClientRect(); if (!a.length) return say('메뉴 자리 없음', m, 'data-anchor가 없음');
     a.forEach(e => { const y = e.getBoundingClientRect(), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (h > 1 && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1) say('메뉴가 덮음', e, `${Math.round(h)}`); }); });
+  // 한 줄을 똑같이 나눈 버튼은 폭도 같아야 한다
+  root.querySelectorAll('button, a').forEach(e => { const q = e.nextElementSibling; if (!q || !q.matches('button, a') || !vis(e) || !vis(q) || S(e.parentElement).flexDirection !== 'row') return; const g = +S(e).flexGrow; if (!g || g !== +S(q).flexGrow || S(e).flexBasis !== S(q).flexBasis) return; const d = Math.abs(e.getBoundingClientRect().width - q.getBoundingClientRect().width); if (d > 1) say('폭 다름', e, `옆 버튼과 ${d.toFixed(1)}`); });
   // 보낼 글이 없으면 보내기는 꺼져 있어야 한다
   root.querySelectorAll('[aria-label="보내기"], [aria-label="메모 저장"]').forEach(e => { const i = [...root.querySelectorAll('input, textarea')].filter(vis).pop(); if (!vis(e) || !i || i.value) return; const L = c => (c.match(/[\d.]+/g) || []).slice(0, 3).reduce((a, v) => a + +v, 0) / 3, k = Math.abs(L(S(e).backgroundColor) - L(S(root).color)); if (k < 60) say('보내기 상태', e, '빈 입력인데 켜짐'); });
   // 고른 얼굴과 입력란의 화자는 같아야 한다

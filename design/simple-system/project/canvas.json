@@ -1158,9 +1158,18 @@
    "radius": 28,
    "is_interactive": true
   },
-  "open/Settings.dc.html": {
+  "set/Spec.dc.html": {
    "x": 0,
    "y": 300,
+   "w": 1200,
+   "h": 1398,
+   "title": "웹 연결과 설정",
+   "page": "set",
+   "radius": 24
+  },
+  "open/Settings.dc.html": {
+   "x": 0,
+   "y": 2118,
    "w": 932,
    "h": 704,
    "title": "설정",
@@ -1168,9 +1177,29 @@
    "radius": 28,
    "is_interactive": true
   },
-  "dark/Settings.dc.html": {
+  "open/SettingsWeb.dc.html": {
    "x": 1012,
-   "y": 300,
+   "y": 2118,
+   "w": 932,
+   "h": 704,
+   "title": "웹 연결",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/SettingsTerm.dc.html": {
+   "x": 2024,
+   "y": 2118,
+   "w": 932,
+   "h": 704,
+   "title": "용어",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "dark/Settings.dc.html": {
+   "x": 3036,
+   "y": 2118,
    "w": 932,
    "h": 704,
    "title": "설정 · 어둡게",
@@ -1180,7 +1209,7 @@
   },
   "cover/Settings.dc.html": {
    "x": 0,
-   "y": 1424,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "설정",
@@ -1190,7 +1219,7 @@
   },
   "cover/Font.dc.html": {
    "x": 555,
-   "y": 1424,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "글꼴",
@@ -1200,7 +1229,7 @@
   },
   "cover/Theme.dc.html": {
    "x": 1110,
-   "y": 1424,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "테마",
@@ -1208,9 +1237,69 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/Trash.dc.html": {
+  "cover/ThemeWarn.dc.html": {
    "x": 1665,
-   "y": 1424,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "테마 가져오기 · 흐린 글자",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Term.dc.html": {
+   "x": 2220,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "용어",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AppIcon.dc.html": {
+   "x": 2775,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "앱 아이콘",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/AppIconAsk.dc.html": {
+   "x": 3330,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "앱 아이콘 변경 확인",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/About.dc.html": {
+   "x": 3885,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "정보",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/License.dc.html": {
+   "x": 4440,
+   "y": 3242,
+   "w": 475,
+   "h": 751,
+   "title": "라이선스",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Trash.dc.html": {
+   "x": 4995,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "휴지통",
@@ -1219,8 +1308,8 @@
    "is_interactive": true
   },
   "cover/Forever.dc.html": {
-   "x": 2220,
-   "y": 1424,
+   "x": 5550,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "영구 삭제 확인",
@@ -1229,8 +1318,8 @@
    "is_interactive": true
   },
   "dark/CoverSettings.dc.html": {
-   "x": 2775,
-   "y": 1424,
+   "x": 6105,
+   "y": 3242,
    "w": 475,
    "h": 751,
    "title": "설정 · 어둡게",
@@ -1240,7 +1329,7 @@
   },
   "cover/WebLink.dc.html": {
    "x": 0,
-   "y": 2595,
+   "y": 4413,
    "w": 475,
    "h": 751,
    "title": "연결 전",
@@ -1248,12 +1337,62 @@
    "radius": 28,
    "is_interactive": true
   },
-  "cover/WebOn.dc.html": {
+  "cover/WebWait.dc.html": {
    "x": 555,
-   "y": 2595,
+   "y": 4413,
+   "w": 475,
+   "h": 751,
+   "title": "찾는 중",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebConfirm.dc.html": {
+   "x": 1110,
+   "y": 4413,
+   "w": 475,
+   "h": 751,
+   "title": "확인",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebOn.dc.html": {
+   "x": 1665,
+   "y": 4413,
    "w": 475,
    "h": 751,
    "title": "연결됨",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebMobile.dc.html": {
+   "x": 2220,
+   "y": 4413,
+   "w": 475,
+   "h": 751,
+   "title": "연결됨 · 권한 없음",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebFail.dc.html": {
+   "x": 2775,
+   "y": 4413,
+   "w": 475,
+   "h": 751,
+   "title": "실패",
+   "page": "set",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/WebLost.dc.html": {
+   "x": 3330,
+   "y": 4413,
+   "w": 475,
+   "h": 751,
+   "title": "끊겼을 때",
    "page": "set",
    "radius": 28,
    "is_interactive": true
@@ -1669,16 +1808,30 @@
   "cover/Search.dc.html",
   "cover/SearchNone.dc.html",
   "cover/NewDoc.dc.html",
+  "set/Spec.dc.html",
   "open/Settings.dc.html",
+  "open/SettingsWeb.dc.html",
+  "open/SettingsTerm.dc.html",
   "dark/Settings.dc.html",
   "cover/Settings.dc.html",
   "cover/Font.dc.html",
   "cover/Theme.dc.html",
+  "cover/ThemeWarn.dc.html",
+  "cover/Term.dc.html",
+  "cover/AppIcon.dc.html",
+  "cover/AppIconAsk.dc.html",
+  "cover/About.dc.html",
+  "cover/License.dc.html",
   "cover/Trash.dc.html",
   "cover/Forever.dc.html",
   "dark/CoverSettings.dc.html",
   "cover/WebLink.dc.html",
+  "cover/WebWait.dc.html",
+  "cover/WebConfirm.dc.html",
   "cover/WebOn.dc.html",
+  "cover/WebMobile.dc.html",
+  "cover/WebFail.dc.html",
+  "cover/WebLost.dc.html",
   "device/Spec.dc.html",
   "open/Keys.dc.html",
   "cover/Keys.dc.html",
@@ -1984,7 +2137,7 @@
   "set-0": {
    "x": 0,
    "y": 0,
-   "text": "펼친 화면",
+   "text": "규격",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -1993,8 +2146,8 @@
   },
   "set-1": {
    "x": 0,
-   "y": 1124,
-   "text": "접은 화면",
+   "y": 1818,
+   "text": "펼친 화면",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2003,7 +2156,17 @@
   },
   "set-2": {
    "x": 0,
-   "y": 2295,
+   "y": 2942,
+   "text": "접은 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "set"
+  },
+  "set-3": {
+   "x": 0,
+   "y": 4113,
    "text": "웹 연결",
    "kind": "title1",
    "maxW": 1800,

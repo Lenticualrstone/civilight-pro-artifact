@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -27,7 +27,7 @@ L = [
  ("time", "8 타임라인", [("펼친 화면", [("open/Timeline", "타임라인", s.o_time), ("dark/Timeline", "타임라인 · 어둡게", s.o_time, 1)]), ("접은 화면", [("cover/Timeline", "타임라인", s.c_time), ("cover/Event", "사건 페이지", x.c_event), ("cover/NewEvent", "새 사건", x.c_newevent)])]),
  ("memo", "9 메모", [("펼친 화면", [("open/Notes", "메모", s.o_notes), ("dark/Notes", "메모 · 어둡게", s.o_notes, 1)]), ("접은 화면", [("cover/Notes", "메모 목록", s.c_notes), ("cover/Memo", "메모", x.c_memo), ("cover/MemoSend", "프로젝트로 옮기기", x.c_memosend), ("cover/MemoEmpty", "비어 있을 때", x.c_memoempty)])]),
  ("find", "10 검색 · 새 페이지", [("펼친 화면", [("open/Search", "검색", s.o_search), ("open/NewPage", "새 페이지", x.o_new), ("dark/Search", "검색 · 어둡게", s.o_search, 1)]), ("접은 화면", [("cover/SearchStart", "검색을 열었을 때", x.c_searchstart), ("cover/Search", "검색 결과", s.c_search), ("cover/SearchNone", "결과 없음", x.c_searchnone), ("cover/NewDoc", "새 페이지", s.c_new)])]),
- ("set", "11 설정", [("펼친 화면", [("open/Settings", "설정", s.o_settings), ("dark/Settings", "설정 · 어둡게", s.o_settings, 1)]), ("접은 화면", [("cover/Settings", "설정", s.c_settings), ("cover/Font", "글꼴", x.c_font), ("cover/Theme", "테마", x.c_theme), ("cover/Trash", "휴지통", x.c_trash), ("cover/Forever", "영구 삭제 확인", x.c_forever), ("dark/CoverSettings", "설정 · 어둡게", s.c_settings, 1)]), ("웹 연결", [("cover/WebLink", "연결 전", x.c_weblink), ("cover/WebOn", "연결됨", x.c_webon)])]),
+ ("set", "11 설정", [("규격", [SP("set/Spec", "웹 연결과 설정", n_.n_spec)]), ("펼친 화면", [("open/Settings", "설정", s.o_settings), ("open/SettingsWeb", "웹 연결", n_.n_oweb), ("open/SettingsTerm", "용어", n_.n_oterm), ("dark/Settings", "설정 · 어둡게", s.o_settings, 1)]), ("접은 화면", [("cover/Settings", "설정", s.c_settings), ("cover/Font", "글꼴", x.c_font), ("cover/Theme", "테마", x.c_theme), ("cover/ThemeWarn", "테마 가져오기 · 흐린 글자", n_.n_theme), ("cover/Term", "용어", n_.n_term), ("cover/AppIcon", "앱 아이콘", n_.n_icon), ("cover/AppIconAsk", "앱 아이콘 변경 확인", n_.n_iconask), ("cover/About", "정보", n_.n_about), ("cover/License", "라이선스", n_.n_lic), ("cover/Trash", "휴지통", x.c_trash), ("cover/Forever", "영구 삭제 확인", x.c_forever), ("dark/CoverSettings", "설정 · 어둡게", s.c_settings, 1)]), ("웹 연결", [("cover/WebLink", "연결 전", n_.n_link), ("cover/WebWait", "찾는 중", n_.n_wait), ("cover/WebConfirm", "확인", n_.n_confirm), ("cover/WebOn", "연결됨", n_.n_on), ("cover/WebMobile", "연결됨 · 권한 없음", n_.n_mobile), ("cover/WebFail", "실패", n_.n_fail), ("cover/WebLost", "끊겼을 때", n_.n_lost)])]),
  ("dev", "12 기기와 글자", [("규격", [SP("device/Spec", "기기와 글자", v.spec)]), ("키보드가 올라왔을 때", [("open/Keys", "펼친 화면", v.k_open), ("cover/Keys", "접은 화면", v.k_cover)]),
    ("펼친 화면을 세로로 · 704 × 932", [(f"mid/{p}", t, f, 0, M) for p, t, f in (("Overview", "홈", v.m_over), ("Drawer", "사이드바", v.m_drawer), ("Write", "원고", v.m_write), ("Peek", "사이드 보기", v.m_peek), ("Wiki", "인물 페이지", v.m_wiki), ("Nodes", "관계도", v.m_nodes))]),
    ("접은 화면을 가로로 · 751 × 475", [("low/Write", "원고", v.w_write, 0, W), ("low/Keys", "키보드가 올라왔을 때", v.w_keys, 0, W)]),

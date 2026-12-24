@@ -95,8 +95,8 @@ def icon(n, label, s=22, c="", href=None, st=""):
 def pad(n, ic): return f"padding: 0 {n}px 0 {n-4}px; " if ic else f"padding: 0 {n}px; "
 def own(st): assert not re.search(r"padding|gap:", st), f"버튼 여백은 lib.py에서만: {st}"; return st
 def primary(t, ic=None, st="", href=None):
-    own(st); return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(24, ic)} border-radius: 24px; background: var(--on); color: var(--inv); font-size: 15px; font-weight: 600; "
-               "display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; " + st, href=href)
+    own(st); return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(20 if "flex: 1 1 0" in st else 24, ic)} border-radius: 24px; background: var(--on); color: var(--inv); font-size: 15px; font-weight: 600; "
+               "box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; " + st, href=href)
 def second(t, ic=None, st="", href=None, c="on"):
     own(st); return btn((I(ic, 20) if ic else "") + f"<span>{t}</span>", f"height: 48px; {pad(20, ic)} border-radius: 24px; background: var(--fill); color: var(--{c}); font-size: 15px; font-weight: 500; "
                "box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; " + st, href=href)
