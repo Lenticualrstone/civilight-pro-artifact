@@ -10,7 +10,7 @@
 | 관계에 따라 전환을 고르는 방식(이어지는 면, 공간 이동, 교대) | 위와 같음 | Apache-2.0 | 「무엇이 어떻게」 표 |
 | 같은 내용은 `sharedElement`, 다른 내용이 같은 자리면 `sharedBounds` | [Compose 공유 요소](https://developer.android.com/develop/ui/compose/animation/shared-elements) | 문서 CC BY 4.0 | 목록 → 페이지, 버튼 → 메뉴 |
 | 조작 요소와 내용이 뜻밖에 움직이지 않게 | [W3C 인지 접근성 설계 유형](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p01-unexpected-movement) | 생각만 참고 | 「남의 자리는 그대로」 |
-| 항목을 옮기지 않고 모습만 바꾸는 메뉴(48명 실험에서 예측이 틀려도 고정 메뉴보다 뚜렷이 느리지 않음) | [Findlater 외 2009](https://www.doi.org/10.1145/1518701.1518956), 초록과 검색 요약만 확인 | 생각만 참고 | 고름 · 누름은 색으로만 |
+| 항목을 옮기지 않고 모습만 바꾸는 메뉴(48명 실험에서 예측이 틀려도 고정 메뉴보다 뚜렷이 느리지 않음) | [Findlater 외 2009](https://www.doi.org/10.1145/1518701.1518956), 초록과 검색 요약만 확인 | 생각만 참고 | 「남의 자리는 그대로」 |
 | 버튼 · 펼친 판 · 알림이 한 면으로 이어지기 | [Lumeo PR 614](https://github.com/Brain2k-0005/Lumeo/pull/614) | MIT, 생각만 참고 | 추가 버튼 → 메뉴 |
 | 아이콘이 있는 쪽 여백을 4 적게 | [Compose Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/ButtonDefaults) | Apache-2.0 | 버튼 여백 |
 | 값이 아니라 그려진 화면을 재는 검사 | [deterministic-design-skill](https://github.com/connerkward/deterministic-design-skill) `88658fe` | MIT, 방법만 참고 | `tools/ui-check/` |
