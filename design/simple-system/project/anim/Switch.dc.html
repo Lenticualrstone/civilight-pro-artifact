@@ -73,26 +73,27 @@ const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (a, b, p) => {
 const mix = (paint, v = 0) => { const e = document.createElement('i'); let n = 0, off = 0; const val = () => K.get(e)[K.calm ? 'o' : 's'], now = () => paint(val()); K.set(e, { s: v, o: v }); paint(v);
  return { get v() { return val(); }, set(a) { K.set(e, { s: a, o: a }); now(); }, to(a, c = 'base', vel) { const me = ++n; off = off || K.every(now); return K.to(e, { s: a, o: a }, c, vel == null ? undefined : { s: vel }).then(() => { if (me === n) { off && off(); off = 0; now(); } }); } }; };
 /* 겹쳐 둔 글 가운데 i번째를 보인다. 앞의 것이 위로 옅어진 뒤 새것이 아래에서 나타나 두 글이 겹쳐 읽히지 않는다(되돌아갈 때는 거꾸로). 같은 글의 굵기만 다르면 gap = 0 */
-const OUT = [1, 2600], GAP = 80;
+const OUT = [1, 4200], GAP = 80, late = g => K.calm ? g * 1.6 : g;   // 동작 줄이기에서는 옅어짐이 느려 조금 더 기다린다
 const swap = (q, i, up = 1, gap = GAP) => { if (q.at === i) return; q.at = i; const d = K.calm ? 0 : 6 * up, me = q.turn = {}, e = q.children[i]; [...q.children].forEach((x, j) => { if (j !== i && !x.style.visibility) K.to(x, { o: 0, y: -d }, gap ? OUT : 'fast').then(() => { if (q.at !== j) x.style.visibility = 'hidden'; }); });
- if (!e.style.visibility) { K.to(e, { o: 1, y: 0 }, 'fast'); return; } const come = () => { if (q.turn !== me) return; K.set(e, { o: 0, y: d }); e.style.visibility = ''; K.to(e, { o: 1, y: 0 }, 'fast'); }; gap ? K.after(gap, come) : come(); };
+ if (!e.style.visibility) { K.to(e, { o: 1, y: 0 }, 'fast'); return; } const come = () => { if (q.turn !== me) return; K.set(e, { o: 0, y: d }); e.style.visibility = ''; K.to(e, { o: 1, y: 0 }, 'fast'); }; gap ? K.after(late(gap), come) : come(); };
 const place = (q, i) => { q.at = i; q.turn = null; [...q.children].forEach((e, j) => { K.set(e, { o: 1, y: 0 }); e.style.visibility = j === i ? '' : 'hidden'; }); };   // 버튼째 숨어 있는 동안에는 바로
 /* 버튼의 면과 글의 색. 옅은 면(0)과 짙은 면(1) 사이를 이어 간다 */
 const tones = new WeakMap(), blend = (a, b, p) => p < .01 ? `var(${a})` : p > .99 ? `var(${b})` : `color-mix(in srgb, var(${b}) ${Math.round(p * 100)}%, var(${a}))`;
 const tone = (b, dark, dim) => { let m = tones.get(b); if (!m) { m = mix(p => { b.style.background = blend('--fill', '--on', p); b.style.color = blend(b.dim ? '--sub' : '--on', '--inv', p); }, /background: var\(--on\)/.test(b.getAttribute('style')) ? 1 : 0); tones.set(b, m); } b.dim = dim; m.to(+!!dark, 'fast'); };
 /* 같은 칸을 쓰는 둘을 맞바꿈: 앞의 것이 옅어진 뒤 다음 것이 짙어진다 */
-const trade = (a, b) => { a.inert = true; b.inert = false; K.to(a, { o: 0 }, OUT).then(() => { if (a.inert) a.style.visibility = 'hidden'; }); if (b.style.visibility) K.set(b, { o: 0 }); K.after(GAP, () => { if (b.inert) return; b.style.visibility = ''; K.to(b, { o: 1 }, 'fast'); }); };
+const trade = (a, b) => { a.inert = true; b.inert = false; K.to(a, { o: 0 }, OUT).then(() => { if (a.inert) a.style.visibility = 'hidden'; }); if (b.style.visibility) K.set(b, { o: 0 }); K.after(late(GAP), () => { if (b.inert) return; b.style.visibility = ''; K.to(b, { o: 1 }, 'fast'); }); };
 const chips = (els, pick) => els.forEach((e, i) => K.on(e, 'click', () => { els.forEach(b => { const on = b === e; b.setAttribute('aria-pressed', on); tone(b, on); }); pick(i); }));
 /* 체크: 새 줄에서는 그어지고 앞의 줄에서는 되감긴다 */
 const checks = (els, pick) => { const m = els.map(e => { const p = K.$('.ck path', e), L = p.getTotalLength(); p.style.strokeDasharray = L; return mix(v => { v = cl(v); p.style.strokeDashoffset = K.calm ? 0 : L * (1 - v); p.style.opacity = K.calm ? v : v > .01 ? 1 : 0; }, e.getAttribute('aria-checked') === 'true' ? 1 : 0); });
  els.forEach((e, i) => K.on(e, 'click', () => { els.forEach((b, j) => { b.setAttribute('aria-checked', i === j); m[j].to(+(i === j), i === j ? [1, 320] : 'fast'); }); pick(i); })); };
 /* 시트: 손가락을 따라 내려가고, 던지거나 절반 가까이 내리면 닫힌다. 어둡기는 열린 만큼 */
-const sheet = (sh, dim, close, also) => { const H = sh.offsetHeight, main = K.$('main'); let held = false, p0 = 0;
- const m = mix(p => { const still = K.calm && !held; sh.style.visibility = dim.style.visibility = p > .002 ? 'visible' : 'hidden'; K.set(sh, still ? { y: 0, o: cl(p) } : { y: H * (1 - p), o: 1 }); K.set(dim, { o: cl(p) }); also && also(p, H); });
+const sheet = (sh, dim, close, also) => { const H = sh.offsetHeight, main = K.$('main'); let held = false, p0 = 0, y0 = 0, o0 = 1;   // 동작 줄이기: 놓은 자리(y0)에서 옅어진다
+ const m = mix(p => { const still = K.calm && !held; if (held) { y0 = H * (1 - p); o0 = Math.max(cl(p), .05); } sh.style.visibility = dim.style.visibility = p > .002 ? 'visible' : 'hidden'; const at = still ? { y: y0, o: cl(p / o0) } : { y: H * (1 - p), o: 1 }; K.set(sh, at); K.set(dim, { o: cl(p) }); also && also(p, at); });
+ const back = v => { held = false; y0 = 0; o0 = 1; m.to(1, 'slow', v); };
  K.on(dim, 'click', () => close()); K.on(document, 'keydown', e => { if (e.key === 'Escape' && !K.active && !sh.inert) close(); });
- K.drag(sh, { axis: 'y', skip: 'input', when: () => !sh.inert, start: () => { held = true; p0 = m.v; }, move: g => m.set(1 - K.rub(H * (1 - p0) + g.dy, 0, H, 20) / H), cancel: () => { held = false; m.to(1, 'slow'); },
-  end: g => { held = false; if (sh.inert) return; const v = -g.vy / H; g.vy > 400 || m.v < .6 && g.vy > -200 ? close(v) : m.to(1, 'slow', v); } });
- return { get on() { return !sh.inert; }, open: () => { sh.inert = false; main.inert = true; m.to(1, 'slow'); }, shut: v => { sh.inert = true; main.inert = false; m.to(0, [1, 380], v); } }; };
+ K.drag(sh, { axis: 'y', skip: 'input', when: () => !sh.inert, start: () => { held = true; p0 = m.v; }, move: g => m.set(1 - K.rub(H * (1 - p0) + g.dy, 0, H, 20) / H), cancel: () => back(),
+  end: g => { held = false; if (sh.inert) return; const v = -g.vy / H; g.vy > 400 || m.v < .6 && g.vy > -200 ? close(v) : back(v); } });
+ return { get on() { return !sh.inert; }, open: () => { sh.inert = false; main.inert = true; back(); }, shut: v => { sh.inert = true; main.inert = false; m.to(0, [1, 380], v); } }; };
 
 const WORD = { star: ['별이 비워짐', '별이 채워짐'], hue: ['인물 색 꺼짐', '인물 색 켜짐'], lock: ['고리가 열림', '고리가 닫힘'] };
 K.$$('[role=switch]').forEach(el => { const kn = K.$('.kn', el), t1 = K.$('.t1', el), k1 = K.$('.k1', el), gs = K.$('.gs', el), shk = K.$('.shk', el), L = shk && shk.getTotalLength(); let on = el.getAttribute('aria-checked') === 'true', held = false, p0 = 0, side = on; if (shk) shk.style.strokeDasharray = `${L} ${L}`;

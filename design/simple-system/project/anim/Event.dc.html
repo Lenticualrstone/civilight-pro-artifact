@@ -89,9 +89,9 @@ const sit = (row, from, list, cfg, old) => { row.inert = true; const done = () =
   w.forEach(o => { const b = K.box(o.e); o.t.style.transform = `translate(${mix(o.x, b.x, q) - X}px,${mix(o.y, b.cy, q) - Y}px) scale(${mix(o.k, 1, q)}) translateY(-50%)`; }); };
  const stop = K.every(draw); draw(); return K.to(P, { x: 1000 }, cfg).then(() => { done(); return K.tween(120, q => { p.style.opacity = 1 - q; }, K.ease.lin); }).then(() => { stop(); p.remove(); }); };   // 종이가 옅어지며 줄 사이의 선이 드러난다
 
-const sh = K.$('.sh'), dim = K.$('.dim'), main = K.$('main'), [nm, yr] = K.$$('input', sh), kind = K.$$('[aria-pressed]', sh), go = K.$('.go'), H = sh.offsetHeight; let on = false, held = false, made = false, y0 = 0;
-const d = dial({ y: H, o: 0 }, v => { const c = K.calm && !held, p = c ? v.o : clamp(1 - v.y / H), up = p > .002; see(sh, up && !made); see(dim, up); dim.inert = !on; K.set(sh, c ? { y: 0, o: v.o } : { y: v.y, o: 1 }); K.set(dim, { o: p }); });
-const slide = (n, v) => { on = n; held = false; if (n) made = false; sh.inert = !n; main.inert = n; return d.go({ y: n ? 0 : H, o: n ? 1 : 0 }, 'slow', v ? { y: v } : undefined); };
+const sh = K.$('.sh'), dim = K.$('.dim'), main = K.$('main'), [nm, yr] = K.$$('input', sh), kind = K.$$('[aria-pressed]', sh), go = K.$('.go'), H = sh.offsetHeight; let on = false, held = false, made = false, y0 = 0, ry = 0;   // ry: 동작 줄이기에서 끌던 시트를 놓은 자리. 거기서 옅어진다
+const d = dial({ y: H, o: 0 }, v => { const c = K.calm && !held, p = c ? v.o : clamp(1 - v.y / H), up = p > .002; see(sh, up && !made); see(dim, up); dim.inert = !on; K.set(sh, c ? { y: ry, o: v.o } : { y: v.y, o: 1 }); K.set(dim, { o: p }); });
+const slide = (n, v) => { ry = n ? 0 : held ? d.v.y : ry; on = n; held = false; if (n) made = false; sh.inert = !n; main.inert = n; return d.go({ y: n ? 0 : H, o: n ? 1 : 0 }, 'slow', v ? { y: v } : undefined); };
 const ready = () => { const has = !!nm.value.trim(); go.disabled = !has; tone(go, has); }, pick = i => chip(kind, kind[i]);
 K.$$('button', main).filter(b => (b.getAttribute('aria-label') || b.textContent) === '새 사건').forEach(b => K.on(b, 'click', () => { slide(true); K.say('아래에서 시트가 올라옴', '시트가 나타남'); }));
 K.on(dim, 'click', () => { slide(false); K.say('취소 · 쓴 글은 남아 있음'); }); K.on(document, 'keydown', e => { if (e.key === 'Escape' && on && !K.active) slide(false); }); K.on(nm, 'input', ready); kind.forEach((b, i) => K.on(b, 'click', () => pick(i)));

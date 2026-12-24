@@ -9,8 +9,9 @@ def look(m):
     """비교 표의 한 줄."""
     return (col(b(m.NAME) + sub(m.IDEA, "line-height: 20px"), 4, "padding-right: 8px"), tile(m, LIGHT, 72), tile(m, DARK, 72), tile(m, LIGHT, 72, one=True), row("".join(themed(m, f, g, 48) for _, f, g in TINT[:2]), 8), small(lambda s: tile(m, LIGHT, s)))
 def wall(bg, t, mask):
-    g = "".join(f'<span style="width: 25%; display: flex; justify-content: center">{tile(m, t, 64, mask, line=False)}</span>' for m in ic.all())
-    return f'<div style="flex: 1 1 0; border-radius: 28px; background: {bg}; padding: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 0">{g}</div>'
+    """한 줄에 일곱. 남는 줄은 가운데로."""
+    g = "".join(f'<span style="width: 14.28%; display: flex; justify-content: center">{tile(m, t, 72, mask, line=False)}</span>' for m in ic.all())
+    return f'<div style="border-radius: 28px; background: {bg}; padding: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 0">{g}</div>'
 def strip(m):
     """스플래시의 다섯 순간. 화면 한 장을 작게 그린 도식."""
     W, H = 176, 266; body = lambda x: f'<svg data-free aria-hidden="true" width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display: block; border-radius: 20px; background: var(--bg); box-shadow: 0 0 0 1px var(--line)">{x}</svg>'
@@ -24,8 +25,8 @@ def spec():
     cur = (col(b("지금 아이콘") + sub("한 색 펜촉 불꽃", "line-height: 20px"), 4), now(72), "", "", "", small(now))
     near = [(b(m.NAME), m.NEAR[0], m.NEAR[1]) for m in ic.all() if getattr(m, "NEAR", None)]
     return d.doc("아이콘과 스플래시", "모양은 먹 한 색 · 빛은 한 곳에만 · 메인 홈의 일렁임과 같은 네 색",
+      d.sec("홈 화면에서", col(wall("#D5D9E2", LIGHT, "squircle") + wall("#23262E", DARK, "circle"), 24), "위는 밝은 배경 · 둥근 네모, 아래는 어두운 배경 · 원"),
       *[d.sec(g, d.table(head, ([cur] if i == 0 else []) + [look(ic.load(k)) for k in ks], "minmax(0, 1fr) 96px 96px 112px 120px 176px")) for i, (g, ks) in enumerate(ic.GROUPS)],
-      d.sec("홈 화면에서", row(wall("#D5D9E2", LIGHT, "squircle") + wall("#23262E", DARK, "circle"), 24, "align-items: stretch"), "왼쪽은 밝은 배경 · 둥근 네모, 오른쪽은 어두운 배경 · 원"),
       d.sec("스플래시의 흐름", strip(ic.load("mark")), "방향마다 다른 것은 아이콘이 그려지는 장면뿐 · 끝은 모두 메인 홈으로 이어짐"),
       d.sec("규칙", d.table(("", ""), [
         (b("크기"), "108 캔버스 · 그림은 지름 66의 원 안 · 어떤 모양으로 잘려도 그대로"),
@@ -47,7 +48,10 @@ def card(m):
     sm = row(small(lambda s: tile(m, LIGHT, s)) + small(lambda s: tile(m, DARK, s)) + small(lambda s: themed(m, TINT[0][1], TINT[0][2], s)), 0, "justify-content: space-between")
     return f'<div style="width: 100%; height: 100%; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; justify-content: space-between">' + col(h1(m.NAME, 28) + para(m.IDEA, "font-size: 16px; line-height: 26px; color: var(--sub)"), 4) + big + mid + sm + col(b("스플래시") + cap(m.MOVE, "font-size: 15px; line-height: 24px"), 2) + "</div>"
 def boards(SP):
+    """묶음마다 견본을 한 줄에 나란히 놓고, 그 아래 줄에 스플래시(접은 화면 · 펼친 화면)."""
     import anim.splash as sp
-    out = [("", [SP("icon/Rule", "아이콘과 스플래시", spec)])]
-    for m, (name, bs) in zip(ic.all(), sp.BOARDS): out.append((name, [(f"icon/{m.KEY.capitalize()}", name, (lambda m=m: card(m)), {}, (640, 879))] + bs))
+    out = [("", [SP("icon/Rule", "아이콘과 스플래시", spec)])]; play = dict(zip(ic.ORDER, (bs for _, bs in sp.BOARDS)))
+    for g, ks in ic.GROUPS:
+        out.append((g, [(f"icon/{k.capitalize()}", ic.load(k).NAME, (lambda m=ic.load(k): card(m)), {}, (640, 879)) for k in ks]))
+        out += [(f"{g} · 스플래시", [play[k][0] for k in ks]), (f"{g} · 스플래시, 펼친 화면", [play[k][1] for k in ks])]
     return out
