@@ -9,7 +9,7 @@ K.sm = sm;
 K.light = o => { if ((o.a ?? 1) > .01) glow.push(o); };
 /* 장면을 시작할 때 비우고, 다 더한 뒤 그린다 */
 K.wipe = () => { glow = []; };
-K.shine = tm => { const key = glow.length ? 1 : 0; if (!key && !lx.lit) return; lx.lit = key; Lux.paint(lx, { W: LW, H: LH, R: LR, tm, dk: an.classList.contains('cv-dark') ? 1 : 0, kind: K.kind || 'flow', list: glow }); };
+K.shine = tm => { const key = glow.length ? 1 : 0; if (!key && !lx.lit) return; lx.lit = key; Lux.paint(lx, { W: LW, H: LH, R: LR, tm, dk: an.classList.contains('cv-dark') ? 1 : 0, kind: K.kind || 'flow', pal: K.pal || 0, list: glow }); };
 /* 메인 홈 → 프로젝트. r = 0 바닥의 일렁임, 1 위에서 만나 사라짐. 바닥의 빛이 그대로 양옆으로 옮겨 가 변을 탄다 */
 K.enter = (r, o = {}) => { lx.style.setProperty('--z', 64 - 112 * sm(.06, .34, o.seen ?? r) + 'px'); /* 프로젝트의 글이 바닥에 나타나기 전에 가림을 내린다 */ K.light({ ...o, mv: sm(0, .3, r), head: r + .34, tail: r * 1.45 - .52, a: (o.a ?? 1) * (1 - sm(.82, 1, r)), ba: (o.ba || 0) * (1 - sm(0, .3, r)) }); };
 /* 스크롤에서 속도와 방향을 뽑는다. 스크롤 이벤트를 기다리지 않고 장면마다 자리를 잰다. down · up = 아래 · 위의 세기(0–1), v = 부드러운 속도(px/s), run = 흐른 거리, hit = 끝에 닿은 순간 */

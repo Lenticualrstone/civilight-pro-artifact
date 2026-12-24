@@ -5,15 +5,17 @@ from ic.base import VCSS
 LJS = pathlib.Path(__file__).with_name("light.js").read_text().replace("/*LUX*/", lux.JS)
 LCSS = VCSS + hm.HM + ".an{" + gw.VARS + """
 .lx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--z:64px;-webkit-mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap));mask:linear-gradient(to top,#000 var(--z),transparent calc(var(--z) + 48px)),linear-gradient(to right,#000 6px,transparent 24px),linear-gradient(to left,#000 6px,transparent 24px),linear-gradient(to bottom,#000 6px,transparent 24px),linear-gradient(var(--cap),var(--cap))}
+&.rf.cv-light .fx{opacity:""" + str(gw.cap(0, 3, gw.REF)) + """}&.rf.cv-dark .fx{opacity:""" + str(gw.cap(1, 3, gw.REF)) + """}
 .pg{position:absolute;inset:0;display:flex}.pg[inert]{pointer-events:none}
 .bk{will-change:transform}
 }
 """ + gw.GCSS.replace(".gw{", ".an{", 1)
 SCSS = LCSS + ".lx{--z:20px!important}.cmp{box-shadow:0 -1px 0 var(--line)!important}\n"
 OCSS = LCSS + '.frame{background:var(--fill)!important}.frame::before{content:"";position:absolute;left:256px;top:8px;right:8px;bottom:8px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}.stage main{background:transparent!important;box-shadow:none!important}\n'   # 바닥(회색) 위에 본문만 흰 종이. 빛은 그 사이에 놓인다
-def lit(id, title, html, init, demo, css, size="cover", note="", kind="flow"):
-    """빛이 있는 화면. 경로는 15쪽(glow/). kind = 바닥의 빛의 모양(lux_field.js)."""
-    p, t, f, q, z = board(id, title, html, (f"K.kind = '{kind}';\n" if kind != "flow" else "") + LJS + init, demo, css, size, note); g = lambda: f().replace('<canvas data-free class="fx"', '<canvas data-free class="lx" aria-hidden="true"></canvas><canvas data-free class="fx"', 1)
+def lit(id, title, html, init, demo, css, size="cover", note="", kind="flow", pal=0, dark=False):
+    """빛이 있는 화면. 경로는 15쪽(glow/). kind = 바닥의 빛의 모양, pal = 색 묶음(lux_field.js). pal 1이면 테두리 빛도 자료의 색. dark면 처음부터 어둡게."""
+    p, t, f, q, z = board(id, title, html, (f"K.kind = '{kind}';\n" if kind != "flow" else "") + (f"K.pal = 1; Object.assign(HUES, {json.dumps(gw.RING)});\n" if pal else "") + LJS + init, demo, css, size, note); g = lambda: f().replace('<canvas data-free class="fx"', '<canvas data-free class="lx" aria-hidden="true"></canvas><canvas data-free class="fx"', 1).replace('class="an sl cv-light"', f'class="an {"rf " if pal else ""}sl {"cv-dark" if dark else "cv-light"}"', 1).replace('data-ctl="dark" aria-pressed="false"', f'data-ctl="dark"{""" class="on" aria-pressed="true\"""" if dark else """ aria-pressed="false\""""}', 1)
+    if dark: q = dict(q, dark=True, stills=[dict(theme="cv-dark mv")])
     return (f"glow/{id}", t, g, q, z)
 # ── 가 메인 홈 → 프로젝트 홈 ─────────────────────────────
 def pages(a, b):
@@ -89,7 +91,11 @@ await D.wait(500); D.say('천천히 읽을 때는 빛 없음'); await D.scroll(s
 await flick(900, 900); await D.wait(500); await flick(1500, 700); await D.wait(1100); await flick(-1100, 900); await D.wait(400); await flick(-2600, 500); await D.wait(1200);
 """
 BACK = "유리등 항로를 누르기 · 왼쪽 끝에서 밀면 뒤로"
-BOARDS = [("빛의 모양 고르기 · 메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", [lit("Enter", "가 · 흘러 다니는 봉우리 (추천)", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK), lit("EnterB", "나 · 자료의 언덕", c_enter, ENTER, ENTER_DEMO, LCSS, note=BACK, kind="voice"),
-   lit("OEnter", "가 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK), lit("OEnterB", "나 · 펼친 화면", o_enter, ENTER, ENTER_DEMO, OCSS, "open", note=BACK, kind="voice")]),
- ("메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)", [lit("Find", "메인 홈에서 검색", c_enter, ENTER, FIND_DEMO, LCSS, note="입력란을 누르고 「등불」 입력"), lit("OFind", "메인 홈에서 검색, 펼친 화면", o_enter, ENTER, FIND_DEMO, OCSS, "open", note="입력란을 누르고 「등불」 입력")]),
- ("스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)", [lit("Scroll", "원고를 스크롤할 때", c_roll, ROLL, ROLL_DEMO, SCSS, note="빠르게 내리고 올리기"), lit("OScroll", "원고를 스크롤할 때, 펼친 화면", o_roll, ROLL, ROLL_DEMO, SCSS + OCSS.replace(LCSS, ""), "open", note="빠르게 내리고 올리기")])]
+def two(id, title, html, init, demo, css, size="cover", note="", kind="flow", dark=False):
+    """같은 화면을 책의 색과 자료의 색으로 나란히."""
+    return [lit(("Ref" if p else "") + id, f"{title}{'자료의 색' if p else '책의 색'}{' · 어둡게' if dark else ''}", html, init, demo, css, size, note, kind, p, dark) for p in (0, 1)]
+EQ, FQ = (ENTER, ENTER_DEMO), (ENTER, FIND_DEMO); FN = "입력란을 누르고 「등불」 입력"
+BOARDS = [("고를 것 하나 · 빛의 색  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)", two("Enter", "메인 홈 → 프로젝트 홈 · ", c_enter, *EQ, LCSS, note=BACK) + two("EnterDark", "메인 홈 → 프로젝트 홈 · ", c_enter, *EQ, LCSS, note=BACK, dark=True) + two("OEnter", "펼친 화면 · ", o_enter, *EQ, OCSS, "open", BACK)),
+ ("고를 것 둘 · 빛의 모양 「나」  (위의 줄은 모두 「가 · 흘러 다니는 봉우리」)", two("EnterB", "나 · 자료의 언덕 · ", c_enter, *EQ, LCSS, note=BACK, kind="voice") + two("EnterBDark", "나 · 자료의 언덕 · ", c_enter, *EQ, LCSS, note=BACK, kind="voice", dark=True) + two("OEnterB", "나 · 펼친 화면 · ", o_enter, *EQ, OCSS, "open", BACK, "voice")),
+ ("메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)", two("Find", "메인 홈에서 검색 · ", c_enter, *FQ, LCSS, note=FN) + two("OFind", "펼친 화면 · ", o_enter, *FQ, OCSS, "open", FN)),
+ ("스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)", two("Scroll", "원고를 스크롤할 때 · ", c_roll, ROLL, ROLL_DEMO, SCSS, note="빠르게 내리고 올리기") + two("OScroll", "펼친 화면 · ", o_roll, ROLL, ROLL_DEMO, SCSS + OCSS.replace(LCSS, ""), "open", "빠르게 내리고 올리기"))]

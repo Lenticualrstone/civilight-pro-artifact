@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>웹 연결 · 자료의 색 · 어둡게</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Nanum+Gothic:wght@400;700&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.cv-light{--bg:#fcfcfc;--side:#f9f9f9;--fill:#f0f0f0;--sel:#e8e8e8;--pick:#fcfcfc;--line:#e0e0e0;--edge:#838383;--on:#202020;--sub:#646464;--inv:#fcfcfc;--accent:#4B3AA6;--link:#3A4A8C;--gold:#76685A;--danger:#B3261E;--press:#e0e0e0;--sheet:#fcfcfc;--menu:#fcfcfc;--p1:#E6E1F8;--p2:#DDE3F5;--p3:#EDE5D8;--p4:#DCEAE4}
+.cv-dark{--bg:#111111;--side:#191919;--fill:#222222;--sel:#2a2a2a;--pick:#313131;--line:#313131;--edge:#7b7b7b;--on:#eeeeee;--sub:#b4b4b4;--inv:#111111;--accent:#C4B8F4;--link:#8FB2F2;--gold:#C2AE98;--danger:#F2B8B5;--press:#313131;--sheet:#191919;--menu:#2a2a2a;--p1:#3A3260;--p2:#2B3860;--p3:#453A28;--p4:#24443A}
+a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--accent)}
+input::placeholder{color:var(--sub);opacity:1}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sl{&.cv-light{--n1:#4B3AA6}&.cv-dark{--n1:#C4B8F4}.w1 .nm{color:var(--n1)!important}&.cv-light{--n2:#2F4F9E}&.cv-dark{--n2:#A9C1F5}.w2 .nm{color:var(--n2)!important}&.cv-light{--n3:#7A5518}&.cv-dark{--n3:#E3C48F}.w3 .nm{color:var(--n3)!important}&.cv-light{--n4:#1E6650}&.cv-dark{--n4:#93D6BD}.w4 .nm{color:var(--n4)!important}
+.it,.pr,.nt{position:relative}
+.it+.it:not(.on+.it)::before,.pr+.pr::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--line)}.pr+.pr::before{left:0;right:0}
+
+.bar{box-shadow:0 1px 0 var(--line)}.cmp{box-shadow:0 -1px 0 var(--line)}
+.h2{border-top:1px solid var(--edge);padding-top:8px}
+.scn{border-top:1px solid var(--on);padding-top:12px!important}
+.nt::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;border-radius:1px;background:var(--edge)}
+.pane+.pane{box-shadow:-1px 0 0 var(--line)}
+}
+
+.mv{--k:1;--fast:calc(200ms*var(--k));--base:calc(300ms*var(--k));--slow:calc(450ms*var(--k));--in:calc(150ms*var(--k));--lap:calc(50ms*var(--k));--out:calc(100ms*var(--k));--sf:linear(0,0.0403,0.1342,0.2516,0.3739,0.4898,0.5936,0.6828,0.7571,0.8174,0.8653,0.9026,0.9310,0.9523,0.9680,0.9793,0.9873,0.9928,0.9965,0.9988,1.0002,1.0010,1.0014,1.0015,1);--sb:linear(0,0.0449,0.1476,0.2739,0.4029,0.5227,0.6278,0.7161,0.7880,0.8450,0.8891,0.9224,0.9472,0.9651,0.9779,0.9867,0.9927,0.9965,0.9990,1.0004,1.0011,1.0015,1.0015,1.0014,1);--ss:linear(0,0.0434,0.1434,0.2669,0.3938,0.5125,0.6172,0.7059,0.7786,0.8367,0.8820,0.9166,0.9424,0.9614,0.9751,0.9846,0.9912,0.9955,0.9983,1.0000,1.0009,1.0014,1.0015,1.0015,1);--e:cubic-bezier(.2,0,0,1)}
+.mv.slowmo{--k:4}
+.mv button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(.mv button){padding:0;background:none;color:inherit}
+/* 글이 바뀌는 부품: 모든 글을 한 칸에 겹쳐 두어 폭이 가장 긴 글에 맞춰 고정된다. 바뀌는 것은 글뿐 */
+.mb{box-sizing:border-box;display:inline-grid;align-items:center}
+.t{grid-area:1/1;display:flex;align-items:center;justify-content:center;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity var(--out) linear,visibility 0s var(--out)}
+.s0>.t0,.s1>.t1,.s2>.t2{opacity:1;visibility:visible;transition:opacity var(--in) linear var(--lap),visibility 0s}
+.spin{animation:spin 1s linear infinite;transform-origin:50% 50%}@keyframes spin{to{transform:rotate(360deg)}}
+.mv.rm *,.mv.rm{transition-duration:.1s!important;transition-delay:0s!important;transition-property:opacity,color,background-color!important}.rm .spin{animation-duration:3s}
+@media (prefers-reduced-motion:reduce){.mv *{transition-duration:.1s!important;transition-delay:0s!important;transition-property:opacity,color,background-color!important}}
+.tg .ch{background:var(--fill);color:var(--on);transition:background-color var(--in) var(--e),color var(--in) var(--e)}.tg .ch.on{background:var(--on);color:var(--inv)}
+.gw{&.cv-light{--vi:#6548D7;--pk:#CE4897;--am:#E88431;--sk:#2190C5;--gr:#349C70;--cap:rgb(0 0 0/0.22);--foot:rgb(0 0 0/1)}&.cv-dark{--vi:#5A48C4;--pk:#93397F;--am:#85511F;--sk:#1D6A88;--gr:#1E6B50;--cap:rgb(0 0 0/0.4);--foot:rgb(0 0 0/0.92)}&.rf.cv-light{--vi:#8634D4;--pk:#D6265C;--am:#E07010;--sk:#1680CC;--gr:#16985C;--cap:rgb(0 0 0/0.18);--foot:rgb(0 0 0/1)}&.rf.cv-dark{--vi:#6A3AB0;--pk:#9A2F56;--am:#8A5218;--sk:#1B6A96;--gr:#1E6B44;--cap:rgb(0 0 0/0.32);--foot:rgb(0 0 0/0.58)}
+.bl{position:absolute;left:0;right:0;bottom:0;height:240px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent);mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent)}
+.bl canvas{position:absolute;left:0;bottom:0;display:block}&.cv-light .lm.k,&.cv-dark .lm.l{display:none}
+.mn0>*:not(.bl){position:relative}
+.fade{-webkit-mask:linear-gradient(to top,transparent 20px,#000 88px);mask:linear-gradient(to top,transparent 20px,#000 88px);scrollbar-width:none}.fade::-webkit-scrollbar{display:none}
+.onl,.onl *{color:var(--on)!important}
+.say .tx{align-self:flex-start;border-radius:4px 20px 20px 20px;padding:8px 16px!important;margin-top:4px!important}
+.w1 .tx{background:var(--p1)}.w2 .tx{background:var(--p2)}.w3 .tx{background:var(--p3)}.w4 .tx{background:var(--p4)}
+.cmp{box-shadow:none}
+}
+</style>
+</helmet>
+<div class="{{theme}} sl gw rf" style="width: 475px; height: 751px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; background: var(--bg); color: var(--on); font-family: Pretendard,'Noto Sans KR',sans-serif; font-size: 15px; line-height: 22px; word-break: keep-all">
+<main class="mn0" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; position: relative; "><div data-free class="bl" aria-hidden="true" style="--z: 64px; --ft: var(--foot)"><canvas ref="{{lamp}}" style="width: 475px; height: 751px"></canvas></div><header class="bar" style="display: flex; align-items: center; gap: 4px; height: 64px; box-sizing: border-box; padding: 8px 12px; flex: none; padding-left: 8px; padding-right: 8px; gap: 0;"><a href="/cover/Overview.dc.html" aria-label="뒤로" style="text-decoration: none; color: inherit; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 24px; flex: none; "><svg class="ic-back" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style="flex: none; display: block" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.500M11 5.500L4.500 12l6.500 6.500"/></svg></a><button type="button" aria-label="장 목록" style="border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; height: 48px; min-width: 0; padding: 0 12px 0 16px; border-radius: 24px; display: flex; align-items: center; gap: 4px"><span style="font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">1장 · 첫 번째 등</span><svg class="ic-down" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" style="color: var(--sub); flex: none; display: block" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button><div style="flex: 1 1 0"></div><span style="font-size: 13px; line-height: 18px; color: var(--sub); padding: 0 8px; white-space: nowrap">저장됨</span><button type="button" aria-label="더 보기" style="border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 24px; flex: none; "><svg class="ic-more" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style="flex: none; display: block" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.8"/></svg></button></header><div style="flex: none; padding: 8px 16px"><div class="tg" style="display: flex; gap: 8px"><button type="button" class="ch {{tS}}" aria-pressed="{{tSP}}" onClick="{{slow}}" style="border: 0; font: inherit; margin: 0; text-align: left; cursor: pointer; height: 48px; border-radius: 24px; font-size: 15px; padding: 0 20px; font-weight: 500">네 배 느리게</button><button type="button" class="ch {{tR}}" aria-pressed="{{tRP}}" onClick="{{calm}}" style="border: 0; font: inherit; margin: 0; text-align: left; cursor: pointer; height: 48px; border-radius: 24px; font-size: 15px; padding: 0 20px; font-weight: 500">동작 줄이기</button></div></div><div class="bd" data-scroll="down" style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px 24px 0; display: flex; flex-direction: column; gap: 0px; justify-content: flex-end; padding-bottom: 16px"><div style="display: flex; flex-direction: column; gap: 16px; "><div class="say w2" style="display: flex; align-items: center; gap: 12px; align-items: flex-start; "><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--p2); color: var(--on); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex: none">무</span><div style="display: flex; flex-direction: column; gap: 0px; flex: 1 1 0; min-width: 0"><span class="nm" style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sub)">무진</span><p class="tx" style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; ">그러니까 더더욱 대답하지 마. <a href="/open/Wiki.dc.html">유리등</a>이 꺼지면 우리도 길을 잃는다.</p></div></div><p class="nt" style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; font-size: 15px; line-height: 24px; color: var(--sub); padding-left: 48px; ">하늬, 발자국을 따라 무릎을 꿇는다.</p><div class="say w1" style="display: flex; align-items: center; gap: 12px; align-items: flex-start; "><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--p1); color: var(--on); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex: none">하</span><div style="display: flex; flex-direction: column; gap: 0px; flex: 1 1 0; min-width: 0"><span class="nm" style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sub)">하늬</span><p class="tx" style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; ">이건… 제 발자국이 아니에요.</p></div></div><div class="say w2" style="display: flex; align-items: center; gap: 12px; align-items: flex-start; "><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: var(--p2); color: var(--on); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex: none">무</span><div style="display: flex; flex-direction: column; gap: 0px; flex: 1 1 0; min-width: 0"><span class="nm" style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sub)">무진</span><p class="tx" style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; ">알아. 그래서 문을 잠갔어.</p></div></div></div></div><footer class="{{ec}}" style="flex: none; padding: 16px 24px; display: flex; align-items: center; gap: 12px"><span class="{{ec}}" style="flex: 1 1 0; display: grid"><span class="t t0" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">웹에 연결</span><span style="font-size: 13px; line-height: 18px; color: var(--sub); color: var(--on)">이 화면을 웹에서 편집</span></span></span><span class="t t1" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">연결하는 중</span><span style="font-size: 13px; line-height: 18px; color: var(--sub); color: var(--on)">휴대폰과 같은 와이파이</span></span></span><span class="t t2" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">웹에서 편집 중</span><span style="font-size: 13px; line-height: 18px; color: var(--sub); color: var(--on)">여기서는 읽기만</span></span></span></span><button type="button" class="mb {{ec}}" onClick="{{next}}" style="border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; height: 48px; border-radius: 24px; font-size: 15px; font-weight: 600; flex: none; background: var(--on); color: var(--inv)"><span class="t t0"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 0 24px; "><span>연결</span></span></span><span class="t t1"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 0 24px; "><span>취소</span></span></span><span class="t t2"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 0 24px; "><span>연결 끊기</span></span></span></button></footer></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark": {"editor": "boolean", "default": true}, "$preview": {"width": 475, "height": 751}}'>
+class Component extends DCLogic {
+lux = (() => {
+/* 빛 한 장. 앱에서는 AGSL 셰이더 하나로 옮길 식이다. 화소마다 (자리, 시각) → (색, 짙기)만 셈하고 앞 장면은 기억하지 않는다.
+   u: pal 색 묶음(0 책의 띠 · 1 자료의 일곱 색) · W H R 크기와 모서리 · tm 시각(초) · dk 어두운 화면 · lv 솟음 0–1 · k 키(1이면 그대로, 0이면 가라앉음) · bx bw ba 한 자리의 솟음(가로 0–1, 폭, 세기) · open 가운데에서 번진 만큼 0–1
+      mv 바닥의 빛이 둘레로 옮겨 간 만큼 0–1 · loc 1이면 바닥은 그대로 두고 둘레로 이어짐(스크롤) · head tail 둘레를 탄 빛의 머리와 꼬리(아래 가운데 0 → 위 가운데 1) · a 전체 짙기 · top 위아래 뒤집기 */
+const Lux = (() => {
+ const U0 = { kind: 'flow', pal: 0, R: 28, tm: 3, dk: 0, lv: 0, k: 1, bx: .5, bw: .2, ba: 0, open: 1, mv: 0, loc: 0, head: -1, tail: -1, a: 1, top: false };
+ /* 봉우리와 둘레 타기는 여기서 새로 지었고, 짜임(넓게 겹친 일곱 얼룩 · 옅은 안개 위의 마루 한 줄 · 가운데의 언덕)은 voice-glow(libraries.dev)에서 옮김. MIT License, Copyright (c) 2026 Jakub Antalik (전문은 LICENSE-voice-glow.txt)
+    자료의 CSS처럼 안개는 옅고 높게, 색기는 낮게. 색 묶음은 둘이다(TONE). 기본은 앱 아이콘 「열리는 책」의 띠: 하늘 → 남 → 보라 → 분홍 → 살구 → 장미 → 자주 → 다시 하늘. 이웃끼리 닮아 어디서 섞여도 탁하지 않다
+    kind 'voice' = 자료처럼 가운데의 언덕 하나 · 'flow' = 넓이와 빠르기가 다른 봉우리 셋이 흘러 다니며 만나면 합쳐지고 멀어지면 갈라진다. 다른 것은 마루의 높이뿐이다 */
+ const Field = (() => {
+ const { sin, cos, exp, sqrt, abs, min, max, round, atan2, PI } = Math, T = PI * 2, cl = v => v < 0 ? 0 : v > 1 ? 1 : v, sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mx = (a, b, f) => a + (b - a) * f;
+ const LOB = [[-108, 42], [-72, 48], [-36, 54], [0, 74], [36, 54], [72, 48], [108, 42]];   // 얼룩의 자리 · 폭
+ /* 색 묶음 둘. 0 = 앱 아이콘 「열리는 책」의 띠, 1 = 자료의 일곱 색. 값은 모두 [밝게, 어둡게]
+    pal 얼룩 일곱 · wide 겹치는 폭 · tilt 색결이 마루를 따라 휘는 만큼 · hue br st 색조가 숨 쉬는 폭 · 밝기 · 채도 · haze 안개 · body 마루 아래의 몸 · low 몸의 위쪽 비율 · edge 마루 · white 마루에 섞는 흰빛
+    crest 폭 방향으로 색이 갈리는 가는 띠(자료의 것) · cw 띠의 굵기 · cd 결 사이의 거리 · keep 띠에 남기는 밑색 · band 바깥 · 가운데 · 안쪽의 색 · boost 맞은편 색이 만나 잿빛이 되는 자리의 색기를 살리는 만큼 */
+ const TONE = [
+  { pal: [[[33, 144, 197], [66, 82, 209], [101, 72, 215], [206, 72, 151], [232, 132, 49], [218, 72, 106], [135, 66, 202]], [[53, 173, 224], [84, 104, 238], [122, 95, 240], [229, 100, 176], [255, 159, 69], [240, 96, 130], [160, 88, 230]]],   // 밝은 화면은 한 단계 깊은 색. 옅은 색을 칠하면 흰 바탕에서 형광으로 뜬다
+    wide: [2.62, 2.62], tilt: .9, hue: [.35, .5], br: [1, 1.12], st: [1.05, 1.15], haze: [0.3, 0.42], body: [0.92, 0.48], low: [0.46, 0.5], edge: [0.05, 0.27], white: [0.0, 0.45], crest: 0 },
+  { pal: [[[214, 38, 92], [224, 112, 16], [22, 152, 92], [14, 146, 142], [22, 128, 204], [66, 74, 214], [134, 52, 212]], [[90, 100, 255], [60, 220, 130], [60, 190, 255], [255, 70, 120], [175, 70, 255], [255, 150, 40], [40, 200, 190]]],   // 어둡게 = 자료의 CSS 값 그대로. 밝게 = 자료에 없어 같은 색조를 깊게 내린 것
+    wide: [2.8, 2.0], tilt: 0, hue: [0.6, 1], br: [1, 1.1], st: [0.92, 0.66], haze: [0.34, 0.72], body: [0.9, 0.2], low: [0.46, 0.7], edge: [0.0, 0.0], white: [0, 0],
+    crest: [0.08, 0.5], cw: 13, cd: 13, keep: [0.85, 0.35], band: [[[198, 64, 96], [40, 140, 170], [92, 92, 214]], [[255, 120, 120], [190, 255, 232], [150, 160, 255]]], boost: [0.3, 0.0] }];
+ const turn = (deg, br, st) => { const c = cos(deg * T / 360), s = sin(deg * T / 360), l = [.213, .715, .072], H = [[l[0] + c * .787 - s * .213, l[1] - c * .715 - s * .715, l[2] - c * .072 + s * .928], [l[0] - c * .213 + s * .143, l[1] + c * .285 + s * .14, l[2] - c * .072 - s * .283], [l[0] - c * .213 - s * .787, l[1] - c * .715 + s * .715, l[2] + c * .928 + s * .072]];
+  return p => { const h = H.map(r => (r[0] * p[0] + r[1] * p[1] + r[2] * p[2]) / 255 * br), g = l[0] * h[0] + l[1] * h[1] + l[2] * h[2]; return h.map(v => cl(g + (v - g) * st)); }; };   // 색조 돌림 · 밝기 · 채도
+ /* 흘러 다니는 봉우리: [몇 번째 물결 사이의 거리(화면 폭의 배), 뾰족함, 높이, 화면을 가로지르는 초(음수면 왼쪽으로), 첫 자리] */
+ const PEAK = [[1.25, 2.9, .92, 13, .30], [1.7, 3.4, .84, 23, .92], [2.3, 5.0, .66, -31, 1.35]];
+ const frame = u => { const { W, H, tm, dk, lv, k } = u, C = TONE[u.pal], w = (p, f) => sin(T * tm / p + f), z = W / 475, m = u.mv, m1 = 1 - (1 - m) ** 2.4;
+  const br = .5 + .24 * w(6.1, 0) + .16 * w(9.7, 1.9) + .10 * w(15.3, 4), Rv = min(56, W / 4), La = W / 2 - Rv, Lc = PI * Rv / 2, Lb = H - 2 * Rv, P = 2 * La + 2 * Lc + Lb, rho = min(130, W * .28, H * .28);
+  const M = turn(C.hue[dk] * (14 * w(12, 0) + 9 * w(19.7, 2)), C.br[dk], C.st[dk]);   // 색조는 거의 제자리에서 숨만 쉰다
+  const span = 651 * z, flow = 24 * z * tm + 16 * z * w(11.3, 1) + 22 * z * w(18.1, 3), n = 7, c = new Float64Array(n), ix = new Float64Array(n), q = new Float64Array(n * 3);
+  LOB.forEach(([x, a], i) => { let v = x / 36 * 93 * z + flow; v -= span * round(v / span); c[i] = v; ix[i] = 1 / ((a * .55 + 30) * C.wide[dk] * z); M(C.pal[dk][i]).forEach((t, j) => { q[i * 3 + j] = t * t; }); });
+  const A = mx(mx(28, 54, u.kind === 'voice' ? br : .62 + .3 * br), mx(80, 94, br), lv) * k, Ry = mx(mx(132, 222, lv) * (.35 + .65 * k), 60, m);
+  u.F = { C, m, m1, n, c, ix, q, span, A, B: 14 + .25 * A, cx: W * (.07 * w(23, 0) + .05 * w(14.3, 1.2)), sk: .12 + .1 * w(27, 2), pk: PEAK.map(([d, s, a, v, p], i) => ({ f: T / d, s, a2: (a * (.9 + .1 * w(17 + 5 * i, i * 2))) ** 2, p: T * (p + tm / v + .02 * w(13 + 4 * i, i)) / d })), so: mx(mx(20, 28, lv), 9, m), Ry, hf: W * .34, La, Lc, P, Rv, rho, Ls: (Lc + 2 * rho - 2 * Rv) * 2 / PI,
+   qs: mx(1, span / (2 * P), m1), wr: T * max(1, round(.022 * P / T)) / (2 * P), /* 위에서 만나는 두 끝의 값이 같도록 한 바퀴에 정수 번 */ e: mx(.46 + .2 * br, .9 + .1 * br, lv) * (1 - m) + .5 * m, bw: 1 / (u.bw * W), bx: (u.bx - .5) * W, ba: 46 * u.ba * k, loc: u.loc };
+  u.reach = m > .999 ? 60 : Ry; u.side = m > 0 || u.loc ? 60 : 0; };
+ const frag = (x, y, u, Z) => { const f = u.F, C = f.C, { W, H, dk } = u, m = f.m, Y = H - y; Z[3] = 0;
+  /* 자리: v = 변에서 안쪽으로, q = 둘레를 따라(아래 가운데 0). 진입 때는 화면 좌표에서 둘레 좌표로 매끈하게 옮겨 간다 */
+  let v = Y, q = x - W / 2, cq = q, gs = 0, win = 1, up = m; if (m > 0 || f.loc) { const { Rv, La, Lc, P, rho } = f, sd = x < W / 2 ? -1 : 1, X = abs(x - W / 2), hi = y < H / 2, V = hi ? y : Y, dx = X - W / 2 + rho, dy = rho - V; let n, s;
+   if (dx > 0 && dy > 0) { const a = dx * dx, b = dy * dy; n = rho - sqrt(sqrt(a * a + b * b)); s = W / 2 - rho + atan2(dx, dy) * f.Ls; } else if (dx > 0) { n = W / 2 - X; s = La + Lc + V - Rv; } else { n = V; s = X; } if (hi) s = P - s;   /* 모서리는 둥근 네모(넷째 제곱)로 돈다. 깊이도 둘레 자리도 끊기지 않는다 */
+   const g = f.loc ? 1 : f.m1; v += (n - Y) * g; q += (sd * s - q) * g; gs = s / P; cq = f.loc && s > La ? sd * (La + (s - La) * .34) : q;
+   /* 모서리 가까이에서는 낮고 가늘게. 두 변의 빛이 만나 꺾이는 금이 생기지 않는다 */
+   up = 1 - (1 - m) * (1 - sm(La * .3, La + Lc * .25, s) * (f.loc ? 1 : sm(0, .3, m))); if (v > 16) v += (v - 16) ** 2 / (v + 30) * 1.7 * up * (1 - m);
+   win = sm(u.tail, u.tail + .3, gs) * (1 - sm(u.head - .26, u.head, gs)); }
+  if (u.open < 1) win *= 1 - sm(u.open * 1.5 - .5, u.open * 1.5, abs(q) / (W / 2)); if (v > f.Ry || win < .004) return;
+  /* 마루의 높이 r와 기울기 sl */
+  let r, sl, P1; if (u.kind === 'voice') { const t = (q - f.cx) / f.hf, si = 1 / (1 + (t < 0 ? -f.sk : f.sk)), z = t * t * si * si + .02, bell = exp(-Math.pow(z, .78)), ed = cl((abs(q) / (W / 2) - .5) / .5); r = -f.B + (f.A + f.B) * bell * 1.048 + ed * ed * ed * f.A * .42; sl = -(f.A + f.B) * bell * 1.56 * Math.pow(z, -.22) * t * si * si / f.hf + 1.26 * f.A * ed * ed * Math.sign(q) / (W / 2); P1 = bell; }
+  else { let S = .05, D = 0; for (const p of f.pk) { const a = q / W * p.f - p.p, e = exp(p.s * (cos(a) - 1)), g = p.a2 * e * e; S += g; D -= g * p.s * sin(a) * p.f / W; } P1 = sqrt(S); r = -f.B * .6 + (f.A + f.B * .6) * 1.1 * P1; sl = (f.A + f.B * .6) * 1.1 * D / P1; P1 = P1 > 1 ? 1 : P1; }
+  if (f.ba > .1) { const t = (q - f.bx) * f.bw, b = f.ba * exp(-t * t); r += b; sl -= 2 * t * f.bw * b; }
+  r = mx(r, 10 + 2.5 * sin(q * f.wr - u.tm * .9), up); sl *= 1 - up;
+  const nn = 1 / sqrt(1 + sl * sl), d = (v - r) * nn;
+  /* 색: 일곱 얼룩을 빛의 세기(제곱)에서 섞은 한 줄. 깊이만큼 비껴 읽어 색결이 마루를 따라 휜다 */
+  const flow = u.kind !== 'voice', vy = v / mx(flow ? f.Ry * (.52 + .48 * P1) : f.Ry, 60, up); if (vy >= 1) return; const cd = cq + C.tilt * (1 - up) * max(-40, min(40, d)) / nn; let R = 0, G = 0, B = 0, S = 0;
+  for (let i = 0; i < 7; i++) { let a = cd * f.qs - f.c[i]; a = (a - f.span * round(a / f.span)) * f.ix[i]; const o = 1 - a * a; if (o > 0) { const p = o * o; R += f.q[i * 3] * p; G += f.q[i * 3 + 1] * p; B += f.q[i * 3 + 2] * p; S += p; } }
+  /* 짙기: 높고 옅은 안개 + 마루 아래를 채운 몸(바닥으로 갈수록 짙음, 밝은 화면에서 둘레를 탈 때는 덜어 냄) + 부드러운 마루 */
+  const so = mx(f.so, 9, up), mq = (q - f.cx) / (W * .72), ms = cl(1 - (flow ? 0 : mq * mq * (1 - up)) - vy * vy), en = .45 + .55 * f.e, lo = C.low[dk], cr = C.edge[dk] * exp(-d * d / 162) * en;
+  const a = 1 - (1 - C.haze[dk] * ms * ms * en) * (1 - C.body[dk] * (dk ? 1 : 1 - .3 * up) * (1 - sm(-so, so * 1.15, d)) * (lo + (1 - lo) * exp(-v / (dk ? 16 : 24))) * en) * (1 - cr); if (a < .002) return;
+  const n = 1 / S, k = C.white[dk] * cr / a; Z[0] = mx(sqrt(R * n), 1, k); Z[1] = mx(sqrt(G * n), 1, k); Z[2] = mx(sqrt(B * n), 1, k); Z[3] = a * win; if (!C.crest) return;
+  /* 자료의 색: 잿빛이 된 자리의 색기를 살리고, 마루의 폭을 따라 바깥은 분홍 · 가운데는 옥빛 · 안쪽은 연보라로 갈리는 가는 띠를 얹는다 */
+  const g = (Z[0] + Z[1] + Z[2]) / 3, bs = 1 + C.boost[dk] * (1 - sm(.06, .5, max(Z[0], Z[1], Z[2]) - min(Z[0], Z[1], Z[2]))); for (let j = 0; j < 3; j++) Z[j] = cl(g + (Z[j] - g) * bs);
+  const cw = C.cw * (1 - .25 * up), cs = C.crest[dk] * en * (flow ? sm(.25, .8, P1) : 1) * (1 - .55 * up) * win; let A = Z[3];
+  for (let i = 0; i < 3; i++) { const e = (d - (1 - i) * C.cd) / (i === 1 ? cw : cw * 1.25), p = cs * (i === 1 ? 1 : .7) * exp(-e * e); if (p < .002) continue; const o = p + A * (1 - p); for (let j = 0; j < 3; j++) Z[j] = ((C.band[dk][i][j] / 255 * (1 - C.keep[dk]) + Z[j] * C.keep[dk]) * p + Z[j] * A * (1 - p)) / o; A = o; }
+  Z[3] = A; };
+ return { frame, frag }; })();
+
+ /* 낮은 해상도(q칸마다 한 화소)로 셈해 늘려 그린다. 빛이 닿지 않는 안쪽은 건너뛴다 */
+ const raster = (o, q = 4) => { const u = { ...U0, ...o }, { W, H } = u, w = Math.ceil(W / q), h = Math.ceil(H / q), px = new Uint8ClampedArray(w * h * 4); u.reach = 0; u.side = 0; Field.frame(u); const out = [0, 0, 0, 0];
+  for (let j = 0; j < h; j++) { const y0 = Math.min(H, (j + .5) * q), y = u.top ? H - y0 : y0, Y = H - y, wide = Y < u.reach || (u.side && y < u.side); if (!wide && !u.side) continue;
+   for (let i = 0; i < w; i++) { const x = Math.min(W, (i + .5) * q); if (!wide && x > u.side && x < W - u.side) { i = Math.max(i, Math.floor((W - u.side) / q) - 1); continue; } Field.frag(x, y, u, out); const a = out[3] * u.a; if (a < .002) continue; const p = (j * w + i) * 4;
+    /* 낮은 짙기에서 층이 보이지 않게 한 칸보다 작은 흩뿌림을 더한다 */
+    const n = ((i * 7 + j * 13) % 16) / 16 - .47; px[p] = out[0] * 255 + n; px[p + 1] = out[1] * 255 + n; px[p + 2] = out[2] * 255 + n; px[p + 3] = a * 255 + n; } }
+  return { w, h, px }; };
+ const pad = []; /* 겹쳐 그릴 때 쓰는 작은 종이. 화면마다 하나씩 */
+ const paint = (cv, os, q = 4) => { const c = cv.getContext('2d'), W = os.W, H = os.H, w = Math.ceil(W / q), h = Math.ceil(H / q); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } c.clearRect(0, 0, w, h);
+  for (const o of os.list) { if ((o.a ?? 1) < .01) continue; const r = raster({ ...os, ...o, list: 0 }, q), t = pad[0] || (pad[0] = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(new ImageData(r.px, w, h), 0, 0); c.drawImage(t, 0, 0); } };
+ return { raster, paint, U0 };
+})();
+
+return Lux; })();
+pal = 1;
+state = { e: 0 };
+tick(ms, f) { this.ts = this.ts || []; this.ts.push(setTimeout(f, ms * (this.state.slow && !this.state.calm ? 4 : 1))); }
+stop() { (this.ts || []).forEach(clearTimeout); this.ts = []; }
+componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }
+root() { return ((this.props.dark ?? true) ? 'cv-dark' : 'cv-light') + ' mv' + (this.state.slow ? ' slowmo' : '') + (this.state.calm ? ' rm' : ''); }
+common() { const s = this.state; return { theme: this.root(), tS: s.slow ? 'on' : '', tSP: String(!!s.slow), tR: s.calm ? 'on' : '', tRP: String(!!s.calm), slow: () => this.setState({ slow: !s.slow }), calm: () => this.setState({ calm: !s.calm }) }; }
+lamp(k) { this.ls = this.ls || {}; return this.ls[k] || (this.ls[k] = el => { this.el = this.el || {}; if (el) { this.el[k] = el; if (!this.raf) this.run(); } else { delete this.el[k]; if (!Object.keys(this.el).length) { cancelAnimationFrame(this.raf); this.raf = 0; } } }); }
+run() { let last = performance.now(); this.t = 2; this.l = this.l || {}; const f = now => { this.raf = requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000) / (this.state.slow ? 4 : 1); last = now; this.t += dt; for (const k in this.el) this.draw(k, this.el[k], dt); }; this.raf = requestAnimationFrame(f); }
+draw(k, el, dt) { const l = this.l[k] = this.l[k] || { v: 0, k: 0, lv: 0, s: 0, ph: 0 }, g = this.goal(k), calm = this.state.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, go = (n, to, up, down) => { l[n] = calm ? to : l[n] + (to - l[n]) * (1 - Math.exp(-dt * (to > l[n] ? up : down))); };
+ go('v', g.v, 9, 5); go('k', g.k, 7, 3.4); go('lv', g.lv, 6, 3); go('s', g.sweep ? 1 : 0, 5, 4); if (l.s > .01) l.ph += dt * 1.5; else l.ph = 0;
+ const W = el.offsetWidth, H = el.offsetHeight; if (W) this.lux.paint(el, { W, H, tm: calm ? 2 : this.t, dk: el.closest('.cv-dark') ? 1 : 0, pal: this.pal || 0, list: l.v > .01 ? [{ a: l.v, k: l.k, lv: l.lv, bx: .5 + .36 * Math.sin(l.ph), bw: .17, ba: calm ? 0 : .8 * l.s }] : [] }); }
+goal() { const e = this.state.e; return { v: e ? 1 : 0, k: [.3, .9, .62][e], lv: 0, sweep: e === 1 }; }
+renderVals() { const s = this.state, v = this.common(); v.ec = 's' + s.e; v.lamp = this.lamp('a');
+v.next = () => { this.stop(); if (s.e) { this.setState({ e: 0 }); return; } this.setState({ e: 1 }); this.tick(3600, () => this.setState({ e: 2 })); };
+return v; }
+}
+/*stills [{"theme": "cv-dark mv", "tS": "", "tSP": "false", "tR": "", "tRP": "false", "ec": "s1"}, {"theme": "cv-dark mv", "tS": "", "tSP": "false", "tR": "", "tRP": "false", "ec": "s2"}, {"theme": "cv-dark mv", "tS": "", "tSP": "false", "tR": "", "tRP": "false", "ec": "s0"}]*/
+</script>
+</body>
+</html>

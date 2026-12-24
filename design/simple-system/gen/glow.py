@@ -5,24 +5,26 @@ from lib import *; import lib, screens as s, motion as mo, sep, spec as d, lux, 
 rbtn, on = mo.rbtn, mo.on
 # 테두리 빛의 색 다섯: 보라 · 분홍 · 호박 · 하늘 · 초록 (밝게, 어둡게)
 HUE = {"vi": ("#6548D7", "#5A48C4"), "pk": ("#CE4897", "#93397F"), "am": ("#E88431", "#85511F"), "sk": ("#2190C5", "#1D6A88"), "gr": ("#349C70", "#1E6B50")}   # 밝은 화면은 lux_field.js의 깊은 색과 같은 값
+REF = {"vi": ("#8634D4", "#6A3AB0"), "pk": ("#D6265C", "#9A2F56"), "am": ("#E07010", "#8A5218"), "sk": ("#1680CC", "#1B6A96"), "gr": ("#16985C", "#1E6B44")}   # 자료의 일곱 색 가운데 다섯. lux_field.js의 TONE[1]과 같은 색조
+RING = {"vi": ["134,52,212", "150,88,212"], "pk": ["214,38,92", "206,78,112"], "am": ["224,112,16", "200,128,58"], "sk": ["22,128,204", "62,148,198"], "gr": ["22,152,92", "62,166,108"]}   # kit.js의 HUES에 덮어쓸 값
 rgb = lambda h: [int(h[i:i+2], 16) for i in (1, 3, 5)]; hx = lambda c: "#" + "".join(f"{round(x):02x}" for x in c)
-def mixes(m, base):
+def mixes(m, base, hue=HUE):
     """빛 색들과 바탕이 섞일 수 있는 색을 촘촘히 뽑는다."""
-    H_ = [c[m] for c in HUE.values()]; P = [rgb(c) for c in H_] + [rgb(base)]
+    H_ = [c[m] for c in hue.values()]; P = [rgb(c) for c in H_] + [rgb(base)]
     for a, b in itertools.combinations(H_, 2):   # 매끈하게 이은 색띠(OKLab)의 사이 색
         for c in tint.smooth((a, b), 7): yield from ([x*i/4 + y*(1-i/4) for x, y in zip(rgb(c), P[-1])] for i in range(1, 5))
     for a, b, c in itertools.combinations(P, 3):
         for i in range(5):
             for j in range(5 - i): yield [(a[k]*i + b[k]*j + c[k]*(4-i-j)) / 4 for k in range(3)]
 FG = lambda m: [V[f][m] for f in ("on", "sub", "link", "accent")] + [q[m] for q in sep.NAME.values()]
-def cap(m, k=4.5):
+def cap(m, k=4.5, hue=HUE):
     """테두리 빛의 색이 글 위를 지날 때, 본문의 모든 글자색(지침 · 링크 · 인물 이름)이 k:1을 지키는 가장 짙은 값."""
-    g = rgb(V["bg"][m]); fg = FG(m); ms = list(mixes(m, V["bg"][m])); a = .9 if k < 4.5 else .6
+    g = rgb(V["bg"][m]); fg = FG(m); ms = list(mixes(m, V["bg"][m], hue)); a = .9 if k < 4.5 else .6
     while min(ratio(f, hx([x*a + y*(1-a) for x, y in zip(c, g)])) for c in ms for f in fg) < k: a -= .01
     return round(a, 2)
-def limit():
+def limit(pal=0):
     """일렁이는 빛이 글 자리에 닿을 때의 한도. 실제로 그린 화소(lux_ink.js)에 mask의 가림을 곱해, 모든 글자색이 4.5:1을 지키는 가장 큰 값을 찾는다."""
-    lum = lambda c: sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), (x / 255 for x in c))); r = lambda a, b: (max(a, b) + .05) / (min(a, b) + .05); P = lux.ink(); out = []
+    lum = lambda c: sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), (x / 255 for x in c))); r = lambda a, b: (max(a, b) + .05) / (min(a, b) + .05); P = lux.ink(pal); out = []
     for m, where in ((0, 0), (1, 0), (0, 1), (1, 1)):   # 뒤의 둘은 웹 연결의 아래 줄. 글은 본문 색뿐
         g = rgb(V["bg"][m]); fg = [lum(rgb(f)) for f in (FG(m)[:1] if where else FG(m))]; px = P["foot"][m] if where else P["stay"][m] + P["pass"][m]; worst = lambda k: (lambda L: min(min(r(f, min(L)), r(f, max(L))) for f in fg))([lum([c*a + y*(1-a) for c, y in zip(p, g)]) for p in px for a in [p[3] / 255 * (1 - (1 - p[4] / 20) * (1 - k))]])
         a = 1 if where else .4
@@ -30,7 +32,9 @@ def limit():
         out.append(round(a, 2))
     return out
 CAP = lux.memo("cap", [FG(0), FG(1), V["bg"]], limit); assert min(CAP) >= .15, CAP; FOOT = CAP[2:]
+CAPR = lux.memo("capr", [FG(0), FG(1), V["bg"]], lambda: limit(1)); assert min(CAPR) >= .15, CAPR   # 자료의 색 벌은 제 한도를 따로 갖는다
 VARS = "".join("&.cv-" + n + "{" + "".join(f"--{k}:{c[m]};" for k, c in HUE.items()) + f"--cap:rgb(0 0 0/{CAP[m]});--foot:rgb(0 0 0/{FOOT[m]})" + "}" for m, n in enumerate(("light", "dark")))
+VARS += "".join("&.rf.cv-" + n + "{" + "".join(f"--{k}:{c[m]};" for k, c in REF.items()) + f"--cap:rgb(0 0 0/{CAPR[m]});--foot:rgb(0 0 0/{CAPR[2 + m]})" + "}" for m, n in enumerate(("light", "dark")))
 HT = 240   # 빛이 닿을 수 있는 가장 높은 곳
 GCSS = ".gw{" + VARS + f"""
 .bl{{position:absolute;left:0;right:0;bottom:0;height:{HT}px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent);mask:linear-gradient(to top,#000 0,var(--ft,#000) 14px,var(--ft,#000) var(--z,64px),var(--cap) calc(var(--z,64px) + 48px),transparent)}}
@@ -53,7 +57,7 @@ lamp(k) { this.ls = this.ls || {}; return this.ls[k] || (this.ls[k] = el => { th
 run() { let last = performance.now(); this.t = 2; this.l = this.l || {}; const f = now => { this.raf = requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000) / (this.state.slow ? 4 : 1); last = now; this.t += dt; for (const k in this.el) this.draw(k, this.el[k], dt); }; this.raf = requestAnimationFrame(f); }
 draw(k, el, dt) { const l = this.l[k] = this.l[k] || { v: 0, k: 0, lv: 0, s: 0, ph: 0 }, g = this.goal(k), calm = this.state.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, go = (n, to, up, down) => { l[n] = calm ? to : l[n] + (to - l[n]) * (1 - Math.exp(-dt * (to > l[n] ? up : down))); };
  go('v', g.v, 9, 5); go('k', g.k, 7, 3.4); go('lv', g.lv, 6, 3); go('s', g.sweep ? 1 : 0, 5, 4); if (l.s > .01) l.ph += dt * 1.5; else l.ph = 0;
- const W = el.offsetWidth, H = el.offsetHeight; if (W) this.lux.paint(el, { W, H, tm: calm ? 2 : this.t, dk: el.closest('.cv-dark') ? 1 : 0, list: l.v > .01 ? [{ a: l.v, k: l.k, lv: l.lv, bx: .5 + .36 * Math.sin(l.ph), bw: .17, ba: calm ? 0 : .8 * l.s }] : [] }); }
+ const W = el.offsetWidth, H = el.offsetHeight; if (W) this.lux.paint(el, { W, H, tm: calm ? 2 : this.t, dk: el.closest('.cv-dark') ? 1 : 0, pal: this.pal || 0, list: l.v > .01 ? [{ a: l.v, k: l.k, lv: l.lv, bx: .5 + .36 * Math.sin(l.ph), bw: .17, ba: calm ? 0 : .8 * l.s }] : [] }); }
 """
 def js(state, body, more=""): return "class Component extends DCLogic {\nlux = (() => {\n" + lux.JS + "\nreturn Lux; })();\nstate = " + state + ";\n" + mo.BASEJS.replace("componentWillUnmount() { this.stop(); }", "componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }") + LJS + more + "\nrenderVals() { const s = this.state, v = this.common();" + body + "\nreturn v; }\n}"
 TG = lambda: f'<div style="flex: none; padding: 8px 16px">{mo.toggles()}</div>'
@@ -78,9 +82,9 @@ def strip(t, desc, dk=0, **o):
 SM = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, (x - a) / (b - a))))
 def rise(r, **o): return dict(mv=round(SM(0, .3, r), 3), head=round(r + .34, 3), tail=round(r * 1.45 - .52, 3), a=round(1 - SM(.82, 1, r), 3), tm=9, **o)   # 진입의 한순간. light.js의 K.enter와 같은 값
 def roll(g, **o): return dict(loc=1, lv=round(.3 * g, 3), head=round(.24 + .5 * g, 3), tail=-1, a=round(SM(0, .3, g), 3), tm=9, **o)   # 스크롤의 한순간. K.aurora와 같은 값
-def wide(kind, dk, tms):
+def wide(kind, dk, tms, **o):
     """바닥의 빛만 넓게 잘라 시간 순서로."""
-    one = lambda t: f'<div data-free class="sl gw {"cv-dark" if dk else "cv-light"}" aria-hidden="true" style="height: 128px; border-radius: 20px; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">{lux.tag(475, 751, dk, 592, z=.6, cls="x", kind=kind, tm=t)}</div>'
+    one = lambda t: f'<div data-free class="sl gw {"cv-dark" if dk else "cv-light"}" aria-hidden="true" style="height: 128px; border-radius: 20px; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">{lux.tag(475, 751, dk, 592, z=.6, cls="x", kind=kind, tm=t, **o)}</div>'
     return f'<div style="flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat({len(tms)}, minmax(0, 1fr)); gap: 16px">' + "".join(one(t) for t in tms) + "</div>"
 def block(t, desc, a, b, out=0, o=1):
     """내려앉은 블록의 테두리 빛. a–b = 손가락에 가까운 변(아래 가운데)에서 양쪽으로 돈 만큼."""
@@ -108,10 +112,11 @@ def x0(new): return 196
 def spec():
     b = d.b
     return d.doc("배경 빛", "화면은 흰 바탕 그대로 · 빛은 언제나 둘레만 탐",
-      d.sec("빛의 모양 · 고를 것", col("".join(row(col(b(t) + sub(s_), 4, "width: 196px; flex: none") + wide(k, dk, (5.5, 9, 12.5)), 24, "align-items: flex-start") for t, s_, k, dk in (("가 · 흘러 다니는 봉우리", "추천 · 봉우리 셋이 서로 다른 빠르기로 옆으로 흐름 · 만나면 합쳐지고 멀어지면 갈라짐", "flow", 0), ("", "", "flow", 1), ("나 · 자료의 언덕", "언덕 하나가 가운데에서 숨 쉼", "voice", 0), ("", "", "voice", 1))), 16), "왼쪽부터 3.5초 간격 · 색과 짜임은 같고 봉우리의 움직임만 다름"),
+      d.sec("고를 것 하나 · 빛의 색", col("".join(row(col(b(t) + sub(s_), 4, "width: 196px; flex: none") + wide("flow", dk, (5.5, 9, 12.5), **({"pal": 1} if p else {})), 24, "align-items: flex-start") for t, s_, p, dk in (("책의 색", "앱 아이콘 「열리는 책」의 띠 · 하늘 → 보라 → 분홍 → 살구", 0, 0), ("", "", 0, 1), ("자료의 색", "자료의 일곱 색 · 분홍 · 주황 · 초록 · 청록 · 하늘 · 남색 · 보라", 1, 0), ("", "어두운 화면은 자료의 색값 그대로 · 마루의 가는 띠까지", 1, 1))), 16), "모양은 모두 「가」 · 색만 다름 · 자료에는 밝은 화면이 없어 같은 색조를 깊게 내려 새로 만듦"),
+      d.sec("고를 것 둘 · 빛의 모양", col("".join(row(col(b(t) + sub(s_), 4, "width: 196px; flex: none") + wide(k, dk, (5.5, 9, 12.5), **({"pal": 1} if p else {})), 24, "align-items: flex-start") for t, s_, k, dk, p in (("가 · 흘러 다니는 봉우리", "추천 · 봉우리 셋이 서로 다른 빠르기로 옆으로 흐름 · 만나면 합쳐지고 멀어지면 갈라짐", "flow", 0, 0), ("", "", "flow", 1, 0), ("나 · 자료의 언덕", "언덕 하나가 가운데에서 숨 쉼 · 책의 색", "voice", 0, 0), ("", "", "voice", 1, 0), ("나 · 자료의 색", "자료를 가장 가까이 따른 짝", "voice", 0, 1), ("", "", "voice", 1, 1))), 16), "왼쪽부터 3.5초 간격 · 봉우리의 움직임만 다름 · 「나」는 두 색 모두"),
       d.sec("색과 짜임", d.table(("", ""), [
         (b("한 덩어리"), "색마다 제 자리와 제 봉우리를 두지 않음 · 옅고 높은 안개 아래 색으로 채운 몸 하나 · 바닥으로 갈수록 짙음 · 마루는 부드러운 경계로만"),
-        (b("색"), "앱 아이콘 「열리는 책」의 띠와 같은 차례 · 하늘 → 보라 → 분홍 → 살구 → 다시 하늘 · 옆으로 천천히 흐름"),
+        (b("색"), "책의 색과 자료의 색 두 벌 · 옆으로 천천히 흐름 · 아이콘 · 스플래시 · 메인 홈의 멈춘 그림은 고를 때까지 책의 색"),
         (b("밝기"), "흰 바탕에는 한 단계 깊은 색 · 형광처럼 밝은 색은 쓰지 않음 · 어두운 화면은 가라앉은 색 안개와 옅은 마루"),
         (b("섞는 법"), "빛의 세기에서 섞어 사이 색이 탁해지지 않음 · 테두리 빛은 OKLab으로 이은 고리"),
         (b("둘레를 탈 때"), "바닥의 빛이 끊기지 않고 그대로 양옆으로 옮겨 감")], "180px minmax(0, 1fr)")),
@@ -133,7 +138,7 @@ def spec():
         (b("놓을 때"), "0.24초에 테두리를 한 바퀴 · 16dp 바깥으로 한 번 튕기고 0.72초에 꺼짐 · 던진 속도만큼 진함")], "180px minmax(0, 1fr)")),
       d.sec("지키는 것", d.table(("", ""), [
         (b("바탕"), "흰 바탕 · 어두운 화면은 검은 바탕 · 빛이 바탕을 대신하지 않음"),
-        (b("글자 대비"), f"글이 놓이는 곳에서는 빛을 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%로 줄임 · 웹 연결의 아래 줄은 본문 색 글만 두고 어둡게 {FOOT[1]*100:.0f}% · 실제로 그린 화소로 재어 모든 글자 4.5:1 이상"),
+        (b("글자 대비"), f"글이 놓이는 곳에서는 빛을 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%로 줄임(자료의 색은 {CAPR[0]*100:.0f}% · {CAPR[1]*100:.0f}%) · 웹 연결의 아래 줄은 본문 색 글만 두고 어둡게 {FOOT[1]*100:.0f}%(자료의 색은 {CAPR[3]*100:.0f}%) · 실제로 그린 화소로 재어 모든 글자 4.5:1 이상"),
         (b("놓을 때의 예외"), "1초 안에 꺼지는 테두리 빛은 가장 짙은 순간에도 3:1 이상"),
         (b("글과 버튼"), "빛은 언제나 글과 버튼의 뒤"),
         (b("사이드바"), "빛이 지나가지 않음 · 사이드 보기도 같음"),
@@ -149,7 +154,7 @@ def spec():
         (b("확인할 것"), "Z 폴드8에서의 끊김과 배터리 · 아직 재지 않음")], "180px minmax(0, 1fr)")),
       d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」과 「눈에 보이는 튕김 없음」이 있음. 메인 홈의 빛을 고르면 「메인 홈 아래의 빛은 예외」를, 놓을 때의 테두리 빛을 고르면 「내려앉는 순간은 예외」를 더함.", "font-size: 15px; line-height: 24px")))
 def boards(SP, C, O):
-    def pair(p, t, f, css, code, st, z=C): return [(f"glow/{p}{'Dark' if k else ''}", f"{t} · {'어둡게' if k else '밝게'}", S(f), dict(css=sep.LINE + css + GCSS, js=code, stills=st(k), dark=bool(k), root="sl gw"), z) for k in (0, 1)]
+    def pair(p, t, f, css, code, st, z=C): return [(f"glow/{'Ref' if r else ''}{p}{'Dark' if k else ''}", f"{t} · {'자료의 색' if r else '책의 색'} · {'어둡게' if k else '밝게'}", S(f), dict(css=sep.LINE + css + GCSS, js=code.replace("\nstate = ", "\npal = 1;\nstate = ", 1) if r else code, stills=st(k), dark=bool(k), root="sl gw rf" if r else "sl gw"), z) for k in (0, 1) for r in (0, 1)]
     from anim import light as li
     return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]), *li.BOARDS,
       ("진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]

@@ -13,9 +13,9 @@ def still(**o):
 def tag(W, H, dk, y0=0, z=1, cls="", at="left: 0; bottom: 0", **o):
     """그림 한 장을 <img>로. z = 줄여 그리는 배율."""
     u, h = still(W=W, H=H, dk=int(dk), **({"y0": y0} if y0 else {}), **o); return f'<img alt="" class="lm {cls}" src="{u}" style="position: absolute; {at}; width: {W*z:g}px; height: {h*z:g}px">'
-def ink():
+def ink(pal=0):
     """글이 놓이는 자리에 닿는 빛의 화소들(lux_ink.js)."""
-    r = subprocess.run(["node", str(D / "lux_ink.js")], capture_output=True, text=True, check=True).stdout; return json.loads(r)
+    r = subprocess.run(["node", str(D / "lux_ink.js"), str(pal)], capture_output=True, text=True, check=True).stdout; return json.loads(r)
 def memo(name, dep, f):
     """값이 그대로면 다시 셈하지 않는다."""
     k = name + hashlib.sha1((rd("lux_ink.js") + json.dumps(dep)).encode()).hexdigest()[:10]; _used.add(k)
