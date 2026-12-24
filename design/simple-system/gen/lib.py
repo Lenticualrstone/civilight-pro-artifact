@@ -70,9 +70,12 @@ P["tack"] = '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>'
 P["staron"] = P["star"].replace('/>', ' fill="currentColor"/>')
 def I(n, s=20, c="", st=""):
     col = f"color: var(--{c}); " if c else ""
-    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{s}" height="{s}" style="{col}{st}flex: none; display: block" fill="none" '
+    return (f'<svg{f""" class="ic-{n}" """.rstrip() if SEP else ""} aria-hidden="true" viewBox="0 0 24 24" width="{s}" height="{s}" style="{col}{st}flex: none; display: block" fill="none" '
             f'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{P[n]}</svg>')
 
+# 구분안(sep.py)을 그리는 동안만 채워진다. 비어 있으면 이름표가 붙지 않아 지금 화면은 한 글자도 바뀌지 않는다.
+SEP = []
+def tag(x, n): return re.sub(r" style=", f' class="{n}" style=', x, count=1) if SEP else x
 WHO = {"하늬": "p1", "무진": "p2", "라온": "p3", "미르": "p4"}
 def face(n, s=36, ring=False):
     r = "box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); " if ring else ""
@@ -108,7 +111,7 @@ def quiet(t, ic=None, st="", href=None, edge=None, label=""):
 def sub(t, st=""): return f'<span style="font-size: 13px; line-height: 18px; color: var(--sub); {st}">{t}</span>'
 def h1(t, s=28, st=""): return f'<h1 style="margin: 0; font-size: {s}px; line-height: {round(s*1.3)}px; font-weight: 700; letter-spacing: -0.02em; {st}">{t}</h1>'
 def h2(t, right="", st="", m=14):
-    return row(f'<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700">{t}</h2>' + (box(right, f"margin: 0 -{m}px 0 auto") if right else ""), 8, "min-height: 32px; " + st)
+    return tag(row(f'<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700">{t}</h2>' + (box(right, f"margin: 0 -{m}px 0 auto") if right else ""), 8, "min-height: 32px; " + st), "h2")
 def para(t, st=""): return f'<p style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; {st}">{t}</p>'
 def lk(t, href="open/Wiki"): return f'<a href="/{href}.dc.html">{t}</a>'
 
@@ -118,9 +121,9 @@ def item(lead, title, desc="", right="", href=None, h=56, on=False, last=False, 
               (sub(desc, "overflow: hidden; text-overflow: ellipsis; white-space: nowrap") if desc else ""), 0, "flex: 1 1 0; min-width: 0")
     r = (sub(right, "flex: none") if isinstance(right, str) and right and "<" not in right else (right or ""))
     bg = "background: var(--sel); " if on else ""   # 고른 줄도 틀은 같다: 면만 더해진다
-    return btn(lead + mid + r, f"display: flex; align-items: center; gap: 12px; min-height: {h}px; box-sizing: border-box; width: calc(100% + 24px); margin: 0 -12px; padding: {8 if desc else 0}px 12px; border-radius: 16px; flex: none; {bg}{st}", href=href)
+    return tag(btn(lead + mid + r, f"display: flex; align-items: center; gap: 12px; min-height: {h}px; box-sizing: border-box; width: calc(100% + 24px); margin: 0 -12px; padding: {8 if desc else 0}px 12px; border-radius: 16px; flex: none; {bg}{st}", href=href), "it on" if on else "it")
 
-def page(path, title, w, h, inner, dark=False, bg="bg", css="", js="", stills=None):
+def page(path, title, w, h, inner, dark=False, bg="bg", css="", js="", stills=None, root=""):
     dots = "./"
     light = ";".join(f"--{k}:{v[0]}" for k, v in V.items()); dk = ";".join(f"--{k}:{v[1]}" for k, v in V.items())
     props = json.dumps({"dark": {"editor": "boolean", "default": dark}, "$preview": {"width": w, "height": h}}, ensure_ascii=False)
@@ -146,7 +149,7 @@ input::placeholder{{color:var(--sub);opacity:1}}
 button:focus-visible,a:focus-visible,input:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 {css}</style>
 </helmet>
-<div class="{{{{theme}}}}" style="width: {w}px; height: {h}px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; background: var(--{bg}); color: var(--on); font-family: {FONT}; font-size: 15px; line-height: 22px; word-break: keep-all">
+<div class="{{{{theme}}}}{" " + root if root else ""}" style="width: {w}px; height: {h}px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; background: var(--{bg}); color: var(--on); font-family: {FONT}; font-size: 15px; line-height: 22px; word-break: keep-all">
 {inner}
 </div>
 </x-dc>

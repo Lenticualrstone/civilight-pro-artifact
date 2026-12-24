@@ -23,13 +23,13 @@ def side(on="", w=240, ch=True, wk=False):
     bot = [srow("note", "메모", "open/Notes", on == "note"), srow("gear", "설정", "open/Settings", on == "set")]
     return f'<nav aria-label="사이드바" style="width: {w}px; margin: 8px 0 8px 8px; flex: none; box-sizing: border-box; background: var(--fill); border-radius: 28px; padding: 8px; display: flex; flex-direction: column">' + "".join(r) + '<div style="flex: 1 1 0"></div>' + "".join(bot) + "</nav>"
 def bar(left, right="", st=""):
-    return f'<header style="display: flex; align-items: center; gap: 4px; height: 64px; box-sizing: border-box; padding: 8px 12px; flex: none; {st}">{left}<div style="flex: 1 1 0"></div>{right}</header>'
+    return tag(f'<header style="display: flex; align-items: center; gap: 4px; height: 64px; box-sizing: border-box; padding: 8px 12px; flex: none; {st}">{left}<div style="flex: 1 1 0"></div>{right}</header>', "bar")
 def crumb(*xs):
     out = [f'<span style="color: var(--{"on" if i == len(xs)-1 else "sub"})">{x}</span>' for i, x in enumerate(xs)]
     return '<div style="display: flex; gap: 8px; font-size: 15px; padding-left: 12px; white-space: nowrap">' + '<span style="color: var(--sub)">/</span>'.join(out) + "</div>"
 def saved(t="저장됨"): return sub(t, "padding: 0 8px; white-space: nowrap")
-def main(inner, st=""): return f'<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; position: relative; {st}">{inner}</main>'
-def body(inner, pad=48, gap=0, st="", go=""): return f'<div{f""" data-scroll="{go}" """.rstrip() if go else ""} style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px {pad}px 0; display: flex; flex-direction: column; gap: {gap}px; {st}">{inner}</div>'
+def main(inner, st=""): return tag(f'<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; position: relative; {st}">{inner}</main>', "mn0")
+def body(inner, pad=48, gap=0, st="", go=""): return tag(f'<div{f""" data-scroll="{go}" """.rstrip() if go else ""} style="flex: 1 1 0; min-height: 0; overflow: hidden; padding: 12px {pad}px 0; display: flex; flex-direction: column; gap: {gap}px; {st}">{inner}</div>', "bd")
 def omain(inner): return main(inner, "padding-top: 8px")   # 펼친 화면: 사이드바의 바깥 여백 8과 맞춰 막대와 첫 줄의 가운데가 같다
 def cbar(title="", right="", back=None, menu=False):
     l = icon("menu", "사이드바 열기", href="cover/Drawer") if menu else icon("back", "뒤로", href=back)
@@ -48,13 +48,13 @@ def over(block, menu, left=44, below=False):
     """누른 블록에 메뉴를 붙인다. 블록이 커져도 덮지 않게 자리를 블록의 끝에서 잰다."""
     return col(block.replace("<div style", "<div data-anchor style", 1) + menu.replace("position: absolute;", f"position: absolute; z-index: 1; left: {left}px; {'top' if below else 'bottom'}: calc(100% + 16px);", 1), 0, "position: relative")
 def say(n, t, cur=False):
-    return row(face(n, 36) + col(f'<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sub)">{n}</span>' + para(t), 0, "flex: 1 1 0; min-width: 0"), 12, "align-items: flex-start; " + ("background: var(--fill); border-radius: 16px; padding: 8px 12px; margin: -8px -12px; " if cur else ""))
+    return tag(row(face(n, 36) + col(tag(f'<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sub)">{n}</span>', "nm") + tag(para(t), "tx"), 0, "flex: 1 1 0; min-width: 0"), 12, "align-items: flex-start; " + ("background: var(--fill); border-radius: 16px; padding: 8px 12px; margin: -8px -12px; " if cur else "")), f"say w{WHO.get(n, 'p0')[1]}" + (" cur" if cur else ""))
 def line(t, gap=16):
     """끼워 넣을 자리. 칸 사이의 빈틈에 얹혀 이웃을 밀지 않는다."""
     b = '<span style="flex: 1 1 0; height: 2px; border-radius: 1px; background: var(--accent)"></span>'
     return box(row(b + f'<span style="font-size: 13px; line-height: 16px; color: var(--accent); font-weight: 600">{t}</span>' + b, 8, "position: absolute; left: 0; right: 0; top: -8px; height: 16px"), f"position: relative; height: 0; margin: {-gap // 2}px 0")
-def scene(t, first=False): return para(t, "font-weight: 600; " + ("" if first else "padding-top: 20px; "))
-def note(t): return para(t, "font-size: 15px; line-height: 24px; color: var(--sub); padding-left: 48px; ")
+def scene(t, first=False): return tag(para(t, "font-weight: 600; " + ("" if first else "padding-top: 20px; ")), "scn")
+def note(t): return tag(para(t, "font-size: 15px; line-height: 24px; color: var(--sub); padding-left: 48px; "), "nt")
 LINES = [lambda: scene("선실 복도. 젖은 발자국이 하늬의 방 앞에서 끊겨 있다.", True),
  lambda: say("무진", "대답했니?"), lambda: say("하늬", "아니요. 그런데 목소리가 제 이름을 알고 있었어요."),
  lambda: say("무진", f'그러니까 더더욱 대답하지 마. {lk("유리등")}이 꺼지면 우리도 길을 잃는다.'),
@@ -78,19 +78,19 @@ def composer(pad=48, edit=False, mode="대사", val="", focus=False, people=("�
     head = modes(mode) if not edit else row(I("pen", 18, "sub") + '<span style="font-size: 15px; font-weight: 600">편집 중</span>' + quiet("취소"), 8, "flex: none")
     send = sendb(val, "편집 완료" if edit else "보내기", "check" if edit else "send")
     head = head.replace("box-shadow: inset 0 -2px 0 var(--on)", "text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px")
-    return f'<footer style="flex: none; padding: 4px {pad}px 16px">{row(head + lead, 0)}{row((f'<textarea aria-label="{ph}" style="flex: 1 1 0; min-width: 0; height: {area * 28 + 20}px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 24px; background: var(--bg); color: var(--on); font: inherit; font-size: 17px; line-height: 28px; padding: 8px 20px; resize: none; display: block; word-break: keep-all">{val}</textarea>' if area else field(ph, val, edit or focus)) + send, 8, "align-items: flex-end" if area else "")}</footer>'
+    return tag(f'<footer style="flex: none; padding: 4px {pad}px 16px">{row(head + lead, 0)}{row((f'<textarea aria-label="{ph}" style="flex: 1 1 0; min-width: 0; height: {area * 28 + 20}px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 24px; background: var(--bg); color: var(--on); font: inherit; font-size: 17px; line-height: 28px; padding: 8px 20px; resize: none; display: block; word-break: keep-all">{val}</textarea>' if area else field(ph, val, edit or focus)) + send, 8, "align-items: flex-end" if area else "")}</footer>', "cmp")
 def write_body(pad=48, a=0, b=None, cur=None, size=28, st="", title=True):
     t = h1("첫 번째 등", size) + sub("1장") if title else ""
     return body((col(t, 2, "margin-bottom: 20px; flex-direction: column-reverse; ") if title else "") + col(lines(a, b, cur), 16), pad, 0, st)
 
 # ── 위키 문서 조각 ───────────────────────────────────────
-def prop(k, v): return row(f'<span style="width: 4.8em; flex: none; color: var(--sub); font-size: 15px">{k}</span><span style="font-size: 15px">{v}</span>', 12, "min-height: 40px")
+def prop(k, v): return tag(row(f'<span style="width: 4.8em; flex: none; color: var(--sub); font-size: 15px">{k}</span><span style="font-size: 15px">{v}</span>', 12, "min-height: 40px"), "pr")
 PROPS = (("역할", "견습 항해사"), ("소속", "등불조합"), ("고향", "북항"), ("나이", "17"))
 def props(n=4): return col("".join(prop(k, v if k not in ("소속", "고향") else lk(v)) for k, v in PROPS[:n]))
 def rels(h=56): return col("".join(item(face(n, 32), n, "", r, h=h, last=i == 1) for i, (n, r) in enumerate((("무진", "스승"), ("라온", "옛 친구")))))
 def seen(h=56): return item(I("pen", 20, "sub"), "1장 · 첫 번째 등", "", "대사 2", "Main", h, last=True)
 INTRO = "등대선 「여름별」의 막내. 안개 속에서 들리는 목소리에 가장 먼저 대답하고 싶어 한다."
-def person(size=28, av=48): return row(face("하늬", av) + col(h1("하늬", size) + sub("인물"), 0), 16)
+def person(size=28, av=48): return tag(row(face("하늬", av) + col(h1("하늬", size) + sub("인물"), 0), 16), "ttl")
 
 # ── 펼친 화면 ────────────────────────────────────────────
 def o_write(): return side("c1") + omain(bar(crumb("원고", "1장"), saved("1,284자 · 저장됨") + icon("panel", "사이드 보기", href="open/WritePeek") + icon("more", "더 보기")) + write_body(48) + composer(48))
@@ -106,19 +106,19 @@ def resume(narrow=False):
     t = col('<span style="font-size: 17px; line-height: 28px; font-weight: 600">1장 · 첫 번째 등</span>' + sub("유리등 항로 · 하늬 「이건… 제 발자국이 아니에요.」", "line-height: 20px"), 2, "flex: 1 1 0; min-width: 0")
     b = primary("이어 쓰기", st="width: 100%; box-sizing: border-box" if narrow else "", href="cover/Write" if narrow else "Main")
     st = "background: var(--fill); border-radius: 24px; padding: 20px 24px; "
-    return col(t + b, 16, st) if narrow else row(t + b, 20, st)
+    return tag(col(t + b, 16, st) if narrow else row(t + b, 20, st), "res")
 CATS = [("user", "인물", "하늬, 무진, 라온, 미르", "4"), ("pin", "장소", "북항, 안개해, 여름별", "3"), ("shield", "세력", "등불조합, 밀수선단", "2"), ("word", "용어", "유리등, 안개 목소리", "2"), ("time", "사건", "대소등, 여름별 출항, 안개 목소리", "3")]
 def o_overview():
     left = col(h2("원고", icon("plus", "새 장", 20, "sub")) + "".join(item("", a, b, c, "Main" if i == 0 else None, 56) for i, (a, b, c) in enumerate(CHAP)), 0, "flex: 1 1 0; min-width: 0")
     right = col(h2("위키", icon("plus", "새 페이지", 20, "sub", "cover/NewDoc")) + "".join(item(I(i, 20, "sub"), a, "", n, "open/WikiList" if a == "인물" else None, 48) for i, a, d, n in CATS), 0, "flex: 1 1 0; min-width: 0")
-    return side("over") + omain(bar("", saved() + icon("staron", "즐겨찾기 끄기", c="gold") + icon("more", "더 보기")) + body(col(h1("유리등 항로") + para("안개 바다를 건너는 등대선의 견습 항해사 이야기.", "color: var(--sub)"), 8) + resume() + row(left + right, 32, "align-items: flex-start"), 48, 24))
+    return side("over") + omain(bar("", saved() + icon("staron", "즐겨찾기 끄기", c="gold") + icon("more", "더 보기")) + body(col(h1("유리등 항로") + para("안개 바다를 건너는 등대선의 견습 항해사 이야기.", "color: var(--sub)"), 8) + resume() + tag(row(left + right, 32, "align-items: flex-start"), "cols"), 48, 24))
 def o_wikilist():
     def grp(t, xs, f=False): return col(h2(t, icon("plus", "새 인물", 20, "sub") if f else "") + "".join(item(face(n, 36), n, d, "", "open/Wiki" if n == "하늬" else None, 64) for n, d in xs))
     return side("wiki") + omain(bar(crumb("위키", "인물"), icon("search", "검색", href="open/Search") + icon("more", "더 보기")) + body(h1("인물") + grp("등불조합", (("하늬", "견습 항해사"), ("무진", "「여름별」의 선장")), True) + grp("밀수선단", (("라온", "밀수선 선장"),)) + grp("소속 없음", (("미르", "안개 속의 목소리"),)), 48, 20))
 def o_wiki():
     r = col(props() + quiet("속성 추가", "plus", edge="left"), 0, "width: 232px; flex: none; padding-left: 24px")
     l = col(col(h2("소개") + para(INTRO)) + col(h2("관계", icon("plus", "관계 추가", 20, "sub")) + rels()) + col(h2("백링크") + seen()) + quiet("블록 추가", "plus", edge="left"), 20, "flex: 1 1 0; min-width: 0")
-    return side("wiki") + omain(bar(crumb("위키", "인물", "하늬"), saved() + icon("undo", "되돌리기") + icon("open", "페이지 잠금") + icon("more", "더 보기")) + body(person() + row(l + r, 32, "align-items: flex-start"), 48, 24))
+    return side("wiki") + omain(bar(crumb("위키", "인물", "하늬"), saved() + icon("undo", "되돌리기") + icon("open", "페이지 잠금") + icon("more", "더 보기")) + body(person() + tag(row(l + r, 32, "align-items: flex-start"), "cols"), 48, 24))
 TWOWAY = ("옛 친구", "")   # 서로의 관계에는 화살촉이 없다
 def nodes(w, h, pts, edges, on="하늬", hot=None):
     def half(n):   # 카드의 반 폭 어림: 얼굴 32(아이콘 20) + 틈 12 + 글 + 안쪽 28
@@ -151,7 +151,7 @@ def o_nodes():
 EV = [("312년", "대소등", "바다의 등이 한꺼번에 꺼진 날"), ("318년경", "여름별 출항", "하늬가 처음 배에 오른다"), ("때 모름", "안개 목소리", "누가 먼저 들었는지 알 수 없다")]
 def ev(sel=False, link=None): return "".join(item(f'<span style="width: 4.2em; flex: none; font-size: 15px; color: var(--sub); white-space: nowrap">{y}</span>', t, d, h=64, on=sel and i == 0, href=link if i == 0 else None) for i, (y, t, d) in enumerate(EV))
 def evdoc(): return col(h1("대소등") + sub("사건 · 312년"), 2) + col(prop("때", "312년") + prop("장소", lk("안개해")) + prop("관련 인물", lk("무진"))) + col(h2("소개") + para("바다의 유리등이 한꺼번에 꺼진 날. 그날 이후 항로마다 등대선을 띄운다."))
-def o_time(): return side("wiki") + omain(bar(crumb("위키", "타임라인"), icon("plus", "새 사건") + icon("more", "더 보기")) + row(f'<div style="width: 300px; flex: none; box-sizing: border-box; padding: 12px 32px 0; align-self: stretch">{h1("타임라인")}<div style="height: 16px"></div>{col(ev(True))}</div>' + f'<div style="flex: 1 1 0; min-width: 0; align-self: stretch; padding: 12px 32px 0; display: flex; flex-direction: column; gap: 16px">{evdoc()}</div>', 0, "flex: 1 1 0; align-items: stretch"))
+def o_time(): return side("wiki") + omain(bar(crumb("위키", "타임라인"), icon("plus", "새 사건") + icon("more", "더 보기")) + row(tag(f'<div style="width: 300px; flex: none; box-sizing: border-box; padding: 12px 32px 0; align-self: stretch">{h1("타임라인")}<div style="height: 16px"></div>{col(ev(True))}</div>', "pane") + tag(f'<div style="flex: 1 1 0; min-width: 0; align-self: stretch; padding: 12px 32px 0; display: flex; flex-direction: column; gap: 16px">{evdoc()}</div>', "pane"), 0, "flex: 1 1 0; align-items: stretch"))
 NOTES = [("등대선은 왜 이름이 계절일까", "여름별, 겨울섬… 조합의 관습?", "오늘"), ("안개 소리 자료", "링크 2 · 이미지 1", "어제"), ("2장 끝 대사 후보", "「문은 안에서 잠겨 있었어」", "12월 21일")]
 def o_notes():
     l = f'<div style="width: 300px; flex: none; box-sizing: border-box; padding: 12px 32px 0; display: flex; flex-direction: column">{h1("메모")}<div style="height: 16px"></div>' + "".join(item("", a, b, "", h=64, on=i == 0) for i, (a, b, c) in enumerate(NOTES)) + quiet("새 메모", "plus", "margin-top: 8px", edge="left") + "</div>"

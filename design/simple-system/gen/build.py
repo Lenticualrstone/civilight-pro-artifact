@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -35,6 +35,8 @@ L = [
    ("긴 이름", [("long/Overview", "홈", v.l_over), ("long/Write", "원고", v.l_write), ("long/Wiki", "인물 페이지", v.l_wiki)])]),
  ("file", "13 파일", [("규격", [SP("file/Spec", "파일과 저장", w_.spec)]), ("펼친 화면", [("open/Import", "파일 가져오기", w_.o_import)]), ("가져오기 · 내보내기", [("cover/Import", "파일 가져오기", w_.c_import), ("cover/ImportSame", "이미 있는 프로젝트", w_.c_same), ("cover/ImportFail", "끊긴 파일", w_.c_badfile), ("cover/ExportFail", "내보내기 실패", w_.c_exportfail)]),
    ("읽지 못했을 때", [("cover/Unread", "일부를 못 읽음", w_.c_unread), ("cover/UnreadList", "읽지 못한 부분", w_.c_unreadlist), ("cover/Damaged", "열 수 없는 프로젝트", w_.c_damaged), ("cover/DamagedOpen", "열 수 없을 때", w_.c_damagedopen)])]),
+ ("sep", "14 구분", sp.boards(SP, C, O)),
+ ("glow", "15 배경 빛", gw.boards(SP, C, O)),
 ]
 boards, order, notes, stems = {}, [], {}, set()
 for pid, pname, rows in L:
@@ -46,7 +48,7 @@ for pid, pname, rows in L:
             path, title, fn = b[:3]; live = len(b) > 4 and isinstance(b[3], dict); dark = len(b) > 3 and not live and bool(b[3]); isp = path.split("/")[0] in ("base", "part") or path.endswith(("/Spec", "/Compare", "/Rule"))
             w, h = (d.W, H.get(path, 1200)) if isp else (O if path.startswith("open/") or path in ("Main", "dark/Home", "dark/Write", "dark/Wiki", "dark/Nodes", "dark/Timeline", "dark/Notes", "dark/Search", "dark/Settings") else C)
             if len(b) > 4: w, h = b[4]
-            page(path, title, w, h, fn(), dark, **(b[3] if live else {}))
+            page(path, title, w, h, fn(), b[3].get("dark", dark) if live else dark, **({k: q for k, q in b[3].items() if k != "dark"} if live else {}))
             e = {"x": X, "y": y, "w": w, "h": h, "title": title, "page": pid, "radius": 28 if not isp else 24}
             if not isp: e["is_interactive"] = True
             boards[f"{path}.dc.html"] = e; order.append(f"{path}.dc.html"); X += w + 80; big = max(big, h)
@@ -70,6 +72,10 @@ class N(HTMLParser):
     def handle_endtag(s, t):
         if t in ("a", "button"): s.d -= 1
 for f in OUT.rglob("*.dc.html"): p = N(); p.f = f.name; p.feed(f.read_text())
+
+# 검사에서 빠지는 자리(data-free)는 그림뿐이어야 한다: 글 · 버튼이 숨어들면 멈춘다
+for f in (OUT / "glow").rglob("*.dc.html"):
+    for m in re.findall(r'<div data-free.*?</div>', f.read_text(), re.S): assert not re.search(r"<(button|a|input|p|span)\b", m) and not re.sub(r"<[^>]+>", "", m).strip(), f.name
 
 # 간격 단계 검사: 4의 배수와 2만. 나머지는 이유가 있는 값만 받는다.
 WHY = {"padding 14": "대본의 모드 이름(28)을 56 칸에", "padding 10": "모드 이름(28)의 누르는 자리를 48로", "margin 6": "누르는 자리 48 안의 얼굴 36을 본문의 얼굴 줄에 맞춤", "margin 14": "아이콘 버튼(48)의 아이콘(20)을 칸 끝에 맞춤", "margin 10": "줄 높이 28에 누르는 자리 48", "padding 3": "스위치 손잡이", "border-radius 13": "스위치", "border-radius 1": "2짜리 선", "margin-left 1": "글자 커서"}

@@ -61,6 +61,14 @@
   {
    "id": "file",
    "name": "13 파일"
+  },
+  {
+   "id": "sep",
+   "name": "14 구분"
+  },
+  {
+   "id": "glow",
+   "name": "15 배경 빛"
   }
  ],
  "boards": {
@@ -1694,6 +1702,444 @@
    "page": "file",
    "radius": 28,
    "is_interactive": true
+  },
+  "sep/Compare.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 1356,
+   "title": "구분안 비교",
+   "page": "sep",
+   "radius": 24
+  },
+  "sep/Write0.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Write1.dc.html": {
+   "x": 555,
+   "y": 1776,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Write2.dc.html": {
+   "x": 1110,
+   "y": 1776,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Wiki0.dc.html": {
+   "x": 0,
+   "y": 2947,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Wiki1.dc.html": {
+   "x": 555,
+   "y": 2947,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Wiki2.dc.html": {
+   "x": 1110,
+   "y": 2947,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Home0.dc.html": {
+   "x": 0,
+   "y": 4118,
+   "w": 475,
+   "h": 751,
+   "title": "홈 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Home1.dc.html": {
+   "x": 555,
+   "y": 4118,
+   "w": 475,
+   "h": 751,
+   "title": "홈 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Home2.dc.html": {
+   "x": 1110,
+   "y": 4118,
+   "w": 475,
+   "h": 751,
+   "title": "홈 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Unread0.dc.html": {
+   "x": 0,
+   "y": 5289,
+   "w": 475,
+   "h": 751,
+   "title": "읽지 못한 부분 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Unread1.dc.html": {
+   "x": 555,
+   "y": 5289,
+   "w": 475,
+   "h": 751,
+   "title": "읽지 못한 부분 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/Unread2.dc.html": {
+   "x": 1110,
+   "y": 5289,
+   "w": 475,
+   "h": 751,
+   "title": "읽지 못한 부분 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWrite0.dc.html": {
+   "x": 0,
+   "y": 6460,
+   "w": 932,
+   "h": 704,
+   "title": "원고 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWrite1.dc.html": {
+   "x": 1012,
+   "y": 6460,
+   "w": 932,
+   "h": 704,
+   "title": "원고 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWrite2.dc.html": {
+   "x": 2024,
+   "y": 6460,
+   "w": 932,
+   "h": 704,
+   "title": "원고 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OHome0.dc.html": {
+   "x": 0,
+   "y": 7284,
+   "w": 932,
+   "h": 704,
+   "title": "홈 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OHome1.dc.html": {
+   "x": 1012,
+   "y": 7284,
+   "w": 932,
+   "h": 704,
+   "title": "홈 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OHome2.dc.html": {
+   "x": 2024,
+   "y": 7284,
+   "w": 932,
+   "h": 704,
+   "title": "홈 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWiki0.dc.html": {
+   "x": 0,
+   "y": 8108,
+   "w": 932,
+   "h": 704,
+   "title": "인물 페이지 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWiki1.dc.html": {
+   "x": 1012,
+   "y": 8108,
+   "w": 932,
+   "h": 704,
+   "title": "인물 페이지 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OWiki2.dc.html": {
+   "x": 2024,
+   "y": 8108,
+   "w": 932,
+   "h": 704,
+   "title": "인물 페이지 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OTime0.dc.html": {
+   "x": 0,
+   "y": 8932,
+   "w": 932,
+   "h": 704,
+   "title": "타임라인 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OTime1.dc.html": {
+   "x": 1012,
+   "y": 8932,
+   "w": 932,
+   "h": 704,
+   "title": "타임라인 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/OTime2.dc.html": {
+   "x": 2024,
+   "y": 8932,
+   "w": 932,
+   "h": 704,
+   "title": "타임라인 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWrite0.dc.html": {
+   "x": 0,
+   "y": 10056,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWrite1.dc.html": {
+   "x": 555,
+   "y": 10056,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWrite2.dc.html": {
+   "x": 1110,
+   "y": 10056,
+   "w": 475,
+   "h": 751,
+   "title": "원고 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWiki0.dc.html": {
+   "x": 0,
+   "y": 10927,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 지금",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWiki1.dc.html": {
+   "x": 555,
+   "y": 10927,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 1안 선",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "sep/DWiki2.dc.html": {
+   "x": 1110,
+   "y": 10927,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 2안 면",
+   "page": "sep",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Rule.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 1608,
+   "title": "배경 빛의 규칙",
+   "page": "glow",
+   "radius": 24
+  },
+  "glow/Send.dc.html": {
+   "x": 0,
+   "y": 2028,
+   "w": 475,
+   "h": 751,
+   "title": "보낼 때 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/SendDark.dc.html": {
+   "x": 555,
+   "y": 2028,
+   "w": 475,
+   "h": 751,
+   "title": "보낼 때 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Home.dc.html": {
+   "x": 0,
+   "y": 3199,
+   "w": 475,
+   "h": 751,
+   "title": "홈 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/HomeDark.dc.html": {
+   "x": 555,
+   "y": 3199,
+   "w": 475,
+   "h": 751,
+   "title": "홈 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/OHome.dc.html": {
+   "x": 1110,
+   "y": 3199,
+   "w": 932,
+   "h": 704,
+   "title": "홈, 펼친 화면 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/OHomeDark.dc.html": {
+   "x": 2122,
+   "y": 3199,
+   "w": 932,
+   "h": 704,
+   "title": "홈, 펼친 화면 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Person.dc.html": {
+   "x": 0,
+   "y": 4370,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/PersonDark.dc.html": {
+   "x": 555,
+   "y": 4370,
+   "w": 475,
+   "h": 751,
+   "title": "인물 페이지 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Edge.dc.html": {
+   "x": 0,
+   "y": 5541,
+   "w": 475,
+   "h": 751,
+   "title": "웹 연결 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/EdgeDark.dc.html": {
+   "x": 555,
+   "y": 5541,
+   "w": 475,
+   "h": 751,
+   "title": "웹 연결 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/Wave.dc.html": {
+   "x": 0,
+   "y": 6712,
+   "w": 475,
+   "h": 751,
+   "title": "장 이동 · 밝게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/WaveDark.dc.html": {
+   "x": 555,
+   "y": 6712,
+   "w": 475,
+   "h": 751,
+   "title": "장 이동 · 어둡게",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
   }
  },
  "order": [
@@ -1861,7 +2307,51 @@
   "cover/Unread.dc.html",
   "cover/UnreadList.dc.html",
   "cover/Damaged.dc.html",
-  "cover/DamagedOpen.dc.html"
+  "cover/DamagedOpen.dc.html",
+  "sep/Compare.dc.html",
+  "sep/Write0.dc.html",
+  "sep/Write1.dc.html",
+  "sep/Write2.dc.html",
+  "sep/Wiki0.dc.html",
+  "sep/Wiki1.dc.html",
+  "sep/Wiki2.dc.html",
+  "sep/Home0.dc.html",
+  "sep/Home1.dc.html",
+  "sep/Home2.dc.html",
+  "sep/Unread0.dc.html",
+  "sep/Unread1.dc.html",
+  "sep/Unread2.dc.html",
+  "sep/OWrite0.dc.html",
+  "sep/OWrite1.dc.html",
+  "sep/OWrite2.dc.html",
+  "sep/OHome0.dc.html",
+  "sep/OHome1.dc.html",
+  "sep/OHome2.dc.html",
+  "sep/OWiki0.dc.html",
+  "sep/OWiki1.dc.html",
+  "sep/OWiki2.dc.html",
+  "sep/OTime0.dc.html",
+  "sep/OTime1.dc.html",
+  "sep/OTime2.dc.html",
+  "sep/DWrite0.dc.html",
+  "sep/DWrite1.dc.html",
+  "sep/DWrite2.dc.html",
+  "sep/DWiki0.dc.html",
+  "sep/DWiki1.dc.html",
+  "sep/DWiki2.dc.html",
+  "glow/Rule.dc.html",
+  "glow/Send.dc.html",
+  "glow/SendDark.dc.html",
+  "glow/Home.dc.html",
+  "glow/HomeDark.dc.html",
+  "glow/OHome.dc.html",
+  "glow/OHomeDark.dc.html",
+  "glow/Person.dc.html",
+  "glow/PersonDark.dc.html",
+  "glow/Edge.dc.html",
+  "glow/EdgeDark.dc.html",
+  "glow/Wave.dc.html",
+  "glow/WaveDark.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -2273,6 +2763,116 @@
    "maxH": 60,
    "size": 44,
    "page": "file"
+  },
+  "sep-1": {
+   "x": 0,
+   "y": 1476,
+   "text": "원고",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "sep-2": {
+   "x": 0,
+   "y": 2647,
+   "text": "인물 페이지",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "sep-3": {
+   "x": 0,
+   "y": 3818,
+   "text": "홈",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "sep-4": {
+   "x": 0,
+   "y": 4989,
+   "text": "읽지 못한 부분",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "sep-5": {
+   "x": 0,
+   "y": 6160,
+   "text": "펼친 화면",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "sep-9": {
+   "x": 0,
+   "y": 9756,
+   "text": "어둡게",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "sep"
+  },
+  "glow-1": {
+   "x": 0,
+   "y": 1728,
+   "text": "가 · 보낼 때  (▶ 재생 후 보내기를 누름)",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "glow"
+  },
+  "glow-2": {
+   "x": 0,
+   "y": 2899,
+   "text": "나 · 홈",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "glow"
+  },
+  "glow-3": {
+   "x": 0,
+   "y": 4070,
+   "text": "다 · 인물 페이지",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "glow"
+  },
+  "glow-4": {
+   "x": 0,
+   "y": 5241,
+   "text": "라 · 진행 중  (▶ 재생 후 연결을 누름)",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "glow"
+  },
+  "glow-5": {
+   "x": 0,
+   "y": 6412,
+   "text": "마 · 장 이동  (▶ 재생 후 장 제목을 누름)",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "glow"
   }
  },
  "designSystems": []

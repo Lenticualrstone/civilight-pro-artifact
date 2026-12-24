@@ -1,0 +1,28 @@
+# 배경 빛과 구분 (2026-12-24)
+
+사용자 의견: 전반적으로 단순해져서 괜찮지만, 구분이 있어야 할 곳이 너무 이어져 보여 읽기 어렵고 지나치게 밋밋하다. 음성 반응 애니메이션 같은 느낌을 음성 없이 배경 요소로 쓰는 길을 찾는다.
+
+## 참고안
+
+| 자료 | 본 것 | 가져온 것 |
+| --- | --- | --- |
+| [Libraries.dev Voice](https://libraries.dev/voice) · [저장소](https://github.com/Jakubantalik/Libraries.dev) `packages/voice-glow` (MIT, Copyright (c) 2026 Jakub Antalik. 모델은 따로 LICENSE-MODEL) | 입력란 아래 끝에서 솟는 다섯 색 얼룩, 그 위의 흰 곡선 띠, 처리 중에는 좌우로 쓸고 감. 쉬는 동안 약 5초 주기로 숨 쉬듯 움직임. 밝은 바탕은 채도와 높이를 따로 줌. 동작 줄이기에서 흐름을 끔 | 얼룩 다섯 + 곡선 띠, 아래에서 솟아 가라앉음, 밝게 · 어둡게 색을 따로 둠. **코드는 옮기지 않고 새로 씀.** 유료(Pro) 모양은 보지도 쓰지도 않음 |
+| [Border beam](https://libraries.dev/beam.html) | 카드 · 입력란의 테두리를 도는 무지개 빛 | 웹 연결 중 화면 가장자리 |
+| [Distortion waves](https://libraries.dev/waves.html) | 누른 자리에서 다음 화면으로 번지는 색 물결 | 장 이동 |
+| [Google Design: Illustrating the Gemini App](https://design.google/library/gemini-ai-visual-design) | 앞은 또렷하고 꼬리는 퍼지는 그러데이션, 원에서 출발, 시작과 끝이 있는 방향, 주의를 중요한 곳으로 이끎 | 빛에는 늘 까닭과 방향이 있음(보냄 · 연결 · 이동) |
+| [9to5Google](https://9to5google.com/2026/01/17/gemini-gradient-design/) | 부드러운 그러데이션의 쓰임 | 또렷한 무늬 대신 흐린 얼룩 |
+| [Android Authority(유출 기사)](https://www.androidauthority.com/google-gemini-animated-gradient-backgrounds-redesign-3661003/) | 질문을 처리하는 동안 배경에 움직이는 그러데이션 | 진행 중에 쓰는 자리. 유출 정보라 근거로는 약함 |
+
+색값 · 속도 · 가독성 · 성능은 구글 글에 없어 시안의 값은 직접 정하고 쟀다.
+
+## 음성 대신 무엇이 움직이나
+보냄(글을 보낸 순간) · 머묾(홈, 인물 페이지) · 진행(웹 연결) · 이동(장 바꾸기). 글자를 입력하는 동안에는 쓰지 않는다.
+
+## 앱에서 (확인한 것과 못 한 것)
+- [RuntimeShader](https://developer.android.com/reference/android/graphics/RuntimeShader)는 API 33부터. 앱의 최소는 29라 29–32는 그러데이션 얼룩으로 대신한다.
+- [AGSL 안내](https://developer.android.com/develop/ui/views/graphics/agsl/using-agsl): 시간 값을 셰이더에 넣어 움직인다. 뷰 전체를 RenderEffect로 감싸는 쪽이 직접 그리는 것보다 비싸다 → 배경 층에 직접 그린다.
+- 앱에는 이미 `core/effects`에 셰이더 틀이 있다. 재사용 여부는 고른 뒤에 본다.
+- 못 한 것: Z 폴드8에서의 끊김 · 배터리. 앞선 조사 [`adaptive-refresh-and-shader-cost.md`](adaptive-refresh-and-shader-cost.md) 참고.
+
+## 구분이 약했던 까닭
+선(`line`)이 시안의 표에만 쓰이고 화면에는 없었다. 대사 · 지침 · 장면은 굵기와 회색만 달랐고, 묶음은 빈칸으로만 나뉘었고, 막대와 나란한 두 칸에는 경계가 없었다. 가까운 것끼리 묶이고 테두리 안의 것이 한 무리로 읽힌다는 원리([근접](https://lawsofux.com/law-of-proximity/) · [공통 영역](https://lawsofux.com/law-of-common-region/))에 따라 두 안을 그렸다: 선으로 나누기, 면으로 묶기.

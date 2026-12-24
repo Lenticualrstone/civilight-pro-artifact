@@ -17,5 +17,7 @@
  "graph/Spec": 1170,
  "set/Spec": 1398,
  "device/Spec": 1848,
- "file/Spec": 1270
+ "file/Spec": 1270,
+ "sep/Compare": 1356,
+ "glow/Rule": 1608
 }

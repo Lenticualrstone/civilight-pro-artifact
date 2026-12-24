@@ -78,7 +78,7 @@ window.uiCheck = function (root, name) {
     if (b.right > R.right + 1 || (b.bottom > R.bottom + 1 && !goes(e, 'down') && !flow(e) && !flip(e)) || (b.top < R.top - 1 && !goes(e, 'up') && !flow(e)) || b.left < R.left - 1) say('화면 밖', e, `${Math.round(b.left - R.left)} ~ ${Math.round(b.right - R.left)}, 위 ${Math.round(b.top - R.top)}, 아래 ${Math.round(b.bottom - R.bottom)}`);
     if (!e.children.length && !(window.uiBig && e.tagName === 'INPUT') && e.scrollWidth > e.clientWidth + 1 && S(e).display !== 'inline' && S(e).textOverflow !== 'ellipsis' && e.tagName !== 'svg') say('글 잘림', e, '');
   });
-  root.querySelectorAll('main > div').forEach(e => { if (!e.dataset.scroll && !flow(e) && e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
+  root.querySelectorAll('main > div').forEach(e => { if (!e.dataset.scroll && !e.matches('[data-free]') && !flow(e) && e.scrollHeight > e.clientHeight + 1) say('세로 넘침', e, `${e.scrollHeight - e.clientHeight}`); });
   // 여백 먹힘: 내용이 상자보다 길어 아래(위) 여백을 파고든 곳. 상자 밖으로 나가지 않아 위의 규칙이 못 잡는다
   root.querySelectorAll('div, section, main, nav, aside, footer').forEach(e => {
     const s = S(e), pb = px(s.paddingBottom), pt = px(s.paddingTop); if (!seen(e) || hid(e) || e.closest('[data-free]') || Math.max(pb, pt) < 8 || flow(e)) return; const b = e.getBoundingClientRect();
