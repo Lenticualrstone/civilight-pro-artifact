@@ -65,7 +65,7 @@
       },
       "outline": {
         "$type": "color",
-        "$value": "{palette.gray.dark.8}"
+        "$value": "{palette.gray.dark.10}"
       },
       "outlineVariant": {
         "$type": "color",

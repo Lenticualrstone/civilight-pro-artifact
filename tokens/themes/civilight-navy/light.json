@@ -59,7 +59,7 @@
       },
       "outline": {
         "$type": "color",
-        "$value": "{palette.silver}"
+        "$value": "#7C8494"
       },
       "outlineVariant": {
         "$type": "color",
