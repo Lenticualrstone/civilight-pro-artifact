@@ -15,7 +15,7 @@
 - 모양은 먹 한 색, 빛은 한 곳. 빛의 네 색은 메인 홈의 일렁임과 같다. 빛을 한 색으로 바꾼 판도 함께 보인다.
 - 시험: 안전 원 · 원과 둥근 네모로 자르기 · 검은 실루엣 · 테마 색 넷 · 48 / 32 / 24 / 16 실제 화소 · 흐리게 보기(`gen/ic/sheet.py`).
 - 조각 사이의 틈은 5.5 이상(16화소에서 1화소는 4.5). 시험지가 이것도 잰다.
-- 닮은 로고가 있어 뺀 것: 괄호 속 불꽃 · 두 말풍선 · 들린 모서리. 대신 불 켜진 문단 · C와 커서를 더했다.
+- 닮은 로고가 있어 뺀 것: 괄호 속 불꽃 · 두 말풍선 · 들린 모서리 · 불 켜진 문단(¶). C와 커서를 새로 더했다.
 - 그렸다가 버린 것: 커서 촛불(작게 보면 흩어짐) · 두 목소리 · 문틈 · 빛이 고인 종이(문서 앱과 닮음) · 등대(사람과 확성기처럼 보임) · 시옷(사람처럼 보임) · 막(한 색에서 펜촉이나 옷처럼 보임).
 
 ## 닮은 로고
@@ -27,10 +27,12 @@
 | 한 획 | [PyTorch](https://pytorch.org/brand-guidelines/)(선 불꽃과 점) · [Flame Connect](https://play.google.com/store/apps/details?id=com.Dimplex.Fires)(그러데이션 선 불꽃) · [Campfire](https://play.google.com/store/apps/details?id=com.campfiremobile)(소설 쓰기 앱의 불꽃) | 중간 |
 | 새벽 | [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox) · [삼성 브라우저](https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser) | 낮음 |
 | 낫표 | [Google 렌즈](https://play.google.com/store/apps/details?id=com.google.ar.lens)(끊어진 틀과 가운데 점) | 중간 |
+| C와 커서 | [Essay Writer](https://play.google.com/store/apps/details?id=net.cleanapps.writer)(낱말 끝의 보라 커서) · [iA Writer](https://ia.net/topics/making-icons-fresh)(하늘색 세로 막대) · Clockify(굵은 C와 시곗바늘). 한 색에서 CI · Cl로 읽힐 수 있고, 그 글자쌍의 로고는 그림으로 확인하지 못함 | 낮음 |
 | 글줄 세계 | [Descript](https://www.descript.com/)(끊긴 가로줄) · AT&T(줄무늬 공) · Spotify(둥근 줄 셋) | 낮음 |
 | 뺀 것: 괄호 속 불꽃 | [freeCodeCamp](https://play.google.com/store/apps/details?id=org.freecodecamp)(괄호 사이의 불꽃, 짜임이 같음) | 높음 |
 | 뺀 것: 두 말풍선 | [톡스토리](https://play.google.com/store/apps/details?id=com.hms.talkstory)(어긋난 말풍선 둘, 대화 이야기 앱) | 높음 |
 | 뺀 것: 들린 모서리 | [Samsung Notes](https://play.google.com/store/apps/details?id=com.samsung.android.app.notes)(오른쪽 아래가 들린 종이) | 높음 |
+| 뺀 것: 불 켜진 문단 | [PilcrowMD](https://play.google.com/store/apps/details?id=com.pilcrowmd)(검은 타일의 그러데이션 ¶) · [JotterPad](https://play.google.com/store/apps/details?id=com.jotterpad.x)(소설 · 대본 앱의 흰 ¶) | 높음 |
 
 ## 스플래시
 | 참고안 | 본 것 | 가져온 것 |

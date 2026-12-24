@@ -3,11 +3,12 @@ from lib import *; import lib, spec as d, net as n_, ic
 from ic.base import *
 b = d.b
 MOVE = {"mark": "따옴표 하나가 솟고, 둘째가 불꽃으로 켜짐", "stroke": "한 줄이 그대로 솟아 불꽃을 그리고 끝이 말림", "dawn": "어두운 원 뒤에서 빛이 아래로 떠오름",
-        "quote": "두 낫표가 그어지며 벌어지고, 그 사이에 한마디가 써짐", "para": "세로줄 둘이 내려오고, 옆자리에 불이 켜짐", "caret": "C가 한 획으로 써지고, 커서가 켜짐",
+        "quote": "두 낫표가 그어지며 벌어지고, 그 사이에 한마디가 써짐", "caret": "C가 한 획으로 써지고, 커서가 켜짐",
         "globe": "글줄이 한 줄씩 채워져 세계가 되고, 한 줄에 불이 들어옴"}
 # 방향: (닮은 것, 다른 점). 출처와 확인 방법은 research/app-icon-splash-2026-12.md
 NEAR = {"mark": ("Motivation — 검은 바탕의 흰 겹따옴표", "여는 따옴표 · 한쪽만 색 불꽃"), "stroke": ("PyTorch — 선으로 그린 불꽃과 점", "바닥 글줄에서 이어진 한 획"),
         "dawn": ("Firefox — 공을 아래에서 감싸는 빛", "검은 원과 초승달뿐 · 꼬리 없음"), "quote": ("Google 렌즈 — 둥근 모서리 틀과 가운데 점", "모서리 둘 · 세로로 긴 낫표"),
+        "caret": ("Essay Writer — 낱말 끝의 보라 커서", "C 한 글자 · 굵은 막대"),
         "globe": ("Descript — 끊긴 가로줄의 덩이", "둥근 윤곽 · 한 줄만 색")}
 cap = lambda t, st="": sub(t, "line-height: 20px; " + st)
 def now(size): return n_.mark(n_._IC[0], size)
@@ -16,7 +17,7 @@ def look(m):
     """비교 표의 한 줄."""
     return (col(b(m.NAME) + sub(m.IDEA, "line-height: 20px"), 4, "padding-right: 8px"), tile(m, LIGHT, 72), tile(m, DARK, 72), tile(m, LIGHT, 72, one=True), row("".join(themed(m, f, g, 48) for _, f, g in TINT[:2]), 8), small(lambda s: tile(m, LIGHT, s)))
 def wall(bg, t, mask):
-    g = "".join(f'<span style="width: 25%; display: flex; justify-content: center">{tile(m, t, 72, mask, line=False)}</span>' for m in ic.all())
+    g = "".join(f'<span style="width: 33.33%; display: flex; justify-content: center">{tile(m, t, 72, mask, line=False)}</span>' for m in ic.all())
     return f'<div style="flex: 1 1 0; border-radius: 28px; background: {bg}; padding: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 0">{g}</div>'
 def strip(m):
     """스플래시의 다섯 순간. 화면 한 장을 작게 그린 도식."""

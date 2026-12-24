@@ -2129,14 +2129,14 @@
    "x": 0,
    "y": 0,
    "w": 1200,
-   "h": 2888,
+   "h": 2851,
    "title": "아이콘과 스플래시",
    "page": "icon",
    "radius": 24
   },
   "icon/Mark.dc.html": {
    "x": 0,
-   "y": 3308,
+   "y": 3271,
    "w": 640,
    "h": 879,
    "title": "따옴표 불꽃",
@@ -2146,7 +2146,7 @@
   },
   "splash/Mark.dc.html": {
    "x": 720,
-   "y": 3308,
+   "y": 3271,
    "w": 507,
    "h": 879,
    "title": "따옴표 불꽃 · 스플래시",
@@ -2156,7 +2156,7 @@
   },
   "splash/MarkOpen.dc.html": {
    "x": 1307,
-   "y": 3308,
+   "y": 3271,
    "w": 964,
    "h": 832,
    "title": "따옴표 불꽃 · 스플래시, 펼친 화면",
@@ -2166,7 +2166,7 @@
   },
   "icon/Stroke.dc.html": {
    "x": 0,
-   "y": 4607,
+   "y": 4570,
    "w": 640,
    "h": 879,
    "title": "한 붓 불꽃",
@@ -2176,7 +2176,7 @@
   },
   "splash/Stroke.dc.html": {
    "x": 720,
-   "y": 4607,
+   "y": 4570,
    "w": 507,
    "h": 879,
    "title": "한 붓 불꽃 · 스플래시",
@@ -2186,7 +2186,7 @@
   },
   "splash/StrokeOpen.dc.html": {
    "x": 1307,
-   "y": 4607,
+   "y": 4570,
    "w": 964,
    "h": 832,
    "title": "한 붓 불꽃 · 스플래시, 펼친 화면",
@@ -2196,7 +2196,7 @@
   },
   "icon/Dawn.dc.html": {
    "x": 0,
-   "y": 5906,
+   "y": 5869,
    "w": 640,
    "h": 879,
    "title": "새벽",
@@ -2206,7 +2206,7 @@
   },
   "splash/Dawn.dc.html": {
    "x": 720,
-   "y": 5906,
+   "y": 5869,
    "w": 507,
    "h": 879,
    "title": "새벽 · 스플래시",
@@ -2216,7 +2216,7 @@
   },
   "splash/DawnOpen.dc.html": {
    "x": 1307,
-   "y": 5906,
+   "y": 5869,
    "w": 964,
    "h": 832,
    "title": "새벽 · 스플래시, 펼친 화면",
@@ -2224,69 +2224,9 @@
    "radius": 28,
    "is_interactive": true
   },
-  "icon/Quote.dc.html": {
-   "x": 0,
-   "y": 7205,
-   "w": 640,
-   "h": 879,
-   "title": "낫표",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "splash/Quote.dc.html": {
-   "x": 720,
-   "y": 7205,
-   "w": 507,
-   "h": 879,
-   "title": "낫표 · 스플래시",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "splash/QuoteOpen.dc.html": {
-   "x": 1307,
-   "y": 7205,
-   "w": 964,
-   "h": 832,
-   "title": "낫표 · 스플래시, 펼친 화면",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "icon/Para.dc.html": {
-   "x": 0,
-   "y": 8504,
-   "w": 640,
-   "h": 879,
-   "title": "불 켜진 문단",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "splash/Para.dc.html": {
-   "x": 720,
-   "y": 8504,
-   "w": 507,
-   "h": 879,
-   "title": "불 켜진 문단 · 스플래시",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "splash/ParaOpen.dc.html": {
-   "x": 1307,
-   "y": 8504,
-   "w": 964,
-   "h": 832,
-   "title": "불 켜진 문단 · 스플래시, 펼친 화면",
-   "page": "icon",
-   "radius": 28,
-   "is_interactive": true
-  },
   "icon/Caret.dc.html": {
    "x": 0,
-   "y": 9803,
+   "y": 7168,
    "w": 640,
    "h": 879,
    "title": "C와 커서",
@@ -2296,7 +2236,7 @@
   },
   "splash/Caret.dc.html": {
    "x": 720,
-   "y": 9803,
+   "y": 7168,
    "w": 507,
    "h": 879,
    "title": "C와 커서 · 스플래시",
@@ -2306,7 +2246,7 @@
   },
   "splash/CaretOpen.dc.html": {
    "x": 1307,
-   "y": 9803,
+   "y": 7168,
    "w": 964,
    "h": 832,
    "title": "C와 커서 · 스플래시, 펼친 화면",
@@ -2314,9 +2254,39 @@
    "radius": 28,
    "is_interactive": true
   },
+  "icon/Quote.dc.html": {
+   "x": 0,
+   "y": 8467,
+   "w": 640,
+   "h": 879,
+   "title": "낫표",
+   "page": "icon",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "splash/Quote.dc.html": {
+   "x": 720,
+   "y": 8467,
+   "w": 507,
+   "h": 879,
+   "title": "낫표 · 스플래시",
+   "page": "icon",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "splash/QuoteOpen.dc.html": {
+   "x": 1307,
+   "y": 8467,
+   "w": 964,
+   "h": 832,
+   "title": "낫표 · 스플래시, 펼친 화면",
+   "page": "icon",
+   "radius": 28,
+   "is_interactive": true
+  },
   "icon/Globe.dc.html": {
    "x": 0,
-   "y": 11102,
+   "y": 9766,
    "w": 640,
    "h": 879,
    "title": "글줄 세계",
@@ -2326,7 +2296,7 @@
   },
   "splash/Globe.dc.html": {
    "x": 720,
-   "y": 11102,
+   "y": 9766,
    "w": 507,
    "h": 879,
    "title": "글줄 세계 · 스플래시",
@@ -2336,7 +2306,7 @@
   },
   "splash/GlobeOpen.dc.html": {
    "x": 1307,
-   "y": 11102,
+   "y": 9766,
    "w": 964,
    "h": 832,
    "title": "글줄 세계 · 스플래시, 펼친 화면",
@@ -2563,15 +2533,12 @@
   "icon/Dawn.dc.html",
   "splash/Dawn.dc.html",
   "splash/DawnOpen.dc.html",
-  "icon/Quote.dc.html",
-  "splash/Quote.dc.html",
-  "splash/QuoteOpen.dc.html",
-  "icon/Para.dc.html",
-  "splash/Para.dc.html",
-  "splash/ParaOpen.dc.html",
   "icon/Caret.dc.html",
   "splash/Caret.dc.html",
   "splash/CaretOpen.dc.html",
+  "icon/Quote.dc.html",
+  "splash/Quote.dc.html",
+  "splash/QuoteOpen.dc.html",
   "icon/Globe.dc.html",
   "splash/Globe.dc.html",
   "splash/GlobeOpen.dc.html"
@@ -3089,7 +3056,7 @@
   },
   "icon-1": {
    "x": 0,
-   "y": 3008,
+   "y": 2971,
    "text": "따옴표 불꽃",
    "kind": "title1",
    "maxW": 1800,
@@ -3099,7 +3066,7 @@
   },
   "icon-2": {
    "x": 0,
-   "y": 4307,
+   "y": 4270,
    "text": "한 붓 불꽃",
    "kind": "title1",
    "maxW": 1800,
@@ -3109,7 +3076,7 @@
   },
   "icon-3": {
    "x": 0,
-   "y": 5606,
+   "y": 5569,
    "text": "새벽",
    "kind": "title1",
    "maxW": 1800,
@@ -3119,8 +3086,8 @@
   },
   "icon-4": {
    "x": 0,
-   "y": 6905,
-   "text": "낫표",
+   "y": 6868,
+   "text": "C와 커서",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -3129,8 +3096,8 @@
   },
   "icon-5": {
    "x": 0,
-   "y": 8204,
-   "text": "불 켜진 문단",
+   "y": 8167,
+   "text": "낫표",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -3139,17 +3106,7 @@
   },
   "icon-6": {
    "x": 0,
-   "y": 9503,
-   "text": "C와 커서",
-   "kind": "title1",
-   "maxW": 1800,
-   "maxH": 60,
-   "size": 44,
-   "page": "icon"
-  },
-  "icon-7": {
-   "x": 0,
-   "y": 10802,
+   "y": 9466,
    "text": "글줄 세계",
    "kind": "title1",
    "maxW": 1800,
