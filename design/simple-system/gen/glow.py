@@ -1,4 +1,4 @@
-"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 빛은 화면의 둘레만 탄다. 메인 홈 진입과 스크롤은 anim/light.py, 보낼 때와 웹 연결은 여기.
+"""배경 빛 시안. 화면은 흰 바탕 그대로 두고, 빛은 화면의 둘레만 탄다. 메인 홈 진입 · 검색 · 스크롤은 anim/light.py, 웹 연결은 여기.
 모양의 생각은 Voice Glow(MIT, Jakub Antalik)에서 얻고 코드는 새로 썼다. 글이 놓이는 높이에서는 빛의 짙기에 한도(CAP)를 둔다."""
 import itertools, math
 from lib import *; import lib, screens as s, motion as mo, sep, spec as d
@@ -64,41 +64,7 @@ def th(dk): return "cv-dark mv" if dk else "cv-light mv"
 BST = lambda dk, **k: dict(dict(theme=th(dk), tS="", tSP="false", tR="", tRP="false"), **k)
 def low(x, pad):   # 마지막 줄이 빛 위로 올라올 수 있게 아래 여백을 둔다
     i = x.index('class="bd'); j = x.index("</main>", i); k = x.rindex("</div>", i, j); return x[:k] + f'<div style="flex: none; height: {pad}px"></div>' + x[k:]
-# ── 다 보낼 때 ───────────────────────────────────────────
-DR = [(1, "그럼 누구 거지?"), (2, "이 배에 우리 말고 누가 또 있지?"), (1, "등을 꺼 볼게요."), (2, "안 돼. 끄면 돌아올 길이 없어.")]
-def c_send(hold=0):
-    g = lambda x: f'<div style="padding-bottom: 16px; display: flex; flex-direction: column">{x}</div>'
-    sent = "".join(mo.hrow(f"{{{{c{i}}}}}", g(s.say("하늬", "@").replace("say w1", f"say {{{{k{i}}}}}").replace(">@<", f">{{{{x{i}}}}}<").replace(">하늬<", f">{{{{n{i}}}}}<").replace(">하<", f">{{{{f{i}}}}}<").replace("background: var(--p1)", "background: var(--fc)"))) for i in range(4))
-    th = "".join(g(f()) for f in s.LINES[4:]) + sent
-    x = s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기"), "cover/Overview") + TG() + s.body(f"<div data-moves>{th}</div>", 24, st="justify-content: flex-end", go="up") + s.composer(24, val="{{draft}}"))
-    x = x.replace('value="{{draft}}"', f'value="{{{{draft}}}}"{on("onInput", "type")}').replace('aria-label="보내기"', f'aria-label="보내기"{on("onClick", "send")}', 1)
-    k = x.index('aria-label="보내기"'); x = x[:k] + 'class="sd {{sd}}" ' + x[k:]
-    x = x.replace('id="line" placeholder="하늬의 대사"', 'id="line" placeholder="{{ph}}"').replace('>하늬의 대사</label>', '>{{ph}}</label>')
-    ring = lambda n, i: face(n, 36).replace('<span aria-hidden="true"', f'<span aria-hidden="true" class="{{{{r{i}}}}}"')
-    x = x.replace(face("하늬", 36, True), ring("하늬", 1)).replace('aria-label="지금 화자 하늬"', f'aria-label="{{{{wa}}}}"{on("onClick", "who1")}')
-    i = x.index('aria-label="화자를 무진으로 전환"'); x = x[:i] + x[i:].replace(face("무진", 36), ring("무진", 2), 1).replace('aria-label="화자를 무진으로 전환"', f'aria-label="{{{{wb}}}}"{on("onClick", "who2")}', 1)
-    i = x.index('class="cmp"'); foot = x[i:].replace("font-size: 15px; color: var(--sub)", "font-size: 15px; color: var(--on)")
-    x = x[:i] + foot
-    return put(x, light(1, 104, 1 if hold else 0, ref="la") + light(2, 104, 0, ref="lb"))
-SCSS = mo.WCSS + ".w1{--fc:var(--p1)}.w2{--fc:var(--p2)}.sd.off{background:var(--fill)!important;color:var(--sub)!important}.r1{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}\n"
-SJS = "class Component extends DCLogic {\nstate = { who: 1, log: [], up: 0, draft: 'D0' };\n".replace("D0", DR[0][1]) + mo.BASEJS.replace("componentWillUnmount() { this.stop(); }", "componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }") + LJS.replace("START", "this.state.hold && k === 'a' ? 1 : 0") + "goal(k) { return { v: this.state.up === (k === 'a' ? 1 : 2) ? 1.05 : 0 }; }" + """
-renderVals() {
-const D = DRAFTS, s = this.state, v = this.common(), n = s.who === 1 ? '하늬' : '무진';
-[0, 1, 2, 3].forEach(i => { const l = s.log[i], w = l && l[0] === 2 ? '무진' : '하늬'; v['c' + i] = l ? 'in' : ''; v['k' + i] = 'w' + (l ? l[0] : 1); v['x' + i] = l ? l[1] : '…'; v['n' + i] = w; v['f' + i] = w[0]; });
-v.la = this.lamp('a'); v.lb = this.lamp('b'); v.r1 = s.who === 1 ? 'r1' : 'r0'; v.r2 = s.who === 2 ? 'r1' : 'r0';
-v.ph = n + '의 대사'; v.wa = s.who === 1 ? '지금 화자 하늬' : '화자를 하늬로 전환'; v.wb = s.who === 2 ? '지금 화자 무진' : '화자를 무진으로 전환'; v.draft = s.draft; v.sd = s.draft ? '' : 'off';
-v.type = e => this.setState({ draft: e.target.value }); v.who1 = () => this.setState({ who: 1 }); v.who2 = () => this.setState({ who: 2 });
-v.send = () => { const t = s.draft.trim(), m = s.log.length, w = s.who; this.stop(); if (m >= 4) { this.setState({ log: [], up: 0, who: 1, draft: D[0][1] }); return; }
- if (!t) return; this.setState({ log: s.log.concat([[w, t]]), up: w, draft: '' });
- this.tick(620, () => this.setState({ up: 0 })); this.tick(900, () => { const k = D[(m + 1) % 4]; if (!this.state.draft) this.setState({ who: k[0], draft: k[1] }); }); };
-return v; }
-}""".replace("DRAFTS", json.dumps(DR, ensure_ascii=False))
-def sst(dk, n=0, who=1, draft=DR[0][1]):
-    v = dict(theme=th(dk), tS="", tSP="false", tR="", tRP="false", r1="r1" if who == 1 else "r0", r2="r1" if who == 2 else "r0", ph=("하늬" if who == 1 else "무진") + "의 대사", wa="지금 화자 하늬" if who == 1 else "화자를 하늬로 전환", wb="지금 화자 무진" if who == 2 else "화자를 무진으로 전환", draft=draft, sd="" if draft else "off")
-    
-    for i, (w, t) in enumerate(DR): v.update({f"c{i}": "in" if i < n else "", f"k{i}": f"w{w}", f"x{i}": t, f"n{i}": "하늬" if w == 1 else "무진", f"f{i}": "하" if w == 1 else "무"})
-    return v
-# ── 라 진행 중 ───────────────────────────────────────────
+# ── 진행 중 ───────────────────────────────────────────
 def c_link():
     st = lambda i, a, b: f'<span class="t t{i}" style="justify-content: flex-start"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 22px; font-weight: 600">{a}</span>{sub(b, 'color: var(--on)')}</span></span>'
     foot = f'<footer class="{{{{ec}}}}" style="flex: none; padding: 16px 24px; display: flex; align-items: center; gap: 12px"><span class="{{{{ec}}}}" style="flex: 1 1 0; display: grid">{st(0, "웹에 연결", "이 화면을 웹에서 편집")}{st(1, "연결하는 중", "휴대폰과 같은 와이파이")}{st(2, "웹에서 편집 중", "여기서는 읽기만")}</span>' + mo.morph("ec", "next", [("", "연결"), ("", "취소"), ("", "연결 끊기")], "background: var(--on); color: var(--inv)") + "</footer>"
@@ -124,18 +90,29 @@ def block(t, desc, a, b, out=0, o=1):
     return col(f'<div class="sl gw cv-light" style="width: 208px; height: 112px; position: relative"><svg data-free aria-hidden="true" viewBox="-16 -24 208 112" width="208" height="112" style="position: absolute; inset: 0; overflow: visible">{ln(0, 9, .3 * o)}{ln(0, 2.5, o)}{ln(out, 3, .5) if out else ""}<circle cx="28" cy="32" r="12" fill="var(--p1)"/><rect x="48" y="16" width="88" height="32" rx="14" fill="var(--p1)"/></svg></div>' + col(d_.b(t) + sub(desc), 0), 12, "min-width: 0")
 def grid(xs): return row("".join(xs), 24, "align-items: flex-start")
 d_ = d
+def pane(t, new):
+    """펼친 화면의 축소 그림. new=0이면 빛이 사이드바 밑까지, 1이면 종이 안에만."""
+    w, h = 512, 320; bar = lambda x, y, k, c="line": f'<rect x="{x}" y="{y}" width="{k}" height="8" rx="4" fill="var(--{c})"/>'
+    sd = "".join(bar(32, 36 + i * 28, k) for i, k in enumerate((56, 72, 64, 48))) + bar(32, 276, 56)
+    mn = f'<rect x="{x0(new)}" y="104" width="256" height="32" rx="16" fill="none" stroke="var(--edge)"/>' + bar(x0(new) + 92, 72, 72, "on") + "".join(f'<circle cx="{x0(new) + 32 + i * 64}" cy="164" r="14" fill="var(--fill)"/>' for i in range(4)) + f'<rect x="{x0(new)}" y="196" width="256" height="40" rx="14" fill="var(--fill)"/>'
+    g = lambda x, k: f'<div style="position: absolute; left: {x}px; bottom: {4 if new else 0}px; width: {k}px; height: {312 if new else 320}px; overflow: hidden; border-radius: {12 if new else 0}px">' + light(z=24) + "</div>"
+    base = f'<rect width="{w}" height="{h}" fill="var(--fill)"/><rect x="140.500" y="4.500" width="367" height="311" rx="12" fill="var(--bg)" stroke="var(--line)"/>' if new else f'<rect x="4" y="4" width="132" height="312" rx="16" fill="var(--fill)"/>'
+    s_ = lambda x: f'<svg data-free aria-hidden="true" viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="position: absolute; inset: 0">{x}</svg>'
+    return col(f'<div data-free class="sl gw cv-light" aria-hidden="true" style="width: {w}px; height: {h}px; border-radius: 24px; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line)">{s_(base)}{g(140 if new else 0, 368 if new else w)}{s_(sd + mn)}</div>' + d_.b(t), 12)
+def x0(new): return 196
 def spec():
     b = d.b
     return d.doc("배경 빛", "화면은 흰 바탕 그대로 · 빛은 언제나 둘레만 탐",
       d.sec("메인 홈에서 프로젝트로", grid([strip("쉴 때", "맨 아래에서만 일렁임", 0, 0, .17, 14, 0), strip("0.1초", "누른 자리에서 먼저 솟음", 0, 0, .34, 12, .6), strip("0.25초", "양옆을 타고 오름", 0, .14, .66, 8), strip("0.45초", "위 모서리를 돌아 모임", 0, .5, .97, 7), strip("0.7초", "만나서 사라짐 · 프로젝트 홈에는 빛 없음", 0, .9, 1, 5, .4)])),
       d.sec("스크롤", grid([strip("천천히 읽을 때", "빛 없음", 0, 0, 0), strip("내릴 때", "아래에서 일어남", 0, 0, .3, 9), strip("빠르게 내릴 때", "속도만큼 양옆을 기어오름", 0, 0, .52, 9), strip("올릴 때", "위에서 일어남", 0, .72, 1, 9), strip("어두운 화면", "같은 색조의 짙은 색", 1, 0, .52, 9)])),
       d.sec("블록을 놓을 때", grid([block("닿는 순간", "손가락에 가까운 변에서 시작", 0, .22), block("0.1초", "테두리를 양쪽으로 돎", 0, .62), block("0.24초", "반대편에서 만남", 0, 1), block("0.35초", "같은 모양으로 한 번 튕김", 0, 1, 9), block("0.72초", "꺼짐", 0, 1, 0, .25)]), "「이 자리에 떨어졌음」의 표시 · 화면은 16쪽"),
+      d.sec("펼친 화면에서", row(pane("앞의 안 · 빛이 화면 전체를 지남", 0) + pane("지금 안 · 빛은 종이의 둘레만", 1), 32, "align-items: flex-start"), "바닥은 옅은 회색 한 장 · 사이드바의 글은 바닥 위 · 본문만 흰 종이 · 빛은 종이의 둘레만 타고 사이드바에는 닿지 않음"),
       d.sec("쓰는 자리", d.table(("자리", "언제", "빛"), [
-        (b("가 · 메인 홈"), "프로젝트 목록이 보이는 동안", "맨 아래에서 잔잔함 · 프로젝트를 누르면 양옆을 타고 올라 위에서 사라짐 · 뒤로 가면 거꾸로 내려옴"),
-        (b("나 · 스크롤"), "메인 홈 · 원고를 빠르게 넘길 때", "내리면 아래, 올리면 위에서 · 멈추면 온 길로 돌아감"),
-        (b("다 · 보낼 때"), "대사 · 지침 · 장면을 보내는 순간", "말한 인물의 색으로 한 번 솟고 사라짐"),
-        (b("라 · 진행 중"), "웹 연결 · 웹에서 편집하는 동안", "연결 중에는 훑음 · 편집 중에는 낮게 머묾"),
-        (b("그 밖의 화면"), "프로젝트 홈 · 위키 · 관계도 · 설정", "빛 없음")], "180px 320px minmax(0, 1fr)"), "나와 다는 같은 화면(원고)에 함께 쓰거나 하나만 고를 수 있음"),
+        (b("메인 홈"), "검색 · 새로 만들기가 있는 첫 화면", "맨 아래에서 잔잔함 · 프로젝트를 누르면 양옆을 타고 올라 위에서 사라짐 · 뒤로 가면 거꾸로 내려옴"),
+        (b("검색"), "메인 홈의 입력란을 누를 때", "아래의 빛이 가라앉고 입력란의 테두리를 한 바퀴 돌고 꺼짐 · 닫으면 다시 고임"),
+        (b("스크롤"), "원고 · 긴 목록을 빠르게 넘길 때", "내리면 아래, 올리면 위에서 · 멈추면 온 길로 돌아감"),
+        (b("진행 중"), "웹 연결 · 웹에서 편집하는 동안", "연결 중에는 훑음 · 편집 중에는 낮게 머묾"),
+        (b("그 밖의 화면"), "프로젝트 홈 · 위키 · 관계도 · 설정", "빛 없음")], "180px 320px minmax(0, 1fr)")),
       d.sec("값", d.table(("", ""), [
         (b("진입"), "화면 내용은 0.35초 안에 자리 잡음 · 빛은 0.7초에 걸쳐 뒤따라 사라짐 · 그동안에도 모든 것을 누를 수 있음"),
         (b("뒤로"), "왼쪽 끝에서 미는 만큼 빛이 내려옴 · 화면 폭의 35%를 넘기거나 던지면 돌아감 · 놓으면 제자리"),
@@ -147,6 +124,7 @@ def spec():
         (b("글자 대비"), f"본문이 놓이는 곳에서는 빛의 짙기 밝게 {CAP[0]*100:.0f}%, 어둡게 {CAP[1]*100:.0f}%까지 · 모든 글자 4.5:1 이상"),
         (b("놓을 때의 예외"), "1초 안에 꺼지는 테두리 빛은 가장 짙은 순간에도 3:1 이상"),
         (b("글과 버튼"), "빛은 언제나 글과 버튼의 뒤"),
+        (b("사이드바"), "빛이 지나가지 않음 · 사이드 보기도 같음"),
         (b("글자 입력 중"), "빛 없음"),
         (b("동작 줄이기"), "일렁임 · 오르기 · 튕김 없음 · 멈춘 빛이 켜지고 꺼지기만"),
         (b("도중에 바뀔 때"), "지금 자리에서 이어짐"),
@@ -157,10 +135,9 @@ def spec():
         (b("스크롤"), "OverscrollEffect가 이동량과 던진 속도를 넘겨줌 · 끝의 늘어짐은 안드로이드 기본 동작"),
         (b("배터리"), "쉴 때는 초당 30장까지 · 화면이 가려지거나 절전 모드면 멈춤"),
         (b("확인할 것"), "Z 폴드8에서의 끊김과 배터리 · 아직 재지 않음")], "180px minmax(0, 1fr)")),
-      d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」과 「눈에 보이는 튕김 없음」이 있음. 가를 고르면 「메인 홈 아래의 빛은 예외」를, 놓을 때의 테두리 빛을 고르면 「내려앉는 순간은 예외」를 더함.", "font-size: 15px; line-height: 24px")))
+      d.sec("고르면 바꿀 규칙", para("지금의 움직임 규칙에는 「쉬지 않고 움직이는 장식 없음 · 진행 중 표시만」과 「눈에 보이는 튕김 없음」이 있음. 메인 홈의 빛을 고르면 「메인 홈 아래의 빛은 예외」를, 놓을 때의 테두리 빛을 고르면 「내려앉는 순간은 예외」를 더함.", "font-size: 15px; line-height: 24px")))
 def boards(SP, C, O):
     def pair(p, t, f, css, code, st, z=C): return [(f"glow/{p}{'Dark' if k else ''}", f"{t} · {'어둡게' if k else '밝게'}", S(f), dict(css=sep.LINE + css + GCSS, js=code, stills=st(k), dark=bool(k), root="sl gw"), z) for k in (0, 1)]
     from anim import light as li
     return [("", [("glow/Rule", "배경 빛의 규칙", spec, dict(css=sep.LINE + GCSS), None)]), *li.BOARDS,
-      ("다 · 보낼 때  (▶ 재생 후 보내기를 누름)", pair("SendNow", "보낸 순간", lambda: c_send(1), SCSS, SJS.replace("up: 0", "up: 1, hold: 1", 1).replace("log: []", f"log: [[1, '{DR[0][1]}']]").replace(f"draft: '{DR[0][1]}'", "draft: ''"), lambda k: [sst(k, 1, 1, "")]) + pair("Send", "보낼 때", c_send, SCSS, SJS, lambda k: [sst(k, 1, 1, ""), sst(k, 2, 2, ""), sst(k)])),
-      ("라 · 진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]
+      ("진행 중  (▶ 재생 후 연결을 누름)", pair("Edge", "웹 연결", c_link, mo.CSS + mo.TCSS, EJS, lambda k: [BST(k, ec="s1"), BST(k, ec="s2"), BST(k, ec="s0")]))]

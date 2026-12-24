@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm
 check()
 if OUT.exists(): shutil.rmtree(OUT)
 C, O, M, W = (s.CW, s.CH), (s.OW, s.OH), (v.MW, v.MH), (v.WW, v.WH)
@@ -12,7 +12,7 @@ L = [
  ("base", "1 바탕", [("", [SP("base/Color", "색", d.color), SP("base/Type", "글자", d.typo), SP("base/Space", "간격과 모양", d.space)]), ("", [SP("base/Layout", "화면 틀", d.layout), SP("base/Icon", "아이콘", d.icons), SP("base/Terms", "용어", d.terms)])]),
  ("part", "2 부품", [("", [SP("part/Button", "버튼", d.buttons), SP("part/Field", "입력과 고르기", d.fields), SP("part/List", "목록과 얼굴", d.lists)]), ("", [SP("part/Bars", "막대와 사이드바", d.bars), SP("part/Overlay", "떠오르는 것", d.overlays)])]),
  ("motion", "3 움직임", [("", [SP("motion/Rule", "움직임의 규칙", mo.rules)]), ("눌러 보기 · ▶ 재생", [("motion/Button", "상태가 이어지는 부품", mo.buttons, dict(css=mo.BCSS + mo.TCSS, js=mo.BJS, stills=mo.BST), (mo.BW, mo.BH)), ("motion/Write", "원고 쓰기", mo.write, dict(css=mo.WCSS, js=mo.WJS, stills=mo.WST), C), ("motion/Page", "목록에서 페이지로", mo.pages, dict(css=mo.PCSS, js=mo.PJS, stills=mo.PST), C)])]),
- ("home", "4 홈", [("펼친 화면", [("open/Home", "프로젝트", s.o_home), ("open/Overview", "홈", s.o_overview), ("dark/Home", "프로젝트 · 어둡게", s.o_home, 1)]), ("접은 화면", [("cover/Home", "프로젝트", s.c_home), ("cover/Overview", "홈", s.c_over), ("cover/Drawer", "사이드바", s.c_drawer), ("cover/Project", "프로젝트 설정", s.c_project), ("dark/CoverHome", "프로젝트 · 어둡게", s.c_home, 1)]), ("상태", [("cover/First", "처음 켰을 때", s.c_first), ("cover/Hidden", "숨긴 프로젝트 · 잠김", s.c_hidden)])]),
+ ("home", "4 홈", hm.boards(C, O)),
  ("write", "5 원고", [("규격", [SP("write/Spec", "원고 블록과 입력 막대", d.blocks)]), ("펼친 화면", [("Main", "원고", s.o_write), ("open/WritePeek", "사이드 보기를 열었을 때", s.o_peek), ("dark/Write", "사이드 보기 · 어둡게", s.o_peek, 1)]),
    ("접은 화면", [("cover/Chapters", "장 목록", x.c_chapters), ("cover/Write", "대사 쓰기", s.c_write), ("cover/Direct", "지침 쓰기", x.c_direct), ("cover/Speaker", "화자 전환", x.c_speaker), ("cover/Peek", "사이드 보기", s.c_peek), ("dark/CoverWrite", "대사 쓰기 · 어둡게", s.c_write, 1)]),
    ("블록 다루기", [("cover/BlockMenu", "꾹 눌렀을 때", s.c_block), ("cover/Edit", "편집 중", s.c_edit), ("cover/Insert", "아래에 추가", x.c_insert), ("cover/Delete", "삭제 직후", s.c_delete), ("dark/CoverMenu", "블록 메뉴 · 어둡게", s.c_block, 1)]),

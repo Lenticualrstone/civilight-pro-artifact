@@ -215,27 +215,37 @@
    "y": 300,
    "w": 932,
    "h": 704,
-   "title": "프로젝트",
+   "title": "메인 홈",
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "open/Projects.dc.html": {
+   "x": 1012,
+   "y": 300,
+   "w": 932,
+   "h": 704,
+   "title": "모든 프로젝트",
    "page": "home",
    "radius": 28,
    "is_interactive": true
   },
   "open/Overview.dc.html": {
-   "x": 1012,
+   "x": 2024,
    "y": 300,
    "w": 932,
    "h": 704,
-   "title": "홈",
+   "title": "프로젝트 홈",
    "page": "home",
    "radius": 28,
    "is_interactive": true
   },
   "dark/Home.dc.html": {
-   "x": 2024,
+   "x": 3036,
    "y": 300,
    "w": 932,
    "h": 704,
-   "title": "프로젝트 · 어둡게",
+   "title": "메인 홈 · 어둡게",
    "page": "home",
    "radius": 28,
    "is_interactive": true
@@ -245,23 +255,33 @@
    "y": 1424,
    "w": 475,
    "h": 751,
-   "title": "프로젝트",
+   "title": "메인 홈",
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "cover/Projects.dc.html": {
+   "x": 555,
+   "y": 1424,
+   "w": 475,
+   "h": 751,
+   "title": "모든 프로젝트",
    "page": "home",
    "radius": 28,
    "is_interactive": true
   },
   "cover/Overview.dc.html": {
-   "x": 555,
+   "x": 1110,
    "y": 1424,
    "w": 475,
    "h": 751,
-   "title": "홈",
+   "title": "프로젝트 홈",
    "page": "home",
    "radius": 28,
    "is_interactive": true
   },
   "cover/Drawer.dc.html": {
-   "x": 1110,
+   "x": 1665,
    "y": 1424,
    "w": 475,
    "h": 751,
@@ -271,7 +291,7 @@
    "is_interactive": true
   },
   "cover/Project.dc.html": {
-   "x": 1665,
+   "x": 2220,
    "y": 1424,
    "w": 475,
    "h": 751,
@@ -281,11 +301,11 @@
    "is_interactive": true
   },
   "dark/CoverHome.dc.html": {
-   "x": 2220,
+   "x": 2775,
    "y": 1424,
    "w": 475,
    "h": 751,
-   "title": "프로젝트 · 어둡게",
+   "title": "메인 홈 · 어둡게",
    "page": "home",
    "radius": 28,
    "is_interactive": true
@@ -2016,14 +2036,14 @@
    "x": 0,
    "y": 0,
    "w": 1200,
-   "h": 3141,
+   "h": 3635,
    "title": "배경 빛의 규칙",
    "page": "glow",
    "radius": 24
   },
   "glow/Enter.dc.html": {
    "x": 0,
-   "y": 3561,
+   "y": 4055,
    "w": 507,
    "h": 879,
    "title": "메인 홈에서 프로젝트로",
@@ -2033,7 +2053,7 @@
   },
   "glow/OEnter.dc.html": {
    "x": 587,
-   "y": 3561,
+   "y": 4055,
    "w": 964,
    "h": 832,
    "title": "메인 홈에서 프로젝트로, 펼친 화면",
@@ -2041,9 +2061,29 @@
    "radius": 28,
    "is_interactive": true
   },
+  "glow/Find.dc.html": {
+   "x": 0,
+   "y": 5354,
+   "w": 507,
+   "h": 879,
+   "title": "메인 홈에서 검색",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "glow/OFind.dc.html": {
+   "x": 587,
+   "y": 5354,
+   "w": 964,
+   "h": 832,
+   "title": "메인 홈에서 검색, 펼친 화면",
+   "page": "glow",
+   "radius": 28,
+   "is_interactive": true
+  },
   "glow/Scroll.dc.html": {
    "x": 0,
-   "y": 4860,
+   "y": 6653,
    "w": 507,
    "h": 879,
    "title": "원고를 스크롤할 때",
@@ -2053,7 +2093,7 @@
   },
   "glow/OScroll.dc.html": {
    "x": 587,
-   "y": 4860,
+   "y": 6653,
    "w": 964,
    "h": 832,
    "title": "원고를 스크롤할 때, 펼친 화면",
@@ -2061,49 +2101,9 @@
    "radius": 28,
    "is_interactive": true
   },
-  "glow/SendNow.dc.html": {
-   "x": 0,
-   "y": 6159,
-   "w": 475,
-   "h": 751,
-   "title": "보낸 순간 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/SendNowDark.dc.html": {
-   "x": 555,
-   "y": 6159,
-   "w": 475,
-   "h": 751,
-   "title": "보낸 순간 · 어둡게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/Send.dc.html": {
-   "x": 1110,
-   "y": 6159,
-   "w": 475,
-   "h": 751,
-   "title": "보낼 때 · 밝게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
-  "glow/SendDark.dc.html": {
-   "x": 1665,
-   "y": 6159,
-   "w": 475,
-   "h": 751,
-   "title": "보낼 때 · 어둡게",
-   "page": "glow",
-   "radius": 28,
-   "is_interactive": true
-  },
   "glow/Edge.dc.html": {
    "x": 0,
-   "y": 7330,
+   "y": 7952,
    "w": 475,
    "h": 751,
    "title": "웹 연결 · 밝게",
@@ -2113,7 +2113,7 @@
   },
   "glow/EdgeDark.dc.html": {
    "x": 555,
-   "y": 7330,
+   "y": 7952,
    "w": 475,
    "h": 751,
    "title": "웹 연결 · 어둡게",
@@ -2140,9 +2140,11 @@
   "motion/Write.dc.html",
   "motion/Page.dc.html",
   "open/Home.dc.html",
+  "open/Projects.dc.html",
   "open/Overview.dc.html",
   "dark/Home.dc.html",
   "cover/Home.dc.html",
+  "cover/Projects.dc.html",
   "cover/Overview.dc.html",
   "cover/Drawer.dc.html",
   "cover/Project.dc.html",
@@ -2322,12 +2324,10 @@
   "glow/Rule.dc.html",
   "glow/Enter.dc.html",
   "glow/OEnter.dc.html",
+  "glow/Find.dc.html",
+  "glow/OFind.dc.html",
   "glow/Scroll.dc.html",
   "glow/OScroll.dc.html",
-  "glow/SendNow.dc.html",
-  "glow/SendNowDark.dc.html",
-  "glow/Send.dc.html",
-  "glow/SendDark.dc.html",
   "glow/Edge.dc.html",
   "glow/EdgeDark.dc.html"
  ],
@@ -2804,8 +2804,8 @@
   },
   "glow-1": {
    "x": 0,
-   "y": 3261,
-   "text": "가 · 메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)",
+   "y": 3755,
+   "text": "메인 홈 → 프로젝트 홈  (▶ 재생 후 시연 · 또는 유리등 항로를 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2814,8 +2814,8 @@
   },
   "glow-2": {
    "x": 0,
-   "y": 4560,
-   "text": "나 · 스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)",
+   "y": 5054,
+   "text": "메인 홈 → 검색  (▶ 재생 후 시연 · 또는 입력란을 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2824,8 +2824,8 @@
   },
   "glow-3": {
    "x": 0,
-   "y": 5859,
-   "text": "다 · 보낼 때  (▶ 재생 후 보내기를 누름)",
+   "y": 6353,
+   "text": "스크롤 오로라  (▶ 재생 후 시연 · 또는 직접 스크롤)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,
@@ -2834,8 +2834,8 @@
   },
   "glow-4": {
    "x": 0,
-   "y": 7030,
-   "text": "라 · 진행 중  (▶ 재생 후 연결을 누름)",
+   "y": 7652,
+   "text": "진행 중  (▶ 재생 후 연결을 누름)",
    "kind": "title1",
    "maxW": 1800,
    "maxH": 60,

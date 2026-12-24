@@ -1,7 +1,9 @@
 /* 빛. 화면 둘레를 타는 색 띠 하나로 홈의 일렁임 · 진입 · 스크롤을 모두 그린다. 글과 버튼의 뒤(.lx)에만 놓인다.
    둘레의 자리 u = 아래(또는 위) 가운데에서 잰 거리. 왼쪽과 오른쪽을 똑같이 비춘다 */
-const lx = an.querySelector('.lx'), LW = stage.offsetWidth, LH = stage.offsetHeight, LR = 28, La = LW / 2 - LR, Lc = Math.PI * LR / 2, Lb = LH - 2 * LR;
+/* 빛이 타는 둘레 = 본문. 접은 화면은 화면 전체, 펼친 화면은 사이드바를 뺀 종이 한 장 */
+const host = K.box(K.$('main')), lx = an.querySelector('.lx'), LW = host.w, LH = host.h, LR = host.x > 0 ? 20 : 28, La = LW / 2 - LR, Lc = Math.PI * LR / 2, Lb = LH - 2 * LR;
 K.P = 2 * La + 2 * Lc + Lb; K.half = La + Lc;                              // 둘레의 절반 · 아래 모서리까지
+Object.assign(lx.style, { inset: 'auto', left: host.x + 'px', top: host.y + 'px', width: LW + 'px', height: LH + 'px', borderRadius: LR + 'px' });
 const dotOf = {}, spr = n => dotOf[n] || (dotOf[n] = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(${n},${(Math.exp(-((i / 10) ** 2) * 3.6) * (1 - (i / 10) ** 4)).toFixed(3)})`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c; })());
 const at = u => { if (u < La) return [LW / 2 + u, LH, 0]; u -= La; if (u < Lc) { const a = u / LR; return [LW - LR + Math.sin(a) * LR, LH - LR + Math.cos(a) * LR, -a]; } u -= Lc; if (u < Lb) return [LW, LH - LR - u, -Math.PI / 2]; u -= Lb; if (u < Lc) { const a = Math.PI / 2 + u / LR; return [LW - LR + Math.sin(a) * LR, LR + Math.cos(a) * LR, -a]; } return [LW - LR - (u - Lc), 0, -Math.PI]; };
 const ORD = ['sk', 'gr', 'vi', 'pk', 'am', 'vi'], sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
