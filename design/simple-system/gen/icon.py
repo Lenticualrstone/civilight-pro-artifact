@@ -22,7 +22,7 @@ def strip(m):
 def spec():
     head = ("방향", "흰 바탕", "검은 바탕", "빛을 한 색으로", "테마 아이콘", "48 · 32 · 24 · 16")
     near = [(b(m.NAME), m.NEAR[0], m.NEAR[1]) for m in ic.all() if getattr(m, "NEAR", None)]
-    return d.doc("아이콘과 스플래시", "기본은 「열리는 책」 · 모양은 먹 한 색 · 빛은 한 곳에만 · 메인 홈의 일렁임과 같은 네 색",
+    return d.doc("아이콘과 스플래시", "기본은 「열리는 책」 · 모양은 먹 한 색 · 빛은 한 곳에만 · 메인 홈의 일렁임도 이 색에서",
       d.sec("홈 화면에서", col(wall("#D5D9E2", LIGHT, "squircle") + wall("#23262E", DARK, "circle"), 24), "위는 밝은 배경 · 둥근 네모, 아래는 어두운 배경 · 원"),
       *[d.sec(g, d.table(head, [look(ic.load(k)) for k in ks], "minmax(0, 1fr) 96px 96px 112px 120px 176px"), "정함 · 처음 설치와 앱 이름 옆, 설정의 첫 칸" if ks == [ic.BASE] else "") for g, ks in ic.GROUPS],
       d.sec("스플래시의 흐름", strip(ic.load(ic.BASE)), "방향마다 다른 것은 아이콘이 그려지는 장면뿐 · 끝은 모두 메인 홈으로 이어짐"),
