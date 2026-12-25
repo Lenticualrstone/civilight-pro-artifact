@@ -42,7 +42,7 @@ feature/
 - **조사 노트 저장소**(2026-12-09, 시안 17): `ProjectRepository.open("notes")`가 앱 안 `files/notes/` 폴더를 프로젝트와 같은 `ProjectStore`로 연다(서재 목록에서는 뺌). 메모 화면 = wiki의 문서 편집기 메모 모드(`PageEditor(note = true)`), 노드 노트 = mindmap의 노드 화면 노트 모드(`NodesContent(mapId = …)`), 목록 = home `NotesContent`. 보내기 시트 · 공유 받기는 core:ui(`SendNoteSheet`, `ShareToNote`).
 - **페이지 템플릿**(2026-12-09, 시안 16): `core:data` assets `templates/*.template.json`을 `core:plugin` `TemplateParser`로 읽어 `ProjectStore.createPage`가 채운다(데이터 확장 — 재빌드 없이 바꿀 템플릿은 다음 단계에서 플러그인 폴더로).
 
-### 1-2. 0.6.0.0의 짜임 (2026-12-25)
+### 1-2. 1.0.0.0의 짜임 (2026-12-25)
 0.5.0.0까지의 화면을 새 디자인 시스템으로 모두 새로 썼다. 위 1-1의 「사이드 패널 `ProjectPanel`」 · 「연표(home) → 사건 문서(wiki)」 같은 옛 이름은 아래로 바뀌었다.
 
 | 모듈 | 하는 일 |
