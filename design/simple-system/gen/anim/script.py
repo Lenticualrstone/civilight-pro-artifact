@@ -45,15 +45,16 @@ ITEMS = (("pen", "편집", "sub"), ("text", "지침으로 전환", "sub"), ("plu
 def hold_html():
     m = "".join(btn(I(i, 20, c) + f"<span>{t}</span>", f"display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; width: 100%; box-sizing: border-box; font-size: 15px; {'color: var(--danger)' if c == 'danger' else ''}", extra=' role="menuitem"') for i, t, c in ITEMS)
     menu = f'<div class="hm" role="menu" inert style="position: absolute; left: 68px; top: 72px; width: 232px; height: 256px; overflow: hidden; visibility: hidden; background: var(--menu); border-radius: 24px; box-shadow: 0 4px 24px #0000002e"><div class="hr" style="position: absolute; left: 0; bottom: 0; width: 232px; box-sizing: border-box; padding: 8px 0">{m}</div></div>'
-    bar = '<footer class="mvb" inert style="visibility: hidden; position: absolute; inset: 0; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">' + row(icon("up", "위로", st="background: var(--fill)") + icon("down", "아래로", st="background: var(--fill)"), 8) + row(second("취소") + primary("완료"), 8) + "</footer>"
-    return s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기")) + scroll("".join(bk('<i class="hl" aria-hidden="true"></i>' + f()) for f in s.LINES + MORE), cls="list") + f'<div class="ft" style="position: relative; flex: none">{s.composer(24)}{bar}</div>') + menu
+    bar = '<footer class="mvb" inert style="visibility: hidden; position: absolute; inset: 0; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">' + row(icon("up", "위로", st="background: var(--fill)") + icon("down", "아래로", st="background: var(--fill)"), 8) + row(second("취소") + primary("여기로 옮기기"), 8) + "</footer>"
+    ln = s.line("여기로").split(">", 1)[1].rsplit("</div>", 1)[0].replace('<div style="', '<div class="ln" aria-hidden="true" style="visibility: hidden; ', 1).replace("left: 0; right: 0; top: -8px", "left: 24px; right: 24px; top: -8px", 1)
+    return s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기")) + scroll("".join(bk('<i class="hl" aria-hidden="true"></i>' + f()) for f in s.LINES + MORE) + ln, cls="list") + f'<div class="ft" style="position: relative; flex: none">{s.composer(24)}{bar}</div>') + menu
 HOLD_CSS = """.bk:not(.lifted){position:relative;z-index:0}.hl{position:absolute;inset:-8px -12px;border-radius:20px;background:var(--fill);opacity:0;z-index:-1}
-.ft{box-shadow:0 -1px 0 var(--line)}.ft .cmp{box-shadow:none}.mvb :disabled svg{opacity:.3}
+.ft{box-shadow:0 -1px 0 var(--line)}.ft .cmp{box-shadow:none}.list{position:relative}.ln{z-index:2;pointer-events:none}
 """
 HOLD = r"""
 const sc = K.$('.list'), hm = K.$('.hm'), hr = K.$('.hr'), rows = K.$$('button', hr), cmp = K.$('.cmp'), bar = K.$('.mvb'), key = t => K.$$('button', bar).find(e => (e.getAttribute('aria-label') || e.textContent) === t), bks = () => K.$$('.bk', sc);
 const q = document.createElement('i'), sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };   /* q = 메뉴가 펼쳐진 정도(0-100)를 맡은 스프링 */
-let own, up, shown = false, far = false, touch = true, dn, tm, stop, el, order, top; K.set(hm, { o: 0 }); K.set(bar, { o: 0 }); K.$$('.hl').forEach(e => K.set(e, { o: 0 }));   /* 처음 값을 알려 둔다. 안 그러면 짧게 눌렀을 때 1에서 0으로 번쩍인다 */
+let own, up, shown = false, far = false, touch = true, dn, tm, stop, el, at, seen = false; K.set(hm, { o: 0 }); K.set(bar, { o: 0 }); K.$$('.hl').forEach(e => K.set(e, { o: 0 }));   /* 처음 값을 알려 둔다. 안 그러면 짧게 눌렀을 때 1에서 0으로 번쩍인다 */
 const tint = (b, o) => K.to(K.$('.hl', b), { o }, 'fast');   /* 누르는 중 · 메뉴가 뜬 동안의 옅은 바탕 */
 /* ── 메뉴: 블록의 가장자리에서 펼쳐지고 그 자리로 접힌다. 블록이 움직이면 붙어서 움직인다 ── */
 const paint = () => { const p = K.calm ? 1 : Math.max(0, K.get(q).x / 100), b = K.box(own), e = b.cy + (up ? -1 : 1) * (own.offsetHeight / 2 + 8 + 8 * p), h = 256 * p; if (!K.calm) K.set(hm, { o: sm(0, .1, p) });   /* 글이 비치지 않게 처음부터 불투명 */
@@ -74,17 +75,23 @@ const gate = { getBoundingClientRect: () => sc.getBoundingClientRect(), get scro
 K.sort(sc, { items: '.bk', scroller: gate, skip: 'a', when: () => !el, ring: false,
  onPick: e => { if (touch) open(e); else { far = true; shut(); tint(e, 0); K.say('들어 올림'); } }, onMove: () => K.say('가운데를 넘으면 이웃이 비켜 줌'),
  onDrop: (e, a, b, g) => { if (!far) { tint(e, 1); return K.say('손을 떼면 메뉴가 남음'); } shine(e, K.power(g), g.x, g.y); K.say(a === b ? '제자리로 돌아감' : '떨어진 자리의 테두리가 한 바퀴 빛남', a === b ? '제자리로 돌아감' : '새 자리에 놓임'); }, onCancel: () => { shut(); K.say('취소 · 모두 원래 자리로'); } });
-/* ── 눌러서 옮기기: 든 채로 한 칸씩, 완료에 내려앉음. 오래 머무는 상태라 크기는 그대로 두고 면과 그림자로만 든다 ── */
-const ends = () => { const a = bks(), i = a.indexOf(el); key('위로').disabled = i < 1; key('아래로').disabled = i > a.length - 2; };
+/* ── 눌러서 옮기기: 블록은 제자리에 두고 「여기로」 선만 다닌다. at = 옮긴 뒤의 차례. 자기 차례면 선이 없고 옮기기도 꺼진다 ── */
+const ln = K.$('.ln'), GOAL = '여기로 옮기기'; K.set(ln, { o: 0 });
+const dim = (b, no) => { b.disabled = no; K.to(b, { o: no ? .38 : 1 }, 'fast'); };
+const aim = (r, near) => { const a = bks(), i = a.indexOf(el); at = r; dim(key('위로'), r < 1); dim(key('아래로'), r > a.length - 2); dim(key(GOAL), r === i);
+ if (r === i) { seen = false; K.to(ln, { o: 0 }, 'fast').then(() => { if (!seen) ln.style.visibility = 'hidden'; }); return; }
+ const y = r < i ? a[r].offsetTop - 8 : a[r].offsetTop + a[r].offsetHeight + 8; ln.style.visibility = ''; if (seen) K.to(ln, { y, o: 1 }); else { K.set(ln, { y }); K.to(ln, { o: 1 }, 'fast'); } seen = true;
+ if (near) { const t = sc.scrollTop, h = sc.clientHeight - 40, d = y - t < 40 ? y - t - 40 : y - t > h ? y - t - h : 0; if (d) K.tween(200, p => { sc.scrollTop = t + d * p; }); } };   /* 화면이 따라가는 것은 위 · 아래 버튼으로 선이 화면 밖에 나갈 때뿐 */
 const foot = () => { const [a, b] = el ? [cmp, bar] : [bar, cmp]; a.inert = true; b.inert = false; K.to(a, { o: 0 }, 'fast').then(() => { if (a.inert) a.style.visibility = 'hidden'; }); K.after(100, () => { if (b.inert) return; b.style.visibility = ''; K.to(b, { o: 1 }, 'fast'); }); };   /* 앞의 것이 거의 꺼졌을 때 다음 것이 켜져서, 막대가 비는 순간이 없다 */
-const see = e => { const t = e.offsetTop - sc.offsetTop - sc.scrollTop, b = t + e.offsetHeight - sc.clientHeight; sc.scrollTop += t < 88 ? t - 88 : b > -88 ? b + 88 : 0; };   /* 다음에 바꿀 이웃까지 보이게 */
-const enter = (b, now) => { el = b; order = bks(); top = sc.scrollTop; b.classList.add('lifted', 'up'); ends(); if (now) { K.set(cmp, { o: 0 }); K.set(bar, { o: 1 }); cmp.style.visibility = 'hidden'; bar.style.visibility = ''; cmp.inert = true; bar.inert = false; return; } K.buzz(); foot(); K.say('들어 올림 · 아래 막대가 옮기기로 바뀜'); };
-const step = d => { const a = bks(), n = el && a[a.indexOf(el) + d]; if (!n) return; K.flip(a, () => { d > 0 ? n.after(el) : n.before(el); see(el); }, 'shift'); K.to(el, { x: 0, y: 0 }, 'base'); K.buzz(); ends(); K.say('누를 때마다 이웃과 자리를 바꿈'); };
-const leave = ok => { const e = el, k = key('완료'), a = bks(); const flat = () => { if (el !== e && !(K.active && K.active.el === e)) e.classList.remove('up'); }; if (!e) return; el = null; foot(); K.buzz(); if (ok) { flat(); const f = K.box(k); shine(e, .8, f.cx, f.cy); K.say('완료 · 내려앉은 자리의 테두리가 한 바퀴 빛남', '완료 · 새 자리에 놓임'); } else { K.flip(a, () => { order.forEach(x => sc.append(x)); sc.scrollTop = top; }); K.after(160, flat); K.say('취소 · 처음 자리로'); }   /* 이웃을 지나간 뒤에 면을 걷음: 글끼리 겹쳐 보이지 않게 */
- (ok ? K.land(e, .9) : K.to(e, { s: 1 })).then(() => { if (el !== e && !(K.active && K.active.el === e)) e.classList.remove('lifted'); }); };
-[['위로', () => step(-1)], ['아래로', () => step(1)], ['취소', () => leave(false)], ['완료', () => leave(true)]].forEach(([t, f]) => K.on(key(t), 'click', f));
+const enter = (b, r) => { el = b; tint(b, 1); if (r != null) { K.set(cmp, { o: 0 }); K.set(bar, { o: 1 }); cmp.style.visibility = 'hidden'; bar.style.visibility = ''; cmp.inert = true; bar.inert = false; const put = () => el === b && aim(r); aim(bks().indexOf(b)); K.after(1, put); return; } K.buzz(); foot(); aim(bks().indexOf(b)); K.say('아래 막대가 옮기기로 바뀜 · 갈 자리의 블록을 누르기'); };
+const step = d => { if (!el || at + d < 0 || at + d > bks().length - 1) return; aim(at + d, true); K.buzz(); K.say(key(GOAL).disabled ? '제자리 · 선 없음' : '누를 때마다 선이 한 칸씩'); };
+/* 옮기는 동안 블록을 누르면 선이 그 곁으로. 위에 있으면 그 위, 아래에 있으면 그 아래. 얼굴 · 링크 · 꾹 누르기 · 메뉴는 쉰다 */
+K.on(sc, 'click', e => { if (!el) return; e.preventDefault(); e.stopPropagation(); const k = bks().indexOf(e.target.closest('.bk')); if (k < 0) return; aim(k); K.say(key(GOAL).disabled ? '옮길 블록을 누르면 제자리 · 선 없음' : '선이 누른 블록 곁으로 · 화면은 그대로'); }, true);
+const leave = ok => { const e = el, a = bks(), i = a.indexOf(e), r = at; if (!e || ok && r === i) return; aim(i); el = null; foot(); K.buzz(); tint(e, 0); if (!ok) return K.say('취소 · 블록은 처음부터 제자리');
+ const busy = () => el === e || K.active && K.active.el === e; e.classList.add('lifted', 'up'); K.say('선이 있던 자리로 옮겨 앉음'); K.flip(a, () => r > i ? a[r].after(e) : a[r].before(e), 'shift').then(() => { if (!e.isConnected || busy()) return; e.classList.remove('up'); const b = K.box(e); shine(e, .8, b.cx, b.b); K.say('내려앉은 자리의 테두리가 한 바퀴 빛남', '새 자리에 놓임'); K.land(e, .9).then(() => { if (!busy()) e.classList.remove('lifted'); }); }); };
+[['위로', () => step(-1)], ['아래로', () => step(1)], ['취소', () => leave(false)], [GOAL, () => leave(true)]].forEach(([t, f]) => K.on(key(t), 'click', f));
 """
-MOVE = HOLD + "enter(bks()[5], true);\n"
+MOVE = HOLD + "enter(bks()[5], 3);\n"
 HOLD_DEMO = r"""
 const b = K.$$('.bk');
 await D.wait(300); D.say('블록을 꾹 누름'); await D.hold(b[5]); await D.wait(700); D.mark('메뉴'); await D.up(); await D.wait(900); D.say('밖을 누르면 접힘'); await D.tap([400, 176]); await D.wait(600);
@@ -92,8 +99,9 @@ D.say('다시 꾹 누름'); await D.hold(b[5]); await D.wait(550); await D.move(
 """
 MOVE_DEMO = r"""
 const k = t => K.$$('.mvb button').find(e => (e.getAttribute('aria-label') || e.textContent) === t);
-await D.wait(400); await D.tap(k('위로')); await D.wait(420); await D.tap(k('위로')); await D.wait(420); await D.tap(k('아래로')); await D.wait(140); await D.tap(k('아래로')); await D.wait(100); await D.tap(k('아래로')); await D.wait(600); D.mark('세 칸'); await D.tap(k('완료')); await D.wait(1300);
-D.say('다시 옮기려면 꾹 눌러 메뉴에서'); await D.hold(K.$$('.bk')[5]); await D.wait(400); await D.up(); await D.wait(200); await D.tap(K.$$('.hr button')[3]); await D.wait(500); await D.tap(k('아래로')); await D.wait(500); await D.tap(k('취소')); await D.wait(900);
+const B = K.$$('.bk'), on = b => { const q = K.box(b); return [q.x + 120, q.cy]; };
+await D.wait(500); await D.tap(k('위로')); await D.wait(450); await D.tap(k('아래로')); await D.wait(700); D.say('먼 자리는 넘긴 뒤 그 블록을 누르기'); await D.scroll('.list', 190, 600); await D.wait(200); await D.tap(on(B[8])); await D.wait(350); D.mark('아래 블록'); await D.wait(400); await D.tap(on(B[5])); await D.wait(500); D.mark('제자리'); await D.scroll('.list', -190, 500); await D.tap(on(B[1])); await D.wait(500); D.mark('위 블록'); await D.tap(k('여기로 옮기기')); await D.wait(1400); D.mark('옮김');
+D.say('다시 옮기려면 꾹 눌러 메뉴에서'); await D.hold(on(K.$$('.bk')[5])); await D.wait(400); await D.up(); await D.wait(200); await D.tap(K.$$('.hr button')[3]); await D.wait(500); await D.tap(k('아래로')); await D.wait(500); await D.tap(k('취소')); await D.wait(900);
 """
 # ── 펼친 화면: 원고 안에서도, 사이드바의 다른 장으로도
 def oblock_html():
@@ -150,6 +158,6 @@ await D.tap('.tst button'); await D.wait(1300);
 """
 BOARDS = [("원고의 순서 바꾸기", [board("Block", "블록 끌어 옮기기", drag_html, DRAG, DRAG_DEMO, note="대사를 꾹 눌러 끌기 · 마우스는 바로 끌기"),
   board("Hold", "꾹 누르면 메뉴, 그대로 끌면 옮기기", hold_html, HOLD, HOLD_DEMO, HOLD_CSS, note="꾹 누르기 · 떼지 않고 끌기"),
-  board("MoveBar", "눌러서 옮기기", hold_html, MOVE, MOVE_DEMO, HOLD_CSS, note="위로 · 아래로 · 완료를 누르기"),
+  board("MoveBar", "눌러서 옮기기", hold_html, MOVE, MOVE_DEMO, HOLD_CSS, note="위 · 아래 · 블록을 누르기"),
   board("Order", "장 순서 변경", order_html, ORDER, ORDER_DEMO, ORDER_CSS, note="오른쪽 손잡이를 끌기")]),
  ("원고의 순서 바꾸기 · 펼친 화면", [board("OBlock", "제안 · 블록을 다른 장으로", oblock_html, OBLOCK, OBLOCK_DEMO, OBLOCK_CSS, "open", note="대사를 꾹 눌러 끌기 · 왼쪽 2장이나 3장 위에 놓기")])]

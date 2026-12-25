@@ -68,6 +68,8 @@ P['up']='<path d="M6 14.500l6-6 6 6"/>'; P['alert']='<circle cx="12" cy="12" r="
 P['swap']='<path d="M7 8h11l-3-3M17 16H6l3 3"/>'; P['eye']='<path d="M3.500 12c4-7 13-7 17 0-4 7-13 7-17 0z"/><circle cx="12" cy="12" r="2.500"/>'; P['copy']='<rect x="8.500" y="8.500" width="11" height="11" rx="3"/><path d="M15.500 5.500a2 2 0 0 0-2-1.500h-7a3 3 0 0 0-3 3v7a2 2 0 0 0 1.500 2"/>'; P['quote']='<path d="M6 6v12M10 9h9M10 14h6"/>'; P['image']='<rect x="4" y="5" width="16" height="14" rx="3.500"/><circle cx="9" cy="10" r="1.500"/><path d="M5 17l5-4 3 2 3-3 4 4"/>'; P['call']='<rect x="4" y="6" width="16" height="12" rx="3.500"/><path d="M8 10v4M12 11h5M12 14h3"/>'; P['drop']='<path d="M12 4c4 5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z"/>'
 P["page"] = '<path d="M13 3.500H8a2.500 2.500 0 0 0-2.500 2.500v12A2.500 2.500 0 0 0 8 20.500h8a2.500 2.500 0 0 0 2.500-2.500V9z"/><path d="M13 3.500V7a2 2 0 0 0 2 2h3.500M9 13h6M9 16.500h3.500"/>'
 P["tack"] = '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>'
+P["fwd"] = '<path d="M4 12h15.500M13 5.500l6.500 6.500-6.500 6.500"/>'   # back을 뒤집은 것. 관계의 방향
+P["toup"] = P["send"]; P["todown"] = '<path d="M12 5v14M6 13l6 6 6-6"/>'   # 화면 밖의 자리로 가는 화살표
 P["staron"] = P["star"].replace('/>', ' fill="currentColor"/>')
 def I(n, s=20, c="", st=""):
     col = f"color: var(--{c}); " if c else ""
@@ -78,10 +80,11 @@ def I(n, s=20, c="", st=""):
 SEP = []
 def tag(x, n): return re.sub(r" style=", f' class="{n}" style=', x, count=1) if SEP else x
 WHO = {"하늬": "p1", "무진": "p2", "라온": "p3", "미르": "p4"}
-def face(n, s=36, ring=False):
+def face(n, s=36, ring=False, t=""):
+    """t = 얼굴 안의 글. 한 장에 첫 글자가 겹치는 사람만 이름 끝 두 글자를 넣고 글자를 1 줄인다."""
     r = "box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); " if ring else ""
     return (f'<span aria-hidden="true" style="width: {s}px; height: {s}px; border-radius: 50%; background: var(--{WHO.get(n,"fill")}); color: var(--on); '
-            f'{r}display: flex; align-items: center; justify-content: center; font-size: {round(s*.4)}px; font-weight: 600; flex: none">{n[0]}</span>')
+            f'{r}display: flex; align-items: center; justify-content: center; font-size: {round(s*.4) - bool(t)}px; font-weight: 600; flex: none">{t or n[0]}</span>')
 
 B = "border: 0; background: none; font: inherit; color: inherit; padding: 0; margin: 0; text-align: left; cursor: pointer; "
 B0 = "border: 0; font: inherit; margin: 0; text-align: left; cursor: pointer; "   # 면 · 여백을 클래스가 움직이는 버튼
@@ -115,6 +118,15 @@ def h2(t, right="", st="", m=14):
     return tag(row(f'<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700">{t}</h2>' + (box(right, f"margin: 0 -{m}px 0 auto") if right else ""), 8, "min-height: 32px; " + st), "h2")
 def para(t, st=""): return f'<p style="margin: 0; font-size: 17px; line-height: 28px; text-wrap: pretty; {st}">{t}</p>'
 def lk(t, href="open/Wiki"): return f'<a href="/{href}.dc.html">{t}</a>'
+
+def off(x):
+    """지금 할 수 없는 버튼. 자리와 크기는 그대로 두고 38%로 흐린다."""
+    return x.replace('type="button"', 'type="button" disabled').replace('style="border: 0;', 'style="opacity: .38; border: 0;')
+def SUP(*ns, on=None, extra=""):
+    """각주 번호. 앞 글자에 붙고, 나란하면 쉼표로 가른다(쉼표는 뒤 번호의 누르는 자리). on = 눌렸거나 열린 번호: 면이 자리를 차지하지 않게 밖으로 2만 번진다."""
+    m = "background: var(--p1); box-shadow: 0 0 0 2px var(--p1); border-radius: 4px; "
+    one = lambda i, n: ("," if i and str(on) == str(n) else "") + f'<span{extra if str(on) == str(n) else ""} style="{m if str(on) == str(n) else ""}color: var(--link)">{"," if i and str(on) != str(n) else ""}{n}</span>'
+    return '<sup style="font-size: 13px; line-height: 0; font-weight: 600; color: var(--link)">' + "".join(one(*x) for x in enumerate(ns)) + "</sup>"
 
 def item(lead, title, desc="", right="", href=None, h=56, on=False, last=False, st=""):
     """목록 한 줄. 부품은 이것 하나로 홈 · 위키 · 메모 · 설정 · 찾기를 모두 그린다."""

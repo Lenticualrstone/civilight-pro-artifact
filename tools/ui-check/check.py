@@ -35,6 +35,7 @@ BAD = {
  "나란한 높이 다름": '<div style="display:flex"><button style="border:0;height:48px;padding:0 20px">취소</button><button style="border:0;height:56px;padding:0 20px">확인</button></div>',
  "둥근 면 잘림": '<div style="overflow:hidden;width:200px"><div style="width:224px;margin-left:-12px;height:48px;border-radius:16px;background:#ddd">하늬</div></div>',
  "글 겹침": '<div><p style="margin:0">대사 삭제됨</p><p style="margin:-14px 0 0">무릎을 꿇는다</p></div>',
+ "면이 글을 가림": '<div style="display:flex;flex-direction:column"><p style="margin:0;line-height:24px">제 발자국이 아니에요</p><div style="position:relative;margin-top:-16px;height:48px;border-radius:16px;background:#eee"></div></div>',
  "넘침": '<button style="border:0;width:60px;height:48px;padding:0;border-radius:24px;background:#eee;white-space:nowrap;display:flex;justify-content:center;align-items:center"><span style="flex:none">새 장 추가하기</span></button>',
  "위아래 다름": '<button style="border:0;height:48px;padding:0 20px 16px;border-radius:24px;background:#eee">새 장</button>',
  "글 넘침": '<button style="border:0;width:80px;height:48px;padding:0 16px;background:#eee;white-space:nowrap;overflow:visible">새 장 추가하기 버튼</button>',
@@ -53,7 +54,11 @@ BAD = {
 }
 # 상태끼리 견주는 규칙의 견본: 고르면 넓어져 이웃을 미는 칩
 SWAY = "".join(f'<div data-sway style="position:relative;width:475px;display:flex;gap:8px"><button style="border:0;height:48px;padding:0 {p}px">전체</button><button style="border:0;height:48px;padding:0 20px">원고</button></div>' for p in (20, 32))
-BADHTML = '<div id="bad" style="position:absolute;left:-3000px;top:0;font:400 15px sans-serif">' + "".join(f'<div data-bad="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in BAD.items()) + SWAY + "</div>"
+# 옳은 견본: 규칙이 잘못 잡으면 안 되는 것. 목록 위로 넘어가 잘린 면은 위의 글을 가리지 않는다
+OK = {
+ "면이 글을 가림": '<div style="display:flex;flex-direction:column"><p style="margin:0;line-height:24px">1장 · 첫 번째 등</p><div style="position:relative;height:96px;overflow:hidden"><div style="position:relative;margin-top:-24px;height:48px;border-radius:16px;background:#eee"></div></div></div>',
+}
+BADHTML = '<div id="bad" style="position:absolute;left:-3000px;top:0;font:400 15px sans-serif">' + "".join(f'<div data-bad="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in BAD.items()) + "".join(f'<div data-ok="{k}"><div style="position:relative;width:475px;padding:40px;box-sizing:border-box">{v}</div></div>' for k, v in OK.items()) + SWAY + "</div>"
 def scoped(css, names):
     """화면마다 스타일을 가둔다. 한 장에 모아 재면 다른 화면의 같은 이름(.t 따위)이 섞여 없는 어긋남이 나온다. body에 건 것만 모두에 둔다."""
     top = re.findall(r"(?:^|(?<=\}))\s*body\s*\{[^}]*\}", css); rest = css

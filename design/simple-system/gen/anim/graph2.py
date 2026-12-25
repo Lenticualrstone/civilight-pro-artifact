@@ -99,15 +99,17 @@ await D.tap([238, 640]); await D.wait(900);
 """
 # ── 사이드 보기 ──────────────────────────────────────────
 PEEK = {"무진": (112, 280, "선장", ""), "하늬": (338, 280, "견습 항해사", ""), "라온": (564, 280, "밀수선 선장", ""), "북항": (222, 470, "장소", "pin"), "미르": (462, 470, "안개 목소리", "")}
-REL = {"하늬": [("무진", "스승"), ("라온", "옛 친구")], "무진": [("하늬", "제자")], "라온": [("하늬", "옛 친구")], "미르": [("하늬", "쫓는 사람")], "북항": [("하늬", "고향")]}
+def relof(n):
+    """그 카드에서 본 관계. 방향은 선에서 읽는다(온 관계 →, 간 관계 ←, 서로면 화살표 없음)."""
+    return [(b if a == n else a, t, "" if t in s.TWOWAY else "out" if a == n else "in") for a, b, t in s.EDGES if n in (a, b) and (n != "하늬" or {a, b} & {"무진", "라온"})]
 def leaf(n):
     """옆 칸의 페이지. 내용은 접은 화면의 인물 페이지(motion.PP)와 같다."""
     one = {p[0]: p for p in mo.PP}.get(n); lead = cl(face(n, 48), "tf") if one else f'<span class="tf" aria-hidden="true" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none">{I("pin", 28, "sub")}</span>'
     top = row(lead + col(h1(n, 22).replace("<h1", '<h1 class="tn"') + sub("인물" if one else "장소"), 0), 16)
     gone = '<span style="color: var(--sub)">비어 있음</span>'; body = (box("".join(s.prop(a, b) for a, b in (("역할", one[1]), ("소속", gone if one[2] == "소속 없음" else lk(one[2])), ("고향", one[3]))), "display: flex; flex-direction: column") + para(one[4], "font-size: 15px; line-height: 24px")) if one else ""
-    return f'<div class="pn" data-p="{n}" style="position: absolute; inset: 0; display: flex; flex-direction: column; visibility: hidden">' + s.body(top + body + col(h2("관계") + "".join(item(face(a, 32), a, "", b) for a, b in REL[n])) + col(h2("백링크") + (s.seen() if one else item(I("pen", 20, "sub"), "3장 · 북항의 밤"))), 16, 16, go="down") + "</div>"
+    return f'<div class="pn" data-p="{n}" style="position: absolute; inset: 0; display: flex; flex-direction: column; visibility: hidden">' + s.body(top + body + col(h2("관계") + "".join(s.rel(a, t, w, split=False, me=n) for a, t, w in relof(n))) + col(h2("백링크") + (s.seen() if one else item(I("pen", 20, "sub"), "3장 · 북항의 밤"))), 16, 16, go="down") + "</div>"
 def peek_html():
-    a = '<aside aria-label="사이드 보기" inert style="position: absolute; left: 8px; top: 8px; bottom: 8px; width: 240px; display: flex; flex-direction: column; visibility: hidden">' + s.bar(icon("full", "전체 페이지 보기"), icon("x", "닫기"), "padding: 8px;") + '<div style="flex: 1 1 0; position: relative">' + "".join(map(leaf, PEEK)) + "</div></aside>"
+    a = '<aside aria-label="사이드 보기" inert style="position: absolute; left: 8px; top: 8px; bottom: 8px; width: 240px; display: flex; flex-direction: column; visibility: hidden">' + s.bar(icon("full", "전체 페이지"), icon("x", "닫기"), "padding: 8px;") + '<div style="flex: 1 1 0; position: relative">' + "".join(map(leaf, PEEK)) + "</div></aside>"
     pan = f'<div style="position: absolute; left: 12px; right: 12px; top: 72px; bottom: 12px; border-radius: 28px; background: var(--side); overflow: hidden"><div class="pan" style="position: absolute; left: -12px; top: -72px; width: 652px; height: 692px">{graph(652, 692, PEEK, s.EDGES)}{bar_("left: 0; top: 0; ")}</div></div>'
     return s.side("board") + a + s.omain(s.bar(s.crumb("관계도"), s.saved() + icon("undo", "되돌리기") + icon("fit", "화면에 맞추기") + icon("word", "리스트로 보기") + icon("more", "더 보기")) + pan + primary("페이지 추가", "plus", "position: absolute; right: 28px; bottom: 28px"))
 PEEKJS = G + r"""
@@ -138,15 +140,15 @@ await D.tap(x); D.mark('닫힘'); await D.wait(1200); D.say('가던 도중에 �
 def list_html():
     av = lambda n: f'<span class="av" style="display: flex; position: relative">{face(n, 32)}</span>' if n in WHO else '<span class="av" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex: none; position: relative"><span class="cb" style="position: absolute; inset: 0; border-radius: 16px; background: var(--fill)"></span><span style="position: relative">' + I("pin", 20, "sub") + "</span></span>"
     nm = lambda n: f'<span class="nm" style="display: inline-block">{n}</span>'
-    r = lambda a, b, t: item(row(av(a) + f'<span class="ar">{I("right", 16, "sub")}</span>' + av(b), 4), f'{nm(a)}<span class="ar"> · </span>{nm(b)}', t, h=64).replace("overflow: hidden; text-overflow: ellipsis; ", "")
+    r = lambda a, b, t: item(row(av(a) + f'<span class="ar">{I("swap" if t in s.TWOWAY else "fwd", 16, "sub")}</span>' + av(b), 4), f'{nm(a)}<span class="ar"> · </span>{nm(b)}', t, h=64).replace("overflow: hidden; text-overflow: ellipsis; ", "")
     ls = f'<div class="ls" inert style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; visibility: hidden; padding: 12px 24px; box-sizing: border-box; display: flex; flex-direction: column">' + "".join(r(*e) for e in s.EDGES) + "</div>"
     two = lambda n: f'<span class="ti" style="position: absolute; left: 13px; top: 13px">{I(n, 22)}</span>'
     tg = btn(two("word") + two("board"), "width: 48px; height: 48px; border-radius: 24px; position: relative; flex: none", "리스트로 보기", extra=' class="tg"')
-    top = s.cbar("관계도", icon("fit", "화면에 맞추기").replace("<button", '<button class="fit"') + tg + icon("more", "더 보기"), menu=True)
+    top = s.cbar("관계도", s.undo() + tg + icon("more", "더 보기"), menu=True)
     return s.main(top + PLATE + graph(475, 751, m.PTS, s.EDGES) + cl(m.ADD(), "add") + ls)
 LISTCSS = GCSS + ".it::before{opacity:var(--ln,1)}.ti+.ti{opacity:0}\n"
 LIST = G + r"""
-const ls = K.$('.ls'), tg = K.$('.tg'), [i0, i1] = K.$$('.ti', tg), aux = [K.$('.pl'), K.$('.add'), K.$('.fit')]; let to = 0, late = [];
+const ls = K.$('.ls'), tg = K.$('.tg'), [i0, i1] = K.$$('.ti', tg), aux = [K.$('.pl'), K.$('.add')]; let to = 0, late = [];
 const rows = K.$$('.it', ls).map((r, i) => { const [a, b] = K.$$('.av', r), [c, d] = K.$$('.nm', r), ds = r.children[1].children[1]; return { r, e: E[i], a, b, c, d, ds, ar: K.$$('.ar', r), cb: K.$('.cb', r), q: prog(), fly: null }; });
 all.forEach(n => { n.rows = rows.filter(w => w.e.a === n || w.e.b === n); });
 /* 선 하나가 한 줄: 바깥쪽 카드는 얼굴과 이름이, 가운데 하늬는 얼굴이 네 줄로 나뉘어 간다. 나머지 글은 얼굴이 앉은 뒤에 나타난다. 판과 줄의 자리 차이를 한 번 잰다 */
@@ -156,7 +158,7 @@ jobs.push(() => { if (!rows[0].fly) return; const c = K.calm, V = rows[0].q.v; s
   const z = c ? 0 : v, end2 = (n, T) => [mix(n.x, T[0], z), mix(n.y, T[1], z), mix(n.w, 16, z), mix(28, 16, z)]; const P = end2(a, w.A), Q = end2(b, w.B); wire(w.e, P, Q); K.set(w.e.t, { x: (P[0] + Q[0]) / 2 - w.e.x, y: (P[1] + Q[1]) / 2 - w.e.y }); w.e.g.style.opacity = 1 - sm(0, c ? .5 : .35, v); w.e.tx.style.opacity = 1 - sm(0, c ? .5 : .25, v); });
  all.forEach(n => { const v = Math.max(...n.rows.map(w => w.q.v)), gone = !c && n.rows.every(w => w.q.v > .002); see(n.face, !gone); if (!n.rows[1]) see(n.name, !gone); see(n.b, v < .998); n.b.style.opacity = 1 - sm(0, .5, v); if (n.rows.length === 1 && !c) { const w = n.rows[0], f = w.fly[w.e.a === n ? 0 : 1]; K.set(n.e, { x: -f.x * v, y: -f.y * v }); } else K.set(n.e, { x: 0, y: 0 }); });
  aux.forEach(e => { e.style.opacity = 1 - sm(0, .5, V); }); i0.style.opacity = 1 - sm(.1, .6, V); i1.style.opacity = sm(.4, .9, V); });
-const go = n => { to = n; if (!rows[0].fly) measure(); K.buzz(); late.forEach(f => f()); late = rows.map((w, i) => K.after(K.calm ? 0 : i * 22, () => w.q.to(n))); show(ls, n); [...all.map(c => c.b), aux[1], aux[2]].forEach(e => show(e, !n)); tg.setAttribute('aria-label', n ? '관계도로 보기' : '리스트로 보기'); K.say(n ? '선 하나가 한 줄로 · 양 끝의 카드가 그 줄에 앉음' : '줄에서 제자리로 · 선이 다시 이어짐', n ? '리스트로 바뀜' : '관계도로 바뀜'); };
+const go = n => { to = n; if (!rows[0].fly) measure(); K.buzz(); late.forEach(f => f()); late = rows.map((w, i) => K.after(K.calm ? 0 : i * 22, () => w.q.to(n))); show(ls, n); [...all.map(c => c.b), aux[1]].forEach(e => show(e, !n)); tg.setAttribute('aria-label', n ? '관계도로 보기' : '리스트로 보기'); K.say(n ? '선 하나가 한 줄로 · 양 끝의 카드가 그 줄에 앉음' : '줄에서 제자리로 · 선이 다시 이어짐', n ? '리스트로 바뀜' : '관계도로 바뀜'); };
 K.on(tg, 'click', () => go(1 - to));
 """
 LIST_DEMO = r"""

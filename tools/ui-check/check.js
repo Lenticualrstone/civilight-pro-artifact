@@ -126,13 +126,19 @@ window.uiCheck = function (root, name) {
   // 나란한 버튼의 높이
   root.querySelectorAll('*').forEach(e => { const s = S(e); if (s.display !== 'flex' || s.flexDirection !== 'row') return; const h = [...e.children].filter(c => c.tagName === 'BUTTON' && vis(c)).map(c => Math.round(c.getBoundingClientRect().height)); if (new Set(h).size > 1) say('나란한 높이 다름', e, h.join(' ')); });
   // 글자끼리 겹침 · 한두 글자만 남은 마지막 줄
+  // 스크롤로 가려진 것은 세지 않는다: 넘침을 숨기는 조상 안에 보이는 만큼만
+  const shown = e => { let cl = { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 }; for (let n = e; n && n !== root.parentElement; n = n.parentElement) if (S(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); cl = { left: Math.max(cl.left, c.left), right: Math.min(cl.right, c.right), top: Math.max(cl.top, c.top), bottom: Math.min(cl.bottom, c.bottom) }; } return cl; };
   const texts = []; const w = document.createTreeWalker(root, 4);
   while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !vis(e) || e.closest('svg')) continue; const g = document.createRange(); g.selectNodeContents(n); const L = layer(e);
-    // 스크롤로 가려진 글은 세지 않는다: 넘침을 숨기는 조상 안에 보이는 만큼만
-    let cl = { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 }; for (let n = e; n && n !== root.parentElement; n = n.parentElement) if (S(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); cl = { left: Math.max(cl.left, c.left), right: Math.min(cl.right, c.right), top: Math.max(cl.top, c.top), bottom: Math.min(cl.bottom, c.bottom) }; }
+    const cl = shown(e);
     const rs = [...g.getClientRects()].map(b => { const l = Math.max(b.left, cl.left), r = Math.min(b.right, cl.right), t = Math.max(b.top, cl.top), u = Math.min(b.bottom, cl.bottom); return { left: l, right: r, top: t, bottom: u, width: r - l, height: u - t }; }).filter(b => b.width > 2 && b.height > 2); rs.forEach(b => texts.push({ e, b, L }));
     if (e.tagName === 'P' && e.childNodes.length === 1 && rs.length > 1 && rs[rs.length - 1].width < 34) say('외톨이 줄', e, `${rs[rs.length - 1].width.toFixed(0)}px`); }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const a = texts[i], c = texts[j]; if (a.e === c.e || a.L !== c.L && a.L !== root) continue; if (a.L !== c.L) continue; const x = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), y = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (x > 2 && y > 6) say('글 겹침', a.e, c.e.textContent.trim().slice(0, 12)); }
+  // 이웃의 면이 글을 가린 곳: 같은 층에서 뒤에 놓인 상자가 앞 글의 위로 올라앉은 자리. 뜬 것(메뉴 · 시트)은 층이 달라 세지 않는다.
+  // 자리를 잡지 않은(static) 상자의 바탕은 글보다 먼저 칠해지므로, 자리를 잡았거나 flex 칸인 것만 본다
+  const covers = (a, b) => { let p = a; while (!p.contains(b)) p = p.parentElement; const up = e => { while (e.parentElement !== p) e = e.parentElement; return e; }, x = up(a), y = up(b), dx = depth(x), dy = depth(y); return dx !== dy ? dx > dy : (dx > -1 || /flex|grid/.test(S(p).display)) && !!(y.compareDocumentPosition(x) & 4); };
+  root.querySelectorAll('div, section, span, button, a, p').forEach(e => { const c = (S(e).backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number); if ((c.length > 3 ? c[3] : 1) < .5 || !vis(e) || e.closest('[data-free]')) return; const f = e.getBoundingClientRect(), k = shown(e), b = { left: Math.max(f.left, k.left), right: Math.min(f.right, k.right), top: Math.max(f.top, k.top), bottom: Math.min(f.bottom, k.bottom) }, L = layer(e);
+    texts.forEach(t => { if (t.L !== L || e.contains(t.e) || t.e.contains(e)) return; const x = Math.min(b.right, t.b.right) - Math.max(b.left, t.b.left), y = Math.min(b.bottom, t.b.bottom) - Math.max(b.top, t.b.top); if (x > 2 && y > 5 && covers(e, t.e)) say('면이 글을 가림', t.e, `${y.toFixed(0)}`); }); });
   return [...new Set(out)];
 };
 // 자리 흔들림: 같은 화면의 여러 상태를 견준다. 같은 버튼 · 입력란은 상태가 바뀌어도 자리와 크기가 같아야 한다.
@@ -154,6 +160,8 @@ window.uiScale = function (root, k) {
 window.uiReport = function (scale) {
   const all = q => [...document.querySelectorAll(q)];
   const out = all('[data-bad]').filter(e => !uiCheck(e.firstElementChild, '견본').some(x => x.split(' | ')[1] === e.dataset.bad)).map(e => '견본 놓침 | ' + e.dataset.bad);
+  // 옳은 견본: 이 규칙이 잡으면 안 되는 것
+  out.push(...all('[data-ok]').filter(e => uiCheck(e.firstElementChild, '견본').some(x => x.split(' | ')[1] === e.dataset.ok)).map(e => '견본 잘못 잡음 | ' + e.dataset.ok));
   if (!uiStable(all('[data-sway]'), '견본').length) out.push('견본 놓침 | 자리 흔들림');
   const boards = all('[data-name]'); window.uiBig = !!scale; if (scale) boards.forEach(e => uiScale(e.firstElementChild, scale));
   boards.forEach(e => out.push(...uiCheck(e.firstElementChild, e.dataset.name)));

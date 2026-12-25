@@ -2,7 +2,8 @@
 import flow   # kit보다 먼저. flow · home · glow · sep이 서로를 부르므로 순서가 바뀌면 빈 sep을 읽는다
 from anim.kit import *
 import extra as x, more as m
-ACT = lambda: s.saved() + icon("undo", "되돌리기") + icon("more", "더 보기")
+from anim import foot
+ACT = s.acts
 H = HUE["하늬"]
 RELS = lambda: col(h2("관계", icon("plus", "관계 추가", 20, "sub"), "min-height: 48px") + s.rels(), st="flex: none")
 SEEN = lambda: col(h2("백링크") + s.seen(), st="flex: none")
@@ -106,7 +107,7 @@ def ad_html():
     nb = lambda k: f'<div class="nb" data-k="{k}" style="flex: none">{NEW[k]()}</div>'
     grid = '<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">' + "".join(btn(I(i, 22) + f'<span style="font-size: 13px; line-height: 18px">{t}</span>', "height: 80px; border-radius: 16px; background: var(--fill); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px", extra=f' class="tile" data-k="{k}"') for (i, t), k in zip(x.BLK, NEW)) + "</div>"
     sh = f'<div class="dim" style="position: absolute; inset: 0; background: #00000066"></div><section class="sh" role="dialog" aria-label="블록 추가" inert style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet)"><div class="shin" style="box-sizing: border-box; padding: 8px 24px 24px"><div style="width: 36px; height: 4px; border-radius: 2px; background: var(--edge); margin: 0 auto 12px"></div>' + col(row(h1("블록 추가", 22), 0) + grid, 12) + f'</div><div class="shb" aria-hidden="true" style="position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">{tool(*TOOLS[0])}</div></section>'
-    return s.main(s.cbar("하늬", ACT()) + scroll(h2("소개") + para(s.INTRO, "flex: none") + nb("text") + RELS() + SEEN(), cls="list", st="position: relative") + foot) + sh + '<div class="tps" style="display: none">' + "".join(nb(k) for k in NEW) + "</div>"
+    return s.main(s.cbar("하늬", ACT(pin="")) + scroll(h2("소개") + para(s.INTRO, "flex: none") + nb("text") + RELS() + SEEN(), cls="list", st="position: relative") + foot) + sh + '<div class="tps" style="display: none">' + "".join(nb(k) for k in NEW) + "</div>"
 AD_CSS = """
 .crt{display:none;width:2px;height:20px;background:var(--accent);vertical-align:-4px;margin:0 1px 0 -3px}.list .nb.now .crt{display:inline-block}.nb .ic{display:block}
 .list>.h2:first-child{border-color:transparent}.sh,.dim{visibility:hidden}.shb{pointer-events:none}.tile,.add{touch-action:none}
@@ -264,44 +265,10 @@ await pinch(44, 50, 84, 96, 800); D.mark('확대'); await D.wait(400);
 await D.go(at(60, -30), 300); await D.down(); await D.move(at(34, 6), 260, K.ease.lin); await D.up(); await D.wait(800);
 await D.tap('.ok'); D.mark('완료'); await D.wait(1300);
 """
-# ── 7 각주 ──────────────────────────────────────────────
-SU = lambda n: f'<a class="su" role="button" tabindex="0" data-n="{n}" aria-label="각주 {n}">{n}</a>'
-def ft_html():
-    p = para(f"등대선 「여름별」{SU(1)}의 막내. 안개 속에서 들리는 목소리{SU(2)}에 가장 먼저 대답하고 싶어 한다.")
-    r = lambda n, t: btn(f'<i class="hi"></i><span style="width: 20px; flex: none; font-size: 15px; line-height: 24px; color: var(--link); font-weight: 600; position: relative">{n}</span><span style="font-size: 15px; line-height: 24px; position: relative">{t}</span>', "position: relative; display: flex; gap: 12px; padding: 12px; margin: 0 -12px; border-radius: 16px; min-height: 48px; box-sizing: border-box; width: calc(100% + 24px)", extra=f' class="fr" data-n="{n}"')
-    img = col(f'<div style="height: 120px; {BOX}display: flex; align-items: center; justify-content: center">{I("image", 28, "sub")}</div>' + sub("여름별의 갑판"), 4, "flex: none")
-    say_ = "".join(f'<div class="nt0" data-n="{n}" style="grid-area: 1 / 1">{sub(f"각주 {n}")}<p style="margin: 0; font-size: 15px; line-height: 24px">{t}</p></div>' for n, t in m.FN)
-    bl = f'<section class="bl" role="dialog" aria-label="각주" inert style="position: absolute; left: 0; top: 0; width: 320px; box-sizing: border-box; background: var(--menu); border-radius: 24px; padding: 16px 24px 12px; filter: drop-shadow(0 4px 12px #00000033)"><i class="tl"></i><div style="display: grid; position: relative">{say_}</div><div style="display: flex; justify-content: space-between; position: relative">{quiet("편집", "pen", edge="left").replace("<button", """<button class="ed0" """, 1)}{quiet("목록에서 보기", edge="right").replace("<button", """<button class="ls" """, 1)}</div></section>'
-    return s.main(s.cbar("", ACT()) + scroll(s.person() + s.props() + col(h2("소개") + p, st="flex: none") + QUOTE("이건… 제 발자국이 아니에요.", "1장 · 첫 번째 등") + img + col(h2("각주") + "".join(r(*f) for f in m.FN), st="flex: none") + RELS() + SEEN() + bl, cls="list", st="position: relative"))
-FT_CSS = """
-.su{position:relative;font-size:13px;line-height:0;vertical-align:super;color:var(--link);font-weight:600;text-decoration:none;cursor:pointer;border-radius:4px;padding:2px}.su::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px}.su{background:color-mix(in srgb,var(--p1) calc(var(--q,0)*100%),transparent)}
-.bl{visibility:hidden;z-index:3}.tl{position:absolute;left:-7px;top:-6px;width:14px;height:14px;border-radius:4px;background:var(--menu)}.bl.lo .tl{top:auto;bottom:-6px}.hi{position:absolute;inset:0;border-radius:16px;background:var(--p1);opacity:0}
-"""
-FT = MIX + r"""
-const sc = K.$('.list'), bl = K.$('.bl'), tl = K.$('.tl'), W = stage.offsetWidth, num = n => K.$(`.su[data-n="${n}"]`), line = n => K.$(`.fr[data-n="${n}"]`), body = K.$$('.nt0'); let cur = 0, id = 0, tk = 0; body.forEach(e => K.set(e, { o: 0 }));
-const where = n => { const q = K.box(sc), b = K.box(num(n)); return { cx: b.cx - q.x, t: b.y - q.y + sc.scrollTop, b: b.b - q.y + sc.scrollTop }; };
-const glow = K.$$('.su').map(e => [e, mix(v => e.style.setProperty('--q', Math.max(0, Math.min(1, v)).toFixed(3)))]), lit = n => glow.forEach(([e, q]) => q.to(+e.dataset.n === n ? 1 : 0, 'base'));
-const open = n => { if (cur === n) { close(); return; } const was = cur, a = where(n), w = bl.offsetWidth, h = bl.offsetHeight, x = Math.max(12, Math.min(W - 12 - w, a.cx - w / 2)), up = a.b + 14 + h > sc.scrollTop + sc.clientHeight - 8, y = up ? a.t - 14 - h : a.b + 14; cur = n; id++; lit(n); bl.classList.toggle('lo', up); bl.inert = false; bl.setAttribute('aria-label', '각주 ' + n);
- body.forEach(e => K[was && !K.calm ? 'to' : 'set'](e, { o: +e.dataset.n === n ? 1 : 0 }, 'fast'));
- if (was) { K.to(bl, { x, y }, 'base'); K.to(tl, { x: a.cx - x }, 'base'); K.say('같은 풍선이 옆 번호로 옮겨 감', '각주 바뀜'); return; }
- const hid = bl.style.visibility !== 'visible'; bl.style.visibility = 'visible'; K.set(tl, { x: a.cx - x, r: 45 }); bl.style.transformOrigin = `${a.cx - x}px ${(a.t + a.b) / 2 - y}px`; K.set(bl, hid ? { x, y, s: .2, o: 0 } : { x, y }); K.to(bl, { s: 1 }, 'base'); K.to(bl, { o: 1 }, [1, 2600]); K.say('번호에서 풍선이 펼쳐짐 · 본문은 그대로'); };
-const close = () => { if (!cur) return; cur = 0; lit(0); const me = ++id; bl.inert = true; K.to(bl, { s: .4, o: 0 }, 'fast').then(() => { if (me === id) bl.style.visibility = 'hidden'; }); };
-const glide = y => { const me = ++tk, a = sc.scrollTop, b = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, y)); return (Math.abs(a - b) < 2 ? Promise.resolve() : K.tween(420, p => { if (me === tk) sc.scrollTop = L(a, b, p); }, K.ease.io)).then(() => me === tk); };
-const flash = (e, n) => { const h = K.$('.hi', e), me = h.me = (h.me || 0) + 1; K.to(h, { o: 1 }, 'base'); K.after(900, () => { if (h.me !== me) return; let t = 0; const stop = K.every(dt => { t += dt / .6; if (h.me !== me) { stop(); return; } K.set(h, { o: Math.max(0, 1 - t) }); if (t >= 1) stop(); }); }); };
-const list = n => { close(); const e = line(n); K.say('목록의 그 줄이 잠깐 밝아짐'); glide(e.offsetTop - sc.clientHeight * .45).then(ok => { if (ok) { K.buzz(); flash(e); } }); };
-const back = n => { close(); K.say('본문의 번호로 돌아옴'); glide(where(n).t - sc.clientHeight * .45).then(ok => { if (!ok) return; lit(n); const me = id; K.after(1200, () => { if (me === id && !cur) lit(0); }); }); };
-K.$$('.su').forEach(e => { K.on(e, 'click', q => { q.stopPropagation(); open(+e.dataset.n); }); K.on(e, 'keydown', q => { if (q.key === 'Enter') open(+e.dataset.n); }); }); K.$$('.fr').forEach(e => K.on(e, 'click', q => { q.stopPropagation(); back(+e.dataset.n); }));
-K.on(bl, 'click', e => e.stopPropagation()); K.on(K.$('.ls'), 'click', () => cur && list(cur)); K.on(K.$('.ed0'), 'click', () => K.say('이 시안에서는 편집이 열리지 않음'));
-K.on(stage, 'click', close); K.on(document, 'keydown', e => { if (e.key === 'Escape') close(); }); ['wheel', 'pointerdown'].forEach(t => K.on(sc, t, () => { tk++; }, { passive: true }));
-"""
-FT_DEMO = r"""
-await D.wait(300); await D.tap('.su[data-n="1"]'); D.mark('풍선'); await D.wait(900); await D.tap('.su[data-n="2"]'); D.mark('옮김'); await D.wait(1000);
-await D.tap('.ls'); await D.wait(1900); D.mark('목록'); await D.tap('.fr[data-n="1"]'); await D.wait(1500); D.mark('본문'); await D.tap('.su[data-n="1"]'); await D.wait(700); await D.tap([400, 90]); await D.wait(500);
-"""
 BOARDS = [("위키 페이지 편집 · 블록", [board("WBlock", "위키 블록 끌기", wb_html, WB, WB_DEMO, WB_CSS, note="오른쪽 손잡이를 잡아 끌기 · Esc는 취소"),
   board("Turn", "블록 전환", tn_html, TN, TN_DEMO, TN_CSS, note="글 블록을 눌러 종류 고르기"),
   board("Add", "블록 추가", ad_html, AD, AD_DEMO, AD_CSS, note="아래 막대의 블록을 누르기 · 시트는 끌어 내려 닫기")]),
  ("위키 페이지 편집 · 글 · 속성 · 프로필", [board("Format", "글자 서식", fm_html, FM, FM_DEMO, FM_CSS, note="글을 꾹 누르거나 마우스로 끌어 고르기"),
-  board("Foot", "각주", ft_html, FT, FT_DEMO, FT_CSS, note="글 속의 작은 번호를 누르기"),
+  foot.BOARD,
   board("Prop", "속성 추가 · 편집", pp_html, PP, PP_DEMO, PP_CSS, note="값을 눌러 고치기 · 속성 추가 누르기"),
   board("Crop", "프로필 자르기", cr_html, CR, CR_DEMO, CR_CSS, note="끌기 · 두 손가락이나 마우스 휠로 확대")])]

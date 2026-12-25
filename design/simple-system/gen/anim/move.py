@@ -39,7 +39,7 @@ def sheet_html():
     L[3] = lambda: s.say("무진", "그러니까 더더욱 대답하지 마. 유리등이 꺼지면 우리도 길을 잃는다.")
     L[4] = lambda: s.note(lk("하늬", "cover/Wiki").replace("<a ", '<a class="pk" ') + ", 발자국을 따라 무릎을 꿇는다.")
     base = s.main(s.cbar("1장 · 첫 번째 등", s.saved() + icon("more", "더 보기")) + scroll("".join(f'<div style="flex: none">{f()}</div>' for f in L)) + s.composer(24))
-    body = col(s.props(), st="margin-top: 8px") + para(s.INTRO, "font-size: 15px; line-height: 24px; margin-top: 8px") + col(h2("관계") + s.rels(), st="margin-top: 12px") + col(h2("백링크") + s.seen(), st="margin-top: 12px")
+    body = col(s.props(), st="margin-top: 8px") + para(s.INTRO, "font-size: 15px; line-height: 24px; margin-top: 8px") + col(h2("관계") + s.rels(False), st="margin-top: 12px") + col(h2("백링크") + s.seen(), st="margin-top: 12px")
     sh = s.scrim(s.person(22, 48) + box(body, "flex: 1 1 0; min-height: 0; margin: 0 -24px; padding: 0 24px"), 735, "하늬")
     return base + DIM + sh[sh.index("<section"):].replace("<section ", '<section class="sh" data-scroll="down" inert ', 1).replace('style="position: absolute; ', 'style="visibility: hidden; position: absolute; ', 1)
 SHEET_CSS = CSS_ + '.sh{touch-action:none}.sh::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:60px;background:var(--sheet)}.pk{padding:12px 8px;margin:0 -8px}\n'
@@ -68,7 +68,7 @@ def rest(n):
     return (col(s.prop("역할", r) + s.prop("소속", lk(o) if o != "소속 없음" else none) + s.prop("고향", lk(h)) + (s.prop("나이", "17") if n == "하늬" else "")) + col(h2("소개") + para(t))
         + col(h2("관계", icon("plus", "관계 추가", 20, "sub"), "min-height: 48px") + "".join(item(face(a, 32), a, "", b) for a, b in REL[n])) + (col(h2("백링크") + item(I("pen", 20, "sub"), "1장 · 첫 번째 등", "", f"대사 {said}")) if said else ""))
 def page_html():
-    b = s.main(s.cbar("", s.saved() + icon("undo", "되돌리기") + icon("open", "페이지 잠금") + icon("more", "더 보기")) + roll(s.body(s.person() + f'<div class="rest" style="display: flex; flex-direction: column; gap: 12px">{rest("하늬")}</div>', 24, 12)))
+    b = s.main(s.cbar("", s.acts()) + roll(s.body(s.person() + f'<div class="rest" style="display: flex; flex-direction: column; gap: 12px">{rest("하늬")}</div>', 24, 12)))
     return f'<div class="pg" data-pg="a">{roll(s.c_wikilist())}</div>{DIM}<div class="pg" data-pg="b" inert style="visibility: hidden"><div data-free class="paper" style="opacity: 0; position: absolute; inset: 0; border-radius: 28px; background: var(--bg); pointer-events: none"></div>{b}</div>'
 PAGE_CSS = CSS_ + ".paper{box-shadow:0 0 0 1px var(--line),0 8px 32px #00000033}.cv-dark .paper{box-shadow:0 0 0 1px #FFFFFF40}.fly .bd{overflow:visible!important}\n"   # 옮겨 가는 동안 얼굴이 본문 칸에 잘리지 않게
 PAGE = JS + "const REST = " + json.dumps({n: sep.on(rest, n)() for n in REL}, ensure_ascii=False) + r""";

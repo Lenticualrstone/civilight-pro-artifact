@@ -28,7 +28,7 @@ def n_icon():
     return main(cbar("앱 아이콘", "", "cover/Settings") + body(f'<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 0">{g}</div>', 24, 24, "padding-top: 16px"))
 def n_iconask(): return n_icon() + '<div style="position: absolute; inset: 0; background: #00000066"></div><section role="dialog" aria-label="앱 아이콘 변경" style="position: absolute; left: 32px; right: 32px; top: 252px; box-sizing: border-box; background: var(--sheet); border-radius: 28px; padding: 24px">' + col(row(mark(_IC[5], 48) + h1("「검정 배경 한 색 불꽃」으로 변경", 22), 16) + para("앱이 닫힘 · 쓴 글은 저장됨 · 홈 화면에는 몇 초 뒤 표시", "font-size: 15px; line-height: 24px; color: var(--sub)") + row(second("취소", st="flex: 1 1 0") + primary("변경", st="flex: 1 1 0"), 8, "margin-top: 8px"), 16) + "</section>"
 def n_about():
-    return main(cbar("정보", "", "cover/Settings") + body(row(app(64) + col(h1("Civilight Pro", 22) + sub("0.5.0.0"), 0), 16, "min-height: 64px") + group(srw("file", "오픈소스 라이선스", "", "", href="cover/License")) , 24, 24, "padding-top: 16px"))
+    return main(cbar("정보", "", "cover/Settings") + body(row(app(64) + col(h1("Civilight Pro", 22) + sub("1.0.0.0"), 0), 16, "min-height: 64px") + group(srw("file", "오픈소스 라이선스", "", "", href="cover/License")) , 24, 24, "padding-top: 16px"))
 LIC = (("AndroidX · Compose · Material 3", "화면과 기본 부품", "Apache 2.0"), ("Kotlin serialization · coroutines", "파일 저장", "Apache 2.0"), ("Material Icons", "아이콘", "Apache 2.0"), ("WebRTC", "웹 연결", "BSD 3-Clause"), ("OkHttp", "웹 연결", "Apache 2.0"), ("Google 코드 스캐너", "QR 스캔", "Google 약관"), ("JSON Canvas", "관계도 파일 형식", "MIT"), ("Jetchat 샘플", "원고 입력란", "Apache 2.0"))
 def n_lic(): return main(cbar("오픈소스 라이선스", "", "cover/About") + body(col("".join(item("", a, b, c, h=64, last=i == len(LIC) - 1) for i, (a, b, c) in enumerate(LIC))) , 24, 12))
 def n_theme():
@@ -36,4 +36,4 @@ def n_theme():
     return x.sheet("「새벽 부두」 테마", para("흐리게 보일 수 있는 글자 2곳", "font-size: 15px; line-height: 24px; color: var(--sub)") + col(pair("보조 글자", "#A9A9A9", "#FCFCFC", "2.3") + pair("페이지 링크", "#7FA6D9", "#FCFCFC", "2.4")) + row(second("취소", st="flex: 1 1 0") + primary("그대로 적용", st="flex: 1 1 0"), 8), x.c_theme())
 def n_spec():
     return d.doc("설정", "고르면 바로 적용 · 앱이 닫히는 일만 먼저 확인",
-      d.sec("설정", d.table(("항목", "규칙"), [(b("용어"), "누르면 바로 바뀜 · 위 미리 보기도 함께 · 글과 파일은 그대로"), (b("앱 아이콘"), "기본은 「열리는 책」 · 모두 아홉 가지 · 고른 것은 보라 테두리로만 표시 · 앱이 닫히므로 바꾸기 전에 확인"), (b("테마 가져오기"), "글자 대비 4.5 미만이면 적용 전에 알림 · 막지는 않음"), (b("라이선스"), "앱에 든 라이브러리 모두 · 누르면 저작권 표시와 전문")], "160px minmax(0, 1fr)")))
+      d.sec("설정", d.table(("항목", "규칙"), [(b("테마"), "밝기와 테마를 한 줄에서 · 값은 「탐정 · 기기 설정」 · 좁으면 테마 이름만 말줄임"), (b("용어"), "누르면 바로 바뀜 · 위 미리 보기도 함께 · 글과 파일은 그대로"), (b("앱 아이콘"), "기본은 「열리는 책」 · 모두 아홉 가지 · 고른 것은 보라 테두리로만 표시 · 앱이 닫히므로 바꾸기 전에 확인"), (b("테마 가져오기"), "글자 대비 4.5 미만이면 적용 전에 알림 · 막지는 않음"), (b("라이선스"), "앱에 든 라이브러리 모두 · 누르면 저작권 표시와 전문")], "160px minmax(0, 1fr)")))

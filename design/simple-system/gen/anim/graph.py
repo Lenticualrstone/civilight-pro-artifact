@@ -1,6 +1,6 @@
 """관계도 만지기: 카드 끌기 · 연결 · 선 고치기 · 판 옮기기. 모양은 screens.nodes()와 같고, 선은 카드의 지금 자리에서 다시 그린다."""
 from anim.kit import *
-import more, flow as fl
+import more, flow as fl, extra as x
 def world(pts, edges, ox, oy, on="하늬", dots=False):
     """판과 그 위의 카드. pts는 원래 시안의 좌표, ox · oy는 판의 왼쪽 위."""
     lb = "".join(f'<span class="lb" data-a="{a}" data-b="{b}" data-dir="{0 if t in s.TWOWAY else 1}" style="transform: translate({(pts[a][0] + pts[b][0]) / 2 - ox}px, {(pts[a][1] + pts[b][1]) / 2 - oy}px)"><span>{t}</span></span>' for a, b, t in edges)
@@ -79,15 +79,14 @@ D.say('빠르게 옮겨 놓기'); await D.down(n('라온')); await D.move([392, 
 """
 # ── 연결 ────────────────────────────────────────────────
 def link_html():
-    ch = "".join(s.chip(t, i == 2) for i, t in enumerate(("하늬 → 라온", "라온 → 하늬", "서로")))
-    sh = s.scrim(col(h1("하늬와 라온의 관계", 22) + row(s.field("관계 이름", "", True, "rel"), 0) + row(ch, 8) + primary("연결", st="width: 100%; box-sizing: border-box"), 16), None, "관계")
-    return s.main(s.cbar("관계도", icon("more", "더 보기"), menu=True) + world(CARDS3, s.EDGES[:1], 12, 64, dots=True)) + away(f'<div style="position: absolute; inset: 0">{sh}</div>', "sh")
+    sh = s.scrim(col(h1("하늬와 라온의 관계", 22) + x.relform("하늬", "라온") + primary("연결", st="width: 100%; box-sizing: border-box"), 16), None, "관계")
+    return s.main(more.gbar() + world(CARDS3, s.EDGES[:1], 12, 64, dots=True)) + away(f'<div style="position: absolute; inset: 0">{sh}</div>', "sh")
 LCSS = css() + """.pt{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -12px;cursor:crosshair;z-index:99}.pt{transform-origin:12px 24px}.pt[data-side="-1"]{margin-left:-36px;transform-origin:36px 24px}
 .pt::after{content:"";position:absolute;left:6px;top:18px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}.pt[data-side="-1"]::after{left:30px}
 .sh button{transition:background-color .15s,color .15s}
 """
 LINK = GRAPH + r"""
-const dots = K.$$('.pt'), tmp = path('tmp'), sh = K.$('.sh'), [dim, sheet] = sh.children, inp = K.$('input', sh), title = K.$('h1', sh), [ab, ba, both, ok] = K.$$('button', sh), gl = glue(); let L = null, ask = null;
+const dots = K.$$('.pt'), tmp = path('tmp'), sh = K.$('.sh'), [dim, sheet] = sh.children, inp = K.$('input', sh), title = K.$('h1', sh), used = K.$$('button', sh).slice(0, -4), [ab, ba, both, ok] = K.$$('button', sh).slice(-4), gl = glue(); let L = null, ask = null;
 /* 점은 고른 카드의 양 끝에 붙어 있다가, 잡으면 선의 끝이 되어 손가락을 따라온다 */
 const home = d => { const p = at(sel); return { x: p.x + d.dataset.side * sel.hw, y: p.y }; }, back = () => { dots.forEach(d => { d.__off = false; sel && K.to(d, { o: 1, s: 1 }, 'fast'); }); wake(); }, joined = (a, b) => E.some(e => e.a === a && e.b === b || e.a === b && e.b === a);
 after.push(() => { dots.forEach(d => { if (sel && !d.__off && !(L && L.dot === d)) K.set(d, home(d)); }); if (!L) { tmp.setAttribute('d', ''); return; }
@@ -108,6 +107,7 @@ const way3 = d => { ask.d = d;[[ab, 1], [ba, -1], [both, 0]].forEach(([b, k]) =>
 const open = e => { const a = e.a.n, b = e.b.n; ask = { e }; title.textContent = `${a}${(a.charCodeAt(a.length - 1) - 0xAC00) % 28 ? '과' : '와'} ${b}의 관계`; ab.textContent = `${a} → ${b}`; ba.textContent = `${b} → ${a}`; inp.value = ''; way3(0); sh.style.visibility = ''; sh.removeAttribute('inert'); K.set(sheet, { y: sheet.offsetHeight }); K.set(dim, { o: 0 }); K.to(sheet, { y: 0 }); K.to(dim, { o: 1 }, 'fast'); K.say('이름과 방향'); };
 const close = keep => { if (!ask) return; const { e } = ask; ask = null; sh.setAttribute('inert', ''); inp.blur(); K.to(dim, { o: 0 }, 'fast'); K.to(sheet, { y: sheet.offsetHeight }, [1, 900]).then(() => { if (!ask) sh.style.visibility = 'hidden'; }); heat(e, false);
  if (keep) { const t = inp.value.trim(); e.tx.textContent = t; if (t) { K.set(e.tx, { o: 0, s: .8 }); K.to(e.tx, { o: 1, s: 1 }, 'fast'); } K.say(t ? '이름이 선의 가운데에 앉음' : '이름 없이 연결됨'); } else { K.say('취소 · 선이 감겨 돌아감', '취소 · 연결 안 됨'); turn(e, 0); K.to(e.gr, { x: 0 }, [1, 260]).then(() => { drop(e); draw(); }); wake(); } };
+used.forEach(b => K.on(b, 'click', () => { const t = b.textContent; if (inp.value !== t) { inp.value = t; K.say('쓰던 이름이 칸에 들어감'); } }));   /* 다시 눌러도 비지 않는다 */
 K.on(ab, 'click', () => way3(1)); K.on(ba, 'click', () => way3(-1)); K.on(both, 'click', () => way3(0)); K.on(ok, 'click', () => close(true)); K.on(dim, 'click', () => close(false));
 K.on(inp, 'keydown', e => { if (e.key === 'Enter' && !e.isComposing) close(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') close(false); });
 draw();
@@ -116,21 +116,21 @@ LINK_DEMO = r"""
 const r = K.$('.pt[data-side="1"]'), edge = () => { const b = K.box(r); return [b.x + 12, b.cy]; }, c = K.box(K.$('[data-n="라온"]'));
 await D.wait(300); D.say('가장자리의 점에서 끌기'); await D.down(edge()); await D.move([392, 470], 420); await D.move([300, 560], 520); await D.wait(200); D.mark('따라옴'); await D.up(); await D.wait(800);
 D.say('다른 카드로 끌기'); await D.down(edge()); await D.move([400, 330], 380); await D.move([c.cx - 6, c.b + 14], 420); await D.wait(420); D.mark('붙음'); await D.up(); await D.wait(1500);
-const inp = K.$('.sh input'); await D.tap(inp); for (const t of ['옛', '옛 ', '옛 친', '옛 친구']) { inp.value = t; await D.wait(90); } await D.wait(250); await D.tap(K.$$('.sh button')[3]); await D.wait(900);
+await D.tap(K.$$('.sh button').find(b => b.textContent === '옛 친구')); await D.wait(500); D.mark('이름'); await D.tap(K.$$('.sh button').at(-1)); await D.wait(900);
 """
 # ── 선 고치기 ────────────────────────────────────────────
 def edge_html():
     M = fl.mrow
-    m = fl.panel(M(I("pen", 20, "sub"), "이름 변경") + M(I("swap", 20, "sub"), "방향 전환") + M(I("x", 20, "danger"), "연결 끊기").replace("font-size: 15px", "font-size: 15px; color: var(--danger)", 1))
+    m = fl.panel(M(I("pen", 20, "sub"), "이름 변경") + s.SEPR + "".join(M(I(i, 20, "sub"), t, True) for i, t in (("fwd", "무진 → 하늬"), ("back", "하늬 → 무진"), ("swap", "서로"))) + s.SEPR + M(I("x", 20, "danger"), "연결 끊기").replace("font-size: 15px", "font-size: 15px; color: var(--danger)", 1))
     ed = '<div style="position: absolute; left: 0; top: 0"><input aria-label="관계 이름" maxlength="12" style="width: 100%; height: 100%; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 24px; background: var(--bg); color: var(--on); font: inherit; text-align: center; padding: 0 16px; display: block"></div>'
     return s.main(more.gbar() + world(more.PTS, s.EDGES, 12, 64, None).replace("</div></div>", away(ed, "ed") + "</div></div>") + more.ADD()) + away(m, "mn") + away(s.toast("연결 끊김", "되돌리기", "position: absolute; left: 28px; right: 28px; bottom: 96px; "), "ts")
-ECSS = css() + ".ed{translate:-50% -50%;z-index:98}.ed input{transition:border-color .15s,background-color .15s}.ed.flat input{border-color:transparent!important;background:var(--side)!important}.mn button>*{opacity:var(--t,0)}.mn button[disabled]{color:var(--sub)!important;opacity:.5}\n"
+ECSS = css() + ".ed{translate:-50% -50%;z-index:98}.ed input{transition:border-color .15s,background-color .15s}.ed.flat input{border-color:transparent!important;background:var(--side)!important}.mn button>*,.mn [role=separator]{opacity:var(--t,0)}\n"
 EDGE = ASK() + GRAPH + r"""
-const mn = K.$('.mn'), [bName, bTurn, bCut] = K.$$('button', mn), ed = K.$('.ed'), inp = K.$('input', ed), ts = K.$('.ts'), H = stage.offsetHeight, W = stage.offsetWidth; let cur = null, edit = null, last = null, tm = null;
+const mn = K.$('.mn'), [bName, bTo, bFrom, bBoth, bCut] = K.$$('button', mn), WAYS = [[bTo, 1], [bFrom, -1], [bBoth, 0]], ed = K.$('.ed'), inp = K.$('input', ed), ts = K.$('.ts'), H = stage.offsetHeight, W = stage.offsetWidth; let cur = null, edit = null, last = null, tm = null;
 const mid = e => { const a = at(e.a), b = at(e.b); return { x: PB.x + (a.x + b.x) / 2, y: PB.y + (a.y + b.y) / 2 }; };
 /* 누른 자리에서 22 안의 가장 가까운 선. 이름을 눌러도 된다 */
 const hit = g => { const f = here(g); let q = 22, r = null; for (const e of E) if (!e.off) { const a = at(e.a), { L, u, v } = way(a, at(e.b)), k = lim((f.x - a.x) * u + (f.y - a.y) * v, 0, L), b = K.box(e.tx), d = g.x > b.x && g.x < b.r && Math.abs(g.y - b.cy) < 24 ? 0 : Math.hypot(a.x + u * k - f.x, a.y + v * k - f.y); if (d < q) { q = d; r = e; } } return r; };
-const open = e => { cur = e; pick(null); heat(e, true); e.lb.firstElementChild.setAttribute('data-anchor', ''); bTurn.disabled = !e.dir; const m = mid(e), h = mn.offsetHeight, x = lim(m.x - 120, 24, W - 264), y = m.y + 24 + h < (ts.__on ? K.box(ts).y - 8 : H - 28) ? m.y + 24 : m.y - 24 - h;   // 선의 가운데 아래, 자리가 없거나 알림이 떠 있으면 위. 이름은 덮지 않는다
+const open = e => { cur = e; pick(null); heat(e, true); e.lb.firstElementChild.setAttribute('data-anchor', ''); K.$('span', bTo).textContent = `${e.a.n} → ${e.b.n}`; K.$('span', bFrom).textContent = `${e.b.n} → ${e.a.n}`; WAYS.forEach(([b, k]) => { b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(k === e.dir)); b.lastElementChild.style.visibility = k === e.dir ? '' : 'hidden'; }); const m = mid(e), h = mn.offsetHeight, x = lim(m.x - 120, 24, W - 264), y = m.y + 24 + h < (ts.__on ? K.box(ts).y - 8 : H - 28) ? m.y + 24 : m.y - 24 - h;   // 선의 가운데 아래, 자리가 없거나 알림이 떠 있으면 위. 이름은 덮지 않는다
  Object.assign(mn.style, { left: x + 'px', top: y + 'px', transformOrigin: `${m.x - x}px ${m.y - y}px` }); mn.__on = true; mn.style.visibility = ''; mn.removeAttribute('inert'); K.set(mn, K.calm ? { s: 1, o: 0 } : { s: .2, o: 1 }); K.to(mn, { s: 1 }, [1, 700]); K.to(mn, { o: 1 }, 'fast'); K.buzz(); K.say('메뉴가 선의 가운데에서 펼쳐짐', '선의 가운데에 메뉴가 나타남'); };
 const shut = keep => { const e = cur; if (!e) return; cur = null; e.tx.removeAttribute('data-anchor'); keep ? wake() : heat(e, false); return show(mn, false, { s: K.calm ? 1 : .2 }); };
 /* 이름표가 그 자리에서 입력란으로 커졌다가 다시 이름표로 줄어든다 */
@@ -142,7 +142,7 @@ const cut = e => { shut(true); last = e; e.off = true; K.after(90, () => { if (!
 const undo = () => { const e = last; if (!e || !e.off) return; e.off = false; last = null; tm && tm(); show(ts, false); K.to(e.cut, { x: 0 }, [1, 200]).then(() => { if (!e.off) { K.to(e.tx, { o: 1, s: 1 }, 'fast'); heat(e, false); } }); K.say('두 끝이 다시 만남', '연결 되돌림'); wake(); };
 K.set(ts, { o: 0, y: 8 }); cards({ foot: 84, lift: () => { shut(); commit(true); } });
 K.drag(pl, { skip: '.nd,.ed', tap: g => { if (edit) return commit(true); if (cur) return shut(); const e = hit(g); e ? open(e) : pick(null); } });
-K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); K.on(bTurn, 'click', () => { const e = cur; if (!e) return; shut(); turn(e, -e.dir); K.say('화살촉이 반대쪽으로 옮겨 감'); }); K.on(bCut, 'click', () => { const e = cur; if (!e) return; shut(true); ask(`${e.a.n} · ${e.b.n} 연결 끊기`, `관계 「${e.tx.textContent}」도 함께 삭제 · 두 페이지는 그대로`, '연결 끊기').then(v => v ? cut(e) : heat(e, false)); }); K.on(K.$('button', ts), 'click', undo);
+K.on(bName, 'click', e => cur && rename(cur, e.isTrusted)); WAYS.forEach(([b, k]) => K.on(b, 'click', () => { const e = cur; if (!e) return; const was = e.dir; shut(); if (was === k) return; turn(e, k); K.say(!k ? '화살촉 없이 서로' : was ? '화살촉이 반대쪽으로 옮겨 감' : '고른 쪽에 화살촉이 생김'); })); K.on(bCut, 'click', () => { const e = cur; if (!e) return; shut(true); ask(`${e.a.n} · ${e.b.n} 연결 끊기`, `관계 「${e.tx.textContent}」도 함께 삭제 · 두 페이지는 그대로`, '연결 끊기').then(v => v ? cut(e) : heat(e, false)); }); K.on(K.$('button', ts), 'click', undo);
 K.on(stage, 'pointerdown', e => { if (!e.target.closest('.pl,.mn')) { shut(); commit(true); } });
 K.on(inp, 'keydown', e => { if (e.key === 'Enter' && !e.isComposing) commit(true); }); K.on(document, 'keydown', e => { if (e.key === 'Escape') { shut(); commit(false); } });
 """
@@ -150,7 +150,8 @@ EDGE_DEMO = r"""
 const lb = (a, b) => K.$(`.lb[data-a="${a}"][data-b="${b}"] span`), M = K.$$('.mn button'), inp = K.$('.ed input'), p = K.box(lb('무진', '하늬'));
 await D.wait(300); D.say('선을 누름'); await D.tap([p.cx - 18, p.cy - 20]); await D.wait(700); D.mark('메뉴'); await D.tap(M[0]); await D.wait(450);
 for (const t of ['', '선', '선배']) { inp.value = t; await D.wait(130); } await D.wait(300); D.mark('이름'); D.say('빈 곳을 눌러 마침'); await D.tap([400, 640]); await D.wait(600);
-await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[2]); await D.wait(400); D.mark('확인'); """ + YES + r""" await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
+const pick = async i => { const q = K.box(lb('무진', '하늬')); await D.tap([q.cx - 18, q.cy - 20]); await D.wait(500); await D.tap(M[i]); await D.wait(700); }; await pick(3); D.mark('서로'); await pick(2); D.mark('반대쪽');
+await D.tap(lb('하늬', '미르')); await D.wait(550); await D.tap(M[4]); await D.wait(400); D.mark('확인'); """ + YES + r""" await D.wait(1100); D.mark('끊김'); await D.tap('.ts button'); await D.wait(1000);
 """
 # ── 판 옮기기 ────────────────────────────────────────────
 OPTS = {"무진": (104, 280, "선장", ""), "하늬": (342, 280, "견습 항해사", ""), "라온": (580, 280, "밀수선 선장", ""), "북항": (222, 470, "장소", "pin"), "미르": (462, 470, "안개 목소리", "")}

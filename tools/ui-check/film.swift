@@ -19,7 +19,7 @@ class D: NSObject, WKNavigationDelegate {
     var t = 0; while t < most { t += every; _ = await js("await __an.test.run(\(every)); return ''"); try? await Task.sleep(nanoseconds: 40_000_000); await shot(t); if await js("return __an.test.busy() ? '1' : ''") != "1" { break } }
     if t >= most { print("오류 시연이 \(most)ms 안에 끝나지 않음"); bad = true }
     let e = await js("return (window.errs || []).concat(__an.err || []).join('\\n')"); if !e.isEmpty { print("오류 " + e); bad = true }
-    if let c = try? String(contentsOfFile: a[9], encoding: .utf8) { let r = await js(c + "\nawait __an.test.run(1200); document.querySelectorAll('.scroll').forEach(e => { e.scrollTop = 0; }); return (window.uiCheck(document.querySelector('.an'), '시연 뒤') || []).join('\\n')"); print(r.isEmpty ? "시연 뒤 여백 0곳" : "시연 뒤 여백\n" + r) }
+    if let c = try? String(contentsOfFile: a[9], encoding: .utf8) { let r = await js(c + "\nawait __an.test.run(1200); document.querySelectorAll('.scroll').forEach(e => { e.scrollTop = e.dataset.scroll === 'up' ? 1e6 : 0; }); return (window.uiCheck(document.querySelector('.an'), '시연 뒤') || []).join('\\n')"); print(r.isEmpty ? "시연 뒤 여백 0곳" : "시연 뒤 여백\n" + r) }
     let r2 = await js("const a = document.querySelector('.stage'); __an.test.reset(); const x = a.innerHTML; await __an.test.play; return ''"); _ = r2
     print("시연 \(t)ms"); exit(bad ? 1 : 0)
   } }

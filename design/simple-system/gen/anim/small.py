@@ -172,13 +172,13 @@ await cut(4); await D.wait(800); D.say('옆으로 밀어 치움'); await D.go('.
 prow = lambda p: item(hm.cover(p[0], p[2]), p[0], p[3], sub(p[1]), h=64)
 def import_html():
     ls = box("".join(prow(p) for p in hm.PROJ[1:]), "display: flex; flex-direction: column", extra=' class="ls"')
-    ft = row(quiet("새 프로젝트", "plus", edge="left") + quiet("가져오기", "file"), 0).replace("<div ", '<div class="fo" ', 1)
+    mn = ex_.menu([("file", "가져오기", "sub", 0)], "right: 16px; top: 64px; visibility: hidden; ").replace("<div ", '<div class="mn" inert ', 1)
     # 시작 전의 안내 한 줄과 진행 막대는 같은 칸을 쓴다. 시트의 높이는 처음부터 끝까지 같다
     pr = col(stack([sub("기기의 다른 프로젝트는 그대로"), '<span class="ct" style="font-size: 13px; line-height: 18px; color: var(--sub); font-variant-numeric: tabular-nums">원고 0 / 3</span>'], 0, "start", "pt") + '<div class="tr" style="height: 4px; border-radius: 2px; background: var(--press); overflow: hidden; opacity: 0"><i class="fi" style="display: block; height: 100%; background: var(--on); transform-origin: 0 50%"></i></div>', 8)
     sh = s.scrim(col(stack([h1("파일 가져오기", 22), h1("가져오는 중", 22)], 0, "start", "ti", "div") + fl.INFO() + pr + wide([("가져오기",), ("취소",)], "go"), 12), None, "파일 가져오기")
-    return s.main(s.cbar("모든 프로젝트", icon("search", "검색") + ACT()) + s.body(ls + ft, 24, 8)) + sheet_of(sh)
+    return s.main(s.cbar("모든 프로젝트", icon("search", "검색") + icon("plus", "새 프로젝트") + ACT()) + s.body(ls, 24, 8)) + mn + sheet_of(sh)
 IMPORT = JS + "const ROW = " + json.dumps(sep.on(lambda: prow(("유리등 항로", "12월 20일", "p1", hm.PROJ[0][3])))(), ensure_ascii=False) + r""";
-const ls = K.$('.ls'), fo = K.$('.fo'), ti = K.$('.ti'), pt_ = K.$('.pt'), ct = K.$('.ct'), tr = K.$('.tr'), fi = K.$('.fi'), b = K.$('.go'), lb = K.$('.stk', b), PART = [['원고', 3], ['페이지', 14], ['이미지', 6]]; let run = null, tm, done = false;
+const ls = K.$('.ls'), mn = K.$('.mn'), mb = K.$('[aria-label="더 보기"]'), ti = K.$('.ti'), pt_ = K.$('.pt'), ct = K.$('.ct'), tr = K.$('.tr'), fi = K.$('.fi'), b = K.$('.go'), lb = K.$('.stk', b), PART = [['원고', 3], ['페이지', 14], ['이미지', 6]]; let run = null, tm, done = false;
 const bar = mix(p => K.set(fi, { sx: cl(p) }));
 const face = (n, up) => { swap(ti, n, up); swap(pt_, n, up); swap(lb, n, up); tone(b, !n); K.to(tr, { o: n }, 'fast'); };
 const count = p => { let n = Math.round(p * 23), i = 0; while (i < 2 && n > PART[i][1]) n -= PART[i++][1]; ct.textContent = `${PART[i][0]} ${n} / ${PART[i][1]}`; };
@@ -186,14 +186,17 @@ const start = () => { let t = 0; tm && tm(); face(1, 1); K.say('버튼이 그 �
 const stop = () => { if (!run && !tm) return false; run && run(); tm && tm(); run = tm = null; face(0, -1); bar.to(0); return true; };
 const sh = sheet(K.$('.sh'), K.$('.dim'), v => { const was = stop(); sh.shut(v); K.say(was ? '취소 · 추가된 것 없음' : '닫음'); });
 /* 시트가 내려가는 동안 새 줄이 시트에서 떠올라 목록의 맨 위에 앉는다. 앉은 순간에만 테두리 빛 */
-const land = () => { tm = null; done = true; const a = K.box(K.$('.pr', K.$('.sh'))), old = [...ls.children], el = mk(ROW); K.flip([...old, fo], () => ls.prepend(el), 'shift'); K.set(el, { o: 0 }); sh.shut(); K.after(500, () => { face(0, 1); bar.set(0); });
+const land = () => { tm = null; done = true; const a = K.box(K.$('.pr', K.$('.sh'))), old = [...ls.children], el = mk(ROW); K.flip(old, () => ls.prepend(el), 'shift'); K.set(el, { o: 0 }); sh.shut(); K.after(500, () => { face(0, 1); bar.set(0); });
  K.on(el, 'click', () => K.say('프로젝트 열기')); const z = K.box(el), hit = () => { K.buzz(); K.ring(el, { p: .85, x: z.cx, y: z.b, pad: [0, 0], r: 16 }); K.say('앉은 줄의 테두리가 한 바퀴 빛남', '새 줄이 목록에 놓임'); };
  if (K.calm) { K.to(el, { o: 1 }, 'fast'); return hit(); } const g = K.ghost(el, 'lifted up'); K.set(g, { y: a.cy - z.cy, o: 0 }); K.to(g, { o: 1 }, [1, 5000]); let on = true; const w = K.every(() => { if (on && Math.abs(K.get(g).y) < 6) { on = false; g.classList.remove('up'); hit(); } });
  K.say('새 줄이 시트에서 떠올라 목록으로'); K.to(g, { y: 0 }, [.9, 260]).then(() => { w(); K.set(el, { o: 1 }); g.remove(); }); };
-K.on(K.$$('button', fo)[1], 'click', () => { if (done) return K.say('이미 있는 프로젝트 · 다시 보려면 처음으로'); sh.open(); K.say('고른 파일의 내용을 먼저 보여 줌'); }); K.on(K.$$('button', fo)[0], 'click', () => K.say('이 시안에서는 가져오기만')); K.on(b, 'click', () => { if (run || tm) { stop(); K.say('취소 · 막대가 비고 버튼이 돌아옴', '취소 · 추가된 것 없음'); } else if (!done) start(); });
+/* 만들기는 위의 +, 가져오기는 더 보기 안. 메뉴는 누른 버튼의 모서리에서 펼쳐진다 */
+const menu = on => { if (on === !mn.inert) return; mn.inert = !on; mb.toggleAttribute('data-anchor', on); mn.style.transformOrigin = '100% 0'; if (on && mn.style.visibility) { mn.style.visibility = ''; K.set(mn, { o: 0, s: K.calm ? 1 : .9 }); } K.to(mn, { o: +on, s: on || K.calm ? 1 : .94 }, 'fast').then(() => { if (mn.inert) { mn.style.visibility = 'hidden'; K.set(mn, { s: 1 }); } }); };
+K.on(mb, 'click', () => menu(mn.inert)); K.on(root, 'pointerdown', e => { if (!mn.contains(e.target) && !mb.contains(e.target)) menu(false); }, true); K.on(document, 'keydown', e => { if (e.key === 'Escape') menu(false); });
+K.on(K.$('button', mn), 'click', () => { menu(false); if (done) return K.say('이미 있는 프로젝트 · 다시 보려면 처음으로'); sh.open(); K.say('고른 파일의 내용을 먼저 보여 줌'); }); K.on(K.$('[aria-label="새 프로젝트"]'), 'click', () => K.say('이 시안에서는 가져오기만')); K.on(b, 'click', () => { if (run || tm) { stop(); K.say('취소 · 막대가 비고 버튼이 돌아옴', '취소 · 추가된 것 없음'); } else if (!done) start(); });
 """
 IMPORT_DEMO = r"""
-await D.wait(400); await D.tap(K.$$('.fo button')[1]); await D.wait(900); await D.tap('.go'); await D.wait(1000); D.mark('진행'); await D.tap('.go'); await D.wait(900); D.mark('취소'); await D.tap('.go'); await D.hide(); await D.wait(2700); D.mark('떠오름'); await D.wait(1500);
+await D.wait(400); await D.tap('[aria-label="더 보기"]'); await D.wait(500); D.mark('메뉴'); await D.tap('.mn button'); await D.wait(900); await D.tap('.go'); await D.wait(1000); D.mark('진행'); await D.tap('.go'); await D.wait(900); D.mark('취소'); await D.tap('.go'); await D.hide(); await D.wait(2700); D.mark('떠오름'); await D.wait(1500);
 """
 
 # ── 빈 화면 → 첫 항목 ────────────────────────────────────
@@ -226,5 +229,5 @@ BOARDS = [("작은 상태들", [board("Save", "저장 상태", save_html, SAVE, 
   board("Notice", "아래 알림", notice_html, NOTICE, NOTICE_DEMO, NOTICE_CSS, note="연결 끊기 · 대사를 꾹 눌러 삭제하고 확인 · 알림을 옆으로 밀기"),
   board("Switch", "스위치 · 별 · 칩 · 체크", switch_html, SWITCH, SWITCH_DEMO, CSS_ + ".sk{touch-action:none}\n", note="줄을 누르거나 손잡이를 끌기"),
   board("Font", "글자 크기와 글꼴", font_html, FONT_, FONT_DEMO, FONT_CSS, note="크기와 글꼴 고르기")]),
- ("작은 상태들 · 가져오기, 첫 항목", [board("Import", "파일 가져오기", import_html, IMPORT, IMPORT_DEMO, CSS_, note="가져오기를 누르기 · 도중에 취소"),
+ ("작은 상태들 · 가져오기, 첫 항목", [board("Import", "파일 가져오기", import_html, IMPORT, IMPORT_DEMO, CSS_, note="더 보기 → 가져오기 · 도중에 취소"),
   board("First", "빈 화면에서 첫 항목으로", first_html, FIRST, FIRST_DEMO, CSS_, note="새 인물을 누르고 이름 적기")])]

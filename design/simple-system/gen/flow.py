@@ -12,13 +12,22 @@ def mrow(lead, t, on=False, h=48): return btn(lead + f'<span style="flex: 1 1 0"
 def c_revoice():
     m = panel("".join(mrow(face(n, 32), n, n == "하늬", 56) for n in ("하늬", "무진", "라온")) + mrow('<span style="width: 32px; height: 32px; border-radius: 50%; background: var(--fill); display: flex; align-items: center; justify-content: center; flex: none">' + I("user", 20, "sub") + "</span>", "다른 인물", h=56))
     return main(top() + body(col(lines(2, 5) + over(CUR(), m, 0) + lines(6), 16), 24, st=END) + composer(24))
+def c_revoicemore(): return main(top() + body(col(lines(3, 4) + say("하늬", "이건… 제 발자국이 아니에요.") + over(more_say("제 발은 이것보다 작아요.", True), blockmenu(True), off=24) + lines(6), 16), 24, st=END, go="up") + composer(24))
+KIM = {"무진": "김무진", "하늬": "김하늬"}
+def c_sameinitial():
+    w = lambda n, t: say(n, t, full=KIM[n])
+    return main(top() + body(col(w("하늬", "등을 켜 둘까요?") + w("무진", "아니. 어두운 편이 낫다.") + note("김하늬, 등을 내려놓는다.") + w("하늬", "그럼 제가 앞을 볼게요.") + w("무진", "조용히.") + say("라온", "둘 다 들려요."), 16), 24, st=END) + composer(24, people=("하늬", "무진"), full=KIM).replace(face("무진", 36, t="무진") + "</button></div>", face("무진", 36, t="무진") + "</button>" + btn(face("라온", 36), "width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none", "화자를 라온으로 전환") + "</div>"))
+def c_insertaway(): return main(top() + body(col(lines(2), 16), 24, st=END) + composer(24, mode="지침") + floating("추가할 자리", "toup", "left: 24px; bottom: 128px; ", "추가할 자리 해제"))
+def c_editdrop(): return c_write() + toast("고친 글 버림", "되돌리기", "position: absolute; left: 24px; right: 24px; bottom: 128px; ")
+def c_newdochome(): return c_new(hm.c_main(), "유리등 항로")
+def c_trashmenu(): return x.c_trash(True)
 def c_drag():
     ghost = box(say("하늬", "이건… 제 발자국이 아니에요."), "position: absolute; left: 20px; right: 4px; top: 388px; z-index: 1; background: var(--menu); border-radius: 16px; padding: 8px 12px; box-shadow: 0 4px 24px #0000002e", extra=" data-free")
     return main(top() + body(col(lines(2, 3) + line("여기로") + lines(3, 5) + box(say("하늬", "이건… 제 발자국이 아니에요."), "opacity: .38") + lines(6), 16), 24, st=END) + composer(24)) + ghost
 def c_movebar():
     bar_ = f'<footer style="flex: none; height: 116px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">' + row(icon("up", "위로", st="background: var(--fill)") + icon("down", "아래로", st="background: var(--fill)"), 8) + row(second("취소") + primary("여기로 옮기기"), 8) + "</footer>"
     return main(top() + body(col(lines(2, 3) + line("여기로") + lines(3, 5) + CUR() + lines(6), 16), 24, st=END) + bar_)
-def c_many(): return main(top() + body(col(lines(2, 5) + say("라온", "발자국 주인을 알아.") + lines(6), 16), 24, st=END) + composer(24, people=("하늬", "무진", "라온"), more=3))
+def c_many(): return main(top() + body(col(lines(2, 5) + say("라온", "발자국 주인을 알아.") + lines(6), 16), 24, st=END) + composer(24, people=("하늬", "무진", "라온", "미르"), more=2))
 LONGT = "아니요, 들었어요. 분명히 제 이름이었어요. 그런데 목소리가 물속에서 올라오는 것 같았고, 두 번째로 부를 때는 선장님 목소리였어요."
 def c_long(): return main(top(saved("저장 중") + icon("more", "더 보기")) + body(col(lines(3), 16), 24, st=END, go="up") + composer(24, val=LONGT, area=3))
 def c_chapmenu():
@@ -38,7 +47,7 @@ def c_same(): return x.sheet("이미 있는 프로젝트", para("같은 프로�
 def c_badfile(): return hm.c_main() + ask("가져올 수 없는 파일", "파일이 중간에서 끊김 · 기기의 프로젝트는 그대로", second("닫기", st="flex: 1 1 0"), primary("다른 파일 선택", st="flex: 1 1 0"))
 def c_damaged():
     P = [(hm.cover(a, c), a, d, sub(b), "") for a, b, c, d in hm.PROJ[:5]]; P[1] = (f'<span style="width: 36px; height: 36px; border-radius: 12px; background: var(--fill); display: flex; align-items: center; justify-content: center; flex: none">{I("alert", 20, "danger")}</span>', "겨울 우편국", "열 수 없음 · 파일은 그대로 보관", "", "bad")
-    return main(cbar("모든 프로젝트", icon("search", "검색", href="cover/Search") + icon("more", "더 보기"), "cover/Home") + body(col("".join(item(l, a, b, r, "cover/DamagedOpen" if k else "cover/Overview", 64, last=n == 4) for n, (l, a, b, r, k) in enumerate(P))) + quiet("새 프로젝트", "plus", edge="left"), 24, 8))
+    return main(cbar("모든 프로젝트", icon("search", "검색", href="cover/Search") + icon("plus", "새 프로젝트") + icon("more", "더 보기"), "cover/Home") + body(col("".join(item(l, a, b, r, "cover/DamagedOpen" if k else "cover/Overview", 64, last=n == 4) for n, (l, a, b, r, k) in enumerate(P))), 24, 8))
 def c_damagedopen(): return x.sheet("「겨울 우편국」 열 수 없음", para("프로젝트 정보 파일이 손상됨 · 원고와 페이지는 남아 있음", "font-size: 15px; line-height: 24px; color: var(--sub)") + col(primary("읽히는 부분만 사본으로 열기", st=W100) + second("원본 파일 내보내기", st=W100), 8), c_damaged())
 def c_unread(): return main(cbar("", icon("search", "검색", href="cover/Search") + icon("staron", "즐겨찾기 끄기", c="gold") + icon("more", "더 보기"), menu=True) + banner("alert", "읽지 못한 부분 3곳 · 원본 보관됨", "보기") + body(h1("유리등 항로") + primary("1장 이어 쓰기", href="cover/Write") + col(h2("원고", icon("plus", "새 장", 20, "sub")) + "".join(item("", a, "", c or "비어 있음", None, 48) for a, b, c in CHAP)) + col(h2("위키", icon("plus", "새 페이지", 20, "sub", "cover/NewDoc")) + "".join(item(I(i, 20, "sub"), a, "", n, None, 48) for i, a, _, n in CATS[:3])), 24, 16))
 def c_unreadlist(): return main(cbar("", icon("more", "더 보기"), "cover/Unread") + body(col(h1("읽지 못한 부분") + para("새로 저장해도 원본은 지워지지 않음", "font-size: 15px; line-height: 24px; color: var(--sub)"), 8) + col(item(I("pen", 20, "sub"), "2장 · 젖은 발자국", "대사 1개 · 14번째 자리", h=64) + item(face("하늬", 32), "하늬", "블록 2개 · 소개 아래", h=64)) + second("원본 파일 내보내기", "file", "align-self: flex-start"), 24, 20))

@@ -50,14 +50,14 @@ def found(pad):
     """입력 전에는 최근 것, 입력하면 종류별 결과."""
     ld = lambda i, a: cover(a, i[3:], 32) if i.startswith("cv:") else lead(i, a)
     r0 = col(h2("최근 검색") + "".join(item(lead("time", t), t, "", "", h=48, last=t == "여름별") for t in ("등불", "안개 목소리", "여름별")), 4, "flex: none") + col(h2("최근 페이지") + pages(), 4, "flex: none")
-    r1 = "".join(f'<div class="gp" style="flex: none; display: flex; flex-direction: column; gap: 4px">' + h2(k) + "".join(item(ld(i, a), a, b, h=64) for i, a, b in xs) + "</div>" for k, xs in FOUND) + f'<div class="no" style="flex: none">{col(h1("결과 없음", 22) + para("모든 프로젝트의 제목과 본문 어디에도 없음", "color: var(--sub)"), 8)}</div>'
+    r1 = s.scopes((9, 5, 2, 1)).replace("<div", '<div class="cs"', 1) + "".join(f'<div class="gp" data-k="{k}" style="flex: none; display: flex; flex-direction: column; gap: 4px">' + h2(k) + "".join(item(ld(i, a), a, b, h=64) for i, a, b in xs) + "</div>" for k, xs in FOUND) + f'<div class="no" style="flex: none">{col(h1("결과 없음", 22) + para("모든 프로젝트 · 메모에서 찾음", "color: var(--sub)"), 8)}</div>'
     w = lambda c, x: f'<div class="{c} scroll" data-scroll="down" style="position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; padding: 16px {pad}px 24px; display: flex; flex-direction: column; gap: 24px">{x}</div>'
     return f'<section class="fd" aria-label="검색" style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; visibility: hidden">{w("r0", r0)}{w("r1", r1)}</section>'
 def finder(x, pad): i = x.index("</main>"); return x[:i] + found(pad) + x[i:]
 # ── 모든 프로젝트 · 처음 켰을 때 ─────────────────────────
 def plist(href, more=True): return "".join(item(cover(a, c), a, d, row(sub(b) + (I("staron", 20, "gold") if i == 0 else ""), 8), href, 64, last=i == len(PROJ) - 1) for i, (a, b, c, d) in enumerate(PROJ))
-def c_projects(): return s.main(s.cbar("모든 프로젝트", icon("search", "검색", href="cover/Search") + icon("more", "더 보기"), "cover/Home") + s.body(col(plist("cover/Overview")) + quiet("새 프로젝트", "plus", edge="left"), 24, 8))
-def o_projects(): return nav("all") + s.omain(s.bar("", icon("more", "더 보기")) + s.body(h1("모든 프로젝트") + col(plist("open/Overview")) + quiet("새 프로젝트", "plus", edge="left"), 48, 12))
+def c_projects(): return s.main(s.cbar("모든 프로젝트", icon("search", "검색", href="cover/Search") + icon("plus", "새 프로젝트") + icon("more", "더 보기"), "cover/Home") + s.body(col(plist("cover/Overview")), 24, 8))
+def o_projects(): return nav("all") + s.omain(s.bar("", icon("plus", "새 프로젝트") + icon("more", "더 보기")) + s.body(h1("모든 프로젝트") + col(plist("open/Overview")), 48, 12))
 def c_first(): return s.main(s.cbar("", icon("more", "더 보기"), menu=True) + '<div class="bd" style="flex: 1 1 0; min-height: 0; padding: 0 24px; display: flex; flex-direction: column">' + lockup() + col(h1("첫 이야기", 22, "text-align: center") + para("이름만 정하면 바로 쓰기", "color: var(--sub); text-align: center"), 4) + '<div style="height: 24px"></div>' + col(primary("새 프로젝트", "plus") + second("예시로 둘러보기", "book") + quiet("가져오기", "file", "justify-content: center"), 8) + "</div>")
 G = lambda f, W=475, H=751: sep.on(lambda: gw.put(f(), gw.light(W, H))); PAPER = (668, 688)   # 펼친 화면에서 본문 종이의 크기
 ST = dict(css=sep.LINE + HM + gw.GCSS, root="sl gw hm")
