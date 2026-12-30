@@ -89,6 +89,10 @@
   {
    "id": "small",
    "name": "20 다듬기"
+  },
+  {
+   "id": "use",
+   "name": "21 사용성"
   }
  ],
  "boards": {
@@ -3890,6 +3894,275 @@
    "title": "설정 · 휴지통 · 메인 홈",
    "page": "small",
    "radius": 24
+  },
+  "use/Spec.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 1278,
+   "title": "모양이 바뀌는 개선안",
+   "page": "use",
+   "radius": 24
+  },
+  "use/Write.dc.html": {
+   "x": 0,
+   "y": 1998,
+   "w": 475,
+   "h": 751,
+   "title": "원고",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/WriteClean.dc.html": {
+   "x": 555,
+   "y": 1998,
+   "w": 475,
+   "h": 751,
+   "title": "되돌릴 것이 없을 때",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Wiki.dc.html": {
+   "x": 1110,
+   "y": 1998,
+   "w": 475,
+   "h": 751,
+   "title": "위키",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/WikiLocked.dc.html": {
+   "x": 1665,
+   "y": 1998,
+   "w": 475,
+   "h": 751,
+   "title": "위키 · 잠금",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Fail.dc.html": {
+   "x": 2220,
+   "y": 1998,
+   "w": 475,
+   "h": 751,
+   "title": "저장하지 못했을 때",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenWrite.dc.html": {
+   "x": 2775,
+   "y": 1998,
+   "w": 932,
+   "h": 704,
+   "title": "펼친 원고",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Find.dc.html": {
+   "x": 0,
+   "y": 3169,
+   "w": 475,
+   "h": 751,
+   "title": "막 열었을 때",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/FindHit.dc.html": {
+   "x": 555,
+   "y": 3169,
+   "w": 475,
+   "h": 751,
+   "title": "이름을 적는 중",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/FindNone.dc.html": {
+   "x": 1110,
+   "y": 3169,
+   "w": 475,
+   "h": 751,
+   "title": "없는 이름",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenFind.dc.html": {
+   "x": 1665,
+   "y": 3169,
+   "w": 932,
+   "h": 704,
+   "title": "펼친 화면",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/DarkFind.dc.html": {
+   "x": 2677,
+   "y": 3169,
+   "w": 475,
+   "h": 751,
+   "title": "어둡게",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Edit.dc.html": {
+   "x": 0,
+   "y": 4340,
+   "w": 475,
+   "h": 751,
+   "title": "편집 중",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/EditMore.dc.html": {
+   "x": 555,
+   "y": 4340,
+   "w": 475,
+   "h": 751,
+   "title": "더 보기",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenWiki.dc.html": {
+   "x": 0,
+   "y": 5511,
+   "w": 932,
+   "h": 704,
+   "title": "속성을 제목 아래로",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenWikiFull.dc.html": {
+   "x": 1012,
+   "y": 5511,
+   "w": 932,
+   "h": 704,
+   "title": "사이드바를 접었을 때",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenWriteFull.dc.html": {
+   "x": 2024,
+   "y": 5511,
+   "w": 932,
+   "h": 704,
+   "title": "원고에서 접었을 때",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenSide.dc.html": {
+   "x": 0,
+   "y": 6635,
+   "w": 932,
+   "h": 704,
+   "title": "즐겨찾기 · 새 장 · 새 페이지",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/DarkSide.dc.html": {
+   "x": 1012,
+   "y": 6635,
+   "w": 932,
+   "h": 704,
+   "title": "어둡게",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/End.dc.html": {
+   "x": 0,
+   "y": 7759,
+   "w": 475,
+   "h": 751,
+   "title": "장의 맨 끝",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/EndLast.dc.html": {
+   "x": 555,
+   "y": 7759,
+   "w": 475,
+   "h": 751,
+   "title": "마지막 장의 맨 끝",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/FilterMenu.dc.html": {
+   "x": 1110,
+   "y": 7759,
+   "w": 475,
+   "h": 751,
+   "title": "태그 고르기",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Filter.dc.html": {
+   "x": 1665,
+   "y": 7759,
+   "w": 475,
+   "h": 751,
+   "title": "태그로 거른 목록",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Peek.dc.html": {
+   "x": 2220,
+   "y": 7759,
+   "w": 475,
+   "h": 751,
+   "title": "사이드 보기 · 본문 전체",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/OpenPeek.dc.html": {
+   "x": 2775,
+   "y": 7759,
+   "w": 932,
+   "h": 704,
+   "title": "사이드 보기 · 펼친 화면",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/Latest.dc.html": {
+   "x": 0,
+   "y": 8930,
+   "w": 475,
+   "h": 751,
+   "title": "알림이 떠도 제자리인 「맨 아래로」",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "use/List.dc.html": {
+   "x": 555,
+   "y": 8930,
+   "w": 475,
+   "h": 751,
+   "title": "56 높이의 목록",
+   "page": "use",
+   "radius": 28,
+   "is_interactive": true
   }
  },
  "order": [
@@ -4275,7 +4548,34 @@
   "small/Edge.dc.html",
   "small/Write.dc.html",
   "small/List.dc.html",
-  "small/Rest.dc.html"
+  "small/Rest.dc.html",
+  "use/Spec.dc.html",
+  "use/Write.dc.html",
+  "use/WriteClean.dc.html",
+  "use/Wiki.dc.html",
+  "use/WikiLocked.dc.html",
+  "use/Fail.dc.html",
+  "use/OpenWrite.dc.html",
+  "use/Find.dc.html",
+  "use/FindHit.dc.html",
+  "use/FindNone.dc.html",
+  "use/OpenFind.dc.html",
+  "use/DarkFind.dc.html",
+  "use/Edit.dc.html",
+  "use/EditMore.dc.html",
+  "use/OpenWiki.dc.html",
+  "use/OpenWikiFull.dc.html",
+  "use/OpenWriteFull.dc.html",
+  "use/OpenSide.dc.html",
+  "use/DarkSide.dc.html",
+  "use/End.dc.html",
+  "use/EndLast.dc.html",
+  "use/FilterMenu.dc.html",
+  "use/Filter.dc.html",
+  "use/Peek.dc.html",
+  "use/OpenPeek.dc.html",
+  "use/Latest.dc.html",
+  "use/List.dc.html"
  ],
  "notes": {
   "motion-1": {
@@ -5207,6 +5507,86 @@
    "maxH": 60,
    "size": 44,
    "page": "small"
+  },
+  "use-0": {
+   "x": 0,
+   "y": 0,
+   "text": "한눈에",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-1": {
+   "x": 0,
+   "y": 1698,
+   "text": "위 막대 한 벌",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-2": {
+   "x": 0,
+   "y": 2869,
+   "text": "페이지와 장 찾기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-3": {
+   "x": 0,
+   "y": 4040,
+   "text": "편집 막대의 더 보기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-4": {
+   "x": 0,
+   "y": 5211,
+   "text": "펼친 화면의 본문 폭",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-5": {
+   "x": 0,
+   "y": 6335,
+   "text": "사이드바의 즐겨찾기와 +",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-6": {
+   "x": 0,
+   "y": 7459,
+   "text": "장 끝 · 거르기 · 사이드 보기",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
+  },
+  "use-7": {
+   "x": 0,
+   "y": 8630,
+   "text": "작은 것",
+   "kind": "title1",
+   "maxW": 1800,
+   "maxH": 60,
+   "size": 44,
+   "page": "use"
   }
  },
  "designSystems": []

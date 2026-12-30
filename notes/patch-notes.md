@@ -3,6 +3,8 @@
 문서·시안 변경과 앱 버전(0.1.0.0부터)을 함께 기록합니다. 최신이 위.
 
 ## 2026-12-31
+- **앱 1.0.2.0-Claude**(프리릴리즈): 사용성 개선안 가운데 동작만 바뀌는 것. 원고 되돌리기, 톡 눌러 고치기, 물리 키보드의 Enter로 보내기, 새 장 바로 만들기, 화자의 페이지 보기, 줄 머리 기호, 단축키. 웹은 다시 배포하지 않음. 기록 `logs/sessions/2026-12-31-usability-build.md`.
+- **시안 「21 사용성」**: 모양이 바뀌는 개선안 스물여덟 장. 확인 대기. `design/simple-system/gen/use.py`, 조사 `research/find-and-filter.md`.
 - **실용적인 사용성 개선안**: 열한 가지와 고를 것 여덟. 확인 대기. `notes/usability-plan.md`, 조사 `research/practical-usability.md`. 앱 변경 없음.
 - **세부 개선안**: 움직임 · 들어감 · 구성 · 손끝 열세 가지. 확인 대기. `notes/usability-details.md`. 앱 변경 없음.
 - **디자인 철학 분석**: 노션 · 안드로이드 · 애플 HIG로 앱을 잼. 원고와 위키의 문법이 다른 것이 으뜸 문제. `notes/design-philosophy.md`, 조사 `research/notion-android-hig.md`. 앱 변경 없음.

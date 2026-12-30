@@ -1,7 +1,7 @@
 """python3 design/simple-system/gen/build.py → project/*.dc.html + canvas.json (대비 검사 포함)
 규격 보드의 높이는 그려서 잰 뒤(heights.json) 달라졌으면 다시 만든다. 끝에 tools/ui-check로 모든 화면의 여백을 재고, 어긋나면 멈춘다."""
 import shutil
-from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm, icon as ic_, ask as ak, weblink as wl, small as sm_
+from lib import *; import screens as s, extra as x, spec as d, ways as z, motion as mo, device as v, flow as w_, more as m_, net as n_, sep as sp, glow as gw, home as hm, icon as ic_, ask as ak, weblink as wl, small as sm_, use as us_
 from anim import rule as ar, script, talk, wiki, graph, graph2, move, list as rows_, small
 # 16쪽의 순서: 손으로 옮기는 것 → 쓰는 것 → 관계도 → 화면 사이 → 목록 → 작은 상태
 AN = (script, talk, wiki, graph, graph2, move, rows_, small)
@@ -45,6 +45,7 @@ L = [
  ("ask", "18 확인 창", ak.boards(SP, C, O)),
  ("link", "19 웹 연결", wl.boards(SP, C, O)),
  ("small", "20 다듬기", sm_.boards(SP)),
+ ("use", "21 사용성", us_.boards(SP, C, O)),
 ]
 boards, order, notes, stems = {}, [], {}, set()
 for pid, pname, rows in L:

@@ -1,6 +1,12 @@
 # 실용적인 사용성 개선안 (2026-12-31)
 
-**상태: 제안, 사용자 확인 대기.** 앱 코드와 범위 문서는 바꾸지 않았다. 근거와 셈은 [`research/practical-usability.md`](../research/practical-usability.md).
+**상태(2026-12-31): 사용자가 「진행」이라 하여 나누어 진행함.**
+- **앱 1.0.2.0에 넣음**(동작만 바뀜): 2 · 5 · 6 · 9 · 11, ㅅ · ㅇ, 세부 나2 · 다1 · 가1 · 가2 · 가4 · 라1 · 라2 · 라3. 9의 Ctrl+\는 1b와 함께.
+- **시안, 확인 대기**(모양이 바뀜): 1a · 1b · 3 · 4 · 7 · 8 · 10, 편집 막대의 더 보기, 세부 나1 · 나3, 줄 높이 56. 디자인 시스템의 「21 사용성」(`design/simple-system/project/use/`).
+- **기기에서 견줄 것**: 세부 가3 · 다2, 장과 페이지에서 쓸어 서랍 열기.
+- **남겨 둠**: ㅂ 글머리표 블록(저장 파일이 바뀌는 일이라 따로 고를 것), 지침의 `[[`, 관계도의 페이지 찾기.
+
+아래는 제안할 때의 글이다. 근거와 셈은 [`research/practical-usability.md`](../research/practical-usability.md).
 
 움직임 · 들어감 · 구성 · 손끝의 세부는 [`usability-details.md`](usability-details.md). 노션 · 안드로이드 · 애플의 철학으로 다시 잰 것은 [`design-philosophy.md`](design-philosophy.md).
 
