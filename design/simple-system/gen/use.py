@@ -53,7 +53,7 @@ def side(on="c1", stars=("하늬", "안개해", "대소등"), shut=True):
          s.srow("search", "검색", "open/Search"), s.srow("home", "홈", "open/Overview"), grp("star", "즐겨찾기", True, "", n=str(len(stars)))]
     r += [s.srow(None, t, indent=32) for t in stars]
     r += [grp("pen", "원고", True, "새 장", n="3")] + [s.srow(None, c[0], on=on == f"c{i+1}", indent=32) for i, c in enumerate(s.CHAP)] + [grp("book", "위키", False, "새 페이지", on == "wiki", "14"), s.srow("board", "관계도")]
-    return '<nav aria-label="사이드바" style="width: 240px; margin: 8px 0 8px 8px; flex: none; box-sizing: border-box; background: var(--fill); border-radius: 28px; padding: 8px; display: flex; flex-direction: column"><div data-scroll="down" style="flex: 1 1 0; min-height: 0; overflow: hidden">' + "".join(r) + "</div>" + row(s.srow("note", "메모", "open/Notes", st="flex: 1 1 0; min-width: 0; ") + s.srow("gear", "설정", "open/Settings", st="flex: 1 1 0; min-width: 0; "), 0) + "</nav>"
+    return '<nav aria-label="사이드바" style="width: 240px; margin: 8px 0 8px 8px; flex: none; box-sizing: border-box; background: var(--fill); border-radius: 28px; padding: 8px; display: flex; flex-direction: column"><div data-scroll="down" style="flex: 1 1 0; min-height: 0; overflow: hidden">' + "".join(r) + "</div>" + row(s.srow("note", "메모", "open/Notes", st="flex: none; width: auto; padding-right: 16px; ") + s.srow("gear", "설정", "open/Settings", st="flex: none; width: auto; padding-right: 16px; "), 0) + "</nav>"
 def o_side(): return side() + s.omain(s.bar(s.crumb("원고", "1장"), s.saved("1,284자") + tools()) + s.write_body(48) + s.composer(48))
 
 # ── 장 끝 · 거르기 · 사이드 보기 ─────────────────────────
