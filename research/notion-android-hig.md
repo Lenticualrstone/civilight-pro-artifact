@@ -9,16 +9,17 @@
 | [데이터 모델](https://www.notion.com/blog/data-model-behind-notion) | 보이는 것은 모두 블록. 종류를 바꿔도 속의 것을 잃지 않음 |
 | [블록이란](https://www.notion.com/help/what-is-a-block) | 어느 블록이든 같은 손잡이로 옮기고 바꿈 |
 | [꾸미기](https://www.notion.com/help/customize-and-style-your-content) | 글꼴 셋, 작은 글씨, 전체 너비. 블록의 손잡이는 가리킬 때만 나타남 |
-| [배치](https://www.notion.com/help/layouts) | 속성은 제목 아래 또는 여닫는 오른쪽 칸. 속성마다 숨기기 |
+| [배치](https://www.notion.com/help/layouts) | 속성은 제목 아래 또는 여닫는 오른쪽 칸. 속성마다 숨기기. 데이터베이스의 페이지에만 해당, 배치 바꾸기는 주로 컴퓨터에서 |
 | [모바일](https://www.notion.com/help/workspaces-on-mobile) | 홈 · 검색 · 받은 편지함 · 새 페이지가 늘 아래 막대에. 키보드 위의 +가 「/」를 대신 |
 
 ## 안드로이드
 | 자료 | 본 것 |
 | --- | --- |
-| [배치와 이동](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | 아래 막대는 목적지 셋에서 다섯. 서랍은 더 담지만 위까지 손을 뻗어야 해 덜 좋음. 큰 화면은 레일 |
+| [배치와 이동](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | 아래 막대(목적지 셋에서 다섯)와 서랍이 모두 으뜸 방식. 서랍은 더 담지만 위까지 손을 뻗어야 해 덜 좋음. 큰 화면은 레일 |
 | [배치의 바탕](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-basics) | 자주 쓰는 것은 손이 닿는 곳에. 한 화면에 동작을 너무 많이 두지 않음. 키보드가 떠도 입력란이 보임 |
 | [표준 배치](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) | 넓은 폭은 본문 70 : 보조 30. 폭이 바뀌어도 상태를 지킴 |
 | [접근성](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) | 누르는 자리 48dp, 글자 12sp 이상. 손짓에만 기대지 말고 보이는 길도 |
+| [적응형 품질 2단계](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2) | 되돌리기 · 다시 실행 단축키(앞선 조사에서 읽음) |
 | [설정](https://developer.android.com/design/ui/mobile/guides/patterns/settings) | 적게. 자주 하는 일은 그 기능 옆에 |
 
 ## 애플 HIG
