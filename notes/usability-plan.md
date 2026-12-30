@@ -2,6 +2,8 @@
 
 **상태: 제안, 사용자 확인 대기.** 앱 코드와 범위 문서는 바꾸지 않았다. 근거와 셈은 [`research/practical-usability.md`](../research/practical-usability.md).
 
+움직임 · 들어감 · 구성 · 손끝의 세부는 [`usability-details.md`](usability-details.md).
+
 사용자의 말: 「현재 앱은 여전히 지나치게 심미적 요소에만 치중한 느낌」 「실용적인 사용성의 극대화(Notion)」.
 
 ## 진단

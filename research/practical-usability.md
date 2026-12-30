@@ -80,6 +80,30 @@
 
 「쓴 곳」의 번호는 개선안의 번호.
 
+## 6. 움직임과 응답 (세부)
+
+[`notes/usability-details.md`](../notes/usability-details.md)의 근거. 1.0.1.0의 코드에서 읽은 값.
+
+| 자리 | 값 | 근거 |
+| --- | --- | --- |
+| 메뉴 · 창 · 앞으로 가는 화면 | 나타남 80ms, 사라짐 50ms(화면은 뒤로 갈 때 0) | `Motion.kt`, `Screens.kt` |
+| 시트 · 서랍 | 160 · 120ms | `Overlay.kt:445`, `Frame.kt:113` |
+| 누름 | 50ms에 짙어짐, 떼면 80ms | `Press.kt:67` |
+| 알림 | 4초, 되돌리기가 있으면 8초 | `Overlay.kt:834` |
+| 새 화면이 누름을 버림 | 230ms | `Screens.kt` |
+| 찾아온 줄 짚기 | 원고 1400 / 위키 900 / 홈 1000 + 400ms | `BlockList.kt`, `Pointing.kt:31`, `Arrival.kt:41` |
+| 관계도 던진 뒤 | 스프링 110(감쇠 1) → 1% 안에 0.63초 | `ViewState.kt:174`, 셈: 6.64 ÷ √110 |
+
+| 자료 | 본 것 | 쓴 곳 |
+| --- | --- | --- |
+| [NN/g 움직임의 길이](https://www.nngroup.com/articles/animation-duration/) | 단순한 응답은 0.1초쯤, 자주 볼수록 더 짧고 옅게, 나갈 때 더 짧게 | 그대로 둘 것, 다1 · 다2 |
+| [NN/g 응답 시간의 세 한계](https://www.nngroup.com/articles/response-times-3-important-limits/) | 0.1초 안이면 바로 일어난 것으로 느낌 | 가3, 라1 |
+| [안드로이드 누름 다루기](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions) | 아주 짧은 누름은 표시가 깜빡이므로 잠깐 붙들어 두기 | 라1 |
+| [안드로이드 진동 원칙](https://developer.android.com/develop/ui/views/haptics/haptics-principles) | 적을수록 좋음, 비슷한 일에는 같은 것을 | 그대로 둘 것 |
+| [안드로이드 뒤로 가기 미리 보기](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back) | 미는 동안 앞 화면을 미리 보임 | 따르지 않음(2026-12-27 결정) |
+
+머티리얼의 움직임 값과 알림 지침은 페이지가 읽히지 않아 근거로 쓰지 않았다. 새 화면에서 키보드를 바로 띄울지는 안드로이드 문서가 권하지도 말리지도 않는다. 가1 · 가2는 우리의 판단이다.
+
 ## 확인하지 못한 것
 - 폴드8의 실제 dp와 키보드 높이. 위의 셈은 모두 가정값에서 나온다
 - 노션 앱의 줄 높이와 여백(공개되지 않음). 노션의 누름 수도 재지 않았으므로 견주지 않는다
