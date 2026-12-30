@@ -1,6 +1,6 @@
 # 세부 개선안: 움직임 · 들어감 · 구성 · 손끝 (2026-12-31)
 
-**상태: 제안, 사용자 확인 대기.** 앱은 바꾸지 않았다. 큰 뼈대는 [`usability-plan.md`](usability-plan.md), 근거는 [`research/practical-usability.md`](../research/practical-usability.md) 6절.
+**상태(2026-12-31): 가3 · 다2만 기기에서 견줄 것으로 남고 나머지는 앱 1.0.2.0 · 1.0.3.0에 넣음.** 아래는 제안할 때의 글이다. 큰 뼈대는 [`usability-plan.md`](usability-plan.md), 근거는 [`research/practical-usability.md`](../research/practical-usability.md) 6절.
 
 기준은 두 가지, 모두 이미 정한 것이다. 「움직임은 적게」([`calm-motion.md`](../research/calm-motion.md)) 그리고 「남의 자리는 건드리지 않는다」(`AGENTS.md` 규칙 10). 새 움직임은 하나도 더하지 않는다.
 
